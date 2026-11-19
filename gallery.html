@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag (Kyoushuneko Gallery, GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3SQDCF8Z5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z3SQDCF8Z5');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kyoushuneko Miniatures — STL Gallery</title>
 <meta name="description" content="Browse 1000+ digital STL miniatures from Kyoushuneko — WW2, Fantasy, Grimdark, Sci-Fi wargaming figures for 3D printing.">
@@ -763,6 +771,50 @@ loadProducts();
 function openNav(){document.getElementById('sidenav').classList.add('open');document.getElementById('sidenav-overlay').classList.add('active')}
 function closeNav(){document.getElementById('sidenav').classList.remove('open');document.getElementById('sidenav-overlay').classList.remove('active')}
 (function(){const p=window.location.pathname;document.querySelectorAll('.sidenav a[data-page]').forEach(a=>{if(p.endsWith(a.dataset.page)) a.classList.add('active');});})();
+</script>
+<script>
+// ── ANALYTICS EVENTS: what visitors click, search and browse ──
+(function(){
+  function send(name, params){ if (typeof gtag === "function") gtag("event", name, params); }
+  // Clicks: "Get STL" buttons, Patreon / MMF Tribes / MMF store links
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var href = a.href, where = a.closest(".card") ? "card" : a.closest(".gallery-cta-banner") ? "mid_banner" : a.closest("footer") ? "footer" : "header";
+    if (a.classList.contains("mmf-btn")) {
+      var card = a.closest(".card");
+      send("get_stl_click", {
+        product_name: card ? card.querySelector(".card-name").textContent : "",
+        collection: card ? card.querySelector(".card-collection").textContent : "",
+        link_url: href
+      });
+    } else if (/patreon\.com/i.test(href)) {
+      send("patreon_click", { placement: where, link_url: href });
+    } else if (/myminifactory\.com\/tribes/i.test(href)) {
+      send("tribes_click", { placement: where, link_url: href });
+    } else if (/myminifactory\.com/i.test(href)) {
+      send("mmf_store_click", { placement: where, link_url: href });
+    }
+  }, true);
+  // Searches (sent once typing pauses for 1.5s)
+  var t, input = document.getElementById("search-input");
+  if (input) input.addEventListener("input", function(){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      var q = input.value.trim();
+      if (q.length >= 2) send("search", { search_term: q.toLowerCase() });
+    }, 1500);
+  });
+  // Category / collection browsing in the sidebar
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(".sidebar-col, .sidebar-cat");
+    if (!b) return;
+    send("browse_collection", {
+      collection: b.dataset.col || "",
+      category: b.dataset.cat || (b.id === "cat-all" ? "All" : "")
+    });
+  });
+})();
 </script>
 </body>
 </html>
