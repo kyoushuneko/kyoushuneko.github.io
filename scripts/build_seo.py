@@ -29,9 +29,14 @@ MMF_TRIBES = "https://www.myminifactory.com/tribes/kyoushuneko"
 CATEGORY_ORDER = ["WW2", "Sci-Fi", "Fantasy", "Historical", "Modern Warfare", "Bundles", "Other"]
 
 # Collections that never get their own search page (third-party IP in the name/content).
-SEO_EXCLUDE = {"Anime Fanart", "Anime Fan Art", "Dungeons and Dragons",
-               # Games Workshop terms in the name; held back pending a rename decision
-               "Shi Gun-Tai Death Korps (Grimdark)", "Cyberpunk Squat Dwarves (Grimdark)"}
+SEO_EXCLUDE = {"Anime Fanart", "Anime Fan Art", "Dungeons and Dragons"}
+
+# Public name on faction pages when the MMF collection name uses third-party terms.
+# (Gallery and MMF keep the original name.)
+DISPLAY_NAME = {
+    "Cyberpunk Squat Dwarves (Grimdark)": "Cyberpunk Dwarves (Grimdark)",
+    "Shi Gun-Tai Death Korps (Grimdark)": "Shi Gun-Tai (Grimdark)",
+}
 MIN_ITEMS = 3          # smaller collections are too thin for their own page
 
 # Intro text per category. Compatibility language follows the studio's IP rules:
@@ -73,6 +78,9 @@ def load_products():
                 p["collection"] = "SCI-FI Bundle Set Collection"
             elif re.search(r"fantasy", p["name"], re.I):
                 p["collection"] = "Fantasy Bundle Set Collection"
+    for p in products:
+        if p.get("collection") in DISPLAY_NAME:
+            p["collection"] = DISPLAY_NAME[p["collection"]]
     return products
 
 
