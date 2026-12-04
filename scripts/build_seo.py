@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MAIN_SITE = "https://www.kyoushuneko.com"
 PATREON = "https://www.patreon.com/Kyoushuneko_Miniatures"
 MMF_PROFILE = "https://www.myminifactory.com/users/kyoushuneko"
+MMF_TRIBES = "https://www.myminifactory.com/tribes/kyoushuneko"
 
 # Category order on the hub page (Weird War first: it's the core of the brand).
 CATEGORY_ORDER = ["WW2", "Sci-Fi", "Fantasy", "Historical", "Modern Warfare", "Bundles", "Other"]
@@ -116,6 +117,7 @@ h2{{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin
 .cta{{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}}
 .btn{{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:9px 16px;border:2px solid #e02020;text-decoration:none;border-radius:3px}}
 .btn.red{{background:#e02020;color:#fff}} .btn:hover{{background:#ff3030;color:#fff;border-color:#ff3030}}
+.btn.green{{background:#1db954;border-color:#1db954;color:#fff}} .btn.green:hover{{background:#17a348;border-color:#17a348}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin-top:18px}}
 .card{{background:#fff;border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}}
 .card:hover{{transform:translateY(-2px);border-color:#e02020;box-shadow:0 4px 20px rgba(224,32,32,0.12)}}
@@ -216,8 +218,8 @@ def main():
 <h1>{esc(col)} STL miniatures</h1>
 <p class="lead">{len(items)} 3D-printable {esc(col)} miniatures: {esc(blurb)}.
 Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['name'])}</b>{f' ({latest})' if latest else ''}.</p>
-<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Get monthly releases on Patreon</a>
-<a class="btn" href="{MMF_PROFILE}" rel="noopener">Shop on MyMiniFactory</a></div>
+<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
+<a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a></div>
 <div class="grid">{''.join(product_card(p) for p in items)}</div>"""
         jsonld = {
             "@context": "https://schema.org", "@type": "CollectionPage",
@@ -253,7 +255,8 @@ Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['n
 <p class="lead">{total:,} print-ready miniatures for tabletop wargaming: Weird War and historical WW2 forces
 compatible with Bolt Action and Konflikt '47, grimdark sci-fi, and 28mm fantasy armies.
 A new, usable army release lands every month.</p>
-<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join on Patreon</a>
+<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
+<a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
 <a class="btn" href="/">Search the full gallery</a></div>
 {''.join(blocks)}"""
     hub_ld = {"@context": "https://schema.org", "@type": "WebSite",
