@@ -25,8 +25,8 @@ PATREON = "https://www.patreon.com/Kyoushuneko_Miniatures"
 MMF_PROFILE = "https://www.myminifactory.com/users/kyoushuneko"
 MMF_TRIBES = "https://www.myminifactory.com/tribes/kyoushuneko"
 
-# Category order on the hub page (Weird War first: it's the core of the brand).
-CATEGORY_ORDER = ["WW2", "Sci-Fi", "Fantasy", "Historical", "Modern Warfare", "Bundles", "Other"]
+# Category order on the hub page: Weird War first (core), Fantasy second (2027 focus), then the rest.
+CATEGORY_ORDER = ["WW2", "Fantasy", "Sci-Fi", "Historical", "Modern Warfare", "Bundles", "Other"]
 
 # Collections that never get their own search page (third-party IP in the name/content).
 SEO_EXCLUDE = {"Anime Fanart", "Anime Fan Art", "Dungeons and Dragons"}
@@ -55,7 +55,7 @@ CATEGORY_COPY = {
                        "modern warfare operators and squads for 28mm skirmish games"),
     "Bundles": ("Monthly release bundles",
                 "complete monthly release bundles: a whole army drop in one download"),
-    "Other": ("STL miniatures", "3D-printable tabletop miniatures"),
+    "Other": ("Free & other STL miniatures", "3D-printable tabletop miniatures"),
 }
 
 
@@ -277,11 +277,11 @@ Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['n
             f'<span class="chev" aria-hidden="true">›</span></summary>'
             f'<div class="cols">{links}</div></details>')
     hub_desc = (f"Browse {total:,} 3D-printable STL miniatures from Kyoushuneko: Weird War and "
-                "historical WW2 armies for Bolt Action and Konflikt '47, grimdark sci-fi and "
-                "28mm fantasy wargaming armies. New army releases every month.")
+                "historical WW2 armies for Bolt Action and Konflikt '47, and 28mm fantasy "
+                "wargaming armies. New army releases every month.")
     hub_body = f"""<h1>Kyoushuneko STL miniatures by faction</h1>
 <p class="lead">{total:,} print-ready miniatures for tabletop wargaming: Weird War and historical WW2 forces
-compatible with Bolt Action and Konflikt '47, grimdark sci-fi, and 28mm fantasy armies.
+compatible with Bolt Action and Konflikt '47, and complete 28mm fantasy armies, plus a back catalog of grimdark sci-fi.
 A new, usable army release lands every month.</p>
 <div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
 <a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
@@ -293,7 +293,7 @@ A new, usable army release lands every month.</p>
                             "url": MAIN_SITE, "logo": SITE_URL + "/icons/icon-512.png",
                             "sameAs": [PATREON, MMF_PROFILE]}}
     (out_dir / "index.html").write_text(
-        page("Kyoushuneko Miniatures: WW2, Weird War, Sci-Fi & Fantasy STL Miniatures",
+        page("Kyoushuneko Miniatures: Weird War, WW2 & Fantasy Army STL Miniatures",
              hub_desc, SITE_URL + "/factions/", hub_body, hub_ld), encoding="utf-8")
 
     newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
