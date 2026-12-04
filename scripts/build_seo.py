@@ -1,0 +1,259 @@
+"""
+Generate search-engine pages from the product data in gallery.html.
+
+Creates (all regenerated every run, so they always match the gallery):
+  index.html                     hub page: every faction, grouped by category
+  collections/<slug>/index.html  one page per collection, real HTML Google can read
+  sitemap.xml, robots.txt
+
+Run after build_gallery.py.  Usage: python scripts/build_seo.py
+SITE_URL env var sets the public address (default https://gallery.kyoushuneko.com).
+"""
+import html
+import json
+import os
+import re
+import shutil
+from collections import Counter, defaultdict
+from pathlib import Path
+
+SITE_URL = os.environ.get("SITE_URL", "https://gallery.kyoushuneko.com").rstrip("/")
+ROOT = Path(__file__).resolve().parent.parent
+MAIN_SITE = "https://www.kyoushuneko.com"
+PATREON = "https://www.patreon.com/Kyoushuneko_Miniatures"
+MMF_PROFILE = "https://www.myminifactory.com/users/kyoushuneko"
+
+# Category order on the hub page (Weird War first: it's the core of the brand).
+CATEGORY_ORDER = ["WW2", "Sci-Fi", "Fantasy", "Historical", "Modern Warfare", "Bundles", "Other"]
+
+# Collections that never get their own search page (third-party IP in the name/content).
+SEO_EXCLUDE = {"Anime Fanart", "Anime Fan Art", "Dungeons and Dragons",
+               # Games Workshop terms in the name; held back pending a rename decision
+               "Shi Gun-Tai Death Korps (Grimdark)", "Cyberpunk Squat Dwarves (Grimdark)"}
+MIN_ITEMS = 3          # smaller collections are too thin for their own page
+
+# Intro text per category. Compatibility language follows the studio's IP rules:
+# Bolt Action / Konflikt '47 for WW2 only; no Games Workshop names anywhere.
+CATEGORY_COPY = {
+    "WW2": ("WW2 STL miniatures",
+            "historical and Weird War WW2 miniatures for 28mm tabletop wargames, "
+            "compatible with Bolt Action and Konflikt '47"),
+    "Sci-Fi": ("Sci-Fi STL miniatures",
+               "grimdark sci-fi infantry, heroes and vehicles for 28mm sci-fi wargaming"),
+    "Fantasy": ("Fantasy STL miniatures",
+                "28mm fantasy wargaming army miniatures: rank-and-file regiments, "
+                "command groups and heroes for mass-battle and skirmish games"),
+    "Historical": ("Historical STL miniatures", "historical 28mm wargaming miniatures"),
+    "Modern Warfare": ("Modern Warfare STL miniatures",
+                       "modern warfare operators and squads for 28mm skirmish games"),
+    "Bundles": ("Monthly release bundles",
+                "complete monthly release bundles: a whole army drop in one download"),
+    "Other": ("STL miniatures", "3D-printable tabletop miniatures"),
+}
+
+
+def slugify(s):
+    s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return s or "collection"
+
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def load_products():
+    h = (ROOT / "gallery.html").read_text(encoding="utf-8")
+    m = re.search(r"allProducts = (\[.*?\]);\n", h, re.S)
+    products = json.loads(m.group(1))
+    for p in products:  # same rule as the gallery: monthly release bundles live under Bundles
+        if re.search(r"release", p["name"], re.I):
+            if re.search(r"sci[\s_-]?fi", p["name"], re.I):
+                p["collection"] = "SCI-FI Bundle Set Collection"
+            elif re.search(r"fantasy", p["name"], re.I):
+                p["collection"] = "Fantasy Bundle Set Collection"
+    return products
+
+
+def price_label(p):
+    if str(p.get("is_free")) == "True" or p.get("price") in ("0", "0.00", "", None):
+        return "Free"
+    return f"${float(p['price']):.2f}"
+
+
+def page(title, description, canonical, body, jsonld=None):
+    ld = (f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
+          if jsonld else "")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:type" content="website">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3SQDCF8Z5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-Z3SQDCF8Z5');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{font-family:Barlow,system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}}
+a{{color:inherit}}
+header{{border-bottom:1px solid #e0e0e0;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}}
+header img{{height:34px}}
+header nav{{display:flex;gap:18px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;margin-left:auto}}
+header nav a{{text-decoration:none}} header nav a:hover{{color:#e02020}}
+main{{max-width:1200px;margin:0 auto;padding:28px 24px 60px}}
+.crumbs{{font-size:14px;color:#666;margin-bottom:10px}} .crumbs a{{color:#666}}
+h1{{font-family:Oswald,sans-serif;font-size:34px;line-height:1.15;text-transform:uppercase;letter-spacing:.01em}}
+h2{{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin:36px 0 12px;border-bottom:2px solid #e02020;display:inline-block}}
+.lead{{max-width:760px;margin:12px 0 18px;color:#333;font-size:17px}}
+.cta{{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}}
+.btn{{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:9px 16px;border:2px solid #e02020;text-decoration:none;border-radius:3px}}
+.btn.red{{background:#e02020;color:#fff}} .btn:hover{{background:#ff3030;color:#fff;border-color:#ff3030}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:18px}}
+.card{{border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;background:#fff}}
+.card:hover{{border-color:#e02020}}
+.card img{{width:100%;aspect-ratio:1;object-fit:cover;background:#f5f5f5;display:block}}
+.card .t{{padding:8px 10px 2px;font-weight:500;font-size:14px;line-height:1.3}}
+.card .p{{padding:2px 10px 10px;color:#e02020;font-family:Oswald,sans-serif;font-size:14px}}
+.cols{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:6px}}
+.col{{display:flex;gap:12px;align-items:center;border:1px solid #e0e0e0;border-radius:4px;padding:8px;text-decoration:none}}
+.col:hover{{border-color:#e02020}}
+.col img{{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#f5f5f5}}
+.col b{{font-family:Oswald,sans-serif;font-weight:500;display:block;line-height:1.2}} .col span{{font-size:13px;color:#666}}
+footer{{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666;text-align:center}}
+</style>
+{ld}
+</head>
+<body>
+<header>
+<a href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures"></a>
+<nav><a href="/">Factions</a><a href="/gallery.html">Full gallery</a><a href="{MAIN_SITE}">Home</a><a href="{PATREON}" rel="noopener">Patreon</a></nav>
+</header>
+<main>
+{body}
+</main>
+<footer>Kyoushuneko Miniatures: 3D-printable STL tabletop miniatures. Files available on
+<a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.</footer>
+</body>
+</html>
+"""
+
+
+def product_card(p):
+    return (f'<a class="card" href="{esc(p["url"])}" rel="noopener">'
+            f'<img src="{esc(p["image_url"])}" alt="{esc(p["name"])} STL miniature" loading="lazy" width="300" height="300">'
+            f'<span class="t">{esc(p["name"])}</span><span class="p">{price_label(p)}</span></a>')
+
+
+def main():
+    products = load_products()
+    by_col = defaultdict(list)
+    for p in products:
+        if p.get("collection"):
+            by_col[p["collection"]].append(p)
+
+    # Collection -> category (majority vote of its products; blank -> Other)
+    col_cat = {}
+    for col, items in by_col.items():
+        cats = Counter(p.get("category") or "Other" for p in items)
+        col_cat[col] = cats.most_common(1)[0][0]
+        if col_cat[col] not in CATEGORY_COPY:
+            CATEGORY_COPY[col_cat[col]] = CATEGORY_COPY["Other"]
+            CATEGORY_ORDER.insert(-1, col_cat[col])
+
+    # Fresh output folder every run so removed collections disappear.
+    out_dir = ROOT / "collections"
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir()
+
+    pages = []  # (url, lastmod)
+    hub_sections = defaultdict(list)
+    for col, items in sorted(by_col.items()):
+        if col in SEO_EXCLUDE or len(items) < MIN_ITEMS:
+            continue
+        items.sort(key=lambda p: p.get("published_at", ""), reverse=True)
+        cat = col_cat[col]
+        noun, blurb = CATEGORY_COPY[cat]
+        slug = slugify(col)
+        url = f"{SITE_URL}/collections/{slug}/"
+        newest = items[0]
+        title = f"{col} STL Miniatures | Kyoushuneko"
+        desc = (f"{len(items)} 3D-printable {col} miniatures from Kyoushuneko: {blurb}. "
+                f"Print-ready STL files.")[:300]
+        latest = newest.get("published_at", "")[:10]
+        body = f"""<div class="crumbs"><a href="/">Factions</a> › {esc(cat)}</div>
+<h1>{esc(col)} STL miniatures</h1>
+<p class="lead">{len(items)} 3D-printable {esc(col)} miniatures: {esc(blurb)}.
+Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['name'])}</b>{f' ({latest})' if latest else ''}.</p>
+<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Get monthly releases on Patreon</a>
+<a class="btn" href="{MMF_PROFILE}" rel="noopener">Shop on MyMiniFactory</a></div>
+<div class="grid">{''.join(product_card(p) for p in items)}</div>"""
+        jsonld = {
+            "@context": "https://schema.org", "@type": "CollectionPage",
+            "name": f"{col} STL Miniatures", "description": desc, "url": url,
+            "isPartOf": {"@type": "WebSite", "name": "Kyoushuneko Miniatures Gallery", "url": SITE_URL + "/"},
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "url": p["url"], "name": p["name"]}
+                for i, p in enumerate(items)]},
+        }
+        d = out_dir / slug
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(page(title, desc, url, body, jsonld), encoding="utf-8")
+        pages.append((url, latest))
+        hub_sections[cat].append((col, slug, len(items), newest))
+
+    # Hub page
+    total = len(products)
+    blocks = []
+    for cat in CATEGORY_ORDER:
+        cols = hub_sections.get(cat)
+        if not cols:
+            continue
+        noun = CATEGORY_COPY[cat][0]
+        links = "".join(
+            f'<a class="col" href="/collections/{slug}/"><img src="{esc(nw["image_url"])}" alt="{esc(col)}" loading="lazy">'
+            f'<div><b>{esc(col)}</b><span>{n} miniatures</span></div></a>'
+            for col, slug, n, nw in sorted(cols, key=lambda c: -c[2]))
+        blocks.append(f"<h2>{esc(noun)}</h2><div class=\"cols\">{links}</div>")
+    hub_desc = (f"Browse {total:,} 3D-printable STL miniatures from Kyoushuneko: Weird War and "
+                "historical WW2 armies for Bolt Action and Konflikt '47, grimdark sci-fi and "
+                "28mm fantasy wargaming armies. New army releases every month.")
+    hub_body = f"""<h1>Kyoushuneko STL miniatures by faction</h1>
+<p class="lead">{total:,} print-ready miniatures for tabletop wargaming: Weird War and historical WW2 forces
+compatible with Bolt Action and Konflikt '47, grimdark sci-fi, and 28mm fantasy armies.
+A new, usable army release lands every month.</p>
+<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join on Patreon</a>
+<a class="btn" href="/gallery.html">Search the full gallery</a></div>
+{''.join(blocks)}"""
+    hub_ld = {"@context": "https://schema.org", "@type": "WebSite",
+              "name": "Kyoushuneko Miniatures Gallery", "url": SITE_URL + "/",
+              "publisher": {"@type": "Organization", "name": "Kyoushuneko Miniatures",
+                            "url": MAIN_SITE, "logo": SITE_URL + "/Transparent-Black-Bg-Logo-Horizontal.png",
+                            "sameAs": [PATREON, MMF_PROFILE]}}
+    (ROOT / "index.html").write_text(
+        page("Kyoushuneko Miniatures: WW2, Weird War, Sci-Fi & Fantasy STL Miniatures",
+             hub_desc, SITE_URL + "/", hub_body, hub_ld), encoding="utf-8")
+
+    newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
+    urls = [(SITE_URL + "/", newest_all), (SITE_URL + "/gallery.html", newest_all)] + pages
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u, lm in urls:
+        sm.append(f"  <url><loc>{esc(u)}</loc>" + (f"<lastmod>{lm}</lastmod>" if lm else "") + "</url>")
+    sm.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(
+        f"User-agent: *\nDisallow: /scripts/\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+
+    print(f"SEO pages: hub + {len(pages)} collection pages, sitemap with {len(urls)} URLs")
+
+
+if __name__ == "__main__":
+    main()

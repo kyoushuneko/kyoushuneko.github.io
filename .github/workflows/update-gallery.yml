@@ -42,12 +42,15 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
+      - name: Rebuild faction pages and sitemap
+        run: python scripts/build_seo.py
+
       - name: Commit and publish if anything changed
         run: |
           git config user.name "gallery-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # Only publish when the gallery itself changed (likes counts alone shouldn't create daily commits)
-          git add gallery.html
+          # Only publish when the site changed (likes counts alone shouldn't create daily commits)
+          git add -A gallery.html index.html collections sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "Nothing new to publish."
           else

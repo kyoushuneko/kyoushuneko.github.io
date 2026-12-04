@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /scripts/
+Sitemap: https://gallery.kyoushuneko.com/sitemap.xml
