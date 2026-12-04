@@ -138,6 +138,17 @@ h2{{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin
 .mmf-btn{{display:inline-block;padding:4px 12px;background:#e02020;color:#fff;font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}}
 .mmf-btn:hover{{background:#ff3030}}
 @media(max-width:600px){{.grid{{grid-template-columns:1fr 1fr;gap:10px}}}}
+.cats{{margin-top:28px;display:flex;flex-direction:column;gap:10px}}
+details.cat{{border:1px solid #e0e0e0;border-radius:4px;background:#fff}}
+details.cat[open]{{border-color:#e02020}}
+details.cat summary{{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;user-select:none}}
+details.cat summary::-webkit-details-marker{{display:none}}
+details.cat summary:hover{{background:#fafafa}}
+.cat-name{{font-family:Oswald,sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.01em}}
+.cat-meta{{color:#666;font-size:14px}}
+.chev{{margin-left:auto;font-size:26px;line-height:1;color:#e02020;transition:transform .2s;transform:rotate(90deg)}}
+details.cat[open] .chev{{transform:rotate(-90deg)}}
+details.cat .cols{{padding:0 18px 18px}}
 .cols{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:6px}}
 .col{{display:flex;gap:12px;align-items:center;border:1px solid #e0e0e0;border-radius:4px;padding:8px;text-decoration:none}}
 .col:hover{{border-color:#e02020}}
@@ -251,7 +262,12 @@ Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['n
             f'<a class="col" href="/factions/{slug}/"><img src="{esc(nw["image_url"])}" alt="{esc(col)}" loading="lazy">'
             f'<div><b>{esc(col)}</b><span>{n} miniatures</span></div></a>'
             for col, slug, n, nw in sorted(cols, key=lambda c: -c[2]))
-        blocks.append(f"<h2>{esc(noun)}</h2><div class=\"cols\">{links}</div>")
+        n_minis = sum(c[2] for c in cols)
+        blocks.append(
+            f'<details class="cat"><summary><span class="cat-name">{esc(noun)}</span>'
+            f'<span class="cat-meta">{len(cols)} faction{"s" if len(cols) != 1 else ""} · {n_minis:,} miniatures</span>'
+            f'<span class="chev" aria-hidden="true">›</span></summary>'
+            f'<div class="cols">{links}</div></details>')
     hub_desc = (f"Browse {total:,} 3D-printable STL miniatures from Kyoushuneko: Weird War and "
                 "historical WW2 armies for Bolt Action and Konflikt '47, grimdark sci-fi and "
                 "28mm fantasy wargaming armies. New army releases every month.")
@@ -262,7 +278,7 @@ A new, usable army release lands every month.</p>
 <div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
 <a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
 <a class="btn" href="/">Search the full gallery</a></div>
-{''.join(blocks)}"""
+<div class="cats">{''.join(blocks)}</div>"""
     hub_ld = {"@context": "https://schema.org", "@type": "WebSite",
               "name": "Kyoushuneko Miniatures Gallery", "url": SITE_URL + "/",
               "publisher": {"@type": "Organization", "name": "Kyoushuneko Miniatures",
