@@ -246,7 +246,12 @@ footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-
 .hnav-link:hover{color:#fff}
 .hnav-cta{background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:10px 22px;border-radius:2px;transition:background .15s}
 .hnav-cta:hover{background:var(--red2)}
-@media(max-width:768px){.header-nav{display:none}}
+.hnav-btn{display:inline-block;color:#fff;font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 16px;border:2px solid #fff;border-radius:3px;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+.hnav-btn:hover{background:#fff;color:#000}
+.hnav-btn-red{background:var(--red);border-color:var(--red)}
+.hnav-btn-red:hover{background:var(--red2);border-color:var(--red2);color:#fff}
+.header-nav{gap:12px !important}
+@media(max-width:768px){.header-nav{margin-right:.5rem !important;padding-right:0;gap:6px !important}.hnav-btn{font-size:11px;padding:5px 8px}.hnav-long{display:none}.header-stats{display:none !important}}
 
 /* ── MID-SCROLL CTA BANNERS ── */
 .gallery-cta-banner{
@@ -284,8 +289,8 @@ footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-
       </a>
     </div>
     <nav class="header-nav" style="margin-left:auto;margin-right:2rem">
-      <a href="/factions/" class="hnav-link">Factions</a>
-      <a href="https://kyoushuneko.com" class="hnav-link">Home</a>
+      <a href="/factions/" class="hnav-btn hnav-btn-red"><span class="hnav-long">Browse </span>Factions</a>
+      <a href="https://kyoushuneko.com" class="hnav-btn">Home</a>
     </nav>
     <div class="header-stats">
       <div class="stat"><span class="stat-number" id="total-count">—</span><span class="stat-label">Miniatures</span></div>
