@@ -1,0 +1,65 @@
+name: Update gallery
+
+on:
+  schedule:
+    - cron: "17 19 * * *"   # every day at 3:17 AM Philippine time
+  workflow_dispatch:         # "Run workflow" button on the Actions tab (works from phone/iPad)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-gallery
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install scraper dependencies
+        run: |
+          if [ -f scripts/requirements.txt ]; then pip install -r scripts/requirements.txt; fi
+
+      - name: Scrape MMF listings
+        env:
+          MMF_API_KEY: ${{ secrets.MMF_API_KEY }}   # only needed if your scraper uses the MMF API
+        run: python scripts/scrape_mmf.py
+
+      - name: Rebuild gallery.html from the CSV
+        id: build
+        run: |
+          python scripts/build_gallery.py | tee build_log.txt
+          {
+            echo "summary<<EOF"
+            cat build_log.txt
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Commit and publish if anything changed
+        run: |
+          git config user.name "gallery-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Only publish when the gallery itself changed (likes counts alone shouldn't create daily commits)
+          git add gallery.html
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+          else
+            git add kyoushuneko_products.csv
+            git commit -m "Auto-update gallery" -m "${{ steps.build.outputs.summary }}"
+            git push
+          fi
+
+      - name: Write run summary
+        if: always()
+        run: |
+          echo '### Gallery update' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat build_log.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "Build did not run (scraper failed)." >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
