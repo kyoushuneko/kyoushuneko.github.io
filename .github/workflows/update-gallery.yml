@@ -32,7 +32,7 @@ jobs:
           MMF_API_KEY: ${{ secrets.MMF_API_KEY }}   # only needed if your scraper uses the MMF API
         run: python scripts/scrape_mmf.py
 
-      - name: Rebuild gallery.html from the CSV
+      - name: Rebuild the gallery (index.html) from the CSV
         id: build
         run: |
           python scripts/build_gallery.py | tee build_log.txt
@@ -50,7 +50,7 @@ jobs:
           git config user.name "gallery-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Only publish when the site changed (likes counts alone shouldn't create daily commits)
-          git add -A gallery.html index.html collections sitemap.xml robots.txt
+          git add -A index.html factions sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "Nothing new to publish."
           else

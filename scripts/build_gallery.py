@@ -1,5 +1,5 @@
 """
-Rebuild the product data inside gallery.html from kyoushuneko_products.csv.
+Rebuild the product data inside index.html (the gallery page) from kyoushuneko_products.csv.
 
 Replaces only the embedded `allProducts = [...]` array. Layout and code are untouched.
 
@@ -29,7 +29,7 @@ PATTERN = re.compile(r"(allProducts = )(\[.*?\])(;\n)", re.S)
 def load_current(html: str):
     m = PATTERN.search(html)
     if not m:
-        sys.exit("ERROR: could not find `allProducts = [...]` in gallery.html")
+        sys.exit("ERROR: could not find `allProducts = [...]` in index.html")
     return m, json.loads(m.group(2))
 
 
@@ -49,7 +49,7 @@ def load_csv(path: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default="kyoushuneko_products.csv")
-    ap.add_argument("--html", default="gallery.html")
+    ap.add_argument("--html", default="index.html")
     ap.add_argument("--max-drop", type=float, default=0.05)
     a = ap.parse_args()
 

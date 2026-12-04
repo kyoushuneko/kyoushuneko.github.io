@@ -1,9 +1,9 @@
 """
-Generate search-engine pages from the product data in gallery.html.
+Generate search-engine pages from the product data in index.html (the gallery).
 
 Creates (all regenerated every run, so they always match the gallery):
-  index.html                     hub page: every faction, grouped by category
-  collections/<slug>/index.html  one page per collection, real HTML Google can read
+  factions/index.html            hub page: every faction, grouped by category
+  factions/<slug>/index.html     one page per collection, real HTML Google can read
   sitemap.xml, robots.txt
 
 Run after build_gallery.py.  Usage: python scripts/build_seo.py
@@ -62,7 +62,7 @@ def esc(s):
 
 
 def load_products():
-    h = (ROOT / "gallery.html").read_text(encoding="utf-8")
+    h = (ROOT / "index.html").read_text(encoding="utf-8")
     m = re.search(r"allProducts = (\[.*?\]);\n", h, re.S)
     products = json.loads(m.group(1))
     for p in products:  # same rule as the gallery: monthly release bundles live under Bundles
@@ -132,8 +132,8 @@ footer{{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666
 </head>
 <body>
 <header>
-<a href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures"></a>
-<nav><a href="/">Factions</a><a href="/gallery.html">Full gallery</a><a href="{MAIN_SITE}">Home</a><a href="{PATREON}" rel="noopener">Patreon</a></nav>
+<a href="/factions/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures"></a>
+<nav><a href="/">Full gallery</a><a href="/factions/">Factions</a><a href="{MAIN_SITE}">Home</a><a href="{PATREON}" rel="noopener">Patreon</a></nav>
 </header>
 <main>
 {body}
@@ -168,7 +168,7 @@ def main():
             CATEGORY_ORDER.insert(-1, col_cat[col])
 
     # Fresh output folder every run so removed collections disappear.
-    out_dir = ROOT / "collections"
+    out_dir = ROOT / "factions"
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir()
@@ -182,13 +182,13 @@ def main():
         cat = col_cat[col]
         noun, blurb = CATEGORY_COPY[cat]
         slug = slugify(col)
-        url = f"{SITE_URL}/collections/{slug}/"
+        url = f"{SITE_URL}/factions/{slug}/"
         newest = items[0]
         title = f"{col} STL Miniatures | Kyoushuneko"
         desc = (f"{len(items)} 3D-printable {col} miniatures from Kyoushuneko: {blurb}. "
                 f"Print-ready STL files.")[:300]
         latest = newest.get("published_at", "")[:10]
-        body = f"""<div class="crumbs"><a href="/">Factions</a> › {esc(cat)}</div>
+        body = f"""<div class="crumbs"><a href="/factions/">Factions</a> › {esc(cat)}</div>
 <h1>{esc(col)} STL miniatures</h1>
 <p class="lead">{len(items)} 3D-printable {esc(col)} miniatures: {esc(blurb)}.
 Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['name'])}</b>{f' ({latest})' if latest else ''}.</p>
@@ -218,7 +218,7 @@ Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['n
             continue
         noun = CATEGORY_COPY[cat][0]
         links = "".join(
-            f'<a class="col" href="/collections/{slug}/"><img src="{esc(nw["image_url"])}" alt="{esc(col)}" loading="lazy">'
+            f'<a class="col" href="/factions/{slug}/"><img src="{esc(nw["image_url"])}" alt="{esc(col)}" loading="lazy">'
             f'<div><b>{esc(col)}</b><span>{n} miniatures</span></div></a>'
             for col, slug, n, nw in sorted(cols, key=lambda c: -c[2]))
         blocks.append(f"<h2>{esc(noun)}</h2><div class=\"cols\">{links}</div>")
@@ -230,19 +230,19 @@ Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['n
 compatible with Bolt Action and Konflikt '47, grimdark sci-fi, and 28mm fantasy armies.
 A new, usable army release lands every month.</p>
 <div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join on Patreon</a>
-<a class="btn" href="/gallery.html">Search the full gallery</a></div>
+<a class="btn" href="/">Search the full gallery</a></div>
 {''.join(blocks)}"""
     hub_ld = {"@context": "https://schema.org", "@type": "WebSite",
               "name": "Kyoushuneko Miniatures Gallery", "url": SITE_URL + "/",
               "publisher": {"@type": "Organization", "name": "Kyoushuneko Miniatures",
                             "url": MAIN_SITE, "logo": SITE_URL + "/Transparent-Black-Bg-Logo-Horizontal.png",
                             "sameAs": [PATREON, MMF_PROFILE]}}
-    (ROOT / "index.html").write_text(
+    (out_dir / "index.html").write_text(
         page("Kyoushuneko Miniatures: WW2, Weird War, Sci-Fi & Fantasy STL Miniatures",
-             hub_desc, SITE_URL + "/", hub_body, hub_ld), encoding="utf-8")
+             hub_desc, SITE_URL + "/factions/", hub_body, hub_ld), encoding="utf-8")
 
     newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
-    urls = [(SITE_URL + "/", newest_all), (SITE_URL + "/gallery.html", newest_all)] + pages
+    urls = [(SITE_URL + "/", newest_all), (SITE_URL + "/factions/", newest_all)] + pages
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:

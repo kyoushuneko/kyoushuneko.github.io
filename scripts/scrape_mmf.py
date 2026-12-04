@@ -7,7 +7,7 @@ import os
 import tempfile
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-REPO_DIR   = os.path.dirname(SCRIPT_DIR)   # CSV goes in the repo root, next to gallery.html
+REPO_DIR   = os.path.dirname(SCRIPT_DIR)   # CSV goes in the repo root, next to index.html
 
 
 def load_api_key():
