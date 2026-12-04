@@ -14,6 +14,7 @@ import json
 import os
 import re
 import shutil
+from datetime import datetime
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -115,12 +116,22 @@ h2{{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin
 .cta{{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}}
 .btn{{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:9px 16px;border:2px solid #e02020;text-decoration:none;border-radius:3px}}
 .btn.red{{background:#e02020;color:#fff}} .btn:hover{{background:#ff3030;color:#fff;border-color:#ff3030}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:18px}}
-.card{{border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;background:#fff}}
-.card:hover{{border-color:#e02020}}
-.card img{{width:100%;aspect-ratio:1;object-fit:cover;background:#f5f5f5;display:block}}
-.card .t{{padding:8px 10px 2px;font-weight:500;font-size:14px;line-height:1.3}}
-.card .p{{padding:2px 10px 10px;color:#e02020;font-family:Oswald,sans-serif;font-size:14px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin-top:18px}}
+.card{{background:#fff;border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}}
+.card:hover{{transform:translateY(-2px);border-color:#e02020;box-shadow:0 4px 20px rgba(224,32,32,0.12)}}
+.card-img-wrap{{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#efefef}}
+.card-img{{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}}
+.card:hover .card-img{{transform:scale(1.05)}}
+.card-body{{padding:9px 11px 11px;border-top:1px solid #e0e0e0}}
+.card-collection{{font-size:9px;font-family:Oswald,sans-serif;letter-spacing:.1em;color:#e02020;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}}
+.card-name{{font-size:13px;font-weight:500;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}}
+.card-date{{font-size:11px;color:#aaa;margin-bottom:4px;letter-spacing:.03em}}
+.card-footer{{display:flex;align-items:center;justify-content:space-between;gap:6px}}
+.card-price{{font-family:Oswald,sans-serif;font-size:14px;font-weight:700}}
+.card-price.free{{color:#e02020;font-size:11px}}
+.mmf-btn{{display:inline-block;padding:4px 12px;background:#e02020;color:#fff;font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}}
+.mmf-btn:hover{{background:#ff3030}}
+@media(max-width:600px){{.grid{{grid-template-columns:1fr 1fr;gap:10px}}}}
 .cols{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:6px}}
 .col{{display:flex;gap:12px;align-items:center;border:1px solid #e0e0e0;border-radius:4px;padding:8px;text-decoration:none}}
 .col:hover{{border-color:#e02020}}
@@ -146,9 +157,22 @@ footer{{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666
 
 
 def product_card(p):
-    return (f'<a class="card" href="{esc(p["url"])}" rel="noopener">'
-            f'<img src="{esc(p["image_url"])}" alt="{esc(p["name"])} STL miniature" loading="lazy" width="300" height="300">'
-            f'<span class="t">{esc(p["name"])}</span><span class="p">{price_label(p)}</span></a>')
+    free = price_label(p) == "Free"
+    price = ('<span class="card-price free">FREE</span>' if free
+             else f'<span class="card-price">{price_label(p)}</span>')
+    date = ""
+    if p.get("published_at"):
+        try:
+            date = datetime.fromisoformat(p["published_at"].replace("Z", "+00:00")).strftime("%b %-d, %Y")
+        except ValueError:
+            pass
+    return (f'<div class="card"><a class="card-img-wrap" href="{esc(p["url"])}" rel="noopener" style="display:block">'
+            f'<img class="card-img" src="{esc(p["image_url"])}" alt="{esc(p["name"])} STL miniature" loading="lazy"></a>'
+            f'<div class="card-body"><div class="card-collection">{esc(p.get("collection") or "")}</div>'
+            f'<div class="card-name">{esc(p["name"])}</div>'
+            + (f'<div class="card-date">{date}</div>' if date else "")
+            + f'<div class="card-footer">{price}<a class="mmf-btn" href="{esc(p["url"])}" rel="noopener">Get STL</a></div>'
+            f'</div></div>')
 
 
 def main():
