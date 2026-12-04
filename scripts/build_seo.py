@@ -97,6 +97,10 @@ def page(title, description, canonical, body, jsonld=None):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{SITE_URL}/icons/icon-512.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3SQDCF8Z5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-Z3SQDCF8Z5');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,7 +110,7 @@ def page(title, description, canonical, body, jsonld=None):
 body{{font-family:Barlow,system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}}
 a{{color:inherit}}
 header{{border-bottom:1px solid #e0e0e0;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}}
-header img{{height:34px}}
+header img{{height:44px;width:auto;display:block}}
 header nav{{display:flex;gap:18px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;margin-left:auto}}
 header nav a{{text-decoration:none}} header nav a:hover{{color:#e02020}}
 main{{max-width:1200px;margin:0 auto;padding:28px 24px 60px}}
@@ -145,7 +149,7 @@ footer{{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666
 </head>
 <body>
 <header>
-<a href="/factions/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures"></a>
+<a href="/"><img src="/Transparent-White-BG-Logo-Horizontal.png" alt="Kyoushuneko Miniatures"></a>
 <nav><a href="/">Full gallery</a><a href="/factions/">Factions</a><a href="{MAIN_SITE}">Home</a><a href="{PATREON}" rel="noopener">Patreon</a></nav>
 </header>
 <main>
@@ -262,7 +266,7 @@ A new, usable army release lands every month.</p>
     hub_ld = {"@context": "https://schema.org", "@type": "WebSite",
               "name": "Kyoushuneko Miniatures Gallery", "url": SITE_URL + "/",
               "publisher": {"@type": "Organization", "name": "Kyoushuneko Miniatures",
-                            "url": MAIN_SITE, "logo": SITE_URL + "/Transparent-Black-Bg-Logo-Horizontal.png",
+                            "url": MAIN_SITE, "logo": SITE_URL + "/icons/icon-512.png",
                             "sameAs": [PATREON, MMF_PROFILE]}}
     (out_dir / "index.html").write_text(
         page("Kyoushuneko Miniatures: WW2, Weird War, Sci-Fi & Fantasy STL Miniatures",
