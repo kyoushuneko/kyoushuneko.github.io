@@ -79,6 +79,7 @@ SLUG_TO_CATEGORY = {
     "ordo-luminis":                       "Fantasy",
     "chinese-cathay-9th-age-wp":          "Fantasy",
     "sky-dwarves":                        "Fantasy",
+    "spanish-maid-at-arms":               "Fantasy",
     "araby-9th-age-wp":                   "Fantasy",
     "amazon-9th-age-wp":                  "Fantasy",
     "vampire-army-9th-age-wp":            "Fantasy",
