@@ -46,13 +46,13 @@ CATEGORY_COPY = {
             "historical and Weird War WW2 miniatures for 28mm tabletop wargames, "
             "compatible with Bolt Action and Konflikt '47"),
     "Sci-Fi": ("Sci-Fi STL miniatures",
-               "grimdark sci-fi infantry, heroes and vehicles for 28mm sci-fi wargaming"),
+               "grimdark sci-fi infantry, heroes and vehicles for sci-fi wargaming"),
     "Fantasy": ("Fantasy STL miniatures",
-                "28mm fantasy wargaming army miniatures: rank-and-file regiments, "
+                "32mm fantasy wargaming army miniatures: rank-and-file regiments, "
                 "command groups and heroes for mass-battle and skirmish games"),
-    "Historical": ("Historical STL miniatures", "historical 28mm wargaming miniatures"),
+    "Historical": ("Historical STL miniatures", "historical wargaming miniatures"),
     "Modern Warfare": ("Modern Warfare STL miniatures",
-                       "modern warfare operators and squads for 28mm skirmish games"),
+                       "modern warfare operators and squads for skirmish games"),
     "Bundles": ("Monthly release bundles",
                 "complete monthly release bundles: a whole army drop in one download"),
     "Other": ("Free & other STL miniatures", "3D-printable tabletop miniatures"),
@@ -277,11 +277,11 @@ Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['n
             f'<span class="chev" aria-hidden="true">›</span></summary>'
             f'<div class="cols">{links}</div></details>')
     hub_desc = (f"Browse {total:,} 3D-printable STL miniatures from Kyoushuneko: Weird War and "
-                "historical WW2 armies for Bolt Action and Konflikt '47, and 28mm fantasy "
+                "historical WW2 armies for Bolt Action and Konflikt '47, and 32mm fantasy "
                 "wargaming armies. New army releases every month.")
     hub_body = f"""<h1>Kyoushuneko STL miniatures by faction</h1>
-<p class="lead">{total:,} print-ready miniatures for tabletop wargaming: Weird War and historical WW2 forces
-compatible with Bolt Action and Konflikt '47, and complete 28mm fantasy armies, plus a back catalog of grimdark sci-fi.
+<p class="lead">{total:,} print-ready miniatures for tabletop wargaming: 28mm Weird War and historical WW2 forces
+compatible with Bolt Action and Konflikt '47, and complete 32mm fantasy armies, plus a back catalog of grimdark sci-fi.
 A new, usable army release lands every month.</p>
 <div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
 <a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
