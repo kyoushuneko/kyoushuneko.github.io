@@ -1,0 +1,24 @@
+/* Kyoushuneko site header: one header for every page (home, gallery, factions, merchants...).
+   Self-contained so it works on pages that don't load site.css. Markup: scripts/site_header.py */
+.site-header{background:#000;border-bottom:3px solid #e02020;position:sticky;top:0;z-index:50;font-family:'Open Sans',system-ui,sans-serif}
+.site-header *{box-sizing:border-box}
+.site-header{font-synthesis-weight:none}
+.site-header .sh-wrap{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+@media (min-width:700px){.site-header .sh-wrap{padding:0 28px}}
+.site-header .brand{display:block;text-decoration:none}
+.site-header .brand img{height:40px;width:auto;display:block}
+.site-header .nav{display:flex;align-items:center;gap:4px;margin:0}
+.site-header .nav a{font-family:'Big Shoulders Display',sans-serif;font-size:19px;font-weight:500;letter-spacing:.02em;line-height:1.4;text-transform:none;color:#ddd;text-decoration:none;padding:8px 12px;border-radius:3px}
+.site-header .nav a:hover{color:#fff}
+.site-header .nav a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #e02020}
+.site-header .nav a.nav-join{background:#e02020;color:#fff;margin-left:6px}
+.site-header .nav a.nav-join:hover{background:#b81717}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #e02020;outline-offset:2px}
+.site-header .menu-btn{display:none;background:none;border:1px solid #444;color:#fff;font:500 19px 'Big Shoulders Display',sans-serif;padding:6px 12px;border-radius:3px;cursor:pointer}
+@media (max-width:860px){
+  .site-header .menu-btn{display:block}
+  .site-header .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#000;flex-direction:column;align-items:stretch;padding:8px 16px 16px;border-bottom:3px solid #e02020}
+  .site-header .nav.open{display:flex}
+  .site-header .nav a{padding:12px 4px;border-bottom:1px solid #222}
+  .site-header .nav a.nav-join{margin:10px 0 0;text-align:center}
+}

@@ -20,7 +20,8 @@
 <title>Kyoushuneko Miniatures — STL Gallery</title>
 <meta name="description" content="Browse 1000+ digital STL miniatures from Kyoushuneko — WW2, Fantasy, Grimdark, Sci-Fi wargaming figures for 3D printing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Big+Shoulders+Display:wght@700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/header.css?v=4">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -29,26 +30,16 @@
   --surface:#fff;--border:#e0e0e0;--border2:#ccc;
   --text:#1a1a1a;--muted:#666;--faint:#aaa;
   --sidebar-w:240px;
-  --header-h:72px;
+  --header-h:71px;
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh;overflow-x:hidden}
+html{font-synthesis-weight:none}
+body{background:var(--bg);color:var(--text);font-family:'Open Sans',sans-serif;min-height:100vh;overflow-x:hidden}
 
-/* ── HEADER ── */
-header{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  height:var(--header-h);
-  background:#000;
-  border-bottom:3px solid var(--red);
-  display:flex;align-items:stretch;
-}
-.header-inner{width:100%;display:flex;align-items:stretch;justify-content:space-between;padding:0 1.5rem}
-.brand-wrap{display:flex;align-items:center}
-.brand-logo{height:46px;width:auto;object-fit:contain}
-.header-stats{display:flex;align-items:stretch}
-.stat{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 1.25rem;border-left:1px solid rgba(255,255,255,0.1)}
-.stat-number{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--red);line-height:1}
-.stat-label{font-size:12px;color:#888;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+/* ── HEADER: shared site header (/assets/header.css), pinned for the fixed sidebar ── */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100}
+.sidebar-stats{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.sidebar-stats b{font-family:'Big Shoulders Display',sans-serif;color:var(--red);font-weight:700}
 
 /* ── LAYOUT ── */
 .layout{display:flex;margin-top:var(--header-h)}
@@ -76,7 +67,7 @@ header{
 .sidebar-cat{
   display:flex;align-items:center;justify-content:space-between;
   padding:10px 16px;
-  font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.08em;
+  font-family:'Big Shoulders Display',sans-serif;font-size:16px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--text);
   cursor:pointer;background:none;border:none;width:100%;text-align:left;
   transition:background .15s;
@@ -91,7 +82,7 @@ header{
 
 .sidebar-col{
   display:block;padding:6px 16px 6px 28px;
-  font-family:'Barlow',sans-serif;font-size:13px;color:var(--muted);
+  font-family:'Open Sans',sans-serif;font-size:13px;color:var(--muted);
   cursor:pointer;background:none;border:none;width:100%;text-align:left;
   transition:color .15s,background .15s;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -114,7 +105,7 @@ header{
 .search-wrap input{
   width:100%;height:36px;padding:0 12px 0 32px;
   background:#fff;border:1px solid var(--border2);border-radius:3px;
-  color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;outline:none;
+  color:var(--text);font-family:'Open Sans',sans-serif;font-size:14px;outline:none;
   transition:border-color .2s;
 }
 .search-wrap input::placeholder{color:var(--faint)}
@@ -122,7 +113,7 @@ header{
 .select-wrap select{
   height:36px;padding:0 28px 0 10px;
   background:#fff;border:1px solid var(--border2);border-radius:3px;
-  color:var(--text);font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.05em;
+  color:var(--text);font-family:'Big Shoulders Display',sans-serif;font-size:14px;letter-spacing:.05em;
   outline:none;cursor:pointer;appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23aaa'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 8px center;
@@ -131,8 +122,8 @@ header{
 
 /* ── BREADCRUMB ── */
 .breadcrumb{
-  padding:.6rem 1.5rem;font-size:12px;color:var(--muted);
-  font-family:'Oswald',sans-serif;letter-spacing:.05em;text-transform:uppercase;
+  padding:.6rem 1.5rem;font-size:15px;color:var(--muted);
+  font-family:'Big Shoulders Display',sans-serif;letter-spacing:.05em;text-transform:uppercase;
   border-bottom:1px solid var(--border);background:var(--bg2);
 }
 .breadcrumb span{color:var(--red)}
@@ -153,9 +144,9 @@ header{
 .card-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .card:hover .card-img{transform:scale(1.05)}
 .card-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:28px;background:var(--bg3)}
-.free-badge{position:absolute;top:7px;right:7px;background:var(--red);color:#fff;font-size:9px;font-family:'Oswald',sans-serif;letter-spacing:.08em;padding:2px 7px;border-radius:2px;text-transform:uppercase}
+.free-badge{position:absolute;top:7px;right:7px;background:var(--red);color:#fff;font-size:11px;font-family:'Big Shoulders Display',sans-serif;letter-spacing:.08em;padding:2px 7px;border-radius:2px;text-transform:uppercase}
 .card-body{padding:9px 11px 11px;border-top:1px solid var(--border)}
-.card-collection{font-size:9px;font-family:'Oswald',sans-serif;letter-spacing:.1em;color:var(--red);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.card-collection{font-size:11px;font-family:'Big Shoulders Display',sans-serif;letter-spacing:.1em;color:var(--red);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
 .card-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
 .card-footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .card-date{font-size:11px;color:var(--faint);margin-bottom:4px;letter-spacing:.03em}
@@ -168,7 +159,7 @@ header{
   margin-bottom:4px;
 }
 .date-group-label{
-  font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;
+  font-family:'Bebas Neue',sans-serif;font-size:22px;font-weight:600;
   color:var(--text);letter-spacing:.04em;text-transform:uppercase;
 }
 .date-group-count{
@@ -176,9 +167,9 @@ header{
   background:var(--bg2);border:1px solid var(--border);
   border-radius:12px;padding:2px 10px;
 }
-.card-price{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;color:var(--text)}
+.card-price{font-family:'Big Shoulders Display',sans-serif;font-size:18px;font-weight:700;color:var(--text)}
 .card-price.free{color:var(--red);font-size:11px}
-.mmf-btn{display:inline-block;padding:4px 12px;background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
+.mmf-btn{display:inline-block;padding:4px 12px;background:var(--red);color:#fff;font-family:'Big Shoulders Display',sans-serif;font-size:12px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
 .mmf-btn:hover{background:var(--red2)}
 
 /* ── EMPTY/LOADING ── */
@@ -189,7 +180,7 @@ header{
 /* ── FOOTER ── */
 footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-align:center;margin-left:var(--sidebar-w)}
 .footer-logo{height:32px;margin-bottom:10px;opacity:.9}
-.footer-links{font-size:11px;font-family:'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.footer-links{font-size:14px;font-family:'Big Shoulders Display',sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .footer-links a{color:var(--red);text-decoration:none;margin:0 12px}
 .footer-links a:hover{color:var(--red2)}
 
@@ -197,12 +188,12 @@ footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-
 .hamburger{
   display:none;
   background:none;
-  border:1px solid #555;
-  color:white;
-  font-size:22px;
+  border:1px solid var(--border2);
+  color:var(--text);
+  font-family:'Big Shoulders Display',sans-serif;font-size:16px;letter-spacing:.05em;text-transform:uppercase;
   cursor:pointer;
-  margin-right:15px;
-  padding:4px 10px;
+  height:36px;
+  padding:0 12px;
   border-radius:4px;
   line-height:1;
   flex-shrink:0;
@@ -238,20 +229,8 @@ footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-
 
 @media(max-width:480px){
   .grid{grid-template-columns:1fr 1fr;gap:10px}
-  .brand-logo{height:36px}
 }
 
-.header-nav{display:flex;align-items:center;gap:2rem;margin-left:auto;padding-right:1rem}
-.hnav-link{color:var(--muted);font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:color .15s;padding:4px 0}
-.hnav-link:hover{color:#fff}
-.hnav-cta{background:var(--red);color:#fff;font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:10px 22px;border-radius:2px;transition:background .15s}
-.hnav-cta:hover{background:var(--red2)}
-.hnav-btn{display:inline-block;color:#fff;font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:8px 16px;border:2px solid #fff;border-radius:3px;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
-.hnav-btn:hover{background:#fff;color:#000}
-.hnav-btn-red{background:var(--red);border-color:var(--red)}
-.hnav-btn-red:hover{background:var(--red2);border-color:var(--red2);color:#fff}
-.header-nav{gap:12px !important}
-@media(max-width:768px){.header-nav{margin-right:.5rem !important;padding-right:0;gap:6px !important}.hnav-btn{font-size:11px;padding:5px 8px}.hnav-long{display:none}.header-stats{display:none !important}}
 
 /* ── MID-SCROLL CTA BANNERS ── */
 .gallery-cta-banner{
@@ -264,15 +243,15 @@ footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-
   margin:8px 0;
 }
 .gcta-text{}
-.gcta-eyebrow{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.2em;color:#e02020;text-transform:uppercase;margin-bottom:.5rem}
-.gcta-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:.25rem}
+.gcta-eyebrow{font-family:'Big Shoulders Display',sans-serif;font-size:12px;letter-spacing:.2em;color:#e02020;text-transform:uppercase;margin-bottom:.5rem}
+.gcta-title{font-family:'Bebas Neue',sans-serif;font-size:28px;font-weight:400;color:#fff;margin-bottom:.25rem}
 .gcta-sub{font-size:14px;color:#888;font-weight:300}
 .gcta-actions{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
-.gcta-btn-red{display:inline-block;padding:11px 22px;background:#e02020;color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap}
+.gcta-btn-red{display:inline-block;padding:11px 22px;background:#e02020;color:#fff;font-family:'Big Shoulders Display',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap}
 .gcta-btn-red:hover{background:#ff3030}
-.gcta-btn-out{display:inline-block;padding:10px 22px;background:transparent;color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:1px solid rgba(255,255,255,0.2);transition:border-color .15s;white-space:nowrap}
+.gcta-btn-out{display:inline-block;padding:10px 22px;background:transparent;color:#fff;font-family:'Big Shoulders Display',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:1px solid rgba(255,255,255,0.2);transition:border-color .15s;white-space:nowrap}
 .gcta-btn-out:hover{border-color:#fff}
-.gcta-btn-green{display:inline-block;padding:11px 22px;background:#1db954;color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap}
+.gcta-btn-green{display:inline-block;padding:11px 22px;background:#1db954;color:#fff;font-family:'Big Shoulders Display',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap}
 .gcta-btn-green:hover{background:#17a348}
 
 </style>
@@ -280,30 +259,22 @@ footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-
 <body>
 
 
-<header>
-  <div class="header-inner">
-    <div class="brand-wrap">
-      <button class="hamburger" id="hamburger" onclick="toggleSidebar()">&#9776;</button>
-      <a href="/" style="display:flex;align-items:center;text-decoration:none">
-        <img class="brand-logo" src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures">
-      </a>
-    </div>
-    <nav class="header-nav" style="margin-left:auto;margin-right:2rem">
-      <a href="/factions/" class="hnav-btn hnav-btn-red"><span class="hnav-long">Browse </span>Factions</a>
-      <a href="/" class="hnav-btn">Home</a>
-    </nav>
-    <div class="header-stats">
-      <div class="stat"><span class="stat-number" id="total-count">—</span><span class="stat-label">Miniatures</span></div>
-      <div class="stat"><span class="stat-number" id="collection-count">—</span><span class="stat-label">Collections</span></div>
-    </div>
+<!-- site-header -->
+<header class="site-header">
+  <div class="sh-wrap">
+    <a class="brand" href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures home" width="160" height="40"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/gallery/" aria-current="page">Gallery</a><a href="/factions/">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/">Authorized sellers</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a></nav>
   </div>
 </header>
+<!-- /site-header -->
 
 <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 <div class="layout">
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
+    <div class="sidebar-stats"><b id="total-count">—</b> miniatures · <b id="collection-count">—</b> collections</div>
     
 
     <!-- All -->
@@ -320,6 +291,7 @@ footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-
   <!-- MAIN -->
   <div class="main">
     <div class="topbar">
+      <button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Show categories">&#9776; Filters</button>
       <div class="search-wrap">
         <span class="search-icon">⌕</span>
         <input type="text" id="search-input" placeholder="Search miniatures…" oninput="applyFilters()">

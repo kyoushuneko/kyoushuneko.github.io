@@ -15,6 +15,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from site_header import HEADER_CSS, header_html, sync_header  # one shared header
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.kyoushuneko.com"
 EMAIL = "kyoushuneko.miniatures@gmail.com"
@@ -83,8 +85,6 @@ REDIRECTS = {
     "faq/double-charged": "/faq/#billing",
 }
 
-NAV = [("/gallery/", "Gallery"), ("/factions/", "Factions"), ("/merchants/", "Merchants"),
-       ("/where-to-buy/", "Authorized sellers"), ("/faq/", "FAQ")]
 
 
 def esc(s):
@@ -97,9 +97,6 @@ def slugify(s):
 
 def shell(path, title, desc, body, jsonld=None, image=None):
     canonical = SITE + path
-    nav = "".join(
-        f'<a href="{href}"{" aria-current=\"page\"" if href == path else ""}>{label}</a>'
-        for href, label in NAV)
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     og_image = image or HERO[0][0]
@@ -123,20 +120,15 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Big+Shoulders+Display:wght@700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=7">
+{HEADER_CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 {ld}
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures home" width="160" height="40"></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main">{nav}<a class="nav-join" href="/join/"{" aria-current=\"page\"" if path == "/join/" else ""}>Join</a></nav>
-  </div>
-</header>
+{header_html(path)}
 <main>
 {body}
 </main>
@@ -166,7 +158,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
         <li><a href="{DISCORD}" rel="noopener">Discord</a></li>
         <li><a href="{FACEBOOK}" rel="noopener">Facebook</a></li>
         <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
-        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li><a href="mailto:{EMAIL}">Email</a></li>
       </ul>
     </div>
     <p class="copy">&copy; Kyoushuneko Miniatures. All rights reserved. Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games. Game names are used only to describe compatibility.</p>
@@ -772,7 +764,14 @@ def main():
     write("404.html", not_found())
     for old, new in REDIRECTS.items():
         write(f"{old}/index.html", redirect(new))
-    print(f"Main site: 7 pages + {len(REDIRECTS)} redirects")
+    # The gallery page isn't generated here, but it carries the same header: keep it in sync.
+    gallery = ROOT / "gallery" / "index.html"
+    if gallery.exists():
+        page = gallery.read_text(encoding="utf-8")
+        synced = sync_header(page, "/gallery/")
+        if synced != page:
+            gallery.write_text(synced, encoding="utf-8")
+    print(f"Main site: 7 pages + {len(REDIRECTS)} redirects (gallery header synced)")
 
 
 if __name__ == "__main__":
