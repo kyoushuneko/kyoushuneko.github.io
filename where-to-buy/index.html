@@ -31,7 +31,7 @@
   <div class="sh-wrap">
     <a class="brand" href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures home" width="160" height="40"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/gallery/">Gallery</a><a href="/factions/">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/" aria-current="page">Buy prints</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/gallery/">Gallery</a><a href="/factions/">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/" aria-current="page">Physical prints</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a></nav>
   </div>
 </header>
 <!-- /site-header -->
@@ -39,11 +39,14 @@
 
 <section class="page-head">
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> / Buy prints</div>
+    <div class="crumbs"><a href="/">Home</a> / Physical prints</div>
     <h1>Licensed Kyoushuneko merchants</h1>
     <p class="lead">No 3D printer? These licensed merchants in 8 countries hold our
     commercial licence and sell physical prints of our designs. Contact each shop directly for prices,
     materials and shipping.</p>
+    <p class="muted" style="max-width:42em;margin-top:12px">Kyoushuneko Miniatures makes digital STL files only. Each merchant
+    is an independent business that handles its own orders, payments, print quality and shipping, so please
+    contact the merchant about any purchase.</p>
   </div>
 </section>
 <section class="section-tight">
@@ -145,7 +148,7 @@ fetch('/assets/world-110m.json').then(r => r.json()).then(w => {
         <li><a href="/factions/">Factions</a></li>
         <li><a href="/join/">Join Patreon or Tribes</a></li>
         <li><a href="/merchants/">Merchants</a></li>
-        <li><a href="/where-to-buy/">Buy prints</a></li>
+        <li><a href="/where-to-buy/">Physical prints</a></li>
         <li><a href="/commissions/">Commissions</a></li>
         <li><a href="/faq/">FAQ</a></li>
       </ul>
