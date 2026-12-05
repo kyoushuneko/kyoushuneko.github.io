@@ -28,6 +28,7 @@ DISCORD = "https://discord.gg/TsUdkq4"
 FACEBOOK = "https://www.facebook.com/Kyoushuneko.Miniatures"
 INSTAGRAM = "https://www.instagram.com/kyoushuneko_miniatures/"
 GA_ID = "G-Z3SQDCF8Z5"
+ASSET_ROOT = "/"  # prefix for fetched assets
 
 IMG = "https://assets.myminifactory.com/object-images/"
 HERO = [  # (image, alt, link)
@@ -52,36 +53,20 @@ FANTASY_FACTIONS = ["Japanese Samurai Army (9th Age / WP)", "Chinese Cathay (9th
                     "Araby (9th age/ WP)", "Dwarf Army (9th Age / WP)", "Amazon (9th age/ WP)",
                     "High Elves Army (9th age / WP)", "Spanish Maid at Arms"]
 
-STOCKISTS = {
-    "Europe": [
-        ("Forge of Generals", "https://forgeofgenerals.eu/en/", "Warsaw, Poland"),
-        ("Forged Terrain", "https://www.facebook.com/forgedterrain", "Coulsdon, UK"),
-        ("Garrison Miniatures", "http://www.garrisonminis.com", "Manchester, UK"),
-        ("UK Resin Print", "https://ukresinprint.etsy.com", "Leicester, UK"),
-        ("Kyoushuneko Store at Only Games", "https://only-games.co/collections/kyoushuneko-miniatures", "UK"),
-        ("Forja3d.es", "http://www.forja3d.es", "Granada, Spain"),
-        ("Forg3d", "http://www.forg3d.fr", "France"),
-        ("Studio Historia", "https://studiohistoria.com/", "Athens, Greece"),
-    ],
-    "North America": [
-        ("Frumious Fantastical Foundry", "https://www.frumiousfantasticalfoundry.com/", "California, USA"),
-        ("Confirmedcritminis", "https://confirmedcritminis.etsy.com/", "San Diego, California, USA"),
-        ("Garrison Miniatures", "http://www.garrisonminis.com", "San Tan Valley, Arizona, USA"),
-        ("Happy Cheetah Shoppe", "https://linktr.ee/happycheetahshoppe", "Colorado Springs, USA"),
-        ("Affinity4Printing", "https://www.etsy.com/shop/Affinity4Printing", "Illinois, USA"),
-        ("Coveted Forge", "https://www.etsy.com/shop/CovetedForge", "St. Louis, USA"),
-        ("Pelican House Games", "https://shoshingame.com/shop", "New Orleans, Louisiana, USA"),
-        ("Wart3dprints", "mailto:wart3dprints@gmail.com", "Hanover, Pennsylvania, USA"),
-        ("The Workshop of Many", "https://theworkshopofmany.com/", "South Paris, Maine, USA"),
-        ("Studio Historia (US store)", "https://www.ebay.com/usr/georgiosgalazoulas", "USA"),
-    ],
-    "Australia": [
-        ("Layered Industries", "https://www.layeredindustries.com.au/", "New South Wales, Australia"),
-    ],
-    "Asia": [
-        ("Hot Goblin", "https://www.hotgoblin.jp", "Tokyo, Japan"),
-    ],
-}
+def load_sellers():
+    """Authorized sellers from data/sellers.csv (public fields only)."""
+    rows = list(csv.DictReader(open(ROOT / "data" / "sellers.csv", encoding="utf-8")))
+    for r in rows:
+        r["place"] = ", ".join(x for x in (r["city"], r["country"]) if x and x != "Online")
+        if r["city"] == "Online":
+            r["place"] = f"Online store, {r['country']}"
+    return rows
+
+
+SELLERS = load_sellers()
+STOCKISTS = {}
+for _r in SELLERS:
+    STOCKISTS.setdefault(_r["region"], []).append((_r["name"], _r["url"], _r["place"]))
 
 # Old Google Sites addresses -> new pages
 REDIRECTS = {
@@ -139,7 +124,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 {ld}
@@ -531,24 +516,48 @@ def join():
                  "sci-fi and fantasy STL releases, welcome packs and store discounts.", body)
 
 
+REGION_VIEWS = {  # map bounds per region: [[west, south], [east, north]]
+    "World": [[-165, -50], [178, 72]],
+    "Europe": [[-11, 35], [30, 59]],
+    "North America": [[-126, 25], [-66, 50]],
+    "Australia": [[112, -44], [155, -10]],
+    "Asia": [[95, 15], [148, 46]],
+}
+
+
 def where_to_buy():
-    regions = "".join(
-        f'<div class="region"><h2>{esc(region)}</h2><ul class="stockists">'
-        + "".join(f'<li><a href="{esc(url)}" rel="noopener">{esc(name)}</a><span>{esc(place)}</span></li>'
-                  for name, url, place in shops)
-        + "</ul></div>"
-        for region, shops in STOCKISTS.items())
+    regions_used = list(STOCKISTS)
+    buttons = "".join(
+        f'<button type="button" class="region-btn" data-region="{esc(r)}"{" aria-pressed=\"true\"" if r == "World" else " aria-pressed=\"false\""}>'
+        f'{"All regions" if r == "World" else esc(r)}</button>'
+        for r in ["World"] + regions_used)
+    items = "".join(
+        f'<li data-i="{i}" data-region="{esc(r["region"])}"><a href="{esc(r["url"])}" rel="noopener">{esc(r["name"])}</a>'
+        f'<span>{esc(r["place"])}</span></li>'
+        for i, r in enumerate(SELLERS))
+    pins = [{"i": i, "name": r["name"], "place": r["place"], "lat": float(r["lat"]), "lng": float(r["lng"])}
+            for i, r in enumerate(SELLERS) if r["lat"] and r["lng"]]
+    countries = len({r["country"] for r in SELLERS})
     body = f"""
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Authorized sellers</div>
     <h1>Authorized Kyoushuneko sellers</h1>
-    <p class="lead">No 3D printer? These authorized print shops hold our commercial licence and sell physical prints of our designs.
-    Contact each shop directly for prices, materials and shipping.</p>
+    <p class="lead">No 3D printer? These authorized print shops in {countries} countries hold our
+    commercial licence and sell physical prints of our designs. Contact each shop directly for prices,
+    materials and shipping.</p>
   </div>
 </section>
 <section class="section-tight">
-  <div class="wrap">{regions}</div>
+  <div class="wrap seller-finder">
+    <div class="region-btns" role="group" aria-label="Show sellers in">{buttons}</div>
+    <div class="finder-grid">
+      <div class="map-box" id="map" role="img" aria-label="World map of authorized Kyoushuneko sellers"></div>
+      <ul class="stockists finder-list" id="seller-list">{items}</ul>
+    </div>
+    <p class="notice">Kyoushuneko Merchant but not on the list? Email <a href="mailto:{EMAIL}">{EMAIL}</a>
+    with your shop name, location and link, and we'll add you once we've confirmed your Merchant subscription.</p>
+  </div>
 </section>
 <section class="section panel" id="digital">
   <div class="wrap prose">
@@ -565,14 +574,68 @@ def where_to_buy():
   <div class="wrap prose">
     <h2>Run a print shop?</h2>
     <p>Become an authorized seller with the <a href="/merchants/">Merchant tier</a>: a commercial licence to sell
-    prints of our miniatures, and a listing on this page. Already a Merchant subscriber? Email
-    <a href="mailto:{EMAIL}">{EMAIL}</a> with your shop name, location and link.</p>
+    prints of our miniatures, and a pin on this map.</p>
+    <div class="btns"><a class="btn btn-red" href="/merchants/">Become an authorized seller</a></div>
   </div>
 </section>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{{
+const PINS = {json.dumps(pins)};
+const VIEWS = {json.dumps(REGION_VIEWS)};
+const box = document.getElementById('map'), list = document.getElementById('seller-list');
+let land = null, region = 'World', active = null;
+function select(i) {{
+  active = i;
+  list.querySelectorAll('li').forEach(li => li.classList.toggle('on', +li.dataset.i === i));
+  draw();
+  const li = list.querySelector('li[data-i="' + i + '"]');
+  if (li) li.scrollIntoView({{block: 'nearest'}});
+}}
+function draw() {{
+  if (!land || !window.d3) return;
+  const W = box.clientWidth, H = box.clientHeight, v = VIEWS[region] || VIEWS.World;
+  const proj = d3.geoNaturalEarth1().fitExtent([[16, 16], [W - 16, H - 16]],
+    {{type: 'MultiPoint', coordinates: [v[0], v[1], [v[0][0], v[1][1]], [v[1][0], v[0][1]]]}});
+  const path = d3.geoPath(proj);
+  const r = region === 'World' ? 6 : 8;
+  const pins = PINS.map(p => {{ const xy = proj([p.lng, p.lat]); return {{...p, x: xy[0], y: xy[1]}}; }})
+    .filter(p => p.x > -20 && p.x < W + 20 && p.y > -20 && p.y < H + 20);
+  box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+    '<path class="land" d="' + path(land) + '"/>' +
+    pins.map(p => '<circle class="pin' + (p.i === active ? ' on' : '') + '" tabindex="0" data-i="' + p.i +
+      '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '"><title></title></circle>').join('') +
+    '<text class="pin-label" id="pin-label"></text></svg>';
+  const sel = pins.find(p => p.i === active), lab = box.querySelector('#pin-label');
+  if (sel) {{ lab.textContent = sel.name; const right = sel.x < W - 180;
+    lab.setAttribute('x', right ? sel.x + 12 : sel.x - 12); lab.setAttribute('y', sel.y + 5);
+    lab.setAttribute('text-anchor', right ? 'start' : 'end'); }}
+  box.querySelectorAll('.pin').forEach(c => {{
+    const p = PINS.find(q => q.i === +c.dataset.i);
+    c.querySelector('title').textContent = p.name + ' (' + p.place + ')';
+    c.addEventListener('click', () => select(p.i));
+    c.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); select(p.i); }} }});
+  }});
+}}
+document.querySelectorAll('.region-btn').forEach(b => b.addEventListener('click', () => {{
+  region = b.dataset.region;
+  document.querySelectorAll('.region-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
+  list.querySelectorAll('li').forEach(li => li.hidden = region !== 'World' && li.dataset.region !== region);
+  draw();
+}}));
+list.addEventListener('mouseover', e => {{ const li = e.target.closest('li'); if (li) box.querySelectorAll('.pin').forEach(c => c.classList.toggle('hot', c.dataset.i === li.dataset.i)); }});
+list.addEventListener('mouseleave', () => box.querySelectorAll('.pin').forEach(c => c.classList.remove('hot')));
+fetch('{ASSET_ROOT}assets/world-110m.json').then(r => r.json()).then(w => {{
+  land = topojson.feature(w, w.objects.land); draw();
+  new ResizeObserver(draw).observe(box);
+}}).catch(() => box.hidden = true);
+}}
+</script>
 """
     return shell("/where-to-buy/", "Authorized Kyoushuneko Sellers | Buy Printed Miniatures",
-                 "Buy physical prints of Kyoushuneko Weird War, WW2 and fantasy miniatures from authorized print "
-                 "shops in Europe, North America, Australia and Japan.", body)
+                 "Find an authorized seller of printed Kyoushuneko Weird War, WW2 and fantasy miniatures on our world "
+                 "map: licensed print shops in Europe, North America, Australia and Japan.", body)
 
 
 FAQ = [

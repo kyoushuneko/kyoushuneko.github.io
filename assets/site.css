@@ -190,3 +190,21 @@ p+p{margin-top:.9em}
 .faction-links b{font-family:'Oswald',sans-serif;font-weight:500;margin-right:6px}
 .faction-links a{display:inline-block;margin-right:14px;text-decoration:none;border-bottom:1px solid var(--line)}
 .faction-links a:hover{color:var(--red);border-color:var(--red)}
+
+/* Authorized seller finder: map + list */
+.region-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.region-btn{font:500 15px 'Oswald',sans-serif;background:#fff;border:1px solid var(--ink);border-radius:3px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.region-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.finder-grid{display:grid;gap:20px}
+@media (min-width:900px){.finder-grid{grid-template-columns:1.6fr 1fr;align-items:stretch}}
+.map-box{background:#eef1f3;border-radius:4px;height:clamp(280px,42vw,480px);overflow:hidden}
+.map-box svg{display:block}
+.map-box .land{fill:#cfd3cf;stroke:#fff;stroke-width:.6}
+.map-box .pin{fill:var(--red);stroke:#fff;stroke-width:2;cursor:pointer;transition:r .15s}
+.map-box .pin.hot,.map-box .pin.on,.map-box .pin:focus{fill:#000;outline:none}
+.finder-list{display:block;max-height:clamp(280px,42vw,480px);overflow-y:auto;border-top:1px solid var(--line)}
+.finder-list li{padding:10px 8px}
+.finder-list li.on{background:#fff0f0}
+.notice{margin-top:20px;padding:14px 16px;border-left:3px solid var(--red);background:var(--panel);max-width:52em}
+@media (prefers-reduced-motion:reduce){.map-box .pin{transition:none}}
+.map-box .pin-label{font:600 15px 'Oswald',sans-serif;fill:#000;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}

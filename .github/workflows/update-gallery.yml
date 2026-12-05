@@ -53,7 +53,7 @@ jobs:
           git config user.name "gallery-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Only publish when the site changed (likes counts alone shouldn't create daily commits)
-          git add -A gallery/index.html factions sitemap.xml robots.txt index.html merchants
+          git add -A gallery/index.html factions sitemap.xml robots.txt index.html merchants where-to-buy
           if git diff --cached --quiet; then
             echo "Nothing new to publish."
           else
