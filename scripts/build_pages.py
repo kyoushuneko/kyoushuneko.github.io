@@ -284,13 +284,17 @@ def home(total, counts):
 <section class="section rule-top">
   <div class="wrap prose">
     <h2>About the studio</h2>
-    <p>Kyoushuneko started in 2019 with one FDM printer and a game-art career that was ready for a change.
-    Today we're a small team of sculptors making the armies we want to see on the table:
-    walkers and heavy infantry for alternate-history WW2, historical forces, and fantasy regiments
-    that rank up properly.</p>
-    <p>Each month's release ships in weekly batches, and every design is built to be kitbashed in Blender
-    or similar 3D software. If you're stuck on a print or a download, ask us on
-    <a href="{DISCORD}" rel="noopener">Discord</a> or by <a href="mailto:{EMAIL}">email</a>.</p>
+    <p>Kyoushuneko Miniatures started in 2020 with a simple goal: make the miniatures we wanted on our own
+    tables and couldn't find anywhere else. It began as a solo studio and grew into a small team of
+    friends and family in the Philippines, all doing work we love and getting paid fairly for it.</p>
+    <p>Our Weird War factions are grounded in real uniforms, real kit and believable military design, then
+    given the twist. Our fantasy line fills the gaps for underserved armies like Feudal Japan, Araby and
+    Amazons. Either way, the goal is cohesive, tabletop-ready units that look like they belong on the same
+    battlefield.</p>
+    <p>Every subscription and purchase funds the next faction. Thank you for helping us build it.
+    Stuck on a print or a download? Ask us on <a href="{DISCORD}" rel="noopener">Discord</a> or by
+    <a href="mailto:{EMAIL}">email</a>.</p>
+    <p class="muted">Andrei, Founder &amp; Creative Director</p>
   </div>
 </section>
 """
