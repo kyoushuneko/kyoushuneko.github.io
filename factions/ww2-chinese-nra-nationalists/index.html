@@ -17,23 +17,20 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3SQDCF8Z5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Z3SQDCF8Z5');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Big+Shoulders+Display:wght@700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/header.css?v=4">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Barlow,system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}
+html{font-synthesis-weight:none}
+body{font-family:'Open Sans',system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}
 a{color:inherit}
-header{border-bottom:1px solid #e0e0e0;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-header img{height:44px;width:auto;display:block}
-header nav{display:flex;gap:18px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;margin-left:auto;flex-wrap:wrap;row-gap:6px}
-@media (max-width:560px){header nav{margin-left:0;gap:14px}}
-header nav a{text-decoration:none} header nav a:hover{color:#e02020}
 main{max-width:1200px;margin:0 auto;padding:28px 24px 60px}
 .crumbs{font-size:14px;color:#666;margin-bottom:10px} .crumbs a{color:#666}
-h1{font-family:Oswald,sans-serif;font-size:34px;line-height:1.15;text-transform:uppercase;letter-spacing:.01em}
-h2{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin:36px 0 12px;border-bottom:2px solid #e02020;display:inline-block}
+h1{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1.15;text-transform:uppercase;letter-spacing:.01em}
+h2{font-family:'Bebas Neue',sans-serif;font-size:28px;text-transform:uppercase;margin:36px 0 12px;border-bottom:2px solid #e02020;display:inline-block}
 .lead{max-width:760px;margin:12px 0 18px;color:#333;font-size:17px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
-.btn{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:9px 16px;border:2px solid #e02020;text-decoration:none;border-radius:3px}
+.btn{font-family:'Big Shoulders Display',sans-serif;text-transform:uppercase;font-size:18px;letter-spacing:.04em;padding:9px 16px;border:2px solid #e02020;text-decoration:none;border-radius:3px}
 .btn.red{background:#e02020;color:#fff} .btn:hover{background:#ff3030;color:#fff;border-color:#ff3030}
 .btn.green{background:#1db954;border-color:#1db954;color:#fff} .btn.green:hover{background:#17a348;border-color:#17a348}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin-top:18px}
@@ -43,13 +40,13 @@ h2{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin:
 .card-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .card:hover .card-img{transform:scale(1.05)}
 .card-body{padding:9px 11px 11px;border-top:1px solid #e0e0e0}
-.card-collection{font-size:9px;font-family:Oswald,sans-serif;letter-spacing:.1em;color:#e02020;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.card-collection{font-size:11px;font-family:'Big Shoulders Display',sans-serif;letter-spacing:.1em;color:#e02020;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
 .card-name{font-size:13px;font-weight:500;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
 .card-date{font-size:11px;color:#aaa;margin-bottom:4px;letter-spacing:.03em}
 .card-footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.card-price{font-family:Oswald,sans-serif;font-size:14px;font-weight:700}
+.card-price{font-family:'Big Shoulders Display',sans-serif;font-size:18px;font-weight:700}
 .card-price.free{color:#e02020;font-size:11px}
-.mmf-btn{display:inline-block;padding:4px 12px;background:#e02020;color:#fff;font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
+.mmf-btn{display:inline-block;padding:4px 12px;background:#e02020;color:#fff;font-family:'Big Shoulders Display',sans-serif;font-size:12px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
 .mmf-btn:hover{background:#ff3030}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
 .cats{margin-top:28px;display:flex;flex-direction:column;gap:10px}
@@ -58,7 +55,7 @@ details.cat[open]{border-color:#e02020}
 details.cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;user-select:none}
 details.cat summary::-webkit-details-marker{display:none}
 details.cat summary:hover{background:#fafafa}
-.cat-name{font-family:Oswald,sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.01em}
+.cat-name{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:25px;text-transform:uppercase;letter-spacing:.01em}
 .cat-meta{color:#666;font-size:14px}
 .chev{margin-left:auto;font-size:26px;line-height:1;color:#e02020;transition:transform .2s;transform:rotate(90deg)}
 details.cat[open] .chev{transform:rotate(-90deg)}
@@ -67,16 +64,21 @@ details.cat .cols{padding:0 18px 18px}
 .col{display:flex;gap:12px;align-items:center;border:1px solid #e0e0e0;border-radius:4px;padding:8px;text-decoration:none}
 .col:hover{border-color:#e02020}
 .col img{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#f5f5f5}
-.col b{font-family:Oswald,sans-serif;font-weight:500;display:block;line-height:1.2} .col span{font-size:13px;color:#666}
+.col b{font-family:'Big Shoulders Display',sans-serif;font-weight:500;display:block;line-height:1.2} .col span{font-size:13px;color:#666}
 footer{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666;text-align:center}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "WW2 Chinese NRA / Nationalists STL Miniatures", "description": "38 3D-printable WW2 Chinese NRA / Nationalists miniatures from Kyoushuneko: historical and Weird War WW2 miniatures for 28mm tabletop wargames, compatible with Bolt Action and Konflikt '47. Print-ready STL files.", "url": "https://www.kyoushuneko.com/factions/ww2-chinese-nra-nationalists/", "isPartOf": {"@type": "WebSite", "name": "Kyoushuneko Miniatures", "url": "https://www.kyoushuneko.com/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 38, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.myminifactory.com/object/3d-print-m116-howitzer-chinese-nra-field-artillery-ww2-416302", "name": "M116 Howitzer | Chinese NRA Field Artillery ww2"}, {"@type": "ListItem", "position": 2, "url": "https://www.myminifactory.com/object/3d-print-horse-mount-chinese-nra-cavalry-414019", "name": "Horse Mount | Chinese NRA Cavalry"}, {"@type": "ListItem", "position": 3, "url": "https://www.myminifactory.com/object/3d-print-mounted-nco-chinese-nra-cavalry-ww2-414021", "name": "Mounted NCO | Chinese NRA Cavalry ww2"}, {"@type": "ListItem", "position": 4, "url": "https://www.myminifactory.com/object/3d-print-mounted-dadao-swords-chinese-nra-cavalry-ww2-414020", "name": "Mounted Dadao Swords | Chinese NRA Cavalry ww2"}, {"@type": "ListItem", "position": 5, "url": "https://www.myminifactory.com/object/3d-print-mounted-riflemen-chinese-nra-cavalry-ww2-414022", "name": "Mounted Riflemen | Chinese NRA Cavalry ww2"}, {"@type": "ListItem", "position": 6, "url": "https://www.myminifactory.com/object/3d-print-vickers-6-ton-chinese-nra-light-tank-ww2-414024", "name": "Vickers 6 Ton | Chinese NRA Light Tank ww2"}, {"@type": "ListItem", "position": 7, "url": "https://www.myminifactory.com/object/3d-print-mounted-smg-chinese-nra-cavalry-ww2-414023", "name": "Mounted SMG | Chinese NRA Cavalry ww2"}, {"@type": "ListItem", "position": 8, "url": "https://www.myminifactory.com/object/3d-print-chinese-nra-pack-mule-team-b-ww2-414031", "name": "Chinese NRA Pack Mule | Team B ww2"}, {"@type": "ListItem", "position": 9, "url": "https://www.myminifactory.com/object/3d-print-chinese-nra-pack-mule-team-a-ww2-414029", "name": "Chinese NRA Pack Mule | Team A ww2"}, {"@type": "ListItem", "position": 10, "url": "https://www.myminifactory.com/object/3d-print-panzer-1-chinese-nra-light-tank-ww2-414027", "name": "Panzer 1 | Chinese NRA Light Tank ww2"}, {"@type": "ListItem", "position": 11, "url": "https://www.myminifactory.com/object/3d-print-chinese-nra-pack-mule-team-c-ww2-414032", "name": "Chinese NRA Pack Mule | Team C ww2"}, {"@type": "ListItem", "position": 12, "url": "https://www.myminifactory.com/object/3d-print-carro-veloce-l33-chinese-nra-tankette-ww2-402361", "name": "Carro - Veloce L33 | Chinese NRA Tankette ww2"}, {"@type": "ListItem", "position": 13, "url": "https://www.myminifactory.com/object/3d-print-carden-loyd-mk-vi-chinese-nra-tankette-ww2-402360", "name": "Carden-Loyd MK VI | Chinese NRA Tankette ww2"}, {"@type": "ListItem", "position": 14, "url": "https://www.myminifactory.com/object/3d-print-smg-chinese-nra-german-88-division-ww2-402359", "name": "SMG | Chinese NRA German 88 Division ww2"}, {"@type": "ListItem", "position": 15, "url": "https://www.myminifactory.com/object/3d-print-riflemen-chinese-nra-german-88-division-ww2-402357", "name": "Riflemen | Chinese NRA German 88 Division ww2"}, {"@type": "ListItem", "position": 16, "url": "https://www.myminifactory.com/object/3d-print-nco-chinese-nra-german-88-division-ww2-402355", "name": "NCO | Chinese NRA German 88 Division ww2"}, {"@type": "ListItem", "position": 17, "url": "https://www.myminifactory.com/object/3d-print-lmg-b-chinese-nra-german-88-division-ww2-402354", "name": "LMG B | Chinese NRA German 88 Division ww2"}, {"@type": "ListItem", "position": 18, "url": "https://www.myminifactory.com/object/3d-print-lmg-a-chinese-nra-german-88-division-ww2-402352", "name": "LMG - A | Chinese NRA German 88 Division ww2"}, {"@type": "ListItem", "position": 19, "url": "https://www.myminifactory.com/object/3d-print-pak-36-anti-tank-artillery-team-chinese-nra-ww2-402255", "name": "PAK 36 Anti Tank Artillery Team - Chinese NRA ww2"}, {"@type": "ListItem", "position": 20, "url": "https://www.myminifactory.com/object/3d-print-sniper-team-chinese-nra-infantry-402013", "name": "Sniper Team - Chinese NRA Infantry"}, {"@type": "ListItem", "position": 21, "url": "https://www.myminifactory.com/object/3d-print-mortar-team-chinese-nra-infantry-ww2-402011", "name": "Mortar Team - Chinese NRA Infantry ww2"}, {"@type": "ListItem", "position": 22, "url": "https://www.myminifactory.com/object/3d-print-mmg-team-chinese-nra-infantry-ww2-402009", "name": "MMG Team - Chinese NRA Infantry ww2"}, {"@type": "ListItem", "position": 23, "url": "https://www.myminifactory.com/object/3d-print-grenade-throwing-chinese-nra-infantry-ww2-402008", "name": "Grenade Throwing - Chinese NRA Infantry ww2"}, {"@type": "ListItem", "position": 24, "url": "https://www.myminifactory.com/object/3d-print-forward-observer-scout-chinese-nra-infantry-ww2-402007", "name": "Forward Observer Scout - Chinese NRA Infantry ww2"}, {"@type": "ListItem", "position": 25, "url": "https://www.myminifactory.com/object/3d-print-anti-tank-team-chinese-nra-infantry-ww2-402005", "name": "Anti Tank Team - Chinese NRA Infantry ww2"}, {"@type": "ListItem", "position": 26, "url": "https://www.myminifactory.com/object/3d-print-swordsmen-chinese-nra-heavy-armored-infantry-ww2-392596", "name": "Swordsmen - Chinese NRA Heavy Armored Infantry ww2"}, {"@type": "ListItem", "position": 27, "url": "https://www.myminifactory.com/object/3d-print-flamethrower-chinese-nra-infantry-ww2-392595", "name": "Flamethrower - Chinese NRA Infantry ww2"}, {"@type": "ListItem", "position": 28, "url": "https://www.myminifactory.com/object/3d-print-hmg-team-chinese-nra-infantry-ww2-392594", "name": "HMG Team - Chinese NRA Infantry ww2"}, {"@type": "ListItem", "position": 29, "url": "https://www.myminifactory.com/object/3d-print-lmg-team-nra-chinese-infantry-ww2-392592", "name": "LMG Team - NRA Chinese Infantry ww2"}, {"@type": "ListItem", "position": 30, "url": "https://www.myminifactory.com/object/3d-print-smg-chinese-nra-heavy-armored-infantry-ww2-392597", "name": "SMG - Chinese NRA Heavy Armored Infantry ww2"}, {"@type": "ListItem", "position": 31, "url": "https://www.myminifactory.com/object/3d-print-nco-chinese-nra-heavy-armored-infantry-ww2-392601", "name": "NCO - Chinese NRA Heavy Armored Infantry ww2"}, {"@type": "ListItem", "position": 32, "url": "https://www.myminifactory.com/object/3d-print-riflemen-chinese-nra-heavy-armored-infantry-ww2-392600", "name": "Riflemen - Chinese NRA Heavy Armored Infantry ww2"}, {"@type": "ListItem", "position": 33, "url": "https://www.myminifactory.com/object/3d-print-lmg-chinese-nra-heavy-armored-infantry-ww2-392602", "name": "LMG - Chinese NRA Heavy Armored Infantry ww2"}, {"@type": "ListItem", "position": 34, "url": "https://www.myminifactory.com/object/3d-print-nco-a-chinese-nra-infantry-ww2-386083", "name": "NCO A - CHinese NRA Infantry ww2"}, {"@type": "ListItem", "position": 35, "url": "https://www.myminifactory.com/object/3d-print-dao-sword-chinese-nra-infantry-ww2-386081", "name": "Dao Sword - Chinese NRA Infantry ww2"}, {"@type": "ListItem", "position": 36, "url": "https://www.myminifactory.com/object/3d-print-medium-armored-walker-chinese-nra-ww2-386087", "name": "Medium Armored Walker - Chinese NRA ww2"}, {"@type": "ListItem", "position": 37, "url": "https://www.myminifactory.com/object/3d-print-smg-chinese-nra-infantry-386086", "name": "SMG - Chinese NRA Infantry"}, {"@type": "ListItem", "position": 38, "url": "https://www.myminifactory.com/object/3d-print-riflemen-chinese-nra-infantry-ww2-386085", "name": "Riflemen - Chinese NRA Infantry ww2"}]}}</script>
 </head>
 <body>
-<header>
-<a href="/"><img src="/Transparent-White-BG-Logo-Horizontal.png" alt="Kyoushuneko Miniatures"></a>
-<nav><a href="/gallery/">Full gallery</a><a href="/factions/">Factions</a><a href="/merchants/">Merchants</a><a href="/">Home</a><a href="/join/">Join</a></nav>
+<!-- site-header -->
+<header class="site-header">
+  <div class="sh-wrap">
+    <a class="brand" href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures home" width="160" height="40"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/gallery/">Gallery</a><a href="/factions/" aria-current="page">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/">Authorized sellers</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a></nav>
+  </div>
 </header>
+<!-- /site-header -->
 <main>
 <div class="crumbs"><a href="/factions/">Factions</a> › WW2</div>
 <h1>WW2 Chinese NRA / Nationalists STL miniatures</h1>
