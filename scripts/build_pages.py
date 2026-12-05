@@ -56,7 +56,6 @@ STOCKISTS = {
     "Europe": [
         ("Forge of Generals", "https://forgeofgenerals.eu/en/", "Warsaw, Poland"),
         ("Forged Terrain", "https://www.facebook.com/forgedterrain", "Coulsdon, UK"),
-        ("TacticalPrintWorks", "https://tacticalprintworks.uk", "Lincoln, UK"),
         ("Garrison Miniatures", "http://www.garrisonminis.com", "Manchester, UK"),
         ("UK Resin Print", "https://ukresinprint.etsy.com", "Leicester, UK"),
         ("Kyoushuneko Store at Only Games", "https://only-games.co/collections/kyoushuneko-miniatures", "UK"),
