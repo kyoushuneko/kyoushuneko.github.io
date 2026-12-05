@@ -169,7 +169,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
       </ul>
     </div>
-    <p class="copy">&copy; Kyoushuneko Miniatures. All rights reserved.</p>
+    <p class="copy">&copy; Kyoushuneko Miniatures. All rights reserved. Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games. Game names are used only to describe compatibility.</p>
   </div>
 </footer>
 </body>
@@ -219,7 +219,7 @@ def home(total, counts):
     <div>
       <h1>Weird War and fantasy armies, ready to print</h1>
       <p class="lead">We're Kyoushuneko Miniatures, a small studio designing 3D-printable STL armies for
-      tabletop wargaming: 28mm Weird War and WW2 forces for Bolt Action and Konflikt '47, and 32mm fantasy
+      tabletop wargaming: 28mm Weird War and WW2 forces compatible with Bolt Action and Konflikt '47, and 32mm fantasy
       regiments. A new release lands every month.</p>
       <div class="btns">
         <a class="btn btn-red" href="#subscribe">Subscribe for monthly releases</a>
@@ -311,7 +311,7 @@ def home(total, counts):
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Kyoushuneko Miniatures",
                "url": SITE + "/", "publisher": ORG}
     return shell("/", "Kyoushuneko Miniatures | Weird War, WW2 & Fantasy STL Miniatures",
-                 "3D-printable STL miniatures for wargaming: 28mm Weird War and WW2 armies for Bolt Action "
+                 "3D-printable STL miniatures for wargaming: 28mm Weird War and WW2 armies compatible with Bolt Action "
                  "and Konflikt '47, plus 32mm fantasy regiments. New releases every month.",
                  body, [ORG, site_ld])
 

@@ -180,7 +180,8 @@ footer{{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666
 {body}
 </main>
 <footer>Kyoushuneko Miniatures: 3D-printable STL tabletop miniatures. Files available on
-<a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.</footer>
+<a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.<br>
+<small>Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games.</small></footer>
 </body>
 </html>
 """
@@ -283,7 +284,7 @@ Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['n
             f'<span class="chev" aria-hidden="true">›</span></summary>'
             f'<div class="cols">{links}</div></details>')
     hub_desc = (f"Browse {total:,} 3D-printable STL miniatures from Kyoushuneko: Weird War and "
-                "historical WW2 armies for Bolt Action and Konflikt '47, and 32mm fantasy "
+                "historical WW2 armies compatible with Bolt Action and Konflikt '47, and 32mm fantasy "
                 "wargaming armies. New army releases every month.")
     hub_body = f"""<h1>Kyoushuneko STL miniatures by faction</h1>
 <p class="lead">{total:,} print-ready miniatures for tabletop wargaming: 28mm Weird War and historical WW2 forces
