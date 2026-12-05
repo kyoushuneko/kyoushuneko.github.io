@@ -12,7 +12,7 @@ import html
 import re
 
 NAV = [("/", "Home"), ("/gallery/", "Gallery"), ("/factions/", "Factions"), ("/merchants/", "Merchants"),
-       ("/where-to-buy/", "Buy prints"), ("/faq/", "FAQ")]
+       ("/where-to-buy/", "Physical prints"), ("/faq/", "FAQ")]
 JOIN = "/join/"
 
 HEADER_CSS = '<link rel="stylesheet" href="/assets/header.css?v=5">'

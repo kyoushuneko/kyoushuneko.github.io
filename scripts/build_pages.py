@@ -145,7 +145,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
         <li><a href="/factions/">Factions</a></li>
         <li><a href="/join/">Join Patreon or Tribes</a></li>
         <li><a href="/merchants/">Merchants</a></li>
-        <li><a href="/where-to-buy/">Buy prints</a></li>
+        <li><a href="/where-to-buy/">Physical prints</a></li>
         <li><a href="/commissions/">Commissions</a></li>
         <li><a href="/faq/">FAQ</a></li>
       </ul>
@@ -215,7 +215,7 @@ def home(total, counts):
       regiments. A new release lands every month.</p>
       <div class="btns">
         <a class="btn btn-red" href="#subscribe">Subscribe for monthly releases</a>
-        <a class="btn" href="#sell">Get a print licence</a>
+        <a class="btn" href="#sell">Become a merchant</a>
       </div>
     </div>
     <div class="mosaic">{tiles}</div>
@@ -534,11 +534,14 @@ def where_to_buy():
     body = f"""
 <section class="page-head">
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> / Buy prints</div>
+    <div class="crumbs"><a href="/">Home</a> / Physical prints</div>
     <h1>Licensed Kyoushuneko merchants</h1>
     <p class="lead">No 3D printer? These licensed merchants in {countries} countries hold our
     commercial licence and sell physical prints of our designs. Contact each shop directly for prices,
     materials and shipping.</p>
+    <p class="muted" style="max-width:42em;margin-top:12px">Kyoushuneko Miniatures makes digital STL files only. Each merchant
+    is an independent business that handles its own orders, payments, print quality and shipping, so please
+    contact the merchant about any purchase.</p>
   </div>
 </section>
 <section class="section-tight">
