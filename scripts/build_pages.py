@@ -33,7 +33,7 @@ GA_ID = "G-Z3SQDCF8Z5"
 ASSET_ROOT = "/"  # prefix for fetched assets
 
 IMG = "https://assets.myminifactory.com/object-images/"
-HERO = [  # (image, alt, link)
+FALLBACK_HERO = [  # (image, alt, link): used for social previews and if the CSV is unavailable
     (IMG + "6289b0791e3d9/images/720X720-german-tiger-tank-mech-body.jpg",
      "German Tiger tank mech, Weird War WW2 STL miniature", "/factions/ww2-german-army/"),
     (IMG + "63163348bf12d/images/720X720-sci-02-usmc-heavy-assault-walker.jpg",
@@ -99,7 +99,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
     canonical = SITE + path
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
-    og_image = image or HERO[0][0]
+    og_image = image or FALLBACK_HERO[0][0]
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -136,7 +136,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
   <div class="wrap">
     <div>
       <img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures" width="152" height="38">
-      <p>3D-printable STL miniatures for tabletop wargaming: Weird War, WW2 and fantasy armies, with new releases every month.</p>
+      <p>3D-printable STL miniatures for tabletop wargaming: Weird War, WW2 and Fantasy armies, with new releases every month.</p>
     </div>
     <div>
       <h3>Explore</h3>
@@ -193,10 +193,66 @@ ORG = {
 }
 
 
+# ── Home page image grid: rotates every second day ─────────────────────────────
+# 3 Weird War + 3 Fantasy minis; the big tile is always Weird War. Picked from each
+# group's most-liked minis plus the newest releases, so it mixes proven favourites
+# with fresh drops. The nightly gallery job rebuilds the page, so it changes on its own.
+HERO_WW = re.compile(r"weird war|\bmechs?\b|walker|automaton|mutant|jetpack|alien|zombie", re.I)
+HERO_SKIP = re.compile(r"\bheads?\b|\bbits\b|\bbases?\b|horse mount|\barms\b|weapons?\b|banner|"
+                       r"release|bundle|\bpack\b|\bprops?\b|scenery|terrain", re.I)
+HERO_SKIP_COLLECTIONS = ("Grimdark", "Anime", "FREE STL", "Dungeons and Dragons")
+HERO_DAYS = 2           # new set every 2 days
+HERO_TOP, HERO_NEW = 24, 12
+
+
+def _hero_alt(name):
+    alt = re.sub(r"\s+ww2\b", "", name, flags=re.I)
+    alt = re.sub(r"\s*\|\s*", ", ", alt).strip(" ,")
+    return f"{alt} STL miniature"
+
+
+def _hero_link(collection, url):
+    slug = slugify(collection)
+    return f"/factions/{slug}/" if (ROOT / "factions" / slug / "index.html").exists() else url
+
+
+def pick_hero(today=None):
+    import datetime, random
+    try:
+        rows = list(csv.DictReader(open(ROOT / "kyoushuneko_products.csv", encoding="utf-8-sig")))
+    except OSError:
+        return FALLBACK_HERO
+    ok = [r for r in rows if r.get("image_url") and not HERO_SKIP.search(r["name"])
+          and not any(s in (r.get("collection") or "") for s in HERO_SKIP_COLLECTIONS)]
+    ww = [r for r in ok if HERO_WW.search(r["name"])]
+    fan = [r for r in ok if r.get("category") == "Fantasy" and not HERO_WW.search(r["name"])]
+    day = (today or datetime.date.today()).toordinal() // HERO_DAYS
+    rng = random.Random(day)
+
+    def choose(pool, k):
+        liked = sorted(pool, key=lambda r: -int(r.get("likes_count") or 0))[:HERO_TOP]
+        newest = sorted(pool, key=lambda r: r.get("published_at") or "", reverse=True)[:HERO_NEW]
+        cands = list({r["url"]: r for r in liked + newest}.values())
+        rng.shuffle(cands)
+        picked, seen = [], set()
+        for r in cands:                       # different factions first
+            if r["collection"] not in seen:
+                picked.append(r); seen.add(r["collection"])
+            if len(picked) == k:
+                return picked
+        return (picked + [r for r in cands if r not in picked])[:k]
+
+    if len(ww) < 3 or len(fan) < 3:
+        return FALLBACK_HERO
+    w, f = choose(ww, 3), choose(fan, 3)
+    order = [w[0], f[0], w[1], f[1], w[2], f[2]]   # big tile = Weird War; right column F/WW; bottom F/WW/F
+    return [(r["image_url"], _hero_alt(r["name"]), _hero_link(r["collection"], r["url"])) for r in order]
+
+
 def home(total, counts):
     tiles = "".join(f'<a href="{link}"><img src="{src}" alt="{esc(alt)}" width="720" height="720"'
                     f'{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}></a>'
-                    for i, (src, alt, link) in enumerate(HERO))
+                    for i, (src, alt, link) in enumerate(pick_hero()))
     rounded = f"{(total // 100) * 100:,}+"
     countries = len({place.split(", ")[-1] for shops in STOCKISTS.values() for _, _, place in shops})
     seller_names = list(dict.fromkeys(n.replace(" (US store)", "") for shops in STOCKISTS.values() for n, _, _ in shops))
@@ -209,9 +265,9 @@ def home(total, counts):
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Weird War and fantasy armies, ready to print</h1>
+      <h1>Weird War and Fantasy armies, ready to print</h1>
       <p class="lead">We're Kyoushuneko Miniatures, a small studio designing 3D-printable STL armies for
-      tabletop wargaming: 28mm Weird War and WW2 forces compatible with Bolt Action and Konflikt '47, and 32mm fantasy
+      tabletop wargaming: 28mm Weird War and WW2 forces compatible with Bolt Action and Konflikt '47, and 32mm Fantasy
       regiments. A new release lands every month.</p>
       <div class="btns">
         <a class="btn btn-red" href="#subscribe">Subscribe for monthly releases</a>
@@ -247,7 +303,7 @@ def home(total, counts):
         <p class="choice-price">$50<small> / month, Merchant tier</small></p>
         <ul>
           <li>A commercial licence to sell physical prints of our miniatures</li>
-          <li>Every Weird War and fantasy release, plus the welcome packs</li>
+          <li>Every Weird War and Fantasy release, plus the welcome packs</li>
           <li><b>Your shop listed as a licensed merchant on kyoushuneko.com,</b> where buyers searching for our miniatures find you</li>
           <li>Our official renders for your shop listings</li>
           <li>50% off our MyMiniFactory store for personal use</li>
@@ -280,7 +336,7 @@ def home(total, counts):
     tables and couldn't find anywhere else. It began as a solo studio and grew into a small team of
     friends and family in the Philippines, all doing work we love and getting paid fairly for it.</p>
     <p>Our Weird War factions are grounded in real uniforms, real kit and believable military design, then
-    given the twist. Our fantasy line fills the gaps for underserved armies like Feudal Japan, Araby and
+    given the twist. Our Fantasy line fills the gaps for underserved armies like Feudal Japan, Araby and
     Amazons. Either way, the goal is cohesive, tabletop-ready units that look like they belong on the same
     battlefield.</p>
     <p>Every subscription and purchase funds the next faction. Thank you for helping us build it.</p>
@@ -304,7 +360,7 @@ def home(total, counts):
                "url": SITE + "/", "publisher": ORG}
     return shell("/", "Kyoushuneko Miniatures | Weird War, WW2 & Fantasy STL Miniatures",
                  "3D-printable STL miniatures for wargaming: 28mm Weird War and WW2 armies compatible with Bolt Action "
-                 "and Konflikt '47, plus 32mm fantasy regiments. New releases every month.",
+                 "and Konflikt '47, plus 32mm Fantasy regiments. New releases every month.",
                  body, [ORG, site_ld])
 
 
@@ -338,7 +394,7 @@ def merchants(counts):
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Merchants</div>
-    <h1>A commercial print licence for Weird War and fantasy miniatures</h1>
+    <h1>A commercial print licence for Weird War and Fantasy miniatures</h1>
     <p class="lead">The Kyoushuneko Merchant tier is for print shops that sell physical resin or filament
     miniatures. Subscribe, print our monthly releases, and sell them in your store and on marketplaces.
     The licence covers physical prints only: the STL files themselves can never be sold or shared.</p>
@@ -356,7 +412,7 @@ def merchants(counts):
       <ul>
         <li><b>A commercial print licence</b> to sell physical 3D prints made from Kyoushuneko STL files.</li>
         <li><b>A listing as a licensed merchant</b> on our <a href="/where-to-buy/">licensed merchants page</a>, where buyers who search for Kyoushuneko prints find your shop.</li>
-        <li><b>Every monthly release,</b> Weird War / sci-fi and fantasy, plus the welcome packs.</li>
+        <li><b>Every monthly release,</b> Weird War / sci-fi and Fantasy, plus the welcome packs.</li>
         <li><b>Files for resin printing:</b> Lychee files, unsupported STLs, and pre-supported STLs when available.</li>
         <li><b>Listing material:</b> use our official renders or photos of your prints in your shop listings.</li>
         <li><b>A 50% MyMiniFactory discount code</b> for personal use.</li>
@@ -442,9 +498,9 @@ def merchants(counts):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
         for q, a in MERCHANT_FAQ]}
     return shell("/merchants/", "Commercial Print Licence for 3D Print Shops | Kyoushuneko Merchant Tier",
-                 "Sell physical 3D prints of Kyoushuneko Weird War, WW2 and fantasy miniatures. The Merchant tier "
+                 "Sell physical 3D prints of Kyoushuneko Weird War, WW2 and Fantasy miniatures. The Merchant tier "
                  "includes a commercial print licence, every monthly release and listing renders.",
-                 body, faq_ld, image=HERO[1][0])
+                 body, faq_ld, image=FALLBACK_HERO[1][0])
 
 
 def join():
@@ -506,7 +562,7 @@ def join():
 """
     return shell("/join/", "Join Kyoushuneko on Patreon or MMF Tribes | Monthly STL Miniatures",
                  "Kyoushuneko Patreon and MyMiniFactory Tribes tiers from $9 a month: monthly Weird War, "
-                 "sci-fi and fantasy STL releases, welcome packs and store discounts.", body)
+                 "sci-fi and Fantasy STL releases, welcome packs and store discounts.", body)
 
 
 REGION_VIEWS = {  # map bounds per region: [[west, south], [east, north]]
@@ -630,14 +686,14 @@ fetch('{ASSET_ROOT}assets/world-110m.json').then(r => r.json()).then(w => {{
 </script>
 """
     return shell("/where-to-buy/", "Licensed Kyoushuneko Merchants | Buy Printed Miniatures",
-                 "Find a licensed merchant selling printed Kyoushuneko Weird War, WW2 and fantasy miniatures on our world "
+                 "Find a licensed merchant selling printed Kyoushuneko Weird War, WW2 and Fantasy miniatures on our world "
                  "map: licensed merchants in Europe, North America, Australia and Japan.", body)
 
 
 FAQ = [
     ("about", "What is Kyoushuneko Miniatures?",
      "<p>We're a studio that designs 3D-printable tabletop miniatures: Weird War and WW2 armies at 28mm, "
-     "and fantasy armies at 32mm. Our armies are generic, so they fit alongside the collections and games "
+     "and Fantasy armies at 32mm. Our armies are generic, so they fit alongside the collections and games "
      "you already play.</p>"),
     ("stl", "What is an STL file?",
      "<p>STL is the most common file format for 3D printing. You open it in a slicer such as Lychee or "
