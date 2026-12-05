@@ -1,5 +1,5 @@
 """
-Generate search-engine pages from the product data in index.html (the gallery).
+Generate search-engine pages from the product data in gallery/index.html.
 
 Creates (all regenerated every run, so they always match the gallery):
   factions/index.html            hub page: every faction, grouped by category
@@ -7,7 +7,8 @@ Creates (all regenerated every run, so they always match the gallery):
   sitemap.xml, robots.txt
 
 Run after build_gallery.py.  Usage: python scripts/build_seo.py
-SITE_URL env var sets the public address (default https://gallery.kyoushuneko.com).
+SITE_URL env var sets the public address (default https://www.kyoushuneko.com).
+The sitemap also lists the hand-written main-site pages in STATIC_PAGES.
 """
 import html
 import json
@@ -18,12 +19,15 @@ from datetime import datetime
 from collections import Counter, defaultdict
 from pathlib import Path
 
-SITE_URL = os.environ.get("SITE_URL", "https://gallery.kyoushuneko.com").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://www.kyoushuneko.com").rstrip("/")
 ROOT = Path(__file__).resolve().parent.parent
-MAIN_SITE = "https://www.kyoushuneko.com"
+MAIN_SITE = SITE_URL
 PATREON = "https://www.patreon.com/Kyoushuneko_Miniatures"
 MMF_PROFILE = "https://www.myminifactory.com/users/kyoushuneko"
-MMF_TRIBES = "https://www.myminifactory.com/tribes/kyoushuneko"
+MMF_TRIBES = "https://www.myminifactory.com/users/kyoushuneko"
+
+# Hand-written main-site pages (paths), added to the sitemap every run.
+STATIC_PAGES = ["/merchants/", "/join/", "/where-to-buy/", "/faq/", "/commissions/"]
 
 # Category order on the hub page: Weird War first (core), Fantasy second (2027 focus), then the rest.
 CATEGORY_ORDER = ["WW2", "Fantasy", "Sci-Fi", "Historical", "Modern Warfare", "Bundles", "Other"]
@@ -69,7 +73,7 @@ def esc(s):
 
 
 def load_products():
-    h = (ROOT / "index.html").read_text(encoding="utf-8")
+    h = (ROOT / "gallery" / "index.html").read_text(encoding="utf-8")
     m = re.search(r"allProducts = (\[.*?\]);\n", h, re.S)
     products = json.loads(m.group(1))
     for p in products:  # same rule as the gallery: monthly release bundles live under Bundles
@@ -119,7 +123,8 @@ body{{font-family:Barlow,system-ui,sans-serif;color:#1a1a1a;background:#fff;line
 a{{color:inherit}}
 header{{border-bottom:1px solid #e0e0e0;padding:14px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}}
 header img{{height:44px;width:auto;display:block}}
-header nav{{display:flex;gap:18px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;margin-left:auto}}
+header nav{{display:flex;gap:18px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;margin-left:auto;flex-wrap:wrap;row-gap:6px}}
+@media (max-width:560px){{header nav{{margin-left:0;gap:14px}}}}
 header nav a{{text-decoration:none}} header nav a:hover{{color:#e02020}}
 main{{max-width:1200px;margin:0 auto;padding:28px 24px 60px}}
 .crumbs{{font-size:14px;color:#666;margin-bottom:10px}} .crumbs a{{color:#666}}
@@ -169,13 +174,14 @@ footer{{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666
 <body>
 <header>
 <a href="/"><img src="/Transparent-White-BG-Logo-Horizontal.png" alt="Kyoushuneko Miniatures"></a>
-<nav><a href="/">Full gallery</a><a href="/factions/">Factions</a><a href="{MAIN_SITE}">Home</a><a href="{PATREON}" rel="noopener">Patreon</a></nav>
+<nav><a href="/gallery/">Full gallery</a><a href="/factions/">Factions</a><a href="/merchants/">Merchants</a><a href="/">Home</a><a href="/join/">Join</a></nav>
 </header>
 <main>
 {body}
 </main>
 <footer>Kyoushuneko Miniatures: 3D-printable STL tabletop miniatures. Files available on
-<a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.</footer>
+<a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.<br>
+<small>Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games.</small></footer>
 </body>
 </html>
 """
@@ -242,12 +248,13 @@ def main():
 <p class="lead">{len(items)} 3D-printable {esc(col)} miniatures: {esc(blurb)}.
 Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['name'])}</b>{f' ({latest})' if latest else ''}.</p>
 <div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
-<a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a></div>
+<a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
+<a class="btn" href="/merchants/">Sell prints? Commercial licence</a></div>
 <div class="grid">{''.join(product_card(p) for p in items)}</div>"""
         jsonld = {
             "@context": "https://schema.org", "@type": "CollectionPage",
             "name": f"{col} STL Miniatures", "description": desc, "url": url,
-            "isPartOf": {"@type": "WebSite", "name": "Kyoushuneko Miniatures Gallery", "url": SITE_URL + "/"},
+            "isPartOf": {"@type": "WebSite", "name": "Kyoushuneko Miniatures", "url": SITE_URL + "/"},
             "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "url": p["url"], "name": p["name"]}
                 for i, p in enumerate(items)]},
@@ -277,7 +284,7 @@ Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['n
             f'<span class="chev" aria-hidden="true">›</span></summary>'
             f'<div class="cols">{links}</div></details>')
     hub_desc = (f"Browse {total:,} 3D-printable STL miniatures from Kyoushuneko: Weird War and "
-                "historical WW2 armies for Bolt Action and Konflikt '47, and 32mm fantasy "
+                "historical WW2 armies compatible with Bolt Action and Konflikt '47, and 32mm fantasy "
                 "wargaming armies. New army releases every month.")
     hub_body = f"""<h1>Kyoushuneko STL miniatures by faction</h1>
 <p class="lead">{total:,} print-ready miniatures for tabletop wargaming: 28mm Weird War and historical WW2 forces
@@ -285,10 +292,10 @@ compatible with Bolt Action and Konflikt '47, and complete 32mm fantasy armies, 
 A new, usable army release lands every month.</p>
 <div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
 <a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
-<a class="btn" href="/">Search the full gallery</a></div>
+<a class="btn" href="/gallery/">Search the full gallery</a></div>
 <div class="cats">{''.join(blocks)}</div>"""
     hub_ld = {"@context": "https://schema.org", "@type": "WebSite",
-              "name": "Kyoushuneko Miniatures Gallery", "url": SITE_URL + "/",
+              "name": "Kyoushuneko Miniatures", "url": SITE_URL + "/",
               "publisher": {"@type": "Organization", "name": "Kyoushuneko Miniatures",
                             "url": MAIN_SITE, "logo": SITE_URL + "/icons/icon-512.png",
                             "sameAs": [PATREON, MMF_PROFILE]}}
@@ -297,7 +304,8 @@ A new, usable army release lands every month.</p>
              hub_desc, SITE_URL + "/factions/", hub_body, hub_ld), encoding="utf-8")
 
     newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
-    urls = [(SITE_URL + "/", newest_all), (SITE_URL + "/factions/", newest_all)] + pages
+    urls = ([(SITE_URL + "/", newest_all), (SITE_URL + "/gallery/", newest_all), (SITE_URL + "/factions/", newest_all)]
+            + [(SITE_URL + path, "") for path in STATIC_PAGES] + pages)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:
