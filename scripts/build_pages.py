@@ -1,0 +1,683 @@
+"""
+Build the hand-written main-site pages for www.kyoushuneko.com.
+
+Pages:  /  /merchants/  /join/  /where-to-buy/  /faq/  /commissions/  /404.html
+Also:   redirect stubs for the old Google Sites addresses (/home, /support-us, /shop ...)
+
+The page copy lives in this file. Faction counts on the home page come from
+kyoushuneko_products.csv, so the nightly job keeps them current.
+Usage: python scripts/build_pages.py
+"""
+import csv
+import html
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://www.kyoushuneko.com"
+EMAIL = "kyoushuneko.miniatures@gmail.com"
+PATREON = "https://www.patreon.com/c/Kyoushuneko_Miniatures"
+PATREON_JOIN = "https://www.patreon.com/c/Kyoushuneko_Miniatures/membership"
+PATREON_MERCHANT = "https://www.patreon.com/checkout/Kyoushuneko_Miniatures?rid=10095922"
+MMF = "https://www.myminifactory.com/users/kyoushuneko"
+MMF_STORE = "https://www.myminifactory.com/users/kyoushuneko?show=store"
+CULTS = "https://cults3d.com/en/users/kyoushuneko_miniatures/creations"
+DISCORD = "https://discord.gg/TsUdkq4"
+FACEBOOK = "https://www.facebook.com/Kyoushuneko.Miniatures"
+INSTAGRAM = "https://www.instagram.com/kyoushuneko_miniatures/"
+GA_ID = "G-Z3SQDCF8Z5"
+
+IMG = "https://assets.myminifactory.com/object-images/"
+HERO = [  # (image, alt, link)
+    (IMG + "6289b0791e3d9/images/720X720-german-tiger-tank-mech-body.jpg",
+     "German Tiger tank mech, Weird War WW2 STL miniature", "/factions/ww2-german-army/"),
+    (IMG + "63163348bf12d/images/720X720-sci-02-usmc-heavy-assault-walker.jpg",
+     "USMC heavy assault walker STL miniature", "/factions/ww2-usa/"),
+    (IMG + "63b2445478bb9/images/720X720-scifi-07-soviet-medium-walker.jpg",
+     "Soviet medium walker STL miniature", "/factions/ww2-soviet/"),
+    (IMG + "661694b4c49438.39568929/images/720X720-sci-01-australian-heavy-armored-bush-ranger-nco-sgt-kelly-a.jpg",
+     "Australian heavy armoured bush ranger NCO STL miniature", "/factions/ww2-australia/"),
+    (IMG + "62c58adcd8acf/images/720X720-sci-01-japanese-heavy-attack-mech.jpg",
+     "Japanese heavy attack mech STL miniature", "/factions/ww2-imperial-japan/"),
+    (IMG + "62c2a3ac250f3/images/720X720-bef-automaton.jpg",
+     "British automaton STL miniature", "/factions/ww2-great-britain/"),
+]
+
+# Factions shown on the home page (collection name in the CSV, page slug).
+WW2_FACTIONS = ["WW2 Imperial Japan", "WW2 Finland", "WW2 Great Britain", "WW2 German Army",
+                "WW2 Soviet", "WW2 Australia", "WW2 Chinese NRA / Nationalists", "WW2 USA", "WW2 India"]
+FANTASY_FACTIONS = ["Japanese Samurai Army (9th Age / WP)", "Chinese Cathay (9th age/ WP)",
+                    "Araby (9th age/ WP)", "Dwarf Army (9th Age / WP)", "Amazon (9th age/ WP)",
+                    "High Elves Army (9th age / WP)", "Spanish Maid at Arms"]
+
+STOCKISTS = {
+    "Europe": [
+        ("Forge of Generals", "https://forgeofgenerals.eu/en/", "Warsaw, Poland"),
+        ("Forged Terrain", "https://www.facebook.com/forgedterrain", "Coulsdon, UK"),
+        ("TacticalPrintWorks", "https://tacticalprintworks.uk", "Lincoln, UK"),
+        ("Garrison Miniatures", "http://www.garrisonminis.com", "Manchester, UK"),
+        ("UK Resin Print", "https://ukresinprint.etsy.com", "Leicester, UK"),
+        ("Kyoushuneko Store at Only Games", "https://only-games.co/collections/kyoushuneko-miniatures", "UK"),
+        ("Forja3d.es", "http://www.forja3d.es", "Granada, Spain"),
+        ("Forg3d", "http://www.forg3d.fr", "France"),
+        ("Studio Historia", "https://studiohistoria.com/", "Athens, Greece"),
+    ],
+    "North America": [
+        ("Frumious Fantastical Foundry", "https://www.frumiousfantasticalfoundry.com/", "California, USA"),
+        ("Confirmedcritminis", "https://confirmedcritminis.etsy.com/", "San Diego, California, USA"),
+        ("Garrison Miniatures", "http://www.garrisonminis.com", "San Tan Valley, Arizona, USA"),
+        ("Happy Cheetah Shoppe", "https://linktr.ee/happycheetahshoppe", "Colorado Springs, USA"),
+        ("Affinity4Printing", "https://www.etsy.com/shop/Affinity4Printing", "Illinois, USA"),
+        ("Coveted Forge", "https://www.etsy.com/shop/CovetedForge", "St. Louis, USA"),
+        ("Pelican House Games", "https://shoshingame.com/shop", "New Orleans, Louisiana, USA"),
+        ("Wart3dprints", "mailto:wart3dprints@gmail.com", "Hanover, Pennsylvania, USA"),
+        ("The Workshop of Many", "https://theworkshopofmany.com/", "South Paris, Maine, USA"),
+        ("Studio Historia (US store)", "https://www.ebay.com/usr/georgiosgalazoulas", "USA"),
+    ],
+    "Australia": [
+        ("Layered Industries", "https://www.layeredindustries.com.au/", "New South Wales, Australia"),
+    ],
+    "Asia": [
+        ("Hot Goblin", "https://www.hotgoblin.jp", "Tokyo, Japan"),
+    ],
+}
+
+# Old Google Sites addresses -> new pages
+REDIRECTS = {
+    "home": "/",
+    "support-us": "/join/",
+    "shop": "/where-to-buy/",
+    "shop/digital-store": "/where-to-buy/#digital",
+    "art-commission": "/commissions/",
+    "kickstarter": "/",
+    "kickstarter/creatures_of_the_night": "/",
+    "faq/mmf-download-tutorial": "/faq/#download",
+    "faq/cgt-tutorial": "/faq/#download",
+    "faq/i-didnt-get-what-i-want": "/faq/#billing",
+    "faq/double-charged": "/faq/#billing",
+}
+
+NAV = [("/gallery/", "Gallery"), ("/factions/", "Factions"), ("/merchants/", "Merchants"),
+       ("/where-to-buy/", "Buy prints"), ("/faq/", "FAQ")]
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def shell(path, title, desc, body, jsonld=None, image=None):
+    canonical = SITE + path
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=\"page\"" if href == path else ""}>{label}</a>'
+        for href, label in NAV)
+    lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
+    og_image = image or HERO[0][0]
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kyoushuneko Miniatures">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{esc(og_image)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
+<link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
+{ld}
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures home" width="160" height="40"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">{nav}<a class="nav-join" href="/join/"{" aria-current=\"page\"" if path == "/join/" else ""}>Join</a></nav>
+  </div>
+</header>
+<main>
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures" width="152" height="38">
+      <p>3D-printable STL miniatures for tabletop wargaming: Weird War, WW2 and fantasy armies, with new releases every month.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/gallery/">Gallery</a></li>
+        <li><a href="/factions/">Factions</a></li>
+        <li><a href="/join/">Join Patreon or Tribes</a></li>
+        <li><a href="/merchants/">Merchant licence</a></li>
+        <li><a href="/where-to-buy/">Buy prints</a></li>
+        <li><a href="/commissions/">Commissions</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find us</h3>
+      <ul>
+        <li><a href="{PATREON}" rel="noopener">Patreon</a></li>
+        <li><a href="{MMF}" rel="noopener">MyMiniFactory</a></li>
+        <li><a href="{DISCORD}" rel="noopener">Discord</a></li>
+        <li><a href="{FACEBOOK}" rel="noopener">Facebook</a></li>
+        <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
+        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+      </ul>
+    </div>
+    <p class="copy">&copy; Kyoushuneko Miniatures. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def faction_counts():
+    rows = list(csv.DictReader(open(ROOT / "kyoushuneko_products.csv", encoding="utf-8")))
+    return len(rows), Counter(r["collection"] for r in rows)
+
+
+def faction_list(names, counts):
+    items = []
+    for name in names:
+        if counts.get(name, 0) < 3:
+            continue
+        label = re.sub(r"\s*\((9th|WP).*?\)", "", name, flags=re.I).replace("WW2 ", "")
+        items.append(f'<li><a href="/factions/{slugify(name)}/"><span>{esc(label)}</span>'
+                     f'<span class="n">{counts[name]} minis</span></a></li>')
+    return f'<ul class="faction-list">{"".join(items)}</ul>'
+
+
+ORG = {
+    "@context": "https://schema.org", "@type": "Organization",
+    "name": "Kyoushuneko Miniatures", "url": SITE + "/",
+    "logo": SITE + "/icons/icon-512.png", "email": EMAIL,
+    "sameAs": [PATREON, MMF, FACEBOOK, INSTAGRAM],
+}
+
+
+def home(total, counts):
+    tiles = "".join(f'<a href="{link}"><img src="{src}" alt="{esc(alt)}" width="720" height="720"'
+                    f'{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}></a>'
+                    for i, (src, alt, link) in enumerate(HERO))
+    rounded = f"{(total // 100) * 100:,}+"
+    body = f"""
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Weird War and fantasy armies, ready to print</h1>
+      <p class="lead">Kyoushuneko Miniatures designs 3D-printable STL miniatures for tabletop wargaming:
+      28mm Weird War and WW2 forces for Bolt Action and Konflikt '47 players, and 32mm fantasy regiments.
+      New releases every month on Patreon and MyMiniFactory Tribes.</p>
+      <div class="btns">
+        <a class="btn btn-red" href="/join/">Join for monthly releases</a>
+        <a class="btn" href="/gallery/">Browse {rounded} miniatures</a>
+      </div>
+    </div>
+    <div class="mosaic">{tiles}</div>
+  </div>
+</section>
+
+<section class="section panel">
+  <div class="wrap">
+    <div class="paths">
+      <div class="path path-red">
+        <h2>Print for your own table</h2>
+        <p>Subscribe on Patreon or MyMiniFactory Tribes from $9 a month and get each month's release,
+        a welcome pack of earlier files, and a 30% discount on our MyMiniFactory store.</p>
+        <a class="more" href="/join/">See the tiers</a>
+      </div>
+      <div class="path">
+        <h2>Sell printed miniatures</h2>
+        <p>The Merchant tier includes a commercial print licence, so print shops can sell physical
+        Kyoushuneko miniatures in their stores and on marketplaces.</p>
+        <a class="more" href="/merchants/">Read the licence</a>
+      </div>
+      <div class="path">
+        <h2>Buy prints without a printer</h2>
+        <p>No printer? Order physical prints from our licensed print partners in Europe,
+        North America, Australia and Japan.</p>
+        <a class="more" href="/where-to-buy/">Find a print shop</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Pick a faction</h2>
+    <div class="faction-cols">
+      <div>
+        <h3>Weird War and WW2</h3>
+        {faction_list(WW2_FACTIONS, counts)}
+      </div>
+      <div>
+        <h3>Fantasy</h3>
+        {faction_list(FANTASY_FACTIONS, counts)}
+      </div>
+    </div>
+    <div class="btns"><a class="btn" href="/factions/">All factions</a></div>
+  </div>
+</section>
+
+<section class="section rule-top">
+  <div class="wrap prose">
+    <h2>About the studio</h2>
+    <p>Kyoushuneko started in 2019 with one FDM printer and a game-art career that was ready for a change.
+    Today we're a small team of sculptors making the armies we want to see on the table:
+    walkers and heavy infantry for alternate-history WW2, historical forces, and fantasy regiments
+    that rank up properly.</p>
+    <p>Each month's release ships in weekly batches, and every design is built to be kitbashed in Blender
+    or similar 3D software. If you're stuck on a print or a download, ask us on
+    <a href="{DISCORD}" rel="noopener">Discord</a> or by <a href="mailto:{EMAIL}">email</a>.</p>
+  </div>
+</section>
+"""
+    site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "Kyoushuneko Miniatures",
+               "url": SITE + "/", "publisher": ORG}
+    return shell("/", "Kyoushuneko Miniatures | Weird War, WW2 & Fantasy STL Miniatures",
+                 "3D-printable STL miniatures for wargaming: 28mm Weird War and WW2 armies for Bolt Action "
+                 "and Konflikt '47, plus 32mm fantasy regiments. New releases every month.",
+                 body, [ORG, site_ld])
+
+
+MERCHANT_FAQ = [
+    ("Which files does the licence cover?",
+     "The monthly releases and welcome packs you access while your Merchant subscription is active. "
+     "Cross-promotion files are excluded unless we say otherwise."),
+    ("What happens if I cancel?",
+     "The licence ends when the subscription ends, so you stop selling prints of our designs."),
+    ("Can I sell on Etsy, eBay or my own shop?",
+     "Yes. You can market Kyoushuneko prints on your own online store and on marketplaces, and use our "
+     "official renders or your own photos of the prints in your listings."),
+    ("Can I sell the STL files or cast copies?",
+     "No. Digital resale of the files isn't allowed, and neither is mould casting or mass production. "
+     "The licence covers physical 3D prints."),
+    ("How do I credit you?",
+     "Credit Kyoushuneko Miniatures with a link to our Patreon on your listings or shop page."),
+    ("Is the Merchant tier on MyMiniFactory Tribes too?",
+     "Yes. You can join the Merchant tier on Patreon or on MyMiniFactory Tribes."),
+]
+
+
+def merchants(counts):
+    faq_html = "".join(f'<details><summary>{esc(q)}</summary><div class="answer"><p>{esc(a)}</p></div></details>'
+                       for q, a in MERCHANT_FAQ)
+    countries = len({place.split(", ")[-1] for shops in STOCKISTS.values() for _, _, place in shops})
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / Merchants</div>
+    <h1>A commercial print licence for Weird War and fantasy miniatures</h1>
+    <p class="lead">The Kyoushuneko Merchant tier is for print shops that sell physical resin or filament
+    miniatures. Subscribe, print our monthly releases, and sell them in your store and on marketplaces.</p>
+    <div class="btns">
+      <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Join the Merchant tier on Patreon</a>
+      <a class="btn" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What you get</h2>
+    <div class="prose">
+      <ul>
+        <li><b>A commercial print licence</b> to sell physical 3D prints made from Kyoushuneko STL files.</li>
+        <li><b>Every monthly release,</b> Weird War / sci-fi and fantasy, plus the welcome packs.</li>
+        <li><b>Files for resin printing:</b> Lychee files, unsupported STLs, and pre-supported STLs when available.</li>
+        <li><b>Listing material:</b> use our official renders or photos of your prints in your shop listings.</li>
+        <li><b>A 50% MyMiniFactory discount code</b> for personal use.</li>
+        <li><b>Occasional merchant-focused packs,</b> chosen for print reliability and reuse.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section panel">
+  <div class="wrap">
+    <h2>The licence in plain terms</h2>
+    <div class="terms">
+      <div class="yes">
+        <h3>You can</h3>
+        <ul>
+          <li>Sell physical prints of files you accessed while subscribed</li>
+          <li>Sell in your own online store and on marketplaces</li>
+          <li>Use our official renders or your own photos in listings</li>
+          <li>Print monthly releases and welcome-pack files</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>You can't</h3>
+        <ul>
+          <li>Resell or share the STL files themselves</li>
+          <li>Cast moulds or mass-produce copies</li>
+          <li>Keep selling after your subscription ends</li>
+          <li>Sell cross-promotion files, unless we say otherwise</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:22px;max-width:42em">Credit Kyoushuneko Miniatures with a link to our Patreon.
+    We only revoke a licence for repeated or deliberate misuse.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Subscribe</h3><p>Join the Merchant tier on Patreon or MyMiniFactory Tribes.</p></li>
+      <li><h3>Download</h3><p>Get each month's release as it drops in weekly batches.</p></li>
+      <li><h3>Print and list</h3><p>Print the minis and list them with our renders or your photos.</p></li>
+      <li><h3>Credit us</h3><p>Link to our Patreon from your listing or shop page.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section panel">
+  <div class="wrap price-block">
+    <div class="big-price">$50<small> / month on Patreon</small></div>
+    <div>
+      <p class="lead">Print shops in {countries} countries already sell Kyoushuneko prints, including
+      Forge of Generals in Poland, Frumious Fantastical Foundry in the USA and Hot Goblin in Japan.</p>
+      <div class="btns">
+        <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Join the Merchant tier</a>
+        <a class="btn" href="/where-to-buy/">See our print partners</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What sells</h2>
+    <div class="faction-cols">
+      <div><h3>Weird War and WW2</h3>{faction_list(WW2_FACTIONS, counts)}</div>
+      <div><h3>Fantasy</h3>{faction_list(FANTASY_FACTIONS, counts)}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section rule-top">
+  <div class="wrap faq">
+    <h2>Merchant questions</h2>
+    {faq_html}
+    <p style="margin-top:24px">Something else? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  </div>
+</section>
+"""
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+        for q, a in MERCHANT_FAQ]}
+    return shell("/merchants/", "Commercial Licence for 3D Print Sellers | Kyoushuneko Merchant Tier",
+                 "Sell physical 3D prints of Kyoushuneko Weird War, WW2 and fantasy miniatures. The Merchant tier "
+                 "includes a commercial print licence, every monthly release and listing renders.",
+                 body, faq_ld, image=HERO[1][0])
+
+
+def join():
+    rows = [
+        ("Sci-Fi Tier", "$9", "The monthly Sci-Fi and Weird War release, plus the Sci-Fi welcome pack (20+ STL files).", False),
+        ("Fantasy Tier", "$10", "The monthly Fantasy release, plus the Fantasy welcome pack (40+ STL files).", False),
+        ("Dual Tier", "$15", "Both monthly releases, Fantasy and Sci-Fi, plus both welcome packs (60+ STL files).", False),
+        ("Merchant Tier", "$50", "Every monthly release plus a commercial licence to sell physical prints. "
+                                  '<a href="/merchants/">Read the licence</a>.', True),
+    ]
+    trs = "".join(f'<tr{" class=\"highlight\"" if hl else ""}><th scope="row">{n}</th>'
+                  f'<td class="price">{p}<small> / month</small></td><td>{d}</td></tr>'
+                  for n, p, d, hl in rows)
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / Join</div>
+    <h1>Get new miniatures every month</h1>
+    <p class="lead">Subscribe on Patreon or MyMiniFactory Tribes. Each month's release arrives in weekly
+    batches, so there's something new to print every weekend.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Patreon tiers</h2>
+    <table class="tiers">
+      <thead><tr><th scope="col">Tier</th><th scope="col">Price</th><th scope="col">What you get</th></tr></thead>
+      <tbody>{trs}</tbody>
+    </table>
+    <div class="btns">
+      <a class="btn btn-red" href="{PATREON_JOIN}" rel="noopener">Join on Patreon</a>
+      <a class="btn" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+    </div>
+  </div>
+</section>
+
+<section class="section panel">
+  <div class="wrap prose">
+    <h2>Every tier includes</h2>
+    <ul>
+      <li>Lychee files, unsupported STLs, and pre-supported STLs</li>
+      <li>A 30% discount code for our MyMiniFactory store (50% on the Merchant tier, for personal use)</li>
+      <li>The members' channel on our Discord and our members' Facebook group</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>Patreon or Tribes?</h2>
+    <p>Both get you the same monthly releases. The difference is billing: Patreon charges you on the day
+    you join and then on that date each month, while MyMiniFactory Tribes bills everyone on the 1st.
+    If you're joining near the end of a month, Patreon avoids a second charge a few days later.</p>
+    <p>Prefer to buy single models? Everything is also sold individually in our
+    <a href="{MMF_STORE}" rel="noopener">MyMiniFactory store</a>.</p>
+  </div>
+</section>
+"""
+    return shell("/join/", "Join Kyoushuneko on Patreon or MMF Tribes | Monthly STL Miniatures",
+                 "Kyoushuneko Patreon and MyMiniFactory Tribes tiers from $9 a month: monthly Weird War, "
+                 "sci-fi and fantasy STL releases, welcome packs and store discounts.", body)
+
+
+def where_to_buy():
+    regions = "".join(
+        f'<div class="region"><h2>{esc(region)}</h2><ul class="stockists">'
+        + "".join(f'<li><a href="{esc(url)}" rel="noopener">{esc(name)}</a><span>{esc(place)}</span></li>'
+                  for name, url, place in shops)
+        + "</ul></div>"
+        for region, shops in STOCKISTS.items())
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / Buy prints</div>
+    <h1>Buy printed Kyoushuneko miniatures</h1>
+    <p class="lead">No 3D printer? These licensed print partners sell physical prints of our designs.
+    Contact each shop directly for prices, materials and shipping.</p>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="wrap">{regions}</div>
+</section>
+<section class="section panel" id="digital">
+  <div class="wrap prose">
+    <h2>Buy the STL files</h2>
+    <p>If you do have a printer, single models and bundles are sold in our digital stores:</p>
+    <ul>
+      <li><a href="{MMF_STORE}" rel="noopener">MyMiniFactory store</a></li>
+      <li><a href="{CULTS}" rel="noopener">Cults3D</a></li>
+    </ul>
+    <p>Or <a href="/join/">subscribe</a> for every monthly release.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose">
+    <h2>Run a print shop?</h2>
+    <p>The <a href="/merchants/">Merchant tier</a> includes a commercial licence to sell prints of our miniatures.
+    Already a Merchant subscriber? Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your shop link
+    if you'd like to be listed here.</p>
+  </div>
+</section>
+"""
+    return shell("/where-to-buy/", "Buy Kyoushuneko Miniature Prints | Licensed Print Partners",
+                 "Order physical prints of Kyoushuneko Weird War, WW2 and fantasy miniatures from licensed print "
+                 "shops in Europe, North America, Australia and Japan.", body)
+
+
+FAQ = [
+    ("about", "What is Kyoushuneko Miniatures?",
+     "<p>We're a studio that designs 3D-printable tabletop miniatures: Weird War and WW2 armies at 28mm, "
+     "and fantasy armies at 32mm. Our armies are generic, so they fit alongside the collections and games "
+     "you already play.</p>"),
+    ("stl", "What is an STL file?",
+     "<p>STL is the most common file format for 3D printing. You open it in a slicer such as Lychee or "
+     "Chitubox, which prepares it for your printer.</p>"),
+    ("prints", "I don't have a 3D printer. Can I buy physical prints?",
+     '<p>Yes. Our <a href="/where-to-buy/">licensed print partners</a> sell physical prints worldwide.</p>'),
+    ("get-files", "How do I get the STL files?",
+     f'<p>Subscribe on <a href="{PATREON_JOIN}" rel="noopener">Patreon</a> or '
+     f'<a href="{MMF}" rel="noopener">MyMiniFactory Tribes</a> from $9 a month, or buy single models in our '
+     f'<a href="/where-to-buy/#digital">digital stores</a>. See <a href="/join/">the tiers</a>.</p>'),
+    ("download", "How do I download the monthly files?",
+     "<ol><li>Create a free account at <a href=\"https://www.myminifactory.com/\" rel=\"noopener\">MyMiniFactory</a>.</li>"
+     "<li>Open the menu and go to <b>Library</b>.</li>"
+     "<li>Choose <b>Objects shared with me</b>, then the <b>Kyoushuneko Miniatures</b> tab.</li>"
+     "<li>Open the object you want and download it.</li></ol>"
+     "<p>Patreon members get a MyMiniFactory redeem link each release. Check the email address on your Patreon account.</p>"),
+    ("schedule", "When are new miniatures released?",
+     "<p>Each month's release goes out in batches every weekend. Watch your email for the download links.</p>"),
+    ("billing", "When will I be charged, and which month's files do I get?",
+     "<p><b>Patreon</b> charges you on the day you join, then on that date every month.</p>"
+     "<p><b>MyMiniFactory Tribes</b> bills everyone on the 1st of the month. If you join on Tribes near the end "
+     "of a month, you'll be charged again on the 1st. If that happens, email us and we'll make sure you get "
+     "both months' releases.</p>"
+     f"<p>Missing a release you expected? Email <a href=\"mailto:{EMAIL}\">{EMAIL}</a> with your billing history "
+     "and we'll sort it out.</p>"),
+    ("sell", "Can I sell prints of your miniatures?",
+     '<p>Yes, with the <a href="/merchants/">Merchant tier</a>. It includes a commercial licence to sell '
+     "physical prints while you're subscribed.</p>"),
+    ("commission", "Do you take commissions?",
+     '<p>Yes. See <a href="/commissions/">commissions</a>.</p>'),
+]
+
+
+def faq():
+    items = "".join(f'<details id="{i}"><summary>{esc(q)}</summary><div class="answer">{a}</div></details>'
+                    for i, q, a in FAQ)
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / FAQ</div>
+    <h1>Questions and answers</h1>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="wrap faq">{items}
+    <p style="margin-top:28px">Still stuck? Ask on <a href="{DISCORD}" rel="noopener">Discord</a> or email
+    <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+  </div>
+</section>
+<script>if(location.hash){{var d=document.querySelector(location.hash);if(d&&d.tagName==='DETAILS')d.open=true;}}</script>
+"""
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q,
+         "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}}
+        for _, q, a in FAQ]}
+    return shell("/faq/", "FAQ | Kyoushuneko Miniatures",
+                 "How to get and download Kyoushuneko STL files, when releases go out, how Patreon and "
+                 "MyMiniFactory Tribes billing works, and where to buy prints.", body, faq_ld)
+
+
+def commissions():
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / Commissions</div>
+    <h1>Commission a custom miniature</h1>
+    <p class="lead">Need a unit, character or centrepiece that doesn't exist yet? We'll sculpt it and
+    deliver it as a print-ready STL.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose">
+    <h2>What to send us</h2>
+    <ul>
+      <li>What you want made, with reference images if you have them</li>
+      <li>The scale and base size it needs to fit</li>
+      <li>What it's for: your own table, an event, or a product</li>
+      <li>Your deadline, if you have one</li>
+    </ul>
+    <div class="btns"><a class="btn btn-red" href="mailto:{EMAIL}?subject=Commission%20enquiry">Email a commission enquiry</a></div>
+  </div>
+</section>
+"""
+    return shell("/commissions/", "Custom Miniature Commissions | Kyoushuneko Miniatures",
+                 "Commission a custom tabletop miniature from Kyoushuneko, sculpted and delivered as a "
+                 "print-ready STL file.", body)
+
+
+def not_found():
+    body = """
+<section class="page-head" style="padding-bottom:64px">
+  <div class="wrap">
+    <h1>That page isn't here</h1>
+    <p class="lead">It may have moved when we rebuilt the site. Try the gallery or the home page.</p>
+    <div class="btns"><a class="btn btn-red" href="/gallery/">Open the gallery</a><a class="btn" href="/">Go to the home page</a></div>
+  </div>
+</section>"""
+    return shell("/404.html", "Page not found | Kyoushuneko Miniatures", "Page not found.", body).replace(
+        '<link rel="canonical" href="https://www.kyoushuneko.com/404.html">', '<meta name="robots" content="noindex">')
+
+
+def redirect(target):
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>Kyoushuneko Miniatures</title>
+<link rel="canonical" href="{SITE}{target.split('#')[0]}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace("{target}");</script>
+</head><body><a href="{target}">Continue to Kyoushuneko Miniatures</a></body></html>
+"""
+
+
+def write(rel, text):
+    p = ROOT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
+
+
+def main():
+    total, counts = faction_counts()
+    write("index.html", home(total, counts))
+    write("merchants/index.html", merchants(counts))
+    write("join/index.html", join())
+    write("where-to-buy/index.html", where_to_buy())
+    write("faq/index.html", faq())
+    write("commissions/index.html", commissions())
+    write("404.html", not_found())
+    for old, new in REDIRECTS.items():
+        write(f"{old}/index.html", redirect(new))
+    print(f"Main site: 7 pages + {len(REDIRECTS)} redirects")
+
+
+if __name__ == "__main__":
+    main()
