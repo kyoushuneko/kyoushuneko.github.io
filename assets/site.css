@@ -162,3 +162,31 @@ p+p{margin-top:.9em}
 .site-footer a{text-decoration:none;color:#ccc}
 .site-footer a:hover{color:#fff}
 .site-footer .copy{grid-column:1/-1;border-top:1px solid #222;padding-top:18px;color:#777;font-size:.88rem}
+
+/* Home funnel: two ways to join */
+.choices{display:grid;gap:24px}
+@media (min-width:860px){.choices{grid-template-columns:1fr 1fr}}
+.choice{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ink);padding:26px 24px 22px;scroll-margin-top:90px;display:flex;flex-direction:column}
+.choice-merchant{border-top-color:var(--red)}
+.choice h3{font-size:1.6rem;font-weight:600}
+.choice-price{font:600 2rem/1.1 'Oswald',sans-serif;margin:6px 0 14px}
+.choice-price small{font:400 1rem 'Barlow',sans-serif;color:var(--muted)}
+.choice-merchant .choice-price{color:var(--red)}
+.choice ul{list-style:none;flex:1}
+.choice li{padding:8px 0 8px 26px;border-bottom:1px solid var(--line);position:relative}
+.choice li::before{content:"\2713";position:absolute;left:0;top:7px;font-weight:600;color:var(--ink)}
+.choice-merchant li::before{color:var(--red)}
+.choice .btns{margin-top:20px}
+.small{font-size:.95rem;margin-top:12px}
+
+/* Authorized sellers band */
+.sellers-band{display:grid;gap:28px;align-items:start}
+@media (min-width:860px){.sellers-band{grid-template-columns:1fr 1.2fr}}
+.seller-names{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.seller-names li{font:500 15px 'Oswald',sans-serif;border:1px solid var(--line);border-radius:3px;padding:6px 10px}
+
+/* Faction links */
+.faction-links{max-width:60em;line-height:2}
+.faction-links b{font-family:'Oswald',sans-serif;font-weight:500;margin-right:6px}
+.faction-links a{display:inline-block;margin-right:14px;text-decoration:none;border-bottom:1px solid var(--line)}
+.faction-links a:hover{color:var(--red);border-color:var(--red)}
