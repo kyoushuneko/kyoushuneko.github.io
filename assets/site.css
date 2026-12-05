@@ -1,4 +1,4 @@
-/* Kyoushuneko main site — shared styles. Brand: black header, red rule, Bebas Neue headlines + Big Shoulders Display UI + Open Sans body. */
+/* Kyoushuneko main site — shared styles. Brand: black header, red rule, Oswald + Barlow. */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --red:#e02020;--red-dark:#b81717;
@@ -7,9 +7,8 @@
   --wrap:1120px;
 }
 html{scroll-behavior:smooth}
-html{font-synthesis-weight:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 'Open Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -19,8 +18,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 /* Header: see /assets/header.css (shared by every page) */
 
 /* Type */
-h1,h2,h3{font-family:'Big Shoulders Display',sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.005em}
-h1,h2{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.01em}
+h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.005em}
 h1{font-size:clamp(2.3rem,5.5vw,3.9rem)}
 h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:.6em}
 h3{font-size:1.3rem;font-weight:500;margin-bottom:.35em}
@@ -35,7 +33,7 @@ p+p{margin-top:.9em}
 
 /* Buttons */
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;font:500 20px 'Big Shoulders Display',sans-serif;letter-spacing:.02em;text-decoration:none;padding:12px 22px;border-radius:3px;border:2px solid var(--ink);color:var(--ink)}
+.btn{display:inline-block;font:500 16px 'Oswald',sans-serif;letter-spacing:.02em;text-decoration:none;padding:12px 22px;border-radius:3px;border:2px solid var(--ink);color:var(--ink)}
 .btn:hover{background:var(--ink);color:#fff}
 .btn-red{background:var(--red);border-color:var(--red);color:#fff}
 .btn-red:hover{background:var(--red-dark);border-color:var(--red-dark)}
@@ -65,7 +63,7 @@ p+p{margin-top:.9em}
 .path{border-top:3px solid var(--ink);padding-top:18px}
 .path.path-red{border-top-color:var(--red)}
 .path p{color:#333}
-.path a.more{display:inline-block;margin-top:14px;font:500 20px 'Big Shoulders Display',sans-serif;color:var(--red);text-decoration:none;border-bottom:2px solid currentColor}
+.path a.more{display:inline-block;margin-top:14px;font:500 16px 'Oswald',sans-serif;color:var(--red);text-decoration:none;border-bottom:2px solid currentColor}
 
 /* Faction index */
 .faction-cols{display:grid;gap:32px}
@@ -80,9 +78,9 @@ p+p{margin-top:.9em}
 /* Tiers */
 .tiers{width:100%;border-collapse:collapse;margin-top:8px}
 .tiers th,.tiers td{text-align:left;vertical-align:top;padding:16px 14px;border-bottom:1px solid var(--line)}
-.tiers th{font:500 1.2rem 'Big Shoulders Display',sans-serif;white-space:nowrap}
-.tiers .price{font:600 1.3rem 'Big Shoulders Display',sans-serif;white-space:nowrap}
-.tiers .price small{font:400 .9rem 'Open Sans',sans-serif;color:var(--muted)}
+.tiers th{font:500 1.2rem 'Oswald',sans-serif;white-space:nowrap}
+.tiers .price{font:600 1.3rem 'Oswald',sans-serif;white-space:nowrap}
+.tiers .price small{font:400 .9rem 'Barlow',sans-serif;color:var(--muted)}
 .tiers tr.highlight th,.tiers tr.highlight .price{color:var(--red)}
 @media (max-width:640px){
   .tiers,.tiers tbody,.tiers tr,.tiers th,.tiers td{display:block}
@@ -96,7 +94,7 @@ p+p{margin-top:.9em}
 @media (min-width:760px){.terms{grid-template-columns:1fr 1fr}}
 .terms ul{list-style:none}
 .terms li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
-.terms .yes li::before,.terms .no li::before{position:absolute;left:0;top:9px;font:600 22px 'Big Shoulders Display',sans-serif}
+.terms .yes li::before,.terms .no li::before{position:absolute;left:0;top:9px;font:600 18px 'Oswald',sans-serif}
 .terms .yes li::before{content:"\2713";color:#1d7a35}
 .terms .no li::before{content:"\2715";color:var(--red)}
 
@@ -104,26 +102,26 @@ p+p{margin-top:.9em}
 .steps{list-style:none;counter-reset:s;display:grid;gap:20px}
 @media (min-width:800px){.steps{grid-template-columns:repeat(4,1fr)}}
 .steps li{counter-increment:s;padding-top:12px;border-top:1px solid var(--ink)}
-.steps li::before{content:counter(s);display:block;font:600 2rem/1 'Big Shoulders Display',sans-serif;color:var(--red);margin-bottom:8px}
+.steps li::before{content:counter(s);display:block;font:600 2rem/1 'Oswald',sans-serif;color:var(--red);margin-bottom:8px}
 
 /* Price block */
 .price-block{display:grid;gap:24px;align-items:center}
 @media (min-width:760px){.price-block{grid-template-columns:auto 1fr}}
-.big-price{font:700 clamp(3rem,8vw,4.6rem)/1 'Big Shoulders Display',sans-serif}
-.big-price small{font:400 1.1rem 'Open Sans',sans-serif;color:var(--muted)}
+.big-price{font:700 clamp(3rem,8vw,4.6rem)/1 'Oswald',sans-serif}
+.big-price small{font:400 1.1rem 'Barlow',sans-serif;color:var(--muted)}
 
 /* Stockists */
 .region{margin-top:36px}
 .stockists{list-style:none;display:grid;gap:0 28px}
 @media (min-width:700px){.stockists{grid-template-columns:1fr 1fr}}
 .stockists li{padding:12px 0;border-bottom:1px solid var(--line)}
-.stockists a{font:500 1.1rem 'Big Shoulders Display',sans-serif;text-decoration:none}
+.stockists a{font:500 1.1rem 'Oswald',sans-serif;text-decoration:none}
 .stockists a:hover{color:var(--red)}
 .stockists span{display:block;color:var(--muted);font-size:.95rem}
 
 /* FAQ */
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font:500 1.15rem 'Big Shoulders Display',sans-serif;position:relative}
+.faq summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font:500 1.15rem 'Oswald',sans-serif;position:relative}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:1.5rem;color:var(--red)}
 .faq details[open] summary::after{content:"\2212"}
@@ -154,8 +152,8 @@ p+p{margin-top:.9em}
 .choice{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ink);padding:26px 24px 22px;scroll-margin-top:90px;display:flex;flex-direction:column}
 .choice-merchant{border-top-color:var(--red)}
 .choice h3{font-size:1.6rem;font-weight:600}
-.choice-price{font:600 2rem/1.1 'Big Shoulders Display',sans-serif;margin:6px 0 14px}
-.choice-price small{font:400 1rem 'Open Sans',sans-serif;color:var(--muted)}
+.choice-price{font:600 2rem/1.1 'Oswald',sans-serif;margin:6px 0 14px}
+.choice-price small{font:400 1rem 'Barlow',sans-serif;color:var(--muted)}
 .choice-merchant .choice-price{color:var(--red)}
 .choice ul{list-style:none;flex:1}
 .choice li{padding:8px 0 8px 26px;border-bottom:1px solid var(--line);position:relative}
@@ -168,17 +166,17 @@ p+p{margin-top:.9em}
 .sellers-band{display:grid;gap:28px;align-items:start}
 @media (min-width:860px){.sellers-band{grid-template-columns:1fr 1.2fr}}
 .seller-names{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.seller-names li{font:500 19px 'Big Shoulders Display',sans-serif;border:1px solid var(--line);border-radius:3px;padding:6px 10px}
+.seller-names li{font:500 15px 'Oswald',sans-serif;border:1px solid var(--line);border-radius:3px;padding:6px 10px}
 
 /* Faction links */
 .faction-links{max-width:60em;line-height:2}
-.faction-links b{font-family:'Big Shoulders Display',sans-serif;font-weight:500;margin-right:6px}
+.faction-links b{font-family:'Oswald',sans-serif;font-weight:500;margin-right:6px}
 .faction-links a{display:inline-block;margin-right:14px;text-decoration:none;border-bottom:1px solid var(--line)}
 .faction-links a:hover{color:var(--red);border-color:var(--red)}
 
 /* Authorized seller finder: map + list */
 .region-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.region-btn{font:500 19px 'Big Shoulders Display',sans-serif;background:#fff;border:1px solid var(--ink);border-radius:3px;padding:7px 14px;cursor:pointer;color:var(--ink)}
+.region-btn{font:500 15px 'Oswald',sans-serif;background:#fff;border:1px solid var(--ink);border-radius:3px;padding:7px 14px;cursor:pointer;color:var(--ink)}
 .region-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
 .finder-grid{display:grid;gap:20px}
 @media (min-width:900px){.finder-grid{grid-template-columns:1.6fr 1fr;align-items:stretch}}
@@ -192,4 +190,4 @@ p+p{margin-top:.9em}
 .finder-list li.on{background:#fff0f0}
 .notice{margin-top:20px;padding:14px 16px;border-left:3px solid var(--red);background:var(--panel);max-width:52em}
 @media (prefers-reduced-motion:reduce){.map-box .pin{transition:none}}
-.map-box .pin-label{font:600 19px 'Big Shoulders Display',sans-serif;fill:#000;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+.map-box .pin-label{font:600 15px 'Oswald',sans-serif;fill:#000;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
