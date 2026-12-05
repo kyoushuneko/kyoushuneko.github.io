@@ -37,6 +37,8 @@ p+p{margin-top:.9em}
 .btn:hover{background:var(--ink);color:#fff}
 .btn-red{background:var(--red);border-color:var(--red);color:#fff}
 .btn-red:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn-green{background:#1db954;border-color:#1db954;color:#fff}
+.btn-green:hover{background:#17a348;border-color:#17a348;color:#fff}
 
 /* Sections */
 .section{padding:64px 0}

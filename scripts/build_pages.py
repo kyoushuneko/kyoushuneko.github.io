@@ -121,7 +121,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 {HEADER_CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
@@ -238,7 +238,7 @@ def home(total, counts):
         </ul>
         <div class="btns">
           <a class="btn btn-red" href="{PATREON_JOIN}" rel="noopener">Join on Patreon</a>
-          <a class="btn" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+          <a class="btn btn-green" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
         </div>
         <p class="muted small"><a href="/join/">Compare the tiers</a></p>
       </div>
@@ -343,7 +343,7 @@ def merchants(counts):
     miniatures. Subscribe, print our monthly releases, and sell them in your store and on marketplaces.</p>
     <div class="btns">
       <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Join the Merchant tier on Patreon</a>
-      <a class="btn" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+      <a class="btn btn-green" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
     </div>
   </div>
 </section>
@@ -476,7 +476,7 @@ def join():
     </table>
     <div class="btns">
       <a class="btn btn-red" href="{PATREON_JOIN}" rel="noopener">Join on Patreon</a>
-      <a class="btn" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+      <a class="btn btn-green" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
     </div>
   </div>
 </section>
