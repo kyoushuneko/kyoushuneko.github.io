@@ -321,10 +321,10 @@ MERCHANT_FAQ = [
      "No. Digital resale of the files isn't allowed, and neither is mould casting or mass production. "
      "The licence covers physical 3D prints."),
     ("How do I credit you?",
-     "Credit Kyoushuneko Miniatures with a link to our Patreon on your listings or shop page."),
+     "Credit Kyoushuneko Miniatures with a link to www.kyoushuneko.com on your listings or shop page."),
     ("How do I get listed as a licensed merchant?",
      "Once you're on the Merchant tier, email us your shop name, location and link, and we'll add you to "
-     "our licensed merchants page. Please also credit Kyoushuneko Miniatures with a link to our Patreon."),
+     "our licensed merchants page. Please also credit Kyoushuneko Miniatures with a link to www.kyoushuneko.com."),
     ("Is the Merchant tier on MyMiniFactory Tribes too?",
      "Yes. You can join the Merchant tier on Patreon or on MyMiniFactory Tribes."),
 ]
@@ -389,7 +389,7 @@ def merchants(counts):
         </ul>
       </div>
     </div>
-    <p class="muted" style="margin-top:22px;max-width:42em">Credit Kyoushuneko Miniatures with a link to our Patreon.
+    <p class="muted" style="margin-top:22px;max-width:42em">Credit Kyoushuneko Miniatures with a link to <a href="https://www.kyoushuneko.com/">www.kyoushuneko.com</a>.
     We only revoke a licence for repeated or deliberate misuse.</p>
   </div>
 </section>
