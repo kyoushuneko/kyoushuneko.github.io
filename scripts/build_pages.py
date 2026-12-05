@@ -25,7 +25,7 @@ PATREON_JOIN = "https://www.patreon.com/c/Kyoushuneko_Miniatures/membership"
 PATREON_MERCHANT = "https://www.patreon.com/checkout/Kyoushuneko_Miniatures?rid=10095922"
 MMF = "https://www.myminifactory.com/users/kyoushuneko"
 MMF_STORE = "https://www.myminifactory.com/users/kyoushuneko?show=store"
-CULTS = "https://cults3d.com/en/users/kyoushuneko_miniatures/creations"
+CULTS = "https://cults3d.com/en/users/kyoushuneko_miniatures/3d-models"
 DISCORD = "https://discord.gg/TsUdkq4"
 FACEBOOK = "https://www.facebook.com/Kyoushuneko.Miniatures"
 INSTAGRAM = "https://www.instagram.com/kyoushuneko_miniatures/"
@@ -155,6 +155,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
       <ul>
         <li><a href="{PATREON}" rel="noopener">Patreon</a></li>
         <li><a href="{MMF}" rel="noopener">MyMiniFactory</a></li>
+        <li><a href="{CULTS}" rel="noopener">Cults3D</a></li>
         <li><a href="{DISCORD}" rel="noopener">Discord</a></li>
         <li><a href="{FACEBOOK}" rel="noopener">Facebook</a></li>
         <li><a href="{INSTAGRAM}" rel="noopener">Instagram</a></li>
