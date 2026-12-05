@@ -163,6 +163,12 @@ p+p{margin-top:.9em}
 .choice-merchant li::before{color:var(--red)}
 .choice .btns{margin-top:20px}
 .small{font-size:.95rem;margin-top:12px}
+.choice-patreon{border-top-color:var(--red)}
+.choice-tribes{border-top-color:#1db954}
+.choice .choice-steps{list-style:none;counter-reset:cs;flex:1;margin-top:8px}
+.choice .choice-steps li{counter-increment:cs;padding:10px 0 10px 34px}
+.choice .choice-steps li::before{content:counter(cs);top:8px;font:600 1.25rem/1.2 'Oswald',sans-serif;color:var(--red)}
+.choice-tribes .choice-steps li::before{color:#17a348}
 
 /* Authorized sellers band */
 .sellers-band{display:grid;gap:28px;align-items:start}

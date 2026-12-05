@@ -121,7 +121,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 {HEADER_CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
@@ -144,6 +144,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
         <li><a href="/gallery/">Gallery</a></li>
         <li><a href="/factions/">Factions</a></li>
         <li><a href="/join/">Join Patreon or Tribes</a></li>
+        <li><a href="/welcome/">New members: start here</a></li>
         <li><a href="/merchants/">Merchants</a></li>
         <li><a href="/where-to-buy/">Physical prints</a></li>
         <li><a href="/commissions/">Commissions</a></li>
@@ -307,7 +308,7 @@ def home(total, counts):
           <li>Every Weird War and Fantasy release, plus the welcome packs</li>
           <li><b>Your shop listed as a licensed merchant on kyoushuneko.com,</b> where buyers searching for our miniatures find you</li>
           <li>Our official renders for your shop listings</li>
-          <li>50% off our MyMiniFactory store for personal use</li>
+          <li>50% off our MyMiniFactory store, for files you can print and sell too</li>
         </ul>
         <div class="btns">
           <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Become a licensed merchant</a>
@@ -367,7 +368,8 @@ def home(total, counts):
 
 MERCHANT_FAQ = [
     ("Which files does the licence cover?",
-     "The monthly releases and welcome packs you access while your Merchant subscription is active. "
+     "The monthly releases and welcome packs you access while your Merchant subscription is active, plus "
+     "store files you buy with your 50% Merchant discount code. "
      "Cross-promotion files are excluded unless we say otherwise."),
     ("What happens if I cancel?",
      "The licence ends when the subscription ends, so you stop selling prints of our designs."),
@@ -416,7 +418,7 @@ def merchants(counts):
         <li><b>Every monthly release,</b> Weird War / sci-fi and Fantasy, plus the welcome packs.</li>
         <li><b>Files for resin printing:</b> Lychee files, unsupported STLs, and pre-supported STLs when available.</li>
         <li><b>Listing material:</b> use our official renders or photos of your prints in your shop listings.</li>
-        <li><b>A 50% MyMiniFactory discount code</b> for personal use.</li>
+        <li><b>A 50% MyMiniFactory discount code</b> for our store. Files you buy with it are covered by your licence.</li>
         <li><b>Occasional merchant-focused packs,</b> chosen for print reliability and reuse.</li>
       </ul>
     </div>
@@ -544,7 +546,7 @@ def join():
     <h2>Every tier includes</h2>
     <ul>
       <li>Lychee files, unsupported STLs, and pre-supported STLs</li>
-      <li>A 30% discount code for our MyMiniFactory store (50% on the Merchant tier, for personal use)</li>
+      <li>A 30% discount code for our MyMiniFactory store (50% on the Merchant tier)</li>
       <li>The members' channel on our Discord and our members' Facebook group</li>
     </ul>
   </div>
@@ -558,6 +560,7 @@ def join():
     If you're joining near the end of a month, Patreon avoids a second charge a few days later.</p>
     <p>Prefer to buy single models? Everything is also sold individually in our
     <a href="{MMF_STORE}" rel="noopener">MyMiniFactory store</a>.</p>
+    <p>Already a member? <a href="/welcome/">Start here</a> to get your welcome pack and first files.</p>
   </div>
 </section>
 """
@@ -691,6 +694,96 @@ fetch('{ASSET_ROOT}assets/world-110m.json').then(r => r.json()).then(w => {{
                  "map: licensed merchants in Europe, North America, Australia and Japan.", body)
 
 
+def welcome():
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / Welcome</div>
+    <h1>Welcome aboard</h1>
+    <p class="lead">Thanks for joining. Here's how to get your welcome pack, your monthly files and your
+    store discount, whether you joined on Patreon or MyMiniFactory Tribes.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2>Your first steps</h2>
+    <div class="choices">
+      <div class="choice choice-patreon" id="patreon">
+        <h3>Joined on Patreon</h3>
+        <ol class="choice-steps">
+          <li>Read your Patreon welcome note. It has your discount code for our MyMiniFactory store.</li>
+          <li>Create a free <a href="https://www.myminifactory.com/" rel="noopener">MyMiniFactory</a> account
+          if you don't have one. That's where your files are delivered.</li>
+          <li>Check the email on your Patreon account for a redeem link to your welcome pack. Open it while
+          signed in to MyMiniFactory.</li>
+          <li>Each weekend of the month, a new redeem link arrives with that week's batch.</li>
+        </ol>
+        <div class="btns"><a class="btn btn-red" href="{PATREON}" rel="noopener">Open our Patreon</a></div>
+      </div>
+      <div class="choice choice-tribes" id="tribes">
+        <h3>Joined on MyMiniFactory Tribes</h3>
+        <ol class="choice-steps">
+          <li>Read the welcome message from our Tribe. It has your discount code for our MyMiniFactory store.</li>
+          <li>Check the email on your MyMiniFactory account for a redeem link to your welcome pack.</li>
+          <li>Each weekend of the month, that week's batch is shared to your MyMiniFactory Library
+          automatically.</li>
+        </ol>
+        <div class="btns"><a class="btn btn-green" href="{MMF}" rel="noopener">Open our Tribe</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section panel" id="download">
+  <div class="wrap prose">
+    <h2>Find and download your files</h2>
+    <ol>
+      <li>Sign in to <a href="https://www.myminifactory.com/" rel="noopener">MyMiniFactory</a>.</li>
+      <li>Open the menu and go to <b>Library</b>.</li>
+      <li>Choose <b>Objects shared with me</b>, then the <b>Kyoushuneko Miniatures</b> tab.</li>
+      <li>Open a model and download it. Each one comes with a Lychee file, pre-supported STLs and
+      unsupported STLs.</li>
+    </ol>
+    <p class="notice">No redeem link? Check your spam and promotions folders first. Still nothing after a
+    day? Email <a href="mailto:{EMAIL}">{EMAIL}</a> with the name and email on your membership.</p>
+  </div>
+</section>
+
+<section class="section" id="discord">
+  <div class="wrap prose">
+    <h2>Join the members' channel on Discord</h2>
+    <ol>
+      <li>Join our <a href="{DISCORD}" rel="noopener">Discord server</a>.</li>
+      <li>Message a moderator with proof of your Patreon or Tribes membership, such as a screenshot of your
+      membership page.</li>
+      <li>We'll give you the members' role, which opens the members' channel.</li>
+    </ol>
+    <div class="btns"><a class="btn" href="{DISCORD}" rel="noopener">Join the Discord</a></div>
+  </div>
+</section>
+
+<section class="section panel">
+  <div class="wrap prose">
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Store discount:</b> use your code in our <a href="{MMF_STORE}" rel="noopener">MyMiniFactory
+      store</a> for 30% off single models (50% on the Merchant tier, and merchants can print and sell those files too).</li>
+      <li><b>Billing:</b> Patreon charges on the day you joined each month; Tribes bills on the 1st.
+      <a href="/faq/#billing">How billing works</a>.</li>
+      <li><b>Merchant tier:</b> read <a href="/merchants/">the commercial licence</a>, then email us your
+      shop link to be listed under <a href="/where-to-buy/">Physical prints</a>.</li>
+      <li><b>Stuck?</b> Ask on <a href="{DISCORD}" rel="noopener">Discord</a> or email
+      <a href="mailto:{EMAIL}">{EMAIL}</a>.</li>
+    </ul>
+  </div>
+</section>
+"""
+    return shell("/welcome/", "Welcome, New Members | Kyoushuneko Miniatures",
+                 "New Kyoushuneko Patreon or MyMiniFactory Tribes member? How to get your welcome pack, download "
+                 "monthly STL releases, use your store discount and join the members' Discord.", body)
+
+
 FAQ = [
     ("about", "What is Kyoushuneko Miniatures?",
      "<p>We're a studio that designs 3D-printable tabletop miniatures: Weird War and WW2 armies at 28mm, "
@@ -710,7 +803,8 @@ FAQ = [
      "<li>Open the menu and go to <b>Library</b>.</li>"
      "<li>Choose <b>Objects shared with me</b>, then the <b>Kyoushuneko Miniatures</b> tab.</li>"
      "<li>Open the object you want and download it.</li></ol>"
-     "<p>Patreon members get a MyMiniFactory redeem link each release. Check the email address on your Patreon account.</p>"),
+     "<p>Patreon members get a MyMiniFactory redeem link each release. Check the email address on your Patreon account.</p>"
+     "<p>New member? See <a href=\"/welcome/\">the welcome guide</a>.</p>"),
     ("schedule", "When are new miniatures released?",
      "<p>Each month's release goes out in batches every weekend. Watch your email for the download links.</p>"),
     ("billing", "When will I be charged, and which month's files do I get?",
@@ -820,6 +914,8 @@ def main():
     write("merchants/index.html", merchants(counts))
     write("join/index.html", join())
     write("where-to-buy/index.html", where_to_buy())
+    write("welcome/index.html", welcome())
+    write("onboarding.html", redirect("/welcome/"))  # old patron onboarding page
     write("faq/index.html", faq())
     write("commissions/index.html", commissions())
     write("404.html", not_found())
@@ -832,7 +928,7 @@ def main():
         synced = sync_header(page, "/gallery/")
         if synced != page:
             gallery.write_text(synced, encoding="utf-8")
-    print(f"Main site: 7 pages + {len(REDIRECTS)} redirects (gallery header synced)")
+    print(f"Main site: 8 pages + {len(REDIRECTS)} redirects (gallery header synced)")
 
 
 if __name__ == "__main__":
