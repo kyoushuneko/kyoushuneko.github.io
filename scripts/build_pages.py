@@ -56,7 +56,7 @@ FANTASY_FACTIONS = ["Japanese Samurai Army (9th Age / WP)", "Chinese Cathay (9th
                     "High Elves Army (9th age / WP)", "Spanish Maid at Arms"]
 
 def load_sellers():
-    """Authorized sellers from data/sellers.csv (public fields only)."""
+    """Licensed print shops from data/sellers.csv (public fields only)."""
     rows = list(csv.DictReader(open(ROOT / "data" / "sellers.csv", encoding="utf-8")))
     for r in rows:
         r["place"] = ", ".join(x for x in (r["city"], r["country"]) if x and x != "Online")
@@ -121,7 +121,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 {HEADER_CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
@@ -144,8 +144,8 @@ def shell(path, title, desc, body, jsonld=None, image=None):
         <li><a href="/gallery/">Gallery</a></li>
         <li><a href="/factions/">Factions</a></li>
         <li><a href="/join/">Join Patreon or Tribes</a></li>
-        <li><a href="/merchants/">Merchant licence</a></li>
-        <li><a href="/where-to-buy/">Authorized sellers</a></li>
+        <li><a href="/merchants/">Print licence</a></li>
+        <li><a href="/where-to-buy/">Buy prints</a></li>
         <li><a href="/commissions/">Commissions</a></li>
         <li><a href="/faq/">FAQ</a></li>
       </ul>
@@ -215,7 +215,7 @@ def home(total, counts):
       regiments. A new release lands every month.</p>
       <div class="btns">
         <a class="btn btn-red" href="#subscribe">Subscribe for monthly releases</a>
-        <a class="btn" href="#sell">Sell prints as an authorized seller</a>
+        <a class="btn" href="#sell">Get a print licence</a>
       </div>
     </div>
     <div class="mosaic">{tiles}</div>
@@ -238,7 +238,7 @@ def home(total, counts):
         </ul>
         <div class="btns">
           <a class="btn btn-red" href="{PATREON_JOIN}" rel="noopener">Join on Patreon</a>
-          <a class="btn" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+          <a class="btn btn-green" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
         </div>
         <p class="muted small"><a href="/join/">Compare the tiers</a></p>
       </div>
@@ -248,12 +248,12 @@ def home(total, counts):
         <ul>
           <li>A commercial licence to sell physical prints of our miniatures</li>
           <li>Every Weird War and fantasy release, plus the welcome packs</li>
-          <li><b>Your shop listed as an authorized seller on kyoushuneko.com,</b> where buyers searching for our miniatures find you</li>
+          <li><b>Your shop listed as a licensed print shop on kyoushuneko.com,</b> where buyers searching for our miniatures find you</li>
           <li>Our official renders for your shop listings</li>
           <li>50% off our MyMiniFactory store for personal use</li>
         </ul>
         <div class="btns">
-          <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Become an authorized seller</a>
+          <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Become a licensed print shop</a>
           <a class="btn" href="/merchants/">Read the licence</a>
         </div>
       </div>
@@ -264,10 +264,10 @@ def home(total, counts):
 <section class="section">
   <div class="wrap sellers-band">
     <div>
-      <h2>Authorized sellers in {countries} countries</h2>
+      <h2>Licensed print shops in {countries} countries</h2>
       <p>No 3D printer? These print shops sell licensed Kyoushuneko prints. Run a print shop yourself?
       <a href="/merchants/">Join them</a>.</p>
-      <div class="btns"><a class="btn" href="/where-to-buy/">Find a seller near you</a></div>
+      <div class="btns"><a class="btn" href="/where-to-buy/">Find a print shop near you</a></div>
     </div>
     <ul class="seller-names">{sellers}</ul>
   </div>
@@ -322,9 +322,9 @@ MERCHANT_FAQ = [
      "The licence covers physical 3D prints."),
     ("How do I credit you?",
      "Credit Kyoushuneko Miniatures with a link to our Patreon on your listings or shop page."),
-    ("How do I get listed as an authorized seller?",
+    ("How do I get listed as a licensed print shop?",
      "Once you're on the Merchant tier, email us your shop name, location and link, and we'll add you to "
-     "our authorized sellers page. Please also credit Kyoushuneko Miniatures with a link to our Patreon."),
+     "our licensed print shops page. Please also credit Kyoushuneko Miniatures with a link to our Patreon."),
     ("Is the Merchant tier on MyMiniFactory Tribes too?",
      "Yes. You can join the Merchant tier on Patreon or on MyMiniFactory Tribes."),
 ]
@@ -337,13 +337,14 @@ def merchants(counts):
     body = f"""
 <section class="page-head">
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> / Merchants</div>
+    <div class="crumbs"><a href="/">Home</a> / Print licence</div>
     <h1>A commercial print licence for Weird War and fantasy miniatures</h1>
     <p class="lead">The Kyoushuneko Merchant tier is for print shops that sell physical resin or filament
-    miniatures. Subscribe, print our monthly releases, and sell them in your store and on marketplaces.</p>
+    miniatures. Subscribe, print our monthly releases, and sell them in your store and on marketplaces.
+    The licence covers physical prints only: the STL files themselves can never be sold or shared.</p>
     <div class="btns">
       <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Join the Merchant tier on Patreon</a>
-      <a class="btn" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+      <a class="btn btn-green" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
     </div>
   </div>
 </section>
@@ -354,7 +355,7 @@ def merchants(counts):
     <div class="prose">
       <ul>
         <li><b>A commercial print licence</b> to sell physical 3D prints made from Kyoushuneko STL files.</li>
-        <li><b>A listing as an authorized seller</b> on our <a href="/where-to-buy/">authorized sellers page</a>, where buyers who search for Kyoushuneko prints find your shop.</li>
+        <li><b>A listing as a licensed print shop</b> on our <a href="/where-to-buy/">licensed print shops page</a>, where buyers who search for Kyoushuneko prints find your shop.</li>
         <li><b>Every monthly release,</b> Weird War / sci-fi and fantasy, plus the welcome packs.</li>
         <li><b>Files for resin printing:</b> Lychee files, unsupported STLs, and pre-supported STLs when available.</li>
         <li><b>Listing material:</b> use our official renders or photos of your prints in your shop listings.</li>
@@ -400,7 +401,7 @@ def merchants(counts):
       <li><h3>Subscribe</h3><p>Join the Merchant tier on Patreon or MyMiniFactory Tribes.</p></li>
       <li><h3>Download</h3><p>Get each month's release as it drops in weekly batches.</p></li>
       <li><h3>Print and list</h3><p>Print the minis and list them with our renders or your photos.</p></li>
-      <li><h3>Get listed</h3><p>Send us your shop link and we add you to our authorized sellers page.</p></li>
+      <li><h3>Get listed</h3><p>Send us your shop link and we add you to our licensed print shops page.</p></li>
     </ol>
   </div>
 </section>
@@ -413,7 +414,7 @@ def merchants(counts):
       Forge of Generals in Poland, Frumious Fantastical Foundry in the USA and Hot Goblin in Japan.</p>
       <div class="btns">
         <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Join the Merchant tier</a>
-        <a class="btn" href="/where-to-buy/">See our authorized sellers</a>
+        <a class="btn" href="/where-to-buy/">See our licensed print shops</a>
       </div>
     </div>
   </div>
@@ -440,7 +441,7 @@ def merchants(counts):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
         for q, a in MERCHANT_FAQ]}
-    return shell("/merchants/", "Commercial Licence for 3D Print Sellers | Kyoushuneko Merchant Tier",
+    return shell("/merchants/", "Commercial Print Licence for 3D Print Shops | Kyoushuneko Merchant Tier",
                  "Sell physical 3D prints of Kyoushuneko Weird War, WW2 and fantasy miniatures. The Merchant tier "
                  "includes a commercial print licence, every monthly release and listing renders.",
                  body, faq_ld, image=HERO[1][0])
@@ -476,7 +477,7 @@ def join():
     </table>
     <div class="btns">
       <a class="btn btn-red" href="{PATREON_JOIN}" rel="noopener">Join on Patreon</a>
-      <a class="btn" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+      <a class="btn btn-green" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
     </div>
   </div>
 </section>
@@ -533,18 +534,18 @@ def where_to_buy():
     body = f"""
 <section class="page-head">
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> / Authorized sellers</div>
-    <h1>Authorized Kyoushuneko sellers</h1>
-    <p class="lead">No 3D printer? These authorized print shops in {countries} countries hold our
+    <div class="crumbs"><a href="/">Home</a> / Buy prints</div>
+    <h1>Licensed Kyoushuneko print shops</h1>
+    <p class="lead">No 3D printer? These licensed print shops in {countries} countries hold our
     commercial licence and sell physical prints of our designs. Contact each shop directly for prices,
     materials and shipping.</p>
   </div>
 </section>
 <section class="section-tight">
   <div class="wrap seller-finder">
-    <div class="region-btns" role="group" aria-label="Show sellers in">{buttons}</div>
+    <div class="region-btns" role="group" aria-label="Show print shops in">{buttons}</div>
     <div class="finder-grid">
-      <div class="map-box" id="map" role="img" aria-label="World map of authorized Kyoushuneko sellers"></div>
+      <div class="map-box" id="map" role="img" aria-label="World map of licensed Kyoushuneko print shops"></div>
       <ul class="stockists finder-list" id="seller-list">{items}</ul>
     </div>
     <p class="notice">Kyoushuneko Merchant but not on the list? Email <a href="mailto:{EMAIL}">{EMAIL}</a>
@@ -565,9 +566,9 @@ def where_to_buy():
 <section class="section">
   <div class="wrap prose">
     <h2>Run a print shop?</h2>
-    <p>Become an authorized seller with the <a href="/merchants/">Merchant tier</a>: a commercial licence to sell
+    <p>Become a licensed print shop with the <a href="/merchants/">Merchant tier</a>: a commercial licence to sell
     prints of our miniatures, and a pin on this map.</p>
-    <div class="btns"><a class="btn btn-red" href="/merchants/">Become an authorized seller</a></div>
+    <div class="btns"><a class="btn btn-red" href="/merchants/">Become a licensed print shop</a></div>
   </div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
@@ -625,8 +626,8 @@ fetch('{ASSET_ROOT}assets/world-110m.json').then(r => r.json()).then(w => {{
 }}
 </script>
 """
-    return shell("/where-to-buy/", "Authorized Kyoushuneko Sellers | Buy Printed Miniatures",
-                 "Find an authorized seller of printed Kyoushuneko Weird War, WW2 and fantasy miniatures on our world "
+    return shell("/where-to-buy/", "Licensed Kyoushuneko Print Shops | Buy Printed Miniatures",
+                 "Find a licensed print shop selling printed Kyoushuneko Weird War, WW2 and fantasy miniatures on our world "
                  "map: licensed print shops in Europe, North America, Australia and Japan.", body)
 
 
@@ -639,7 +640,7 @@ FAQ = [
      "<p>STL is the most common file format for 3D printing. You open it in a slicer such as Lychee or "
      "Chitubox, which prepares it for your printer.</p>"),
     ("prints", "I don't have a 3D printer. Can I buy physical prints?",
-     '<p>Yes. Our <a href="/where-to-buy/">authorized sellers</a> sell physical prints worldwide.</p>'),
+     '<p>Yes. Our <a href="/where-to-buy/">licensed print shops</a> sell physical prints worldwide.</p>'),
     ("get-files", "How do I get the STL files?",
      f'<p>Subscribe on <a href="{PATREON_JOIN}" rel="noopener">Patreon</a> or '
      f'<a href="{MMF}" rel="noopener">MyMiniFactory Tribes</a> from $9 a month, or buy single models in our '
