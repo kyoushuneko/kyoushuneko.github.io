@@ -308,7 +308,7 @@ def home(total, counts):
           <li>Every Weird War and Fantasy release, plus the welcome packs</li>
           <li><b>Your shop listed as a licensed merchant on kyoushuneko.com,</b> where buyers searching for our miniatures find you</li>
           <li>Our official renders for your shop listings</li>
-          <li>50% off our MyMiniFactory store for personal use</li>
+          <li>50% off our MyMiniFactory store, for files you can print and sell too</li>
         </ul>
         <div class="btns">
           <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Become a licensed merchant</a>
@@ -368,7 +368,8 @@ def home(total, counts):
 
 MERCHANT_FAQ = [
     ("Which files does the licence cover?",
-     "The monthly releases and welcome packs you access while your Merchant subscription is active. "
+     "The monthly releases and welcome packs you access while your Merchant subscription is active, plus "
+     "store files you buy with your 50% Merchant discount code. "
      "Cross-promotion files are excluded unless we say otherwise."),
     ("What happens if I cancel?",
      "The licence ends when the subscription ends, so you stop selling prints of our designs."),
@@ -417,7 +418,7 @@ def merchants(counts):
         <li><b>Every monthly release,</b> Weird War / sci-fi and Fantasy, plus the welcome packs.</li>
         <li><b>Files for resin printing:</b> Lychee files, unsupported STLs, and pre-supported STLs when available.</li>
         <li><b>Listing material:</b> use our official renders or photos of your prints in your shop listings.</li>
-        <li><b>A 50% MyMiniFactory discount code</b> for personal use.</li>
+        <li><b>A 50% MyMiniFactory discount code</b> for our store. Files you buy with it are covered by your licence.</li>
         <li><b>Occasional merchant-focused packs,</b> chosen for print reliability and reuse.</li>
       </ul>
     </div>
@@ -545,7 +546,7 @@ def join():
     <h2>Every tier includes</h2>
     <ul>
       <li>Lychee files, unsupported STLs, and pre-supported STLs</li>
-      <li>A 30% discount code for our MyMiniFactory store (50% on the Merchant tier, for personal use)</li>
+      <li>A 30% discount code for our MyMiniFactory store (50% on the Merchant tier)</li>
       <li>The members' channel on our Discord and our members' Facebook group</li>
     </ul>
   </div>
@@ -767,7 +768,7 @@ def welcome():
     <h2>Good to know</h2>
     <ul>
       <li><b>Store discount:</b> use your code in our <a href="{MMF_STORE}" rel="noopener">MyMiniFactory
-      store</a> for 30% off single models (50% on the Merchant tier, for personal use).</li>
+      store</a> for 30% off single models (50% on the Merchant tier, and merchants can print and sell those files too).</li>
       <li><b>Billing:</b> Patreon charges on the day you joined each month; Tribes bills on the 1st.
       <a href="/faq/#billing">How billing works</a>.</li>
       <li><b>Merchant tier:</b> read <a href="/merchants/">the commercial licence</a>, then email us your
