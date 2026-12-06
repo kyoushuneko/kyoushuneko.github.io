@@ -897,7 +897,12 @@ SEEN_VIDEOS = [
     ("qhnjU4x4qcE", "Miniature Camel Fest: 32/28mm 3D printed miniatures by Kyoushuneko", "Great Southern Ancient Miniature Man", "video"),
     ("u2IbxS1K0ps", "Sky Dwarves, Admiral", "", "video"),
     ("BSS1xCJmRJg", "3D Printed Bear Rider, Kyoushuneko Miniatures", "Zymetheuy", "video"),
+    ("nGR3K2vjNh8", "Kyoushuneko breaks WEIRD!!! (Weird WWII minis livestream)", "Weird WWII", "video"),
+    ("u0CsQWq2XQ0", "28mm WW2 Kettenkrad by Kyoushuneko", "The Old Wargamer", "video"),
+    ("zs0MLgH9HDY", "Kyoushuneko Miniatures: Ninja, Tengu, and Oni (oh my)!", "Obscurities in Miniature", "video"),
+    ("MVu0ilm8Qo8", "Sky Dwarves, Kyoushuneko Miniatures", "Gamers Web", "video"),
     ("LGV_HWo1HBc", "Spanish Maid at Arms at Forja3D", "Forja3D, licensed merchant", "short"),
+    ("xPFQNlAPyOw", "Kyoushuneko Samurai", "", "short"),
     ("qkzSK3dA3N8", "Samurai from Kyoushuneko Minis", "Obscurities in Miniature", "short"),
 ]
 # Add a community post: (title, where, url).
