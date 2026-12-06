@@ -724,8 +724,9 @@ def welcome():
       <div class="choice choice-tribes" id="tribes">
         <h3>Joined on MyMiniFactory Tribes</h3>
         <ol class="choice-steps">
-          <li>Read the welcome message from our Tribe. It has your discount code for our MyMiniFactory store.</li>
-          <li>Check the email on your MyMiniFactory account for a redeem link to your welcome pack.</li>
+          <li>Your welcome pack is already in your MyMiniFactory Library, under <b>Objects shared with me</b>.</li>
+          <li>Open the pinned <b>Start here</b> post on our Tribe page. It has your discount code for our
+          MyMiniFactory store.</li>
           <li>Each weekend of the month, that week's batch is shared to your MyMiniFactory Library
           automatically.</li>
         </ol>
@@ -745,7 +746,7 @@ def welcome():
       <li>Open a model and download it. Each one comes with a Lychee file, pre-supported STLs and
       unsupported STLs.</li>
     </ol>
-    <p class="notice">No redeem link? Check your spam and promotions folders first. Still nothing after a
+    <p class="notice">Patreon member with no redeem link? Check your spam and promotions folders first. Still nothing after a
     day? Email <a href="mailto:{EMAIL}">{EMAIL}</a> with the name and email on your membership.</p>
   </div>
 </section>
