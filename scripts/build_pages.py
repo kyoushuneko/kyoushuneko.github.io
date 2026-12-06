@@ -870,7 +870,7 @@ def faq():
 
 def commissions():
     body = f"""
-<link rel="stylesheet" href="/assets/commission.css?v=3">
+<link rel="stylesheet" href="/assets/commission.css?v=4">
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Commissions</div>
@@ -900,6 +900,20 @@ def commissions():
       so please don't expect a quick turnaround. We'll give you a realistic timeline with your quote. If you
       have a hard deadline, tell us up front so we can say honestly whether we can meet it.
     </div>
+    <h2 class="terms-title">How commissions work</h2>
+    <ol class="steps terms-steps">
+      <li><h3>Brief and quote</h3><p>Send your brief. We reply with a price and a realistic timeline.</p></li>
+      <li><h3>50% deposit</h3><p>Half the price up front to book your slot and start sculpting.</p></li>
+      <li><h3>Sculpt and revisions</h3><p>Small adjustments are included. A major overhaul or a change of
+      concept after we've started is charged extra.</p></li>
+      <li><h3>Final 50%, then files</h3><p>Pay the balance and we deliver your STL, pre-supported STL and
+      Lychee files.</p></li>
+    </ol>
+    <div class="notice own">
+      <b>You own your design,</b> including commercial use: you can sell prints of it at no extra cost.
+      We may reuse parts and assets from it, such as heads, weapons and gear, in our own official releases.
+      Your full design stays yours.
+    </div>
   </div>
 </section>
 <section class="section rule-top">
@@ -915,8 +929,7 @@ def commissions():
         <li>Reference images or a mood board</li>
         <li>Where it'll be used: your table, an event, or a product you'll sell</li>
       </ul>
-      <p class="muted">Pricing, timing and any commercial licence are confirmed with you by email before
-      work starts.</p>
+      <p class="muted">Price and timing are confirmed with you by email before work starts.</p>
     </div>
     <div class="brief">
       <h2>Your commission brief</h2>
@@ -952,7 +965,7 @@ def commissions():
           <div class="field full"><label for="f-use">Intended use</label>
             <select id="f-use" name="use">
               <option>My own table or collection</option><option>An event, gift or club</option>
-              <option>Selling prints or a product (needs a commercial licence, we'll discuss)</option><option>Other</option>
+              <option>Selling prints or a product (included: you own the design)</option><option>Other</option>
             </select></div>
           <div class="field full"><label for="f-vision">Describe it<span class="req">(required)</span></label>
             <textarea id="f-vision" name="vision" placeholder="Who or what it is, pose, weapons and gear, mood, base size, and anything that must be included"></textarea>
@@ -983,7 +996,7 @@ def commissions():
     </div>
   </div>
 </section>
-<script src="/assets/commission.js?v=4" defer></script>
+<script src="/assets/commission.js?v=5" defer></script>
 """
     return shell("/commissions/", "Custom Miniature Commissions from $400 | Kyoushuneko Miniatures",
                  "Commission a custom tabletop miniature from Kyoushuneko. Character sculpts start at $400 USD "

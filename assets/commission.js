@@ -62,7 +62,7 @@
     }
     var total = 400 + 50 * (poses - 1);
     return 'Estimate from site rates: $' + total + ' USD (' + poses + (poses === 1 ? ' pose' : ' poses') +
-      ': $400 + ' + (poses - 1) + ' x $50). Final price confirmed by the studio.';
+      ': $400 + ' + (poses - 1) + ' x $50). Final price confirmed by the studio; 50% deposit to start.';
   }
 
   form.addEventListener('submit', function (e) {
