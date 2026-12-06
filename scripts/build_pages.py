@@ -884,8 +884,8 @@ def commissions():
     <div class="rate">
       <span class="rate-label">BASE RATE</span>
       <div class="rate-price">$400<small>USD</small></div>
-      <p>One character, one pose, delivered as a print-ready STL. Extra poses, multi-figure units,
-      vehicles and large creatures are quoted once we've seen your brief.</p>
+      <p>One character, one pose, delivered as a print-ready STL. <b>Each extra pose is +$50</b>, so a
+      5-pose squad is $600. Vehicles, walkers and large creatures are quoted once we've seen your brief.</p>
     </div>
   </div>
 </section>
@@ -916,7 +916,7 @@ def commissions():
             <input id="f-project" name="project" placeholder="e.g. Finnish ski-trooper captain"><span class="err">Give the project a name.</span></div>
           <div class="field"><label for="f-kind">What should we sculpt?</label>
             <select id="f-kind" name="kind">
-              <option>Character / hero</option><option>Infantry unit (several figures)</option>
+              <option>Character / hero</option><option>Squad (several poses of one unit)</option>
               <option>Walker or vehicle</option><option>Monster or creature</option><option>Other</option>
             </select></div>
           <div class="field"><label for="f-range">Range or setting</label>
@@ -929,7 +929,7 @@ def commissions():
             </select></div>
           <div class="field"><label for="f-poses">Number of poses</label>
             <input id="f-poses" name="poses" type="number" min="1" value="1" inputmode="numeric">
-            <small>The $400 base rate covers one pose.</small></div>
+            <small>$400 for the first pose, +$50 for each extra pose.</small></div>
           <div class="field full"><label for="f-use">Intended use</label>
             <select id="f-use" name="use">
               <option>My own table or collection</option><option>An event, gift or club</option>
@@ -963,11 +963,11 @@ def commissions():
     </div>
   </div>
 </section>
-<script src="/assets/commission.js?v=2" defer></script>
+<script src="/assets/commission.js?v=3" defer></script>
 """
     return shell("/commissions/", "Custom Miniature Commissions from $400 | Kyoushuneko Miniatures",
                  "Commission a custom tabletop miniature from Kyoushuneko. Character sculpts start at $400 USD "
-                 "for one pose, delivered as a print-ready STL file. Build your brief online.", body)
+                 "for one pose, +$50 per extra pose, delivered as a print-ready STL. Build your brief online.", body)
 
 
 # ── As seen on: community videos, posts and painted armies ─────────────────────
