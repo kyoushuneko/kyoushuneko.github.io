@@ -161,6 +161,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
         <li><a href="/where-to-buy/">Physical prints</a></li>
         <li><a href="/commissions/">Commissions</a></li>
         <li><a href="/as-seen-on/">As seen on</a></li>
+        <li><a href="/about/">About us</a></li>
         <li><a href="/faq/">FAQ</a></li>
       </ul>
     </div>
@@ -358,7 +359,7 @@ def home(total, counts):
     Amazons. Either way, the goal is cohesive, tabletop-ready units that look like they belong on the same
     battlefield.</p>
     <p>Every subscription and purchase funds the next faction. Thank you for helping us build it.
-    <a href="/as-seen-on/">See our miniatures on other people's tables</a>.</p>
+    <a href="/about/">See how we make each release and meet the team</a>.</p>
     <p class="muted">Andrei, Founder &amp; Creative Director</p>
   </div>
 </section>
@@ -1127,6 +1128,61 @@ def as_seen_on():
                  "and Fantasy STL miniatures.", body)
 
 
+def about():
+    team = [("andrei", "Andrei", "Founder &amp; Creative Director"), ("niko", "Niko", "Fantasy Project Lead"),
+            ("tito-boi", "Tito Boi", "Hard Surface Sculptor"), ("dreo", "Dreo", "Lead Character Sculptor"),
+            ("jean", "Jean", "Presupport Artist")]
+    cards = "".join(
+        f'<li><picture><source srcset="/assets/team/{slug}.webp" type="image/webp">'
+        f'<img src="/assets/team/{slug}.jpg" alt="{name}" width="112" height="112" loading="lazy"></picture>'
+        f'<b>{name}</b><span>{role}</span></li>' for slug, name, role in team)
+    body = f"""
+<link rel="stylesheet" href="/assets/about.css?v=1">
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / About</div>
+    <h1>How we make an army</h1>
+    <p class="lead">A small team of friends and family in the Philippines, releasing a complete, playable
+    army every month since 2020.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>Our process</h2>
+    <ol class="process">
+      <li><h3>Idea</h3><p>Every release starts with a question: which army is missing from the table? A Weird
+      War faction that deserves its own force, or a Fantasy army players have been proxying for years.</p>
+      <span class="tag">A complete, playable army, not one cool model</span></li>
+      <li><h3>Research</h3><p>Before anything is sculpted, we dig in: real uniforms, weapons, kit and vehicles
+      for Weird War; cultures, armour and archetypes for Fantasy.</p>
+      <span class="tag">Grounded first, then the twist</span></li>
+      <li><h3>Community feedback</h3><p>We share concepts and early direction with our community before
+      sculpting starts, so your input shapes unit choices, loadouts and poses while there's still room to
+      change them.</p></li>
+      <li><h3>Production</h3><p>Our sculptors build the characters, vehicles and war machines with consistent
+      scale and swappable heads, so everything fits together and kitbashes across the range.</p></li>
+      <li><h3>Pre-supporting</h3><p>Our pre-support team supports every file in Lychee. You get the Lychee
+      files too, so you can adjust the supports for your own printer.</p></li>
+      <li><h3>Release</h3><p>The complete army goes out to Patreon and MyMiniFactory Tribe members as one
+      monthly release: squads, support and a centrepiece, ready for the table. Each release later moves to
+      the MyMiniFactory Store.</p></li>
+    </ol>
+  </div>
+</section>
+<section class="section panel">
+  <div class="wrap">
+    <h2>The team</h2>
+    <ul class="team">{cards}</ul>
+    <div class="btns"><a class="btn btn-red" href="/join/">Get this month's release</a>
+    <a class="btn" href="/as-seen-on/">See our minis on other people's tables</a></div>
+  </div>
+</section>
+"""
+    return shell("/about/", "About Kyoushuneko Miniatures | Our Process and Team",
+                 "How Kyoushuneko Miniatures makes a complete Weird War or Fantasy army every month, from idea "
+                 "and research to community feedback, sculpting and pre-supports, and the team behind it.", body)
+
+
 def not_found():
     body = """
 <section class="page-head" style="padding-bottom:64px">
@@ -1169,6 +1225,7 @@ def main():
     write("faq/index.html", faq())
     write("as-seen-on/index.html", as_seen_on())
     write("commissions/index.html", commissions())
+    write("about/index.html", about())
     write("404.html", not_found())
     for old, new in REDIRECTS.items():
         write(f"{old}/index.html", redirect(new))
