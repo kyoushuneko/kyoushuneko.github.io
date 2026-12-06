@@ -265,19 +265,18 @@ def home(total, counts):
     fan_links = " ".join(f'<a href="/factions/{slugify(n)}/">{esc(re.sub(r"\s*\((9th|WP).*?\)", "", n, flags=re.I))}</a>'
                          for n in FANTASY_FACTIONS if counts.get(n, 0) >= 3)
     n_free = counts.get("FREE STL", 0)
-    free_link = (f'\n      <p class="free-link">New here? <a href="/factions/free-stl/">Try {n_free} free models</a> '
-                 f'before you subscribe.</p>' if n_free >= 3 else "")
+    free_link = (f'\n      <p class="free-link">Not sure yet? <a href="/factions/free-stl/">Print {n_free} free models</a> '
+                 f'first.</p>' if n_free >= 3 else "")
     body = f"""
 <section class="hero">
   <div class="wrap">
     <div>
-      <h1>Weird War and Fantasy armies, ready to print</h1>
-      <p class="lead">We're Kyoushuneko Miniatures, a small studio designing 3D-printable STL armies for
-      tabletop wargaming: 28mm Weird War and WW2 forces compatible with Bolt Action and Konflikt '47, and 32mm Fantasy
-      regiments. A new release lands every month.</p>
+      <h1>Weird War armies, ready to print</h1>
+      <p class="lead">Full 28mm Weird War and WW2 forces compatible with Bolt Action and Konflikt '47, plus
+      32mm Fantasy regiments. Designed as complete units, so your army looks like one army. A new release every month.</p>
       <div class="btns">
-        <a class="btn btn-red" href="#subscribe">Subscribe for monthly releases</a>
-        <a class="btn" href="#sell">Become a merchant</a>
+        <a class="btn btn-red" href="#subscribe">Get this month's release</a>
+        <a class="btn" href="#sell">Sell prints of our minis</a>
       </div>{free_link}
     </div>
     <div class="mosaic">{tiles}</div>
@@ -286,7 +285,7 @@ def home(total, counts):
 
 <section class="section panel">
   <div class="wrap">
-    <h2>Two ways to join</h2>
+    <h2>Print for your table, or for your shop</h2>
     <div class="choices">
       <div class="choice" id="subscribe">
         <h3>Print for your own table</h3>
@@ -327,7 +326,7 @@ def home(total, counts):
   <div class="wrap sellers-band">
     <div>
       <h2>Licensed merchants in {countries} countries</h2>
-      <p>No 3D printer? These merchants sell licensed Kyoushuneko prints. Run a print shop yourself?
+      <p>No 3D printer? Buy finished prints from a licensed merchant near you. Run a print shop yourself?
       <a href="/merchants/">Join them</a>.</p>
       <div class="btns"><a class="btn" href="/where-to-buy/">Find a merchant near you</a></div>
     </div>
@@ -358,9 +357,7 @@ def home(total, counts):
     <p class="faction-links"><b>Weird War and WW2:</b> {ww2_links}</p>
     <p class="faction-links"><b>Fantasy:</b> {fan_links}</p>
     <div class="btns">
-      <a class="btn btn-red" href="#subscribe">Subscribe for monthly releases</a>
-      <a class="btn" href="/gallery/">Open the full gallery</a>
-      <a class="btn" href="/factions/free-stl/">Free models</a>
+      <a class="btn btn-red" href="/gallery/">Browse all {rounded} miniatures</a>
     </div>
   </div>
 </section>
@@ -529,7 +526,7 @@ def join():
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Join</div>
-    <h1>Get new miniatures every month</h1>
+    <h1>New units for your army, every month</h1>
     <p class="lead">Subscribe on Patreon or MyMiniFactory Tribes. Each month's release arrives in weekly
     batches, so there's something new to print every weekend.</p>
   </div>
