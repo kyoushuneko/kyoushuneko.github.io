@@ -1,0 +1,14 @@
+/* About page: process steps + team. Uses variables from site.css. */
+.process{list-style:none;counter-reset:p;display:grid;gap:28px}
+@media (min-width:700px){.process{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.process{grid-template-columns:repeat(3,1fr)}}
+.process li{counter-increment:p;border-top:2px solid var(--ink);padding-top:14px}
+.process li::before{content:counter(p);display:block;font:700 2.4rem/1 'Oswald',sans-serif;color:var(--red);margin-bottom:10px}
+.process h3{font-size:1.25rem}
+.process p{color:#333}
+.process .tag{display:inline-block;margin-top:10px;font:500 13px 'Oswald',sans-serif;letter-spacing:.04em;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:4px 9px}
+.team{list-style:none;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:8px}
+.team li{background:#fff;border:1px solid var(--line);border-radius:3px;padding:24px 16px 20px;text-align:center;box-shadow:var(--shadow)}
+.team img{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;background:#cfe3f7}
+.team b{display:block;font:600 1.3rem/1.2 'Oswald',sans-serif}
+.team span{display:block;color:var(--muted);font-size:.95rem;margin-top:4px}
