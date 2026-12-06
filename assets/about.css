@@ -12,3 +12,5 @@
 .team img{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;background:#cfe3f7}
 .team b{display:block;font:600 1.3rem/1.2 'Oswald',sans-serif}
 .team span{display:block;color:var(--muted);font-size:.95rem;margin-top:4px}
+.team .li{display:inline-block;margin-top:10px;font:500 14px 'Oswald',sans-serif;letter-spacing:.03em;color:#0a66c2;text-decoration:none;border:1px solid #c9d7e6;border-radius:2px;padding:4px 10px}
+.team .li:hover{background:#0a66c2;color:#fff;border-color:#0a66c2}
