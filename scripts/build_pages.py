@@ -733,7 +733,7 @@ def welcome():
         <ol class="choice-steps">
           <li>Read your Patreon welcome note. It has your discount code for our MyMiniFactory store.</li>
           <li>Create a free <a href="https://www.myminifactory.com/" rel="noopener">MyMiniFactory</a> account
-          if you don't have one. That's where your files are delivered.</li>
+          if you don't have one, <b>using the same email as your Patreon account</b>. That's where your files are delivered.</li>
           <li>Check the email on your Patreon account for a redeem link to your welcome pack. Open it while
           signed in to MyMiniFactory.</li>
           <li>When each month's release is posted, a new redeem link arrives by email.</li>
@@ -765,6 +765,10 @@ def welcome():
       <li>Open a model and download it. Each one comes with a Lychee file, pre-supported STLs and
       unsupported STLs.</li>
     </ol>
+    <p class="notice"><b>Patreon members: use the same email on Patreon and MyMiniFactory.</b> We send your
+    redeem links to the email on your Patreon account. If your MyMiniFactory account uses a different email,
+    your files won't show up in your Library. Change one of them so they match, or email us and we'll sort it out.
+    MyMiniFactory Tribes members don't need to do anything: your files appear in your Library automatically.</p>
     <p class="notice">Patreon member with no redeem link? Check your spam and promotions folders first. Still nothing after a
     day? Email <a href="mailto:{EMAIL}">{EMAIL}</a> with the name and email on your membership.</p>
   </div>
@@ -823,7 +827,7 @@ FAQ = [
      "<li>Open the menu and go to <b>Library</b>.</li>"
      "<li>Choose <b>Objects shared with me</b>, then the <b>Kyoushuneko Miniatures</b> tab.</li>"
      "<li>Open the object you want and download it.</li></ol>"
-     "<p>Patreon members get a MyMiniFactory redeem link by email when each release is posted. Check the email address on your Patreon account.</p>"
+     "<p>Patreon members get a MyMiniFactory redeem link by email when each release is posted. Check the email address on your Patreon account, and make sure your MyMiniFactory account uses the same email, or the files won't show up.</p>"
      "<p>New member? See <a href=\"/welcome/\">the welcome guide</a>.</p>"),
     ("schedule", "When are new miniatures released?",
      "<p>Each month's release is posted within the month. Watch your email for the download links.</p>"),
