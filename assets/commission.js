@@ -48,7 +48,7 @@
       if (!v || r[0] === 'project') return;
       lines.push(r[0] === 'vision' || r[0] === 'refs' ? r[1] + ':\n' + v + '\n' : r[1] + ': ' + v);
     });
-    lines.push('', 'Base rate shown on the site: $400 USD for one character, one pose.');
+    lines.push('', 'Base rate shown on the site: $400 USD for one character, one pose.', '', '(Reference images: attached to this email, if any.)');
     return lines.join('\n').replace(/\n{3,}/g, '\n\n');
   }
 

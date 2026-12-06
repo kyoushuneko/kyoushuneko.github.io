@@ -939,7 +939,8 @@ def commissions():
             <textarea id="f-vision" name="vision" placeholder="Who or what it is, pose, weapons and gear, mood, base size, and anything that must be included"></textarea>
             <span class="err">Tell us what you'd like sculpted.</span></div>
           <div class="field full"><label for="f-refs">Reference links</label>
-            <textarea class="short" id="f-refs" name="refs" placeholder="Links to reference images, artwork or a mood board"></textarea></div>
+            <textarea class="short" id="f-refs" name="refs" placeholder="Links to reference images, artwork or a mood board"></textarea>
+            <small>Have image files instead? You can attach them to the email in the next step.</small></div>
           <div class="field"><label for="f-budget">Budget (USD)</label>
             <input id="f-budget" name="budget" placeholder="e.g. $400–600, or open"></div>
           <div class="field"><label for="f-deadline">Deadline</label>
@@ -949,7 +950,8 @@ def commissions():
       </form>
       <div class="review" id="brief-review" hidden>
         <h3>Your brief is ready</h3>
-        <p class="muted">Check it over, then send it to us.</p>
+        <p class="muted">Check it over, then send it to us. <b>Have reference images?</b> Attach them to the email
+        before you press Send.</p>
         <pre id="brief-text"></pre>
         <div class="btns">
           <a class="btn btn-red" id="brief-email" href="mailto:{EMAIL}">Email this brief to us</a>
@@ -961,7 +963,7 @@ def commissions():
     </div>
   </div>
 </section>
-<script src="/assets/commission.js?v=1" defer></script>
+<script src="/assets/commission.js?v=2" defer></script>
 """
     return shell("/commissions/", "Custom Miniature Commissions from $400 | Kyoushuneko Miniatures",
                  "Commission a custom tabletop miniature from Kyoushuneko. Character sculpts start at $400 USD "
