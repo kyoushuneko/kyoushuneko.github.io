@@ -42,7 +42,7 @@ p+p{margin-top:.9em}
 .wrap.prose>*{max-width:42em}
 .prose ul,.prose ol{margin:.8em 0 .8em 1.3em}
 .prose li+li{margin-top:.35em}
-.prose a,.faq .answer a,.sellers-band p a,.notice a{color:var(--red);font-weight:500}
+.prose a:not(.btn),.faq .answer a:not(.btn),.sellers-band p a:not(.btn),.notice a:not(.btn){color:var(--red);font-weight:500}
 
 /* Buttons */
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
