@@ -46,3 +46,7 @@ button.btn-red{background:var(--red)}
 .deliver li::before{content:"\2713";position:absolute;left:0;color:var(--red);font-weight:600}
 .deliver p{color:#333;max-width:34em}
 .notice.timing{margin-top:28px;max-width:none}
+.terms-title{margin-top:48px}
+.terms-steps h3{font-size:1.15rem}
+.terms-steps p{color:#333}
+.notice.own{margin-top:28px;max-width:none}
