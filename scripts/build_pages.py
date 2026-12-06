@@ -870,13 +870,13 @@ def faq():
 
 def commissions():
     body = f"""
-<link rel="stylesheet" href="/assets/commission.css?v=1">
+<link rel="stylesheet" href="/assets/commission.css?v=2">
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Commissions</div>
     <h1>Commission a custom miniature</h1>
     <p class="lead">Need a character, unit or centrepiece that doesn't exist yet? We'll sculpt it and
-    deliver it as a print-ready STL.</p>
+    deliver it ready to print, in the same formats as our monthly releases.</p>
   </div>
 </section>
 <section class="section">
@@ -884,8 +884,15 @@ def commissions():
     <div class="rate">
       <span class="rate-label">BASE RATE</span>
       <div class="rate-price">$400<small>USD</small></div>
-      <p>One character, one pose, delivered as a print-ready STL. <b>Each extra pose is +$50</b>, so a
+      <p>One character, one pose, ready to print. <b>Each extra pose is +$50</b>, so a
       5-pose squad is $600. Vehicles, walkers and large creatures are quoted once we've seen your brief.</p>
+    </div>
+    <div class="deliver">
+      <div><h3>What you get</h3>
+        <ul><li><b>STL</b>, unsupported</li><li><b>Pre-supported STL</b>, ready for resin</li><li><b>Lychee file</b> with our supports</li></ul></div>
+      <div><h3>Built to customise</h3>
+        <p>Every sculpt is multi-shelled: parts like heads, arms and weapons are separate shells, so you can
+        kitbash, swap parts and customise your model further.</p></div>
     </div>
   </div>
 </section>
@@ -967,7 +974,8 @@ def commissions():
 """
     return shell("/commissions/", "Custom Miniature Commissions from $400 | Kyoushuneko Miniatures",
                  "Commission a custom tabletop miniature from Kyoushuneko. Character sculpts start at $400 USD "
-                 "for one pose, +$50 per extra pose, delivered as a print-ready STL. Build your brief online.", body)
+                 "for one pose, +$50 per extra pose. You get STL, pre-supported STL and Lychee files, multi-shelled "
+                 "for kitbashing. Build your brief online.", body)
 
 
 # ── As seen on: community videos, posts and painted armies ─────────────────────
