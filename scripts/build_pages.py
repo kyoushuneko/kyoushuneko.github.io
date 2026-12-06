@@ -291,7 +291,7 @@ def home(total, counts):
         <h3>Print for your own table</h3>
         <p class="choice-price">From $9<small> / month</small></p>
         <ul>
-          <li>Every monthly release for your tier, in weekly batches</li>
+          <li>Every monthly release for your tier, posted within the month</li>
           <li>A welcome pack of earlier files when you join</li>
           <li>Lychee files plus supported and unsupported STLs</li>
           <li>30% off our MyMiniFactory store</li>
@@ -462,7 +462,7 @@ def merchants(counts):
     <h2>How it works</h2>
     <ol class="steps">
       <li><h3>Subscribe</h3><p>Join the Merchant tier on Patreon or MyMiniFactory Tribes.</p></li>
-      <li><h3>Download</h3><p>Get each month's release as it drops in weekly batches.</p></li>
+      <li><h3>Download</h3><p>Get each month's release when it's posted, within the month.</p></li>
       <li><h3>Print and list</h3><p>Print the minis and list them with our renders or your photos.</p></li>
       <li><h3>Get listed</h3><p>Send us your shop link and we add you to our licensed merchants page.</p></li>
     </ol>
@@ -527,8 +527,8 @@ def join():
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Join</div>
     <h1>New units for your army, every month</h1>
-    <p class="lead">Subscribe on Patreon or MyMiniFactory Tribes. Each month's release arrives in weekly
-    batches, so there's something new to print every weekend.</p>
+    <p class="lead">Subscribe on Patreon or MyMiniFactory Tribes. Each month's release is
+    posted within the month.</p>
   </div>
 </section>
 
@@ -723,7 +723,7 @@ def welcome():
           if you don't have one. That's where your files are delivered.</li>
           <li>Check the email on your Patreon account for a redeem link to your welcome pack. Open it while
           signed in to MyMiniFactory.</li>
-          <li>Each weekend of the month, a new redeem link arrives with that week's batch.</li>
+          <li>When each month's release is posted, a new redeem link arrives by email.</li>
         </ol>
         <div class="btns"><a class="btn btn-red" href="{PATREON}" rel="noopener">Open our Patreon</a></div>
       </div>
@@ -733,7 +733,7 @@ def welcome():
           <li>Your welcome pack is already in your MyMiniFactory Library, under <b>Objects shared with me</b>.</li>
           <li>Open the pinned <b>Start here</b> post on our Tribe page. It has your discount code for our
           MyMiniFactory store.</li>
-          <li>Each weekend of the month, that week's batch is shared to your MyMiniFactory Library
+          <li>When each month's release is posted, it's shared to your MyMiniFactory Library
           automatically.</li>
         </ol>
         <div class="btns"><a class="btn btn-green" href="{MMF}" rel="noopener">Open our Tribe</a></div>
@@ -810,10 +810,10 @@ FAQ = [
      "<li>Open the menu and go to <b>Library</b>.</li>"
      "<li>Choose <b>Objects shared with me</b>, then the <b>Kyoushuneko Miniatures</b> tab.</li>"
      "<li>Open the object you want and download it.</li></ol>"
-     "<p>Patreon members get a MyMiniFactory redeem link with each weekly batch. Check the email address on your Patreon account.</p>"
+     "<p>Patreon members get a MyMiniFactory redeem link by email when each release is posted. Check the email address on your Patreon account.</p>"
      "<p>New member? See <a href=\"/welcome/\">the welcome guide</a>.</p>"),
     ("schedule", "When are new miniatures released?",
-     "<p>Each month's release goes out in batches every weekend. Watch your email for the download links.</p>"),
+     "<p>Each month's release is posted within the month. Watch your email for the download links.</p>"),
     ("billing", "When will I be charged, and which month's files do I get?",
      "<p><b>Patreon</b> charges you on the day you join, then on that date every month.</p>"
      "<p><b>MyMiniFactory Tribes</b> bills everyone on the 1st of the month. If you join on Tribes near the end "
