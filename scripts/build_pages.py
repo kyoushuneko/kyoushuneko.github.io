@@ -121,7 +121,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 {HEADER_CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
@@ -335,6 +335,7 @@ def home(total, counts):
   </div>
 </section>
 
+{seen_strip()}
 <section class="section rule-top">
   <div class="wrap prose">
     <h2>Who we are</h2>
@@ -912,10 +913,36 @@ SEEN_INSTAGRAM = []
 INSTAGRAM_HANDLE = "kyoushuneko_miniatures"
 
 
+SEEN_HOME = ["vSIk2oVO1PQ", "fRQfPPUoo14", "F1E1jldJ_pk"]  # the three videos shown on the home page
+
+
+def seen_strip():
+    vids = {v[0]: v for v in SEEN_VIDEOS}
+    picks = [vids[i] for i in SEEN_HOME if i in vids]
+    if not picks:
+        return ""
+    thumbs = "".join(
+        f'<a href="/as-seen-on/#v-{vid_id}"><span class="th"><img src="https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg" '
+        f'alt="{esc(title)}" width="480" height="360" loading="lazy"></span>'
+        f'<b>{esc(title)}</b>{f"<small>{esc(channel)}</small>" if channel else ""}</a>'
+        for vid_id, title, channel, _ in picks)
+    names = [v[2] for v in SEEN_VIDEOS if v[2] and "merchant" not in v[2]]
+    names = list(dict.fromkeys(names))[:2]
+    return f"""
+<section class="section seen-strip">
+  <div class="wrap">
+    <h2>As seen on YouTube</h2>
+    <p class="muted">Reviewed and painted by {esc(" and ".join(names))}, and players around the world.</p>
+    <div class="seen-thumbs">{thumbs}</div>
+    <div class="btns"><a class="btn" href="/as-seen-on/">See more reviews and armies</a></div>
+  </div>
+</section>"""
+
+
 def as_seen_on():
     def vid(v):
         vid_id, title, channel, kind = v
-        return (f'<figure class="video{" short" if kind == "short" else ""}"><div class="frame">'
+        return (f'<figure class="video{" short" if kind == "short" else ""}" id="v-{vid_id}"><div class="frame">'
                 f'<iframe src="https://www.youtube-nocookie.com/embed/{vid_id}" title="{esc(title)}" loading="lazy" '
                 f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
                 f'<figcaption><h3>{esc(title)}</h3>{f"<p>{esc(channel)}</p>" if channel else ""}</figcaption></figure>')
