@@ -870,30 +870,104 @@ def faq():
 
 def commissions():
     body = f"""
+<link rel="stylesheet" href="/assets/commission.css?v=1">
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Commissions</div>
     <h1>Commission a custom miniature</h1>
-    <p class="lead">Need a unit, character or centrepiece that doesn't exist yet? We'll sculpt it and
+    <p class="lead">Need a character, unit or centrepiece that doesn't exist yet? We'll sculpt it and
     deliver it as a print-ready STL.</p>
   </div>
 </section>
 <section class="section">
-  <div class="wrap prose">
-    <h2>What to send us</h2>
-    <ul>
-      <li>What you want made, with reference images if you have them</li>
-      <li>The scale and base size it needs to fit</li>
-      <li>What it's for: your own table, an event, or a product</li>
-      <li>Your deadline, if you have one</li>
-    </ul>
-    <div class="btns"><a class="btn btn-red" href="mailto:{EMAIL}?subject=Commission%20enquiry">Email a commission enquiry</a></div>
+  <div class="wrap">
+    <div class="rate">
+      <span class="rate-label">BASE RATE</span>
+      <div class="rate-price">$400<small>USD</small></div>
+      <p>One character, one pose, delivered as a print-ready STL. Extra poses, multi-figure units,
+      vehicles and large creatures are quoted once we've seen your brief.</p>
+    </div>
   </div>
 </section>
+<section class="section rule-top">
+  <div class="wrap brief-grid">
+    <div class="brief-side prose">
+      <h2>Build your brief</h2>
+      <p>Fill in the form and press <b>Review your brief</b>. You'll get a written brief you can email to us
+      in one click, or copy and send however you like. Nothing is sent until you send it.</p>
+      <p>The more we know up front, the faster we can quote:</p>
+      <ul>
+        <li>Who or what it is, and how it should feel</li>
+        <li>The pose, gear and details that matter most</li>
+        <li>Reference images or a mood board</li>
+        <li>Where it'll be used: your table, an event, or a product you'll sell</li>
+      </ul>
+      <p class="muted">Pricing, timing and any commercial licence are confirmed with you by email before
+      work starts.</p>
+    </div>
+    <div class="brief">
+      <h2>Your commission brief</h2>
+      <p class="hint">Fields marked required need filling in. Everything else helps.</p>
+      <form id="brief-form" data-email="{EMAIL}" novalidate>
+        <div class="fields">
+          <div class="field"><label for="f-name">Your name<span class="req">(required)</span></label>
+            <input id="f-name" name="name" autocomplete="name"><span class="err">Add your name.</span></div>
+          <div class="field"><label for="f-project">Project name<span class="req">(required)</span></label>
+            <input id="f-project" name="project" placeholder="e.g. Finnish ski-trooper captain"><span class="err">Give the project a name.</span></div>
+          <div class="field"><label for="f-kind">What should we sculpt?</label>
+            <select id="f-kind" name="kind">
+              <option>Character / hero</option><option>Infantry unit (several figures)</option>
+              <option>Walker or vehicle</option><option>Monster or creature</option><option>Other</option>
+            </select></div>
+          <div class="field"><label for="f-range">Range or setting</label>
+            <select id="f-range" name="range">
+              <option>Weird War / WW2</option><option>Fantasy</option><option>Other</option>
+            </select></div>
+          <div class="field"><label for="f-scale">Scale</label>
+            <select id="f-scale" name="scale">
+              <option>28mm (our Weird War scale)</option><option>32mm (our Fantasy scale)</option><option>Other: I'll say in the description</option>
+            </select></div>
+          <div class="field"><label for="f-poses">Number of poses</label>
+            <input id="f-poses" name="poses" type="number" min="1" value="1" inputmode="numeric">
+            <small>The $400 base rate covers one pose.</small></div>
+          <div class="field full"><label for="f-use">Intended use</label>
+            <select id="f-use" name="use">
+              <option>My own table or collection</option><option>An event, gift or club</option>
+              <option>Selling prints or a product (needs a commercial licence, we'll discuss)</option><option>Other</option>
+            </select></div>
+          <div class="field full"><label for="f-vision">Describe it<span class="req">(required)</span></label>
+            <textarea id="f-vision" name="vision" placeholder="Who or what it is, pose, weapons and gear, mood, base size, and anything that must be included"></textarea>
+            <span class="err">Tell us what you'd like sculpted.</span></div>
+          <div class="field full"><label for="f-refs">Reference links</label>
+            <textarea class="short" id="f-refs" name="refs" placeholder="Links to reference images, artwork or a mood board"></textarea>
+            <small>Have image files instead? You can attach them to the email in the next step.</small></div>
+          <div class="field"><label for="f-budget">Budget (USD)</label>
+            <input id="f-budget" name="budget" placeholder="e.g. $400–600, or open"></div>
+          <div class="field"><label for="f-deadline">Deadline</label>
+            <input id="f-deadline" name="deadline" placeholder="Target date, or flexible"></div>
+        </div>
+        <div class="btns"><button class="btn btn-red" type="submit">Review your brief</button></div>
+      </form>
+      <div class="review" id="brief-review" hidden>
+        <h3>Your brief is ready</h3>
+        <p class="muted">Check it over, then send it to us. <b>Have reference images?</b> Attach them to the email
+        before you press Send.</p>
+        <pre id="brief-text"></pre>
+        <div class="btns">
+          <a class="btn btn-red" id="brief-email" href="mailto:{EMAIL}">Email this brief to us</a>
+          <button class="btn" type="button" id="brief-copy">Copy brief</button>
+        </div>
+        <p class="status" id="brief-status" aria-live="polite"></p>
+        <p class="small muted">Email not opening? Copy the brief and send it to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/assets/commission.js?v=2" defer></script>
 """
-    return shell("/commissions/", "Custom Miniature Commissions | Kyoushuneko Miniatures",
-                 "Commission a custom tabletop miniature from Kyoushuneko, sculpted and delivered as a "
-                 "print-ready STL file.", body)
+    return shell("/commissions/", "Custom Miniature Commissions from $400 | Kyoushuneko Miniatures",
+                 "Commission a custom tabletop miniature from Kyoushuneko. Character sculpts start at $400 USD "
+                 "for one pose, delivered as a print-ready STL file. Build your brief online.", body)
 
 
 # ── As seen on: community videos, posts and painted armies ─────────────────────

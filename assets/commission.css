@@ -1,0 +1,39 @@
+/* Commissions page: price plate + brief builder. Uses the variables from site.css. */
+.rate{display:grid;gap:4px 28px;align-items:end;background:var(--steel);color:#fff;border-left:4px solid var(--red);border-radius:3px;padding:24px 28px;margin:8px 0 8px}
+@media (min-width:760px){.rate{grid-template-columns:auto 1fr}}
+.rate .rate-label{grid-column:1/-1;font:500 14px 'Oswald',sans-serif;letter-spacing:.06em;color:#9aa0a6}
+.rate .rate-price{font:700 clamp(2.6rem,6vw,3.6rem)/1 'Oswald',sans-serif}
+.rate .rate-price small{font:400 1rem 'Barlow',sans-serif;color:#c3c7cc;margin-left:6px}
+.rate p{color:var(--steel-ink);margin:0;max-width:34em}
+
+.brief-grid{display:grid;gap:40px;align-items:start}
+@media (min-width:960px){.brief-grid{grid-template-columns:.8fr 1.2fr;gap:56px}}
+.brief-side h2{margin-bottom:.4em}
+.brief-side ul{margin:.8em 0 0 1.2em}
+.brief-side li+li{margin-top:.4em}
+
+.brief{background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:3px;padding:clamp(22px,3vw,34px);box-shadow:var(--shadow)}
+.brief h2{font-size:1.7rem;margin-bottom:.2em}
+.brief .hint{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.fields{display:grid;gap:18px 20px}
+@media (min-width:640px){.fields{grid-template-columns:1fr 1fr}.fields .full{grid-column:1/-1}}
+.field label{display:block;font:500 15px 'Oswald',sans-serif;letter-spacing:.02em;margin-bottom:6px}
+.field label .req{font:400 13px 'Barlow',sans-serif;color:var(--muted);margin-left:4px}
+.field input,.field select,.field textarea{width:100%;font:16px/1.4 'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid #cfd2d5;border-radius:2px;padding:11px 12px;min-height:46px}
+.field textarea{min-height:130px;resize:vertical}
+.field textarea.short{min-height:82px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(215,38,30,.18)}
+.field small{display:block;color:var(--muted);font-size:.88rem;margin-top:5px}
+.field.bad input,.field.bad textarea{border-color:var(--red)}
+.field .err{display:none;color:var(--red);font-size:.9rem;margin-top:5px}
+.field.bad .err{display:block}
+.brief .btns{margin-top:24px}
+button.btn{cursor:pointer;background:transparent}
+button.btn-red{background:var(--red)}
+
+.review{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+.review[hidden]{display:none}
+.review h3{font-size:1.35rem}
+.review pre{white-space:pre-wrap;font:15px/1.55 'Barlow',system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:16px 18px;margin-top:12px;max-height:420px;overflow:auto}
+.review .status{color:#1d7a35;font-weight:500;margin-top:12px;min-height:1.4em}
+.brief-side ul+p{margin-top:1em}
