@@ -83,6 +83,18 @@ REDIRECTS = {
     "faq/cgt-tutorial": "/faq/#download",
     "faq/i-didnt-get-what-i-want": "/faq/#billing",
     "faq/double-charged": "/faq/#billing",
+    # Old Squarespace "previous releases" pages (Google still had these on record, Dec 2026).
+    "previous-releases": "/factions/",
+    "previous-releases/ww2": "/factions/",
+    "previous-releases/sci-fi": "/factions/",
+    "previous-releases/sci-fi/cyberpunk": "/factions/",
+    "previous-releases/fantasy": "/factions/",
+    "game-scenarios": "/factions/",
+    "game-scenarios/weird-war-47-scenario-assault-on-the-icebound-outpost": "/factions/",
+    **{f"previous-releases/ww2/{s}": f"/factions/{s}/" for s in (
+        "ww2-australia", "ww2-chinese-nra-nationalists", "ww2-finland", "ww2-german-army",
+        "ww2-great-britain", "ww2-imperial-japan", "ww2-india", "ww2-papuan-new-guinea",
+        "ww2-soviet", "ww2-usa")},
 }
 
 
