@@ -725,7 +725,7 @@ def welcome():
     <nav class="dash" aria-label="Member quick links">
       <a href="https://www.myminifactory.com/old-library?v=shared&amp;s=all/kyoushuneko" rel="noopener"><b>Your STL library</b><span>Every file shared with you, on MyMiniFactory</span></a>
       <a href="/gallery/"><b>Previous releases</b><span>Browse every army and model we've released</span></a>
-      <a href="https://www.myminifactory.com/object/3d-print-hell-bat-c-freebie-256927" rel="noopener"><b>Free STL file</b><span>A free model to test your printer settings</span></a>
+      <a href="/factions/free-stl/"><b>Free STL files</b><span>Free models to test your printer settings</span></a>
       <a href="/where-to-buy/"><b>Physical print stores</b><span>Licensed merchants who sell printed minis</span></a>
     </nav>
   </div>
