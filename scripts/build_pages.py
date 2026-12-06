@@ -121,7 +121,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 {HEADER_CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
@@ -263,6 +263,9 @@ def home(total, counts):
                          for n in WW2_FACTIONS if counts.get(n, 0) >= 3)
     fan_links = " ".join(f'<a href="/factions/{slugify(n)}/">{esc(re.sub(r"\s*\((9th|WP).*?\)", "", n, flags=re.I))}</a>'
                          for n in FANTASY_FACTIONS if counts.get(n, 0) >= 3)
+    n_free = counts.get("FREE STL", 0)
+    free_link = (f'\n      <p class="free-link">New here? <a href="/factions/free-stl/">Try {n_free} free models</a> '
+                 f'before you subscribe.</p>' if n_free >= 3 else "")
     body = f"""
 <section class="hero">
   <div class="wrap">
@@ -274,7 +277,7 @@ def home(total, counts):
       <div class="btns">
         <a class="btn btn-red" href="#subscribe">Subscribe for monthly releases</a>
         <a class="btn" href="#sell">Become a merchant</a>
-      </div>
+      </div>{free_link}
     </div>
     <div class="mosaic">{tiles}</div>
   </div>
@@ -354,6 +357,7 @@ def home(total, counts):
     <div class="btns">
       <a class="btn btn-red" href="#subscribe">Subscribe for monthly releases</a>
       <a class="btn" href="/gallery/">Open the full gallery</a>
+      <a class="btn" href="/factions/free-stl/">Free models</a>
     </div>
   </div>
 </section>
@@ -508,15 +512,16 @@ def merchants(counts):
 
 def join():
     rows = [
-        ("Sci-Fi Tier", "$9", "The monthly Sci-Fi and Weird War release, plus the Sci-Fi welcome pack (20+ STL files).", False),
-        ("Fantasy Tier", "$10", "The monthly Fantasy release, plus the Fantasy welcome pack (40+ STL files).", False),
-        ("Dual Tier", "$15", "Both monthly releases, Fantasy and Sci-Fi, plus both welcome packs (60+ STL files).", False),
-        ("Merchant Tier", "$50", "Every monthly release plus a commercial licence to sell physical prints. "
+        ("Sci-Fi Tier", "$9", "$10", "The monthly Sci-Fi and Weird War release, plus the Sci-Fi welcome pack (20+ STL files).", False),
+        ("Fantasy Tier", "$10", "$10", "The monthly Fantasy release, plus the Fantasy welcome pack (40+ STL files).", False),
+        ("Dual Tier", "$15", "$15", "Both monthly releases, Fantasy and Sci-Fi, plus both welcome packs (60+ STL files).", False),
+        ("Merchant Tier", "$50", "$50", "Every monthly release plus a commercial licence to sell physical prints. "
                                   '<a href="/merchants/">Read the licence</a>.', True),
     ]
     trs = "".join(f'<tr{" class=\"highlight\"" if hl else ""}><th scope="row">{n}</th>'
-                  f'<td class="price">{p}<small> / month</small></td><td>{d}</td></tr>'
-                  for n, p, d, hl in rows)
+                  f'<td class="price">{p}<small> / month</small></td>'
+                  f'<td class="price">{t}<small> / month</small></td><td>{d}</td></tr>'
+                  for n, p, t, d, hl in rows)
     body = f"""
 <section class="page-head">
   <div class="wrap">
@@ -529,9 +534,10 @@ def join():
 
 <section class="section">
   <div class="wrap">
-    <h2>Patreon tiers</h2>
+    <h2>Tiers and prices</h2>
+    <p>The same tiers are on both platforms. Prices are per month.</p>
     <table class="tiers">
-      <thead><tr><th scope="col">Tier</th><th scope="col">Price</th><th scope="col">What you get</th></tr></thead>
+      <thead><tr><th scope="col">Tier</th><th scope="col">Patreon</th><th scope="col">MyMiniFactory Tribes</th><th scope="col">What you get</th></tr></thead>
       <tbody>{trs}</tbody>
     </table>
     <div class="btns">
@@ -804,7 +810,7 @@ FAQ = [
      "<li>Open the menu and go to <b>Library</b>.</li>"
      "<li>Choose <b>Objects shared with me</b>, then the <b>Kyoushuneko Miniatures</b> tab.</li>"
      "<li>Open the object you want and download it.</li></ol>"
-     "<p>Patreon members get a MyMiniFactory redeem link each release. Check the email address on your Patreon account.</p>"
+     "<p>Patreon members get a MyMiniFactory redeem link with each weekly batch. Check the email address on your Patreon account.</p>"
      "<p>New member? See <a href=\"/welcome/\">the welcome guide</a>.</p>"),
     ("schedule", "When are new miniatures released?",
      "<p>Each month's release goes out in batches every weekend. Watch your email for the download links.</p>"),
