@@ -1,23 +1,27 @@
 /* Kyoushuneko site header: one header for every page (home, gallery, factions, merchants...).
-   Self-contained so it works on pages that don't load site.css. Markup: scripts/site_header.py */
-.site-header{background:#000;border-bottom:3px solid #e02020;position:sticky;top:0;z-index:50;font-family:'Barlow',system-ui,sans-serif}
+   Self-contained so it works on pages that don't load site.css. Markup: scripts/site_header.py
+   Restyle: gunmetal bar, thin signal-red rule, same markup and page names. */
+.site-header{background:rgba(13,14,15,.95);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:2px solid #d7261e;position:sticky;top:0;z-index:50;font-family:'Barlow',system-ui,sans-serif}
 .site-header *{box-sizing:border-box}
-.site-header .sh-wrap{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
-@media (min-width:700px){.site-header .sh-wrap{padding:0 28px}}
+.site-header .sh-wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px);display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+@media (min-width:1300px){.site-header .sh-wrap{padding:0 40px}}
 .site-header .brand{display:block;text-decoration:none}
-.site-header .brand img{height:40px;width:auto;display:block}
-.site-header .nav{display:flex;align-items:center;gap:4px;margin:0}
-.site-header .nav a{font-family:'Oswald',sans-serif;font-size:15px;font-weight:500;letter-spacing:.02em;line-height:1.4;text-transform:none;color:#ddd;text-decoration:none;padding:8px 12px;border-radius:3px}
+.site-header .brand img{height:38px;width:auto;display:block}
+.site-header .nav{display:flex;align-items:center;gap:2px;margin:0}
+.site-header .nav a{font-family:'Oswald',sans-serif;font-size:15px;font-weight:500;letter-spacing:.03em;line-height:1.4;text-transform:none;color:#b9bdc2;text-decoration:none;padding:8px 13px;border-radius:2px;transition:color .15s}
 .site-header .nav a:hover{color:#fff}
-.site-header .nav a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #e02020}
-.site-header .nav a.nav-join{background:#e02020;color:#fff;margin-left:6px}
-.site-header .nav a.nav-join:hover{background:#b81717}
-.site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #e02020;outline-offset:2px}
-.site-header .menu-btn{display:none;background:none;border:1px solid #444;color:#fff;font:500 15px 'Oswald',sans-serif;padding:6px 12px;border-radius:3px;cursor:pointer}
-@media (max-width:860px){
+.site-header .nav a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #d7261e}
+.site-header .nav a.nav-join{background:#d7261e;color:#fff;margin-left:10px;padding:9px 20px}
+.site-header .nav a.nav-join:hover{background:#b01b14}
+.site-header .nav a.nav-join[aria-current="page"]{box-shadow:none;background:#b01b14}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #d7261e;outline-offset:2px}
+.site-header .menu-btn{display:none;background:none;border:1px solid #3a3f45;color:#fff;font:500 15px 'Oswald',sans-serif;padding:8px 14px;border-radius:2px;cursor:pointer;min-height:40px}
+@media (max-width:900px){
   .site-header .menu-btn{display:block}
-  .site-header .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#000;flex-direction:column;align-items:stretch;padding:8px 16px 16px;border-bottom:3px solid #e02020}
+  .site-header .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#0d0e0f;flex-direction:column;align-items:stretch;padding:8px max(5vw,16px) 18px;border-bottom:2px solid #d7261e}
   .site-header .nav.open{display:flex}
-  .site-header .nav a{padding:12px 4px;border-bottom:1px solid #222}
-  .site-header .nav a.nav-join{margin:10px 0 0;text-align:center}
+  .site-header .nav a{padding:13px 2px;border-bottom:1px solid #1f2225;font-size:17px}
+  .site-header .nav a[aria-current="page"]{box-shadow:inset 3px 0 0 #d7261e;padding-left:12px}
+  .site-header .nav a.nav-join{margin:14px 0 0;text-align:center;padding:12px}
 }
+@media (prefers-reduced-motion:reduce){.site-header .nav a{transition:none}}
