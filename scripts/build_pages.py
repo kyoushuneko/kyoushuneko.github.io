@@ -1128,6 +1128,9 @@ def as_seen_on():
                  "and Fantasy STL miniatures.", body)
 
 
+TEAM_LINKS = {"andrei": "https://www.linkedin.com/in/andreilanes/"}
+
+
 def about():
     team = [("andrei", "Andrei", "Founder &amp; Creative Director"), ("niko", "Niko", "Fantasy Project Lead"),
             ("tito-boi", "Tito Boi", "Hard Surface Sculptor"), ("dreo", "Dreo", "Lead Character Sculptor"),
@@ -1135,9 +1138,11 @@ def about():
     cards = "".join(
         f'<li><picture><source srcset="/assets/team/{slug}.webp" type="image/webp">'
         f'<img src="/assets/team/{slug}.jpg" alt="{name}" width="112" height="112" loading="lazy"></picture>'
-        f'<b>{name}</b><span>{role}</span></li>' for slug, name, role in team)
+        f'<b>{name}</b><span>{role}</span>'
+        + (f'<a class="li" href="{TEAM_LINKS[slug]}" rel="noopener" target="_blank">LinkedIn</a>' if slug in TEAM_LINKS else "")
+        + '</li>' for slug, name, role in team)
     body = f"""
-<link rel="stylesheet" href="/assets/about.css?v=1">
+<link rel="stylesheet" href="/assets/about.css?v=2">
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / About</div>
