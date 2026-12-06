@@ -28,7 +28,7 @@ MMF_PROFILE = "https://www.myminifactory.com/users/kyoushuneko"
 MMF_TRIBES = "https://www.myminifactory.com/users/kyoushuneko"
 
 # Hand-written main-site pages (paths), added to the sitemap every run.
-STATIC_PAGES = ["/merchants/", "/join/", "/where-to-buy/", "/faq/", "/welcome/", "/commissions/"]
+STATIC_PAGES = ["/merchants/", "/join/", "/where-to-buy/", "/faq/", "/welcome/", "/commissions/", "/as-seen-on/"]
 
 # Category order on the hub page: Weird War first (core), Fantasy second (2027 focus), then the rest.
 CATEGORY_ORDER = ["WW2", "Fantasy", "Sci-Fi", "Historical", "Modern Warfare", "Bundles", "Other"]

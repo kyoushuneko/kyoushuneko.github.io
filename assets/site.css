@@ -200,3 +200,22 @@ p+p{margin-top:.9em}
 .notice{margin-top:20px;padding:14px 16px;border-left:3px solid var(--red);background:var(--panel);max-width:52em}
 @media (prefers-reduced-motion:reduce){.map-box .pin{transition:none}}
 .map-box .pin-label{font:600 15px 'Oswald',sans-serif;fill:#000;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+/* As seen on */
+.videos{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:24px}
+.videos.shorts{grid-template-columns:repeat(auto-fill,minmax(220px,260px))}
+.video{margin:0}.video .frame{position:relative;aspect-ratio:16/9;background:#111;border-radius:4px;overflow:hidden}
+.video.short .frame{aspect-ratio:9/16}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video h3{font-size:1.02rem;line-height:1.3;margin:12px 0 2px}.video p{margin:0;color:#666;font-size:.92rem}
+h3.sub{margin-top:44px}
+.seen-posts li{margin:.5em 0}
+.insta-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:24px 0}
+.insta-grid .instagram-media{min-width:0!important;margin:0!important}
+.seen-thumbs{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:20px}
+.seen-thumbs a{display:block;color:inherit;text-decoration:none}
+.seen-thumbs .th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#111}
+.seen-thumbs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.seen-thumbs a:hover img{transform:scale(1.03)}
+.seen-thumbs .th::after{content:"";position:absolute;left:50%;top:50%;width:60px;height:42px;margin:-21px 0 0 -30px;border-radius:12px;background:#e02020}
+.seen-thumbs .th::before{content:"";position:absolute;left:50%;top:50%;margin:-9px 0 0 -5px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff;z-index:1}
+.seen-thumbs b{display:block;font-weight:600;line-height:1.3;margin-top:10px}.seen-thumbs small{display:block;color:#666;font-size:.9rem;margin-top:2px}
