@@ -121,7 +121,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=12">
 {HEADER_CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
@@ -148,6 +148,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
         <li><a href="/merchants/">Merchants</a></li>
         <li><a href="/where-to-buy/">Physical prints</a></li>
         <li><a href="/commissions/">Commissions</a></li>
+        <li><a href="/as-seen-on/">As seen on</a></li>
         <li><a href="/faq/">FAQ</a></li>
       </ul>
     </div>
@@ -344,7 +345,8 @@ def home(total, counts):
     given the twist. Our Fantasy line fills the gaps for underserved armies like Feudal Japan, Araby and
     Amazons. Either way, the goal is cohesive, tabletop-ready units that look like they belong on the same
     battlefield.</p>
-    <p>Every subscription and purchase funds the next faction. Thank you for helping us build it.</p>
+    <p>Every subscription and purchase funds the next faction. Thank you for helping us build it.
+    <a href="/as-seen-on/">See our miniatures on other people's tables</a>.</p>
     <p class="muted">Andrei, Founder &amp; Creative Director</p>
   </div>
 </section>
@@ -883,6 +885,93 @@ def commissions():
                  "print-ready STL file.", body)
 
 
+# ── As seen on: community videos, posts and painted armies ─────────────────────
+# Add a video: (YouTube id, title, channel or "", "video" or "short").
+SEEN_VIDEOS = [
+    ("vSIk2oVO1PQ", "Adventures in 3D Printing: Kyoushuneko Miniatures WW2 Japanese", "All Miniatures Great and Small", "video"),
+    ("F1E1jldJ_pk", "Painting FDM Printed Zombies for Konflikt 47", "", "video"),
+    ("fRQfPPUoo14", "Kyoushuneko Samurai figures!", "Obscurities in Miniature", "video"),
+    ("KOdBkRWVn0s", "Kyoushuneko Minis: Let's start a Cathay army!", "", "video"),
+    ("qhnjU4x4qcE", "Miniature Camel Fest: 32/28mm 3D printed miniatures by Kyoushuneko", "Great Southern Ancient Miniature Man", "video"),
+    ("u2IbxS1K0ps", "Sky Dwarves, Admiral", "", "video"),
+    ("BSS1xCJmRJg", "3D Printed Bear Rider, Kyoushuneko Miniatures", "Zymetheuy", "video"),
+    ("LGV_HWo1HBc", "Spanish Maid at Arms at Forja3D", "Forja3D, licensed merchant", "short"),
+    ("qkzSK3dA3N8", "Samurai from Kyoushuneko Minis", "Obscurities in Miniature", "short"),
+]
+# Add a community post: (title, where, url).
+SEEN_POSTS = [
+    ("German Weird War Falcon Infantry, painted", "r/Konflikt47_v2 on Reddit",
+     "https://www.reddit.com/r/Konflikt47_v2/comments/1xs09c3/german_weird_war_falcon_infantry_a_b_finished/"),
+    ("Kyoushuneko recommended for Chinese forces in Bolt Action", "r/boltaction on Reddit",
+     "https://www.reddit.com/r/boltaction/comments/1l8eq33/the_limit_of_endurance_china_19371945/"),
+    ("Australian Heavy Quad Bush Walker in a Konflikt '47 game", "Guru Pig blog",
+     "https://gurupig.com/2026/02/page/2/"),
+]
+# Painted miniatures on Instagram, featured with the painter's permission: post URLs.
+SEEN_INSTAGRAM = []
+INSTAGRAM_HANDLE = "kyoushuneko_miniatures"
+
+
+def as_seen_on():
+    def vid(v):
+        vid_id, title, channel, kind = v
+        return (f'<figure class="video{" short" if kind == "short" else ""}"><div class="frame">'
+                f'<iframe src="https://www.youtube-nocookie.com/embed/{vid_id}" title="{esc(title)}" loading="lazy" '
+                f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+                f'<figcaption><h3>{esc(title)}</h3>{f"<p>{esc(channel)}</p>" if channel else ""}</figcaption></figure>')
+    longs = "".join(vid(v) for v in SEEN_VIDEOS if v[3] == "video")
+    shorts = "".join(vid(v) for v in SEEN_VIDEOS if v[3] == "short")
+    posts = "".join(f'<li><a href="{esc(u)}" rel="noopener">{esc(t)}</a> <span class="muted">· {esc(w)}</span></li>'
+                    for t, w, u in SEEN_POSTS)
+    insta_posts = "".join(f'<blockquote class="instagram-media" data-instgrm-permalink="{esc(u)}" '
+                          f'data-instgrm-version="14"><a href="{esc(u)}" rel="noopener">View on Instagram</a></blockquote>'
+                          for u in SEEN_INSTAGRAM)
+    insta = (f'<div class="insta-grid">{insta_posts}</div><script async src="https://www.instagram.com/embed.js"></script>'
+             if SEEN_INSTAGRAM else "")
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a> / As seen on</div>
+    <h1>Kyoushuneko on the tabletop</h1>
+    <p class="lead">Since 2020, players and painters around the world have printed our miniatures, painted them
+    and taken them to the table. Here are some of the reviews, painting videos and armies they've shared.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>On YouTube</h2>
+    <div class="videos">{longs}</div>
+    <h3 class="sub">Shorts</h3>
+    <div class="videos shorts">{shorts}</div>
+  </div>
+</section>
+
+<section class="section panel">
+  <div class="wrap prose">
+    <h2>From the community</h2>
+    <ul class="seen-posts">{posts}</ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Painted by you</h2>
+    <p class="prose">Painted some Kyoushuneko miniatures? Tag <a href="{INSTAGRAM}" rel="noopener">@{INSTAGRAM_HANDLE}</a>
+    on Instagram or share them in our <a href="{DISCORD}" rel="noopener">Discord</a>, and we may feature your work here, with credit.</p>
+    {insta}
+    <div class="btns">
+      <a class="btn btn-red" href="/join/">Get the monthly releases</a>
+      <a class="btn" href="/where-to-buy/">Buy printed miniatures</a>
+    </div>
+  </div>
+</section>
+"""
+    return shell("/as-seen-on/", "As Seen On: Kyoushuneko Miniatures Reviews, Painting Videos and Armies",
+                 "YouTube reviews, painting videos and community armies featuring Kyoushuneko Weird War, WW2 "
+                 "and Fantasy STL miniatures.", body)
+
+
 def not_found():
     body = """
 <section class="page-head" style="padding-bottom:64px">
@@ -923,6 +1012,7 @@ def main():
     write("welcome/index.html", welcome())
     write("onboarding.html", redirect("/welcome/"))  # old patron onboarding page
     write("faq/index.html", faq())
+    write("as-seen-on/index.html", as_seen_on())
     write("commissions/index.html", commissions())
     write("404.html", not_found())
     for old, new in REDIRECTS.items():
