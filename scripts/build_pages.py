@@ -899,7 +899,7 @@ SEEN_VIDEOS = [
     ("u0CsQWq2XQ0", "28mm WW2 Kettenkrad by Kyoushuneko", "The Old Wargamer", "video"),
     ("zs0MLgH9HDY", "Kyoushuneko Miniatures: Ninja, Tengu, and Oni (oh my)!", "Obscurities in Miniature", "video"),
     ("MVu0ilm8Qo8", "Sky Dwarves, Kyoushuneko Miniatures", "Gamers Web", "video"),
-    ("AAxSfMU3C6s", "Warhammer Fantasy Nippon Samurais", "Xp3zai", "video"),
+    ("AAxSfMU3C6s", "Nippon Samurai army, painted", "Xp3zai", "video"),
     ("z_5KOfQPNtk", "Sikh Desert Raiders: Hobby Progress Report", "Miniature Empires", "video"),
     ("LGV_HWo1HBc", "Spanish Maid at Arms at Forja3D", "Forja3D, licensed merchant", "short"),
     ("xPFQNlAPyOw", "Kyoushuneko Samurai", "", "short"),
