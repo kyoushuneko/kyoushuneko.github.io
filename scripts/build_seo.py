@@ -44,6 +44,14 @@ DISPLAY_NAME = {
 }
 MIN_ITEMS = 3          # smaller collections are too thin for their own page
 
+# Models that also belong on another faction page. MMF keeps each model in one
+# collection, but players browse by army, so e.g. the Alien Invader models
+# (MMF collection "Scifi") also show on the German Army page.
+CROSS_LIST = [
+    (re.compile(r"German Weird War", re.I), "WW2 German Army"),
+    (re.compile(r"Chinese\s+Mutant Synths NRA", re.I), "WW2 Chinese NRA / Nationalists"),
+]
+
 # Intro text per category. Compatibility language follows the studio's IP rules:
 # Bolt Action / Konflikt '47 for WW2 only; no Games Workshop names anywhere.
 CATEGORY_COPY = {
@@ -215,6 +223,12 @@ def main():
         if col_cat[col] not in CATEGORY_COPY:
             CATEGORY_COPY[col_cat[col]] = CATEGORY_COPY["Other"]
             CATEGORY_ORDER.insert(-1, col_cat[col])
+
+    # Cross-list (after the category vote, so a guest model never changes a page's category)
+    for p in products:
+        for pat, target in CROSS_LIST:
+            if target in by_col and p.get("collection") != target and pat.search(p.get("name", "")):
+                by_col[target].append(p)
 
     # Fresh output folder every run so removed collections disappear.
     out_dir = ROOT / "factions"

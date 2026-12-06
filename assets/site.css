@@ -52,6 +52,7 @@ p+p{margin-top:.9em}
 @media (min-width:900px){.hero .wrap{grid-template-columns:1fr 1.05fr;gap:48px}}
 .hero h1{max-width:11em}
 .hero .lead{margin-top:20px}
+.hero .free-link{margin-top:16px;font-size:.98rem;color:#555}.hero .free-link a{color:#e02020;font-weight:600}
 .mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mosaic a{display:block;background:var(--panel);border-radius:4px;overflow:hidden;aspect-ratio:1}
 .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
