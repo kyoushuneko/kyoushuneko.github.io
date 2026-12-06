@@ -725,7 +725,7 @@ def welcome():
     <nav class="dash" aria-label="Member quick links">
       <a href="https://www.myminifactory.com/old-library?v=shared&amp;s=all/kyoushuneko" rel="noopener"><b>Your STL library</b><span>Every file shared with you, on MyMiniFactory</span></a>
       <a href="/gallery/"><b>Previous releases</b><span>Browse every army and model we've released</span></a>
-      <a href="https://www.myminifactory.com/object/3d-print-hell-bat-c-freebie-256927" rel="noopener"><b>Free STL file</b><span>A free model to test your printer settings</span></a>
+      <a href="/factions/free-stl/"><b>Free STL files</b><span>Free models to test your printer settings</span></a>
       <a href="/where-to-buy/"><b>Physical print stores</b><span>Licensed merchants who sell printed minis</span></a>
     </nav>
   </div>
@@ -774,10 +774,11 @@ def welcome():
     </ol>
     <p class="notice"><b>Patreon members: use the same email on Patreon and MyMiniFactory.</b> We send your
     redeem links to the email on your Patreon account. If your MyMiniFactory account uses a different email,
-    your files won't show up in your Library. Change one of them so they match, or email us and we'll sort it out.
+    your files won't show up in your Library. Change one of them so they match, or <a href="{DISCORD}" rel="noopener">message us on Discord</a> and we'll sort it out.
     MyMiniFactory Tribes members don't need to do anything: your files appear in your Library automatically.</p>
-    <p class="notice">Patreon member with no redeem link? Check your spam and promotions folders first. Still nothing after a
-    day? Email <a href="mailto:{EMAIL}">{EMAIL}</a> with the name and email on your membership.</p>
+    <p class="notice">Patreon member with no redeem link? Check your spam and promotions folders first. Still nothing
+    after a day? <a href="{DISCORD}" rel="noopener">Message us on Discord</a> with the name and email on your membership.
+    That's where we reply fastest. You can also email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
   </div>
 </section>
 
