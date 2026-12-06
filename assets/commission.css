@@ -37,3 +37,11 @@ button.btn-red{background:var(--red)}
 .review pre{white-space:pre-wrap;font:15px/1.55 'Barlow',system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:16px 18px;margin-top:12px;max-height:420px;overflow:auto}
 .review .status{color:#1d7a35;font-weight:500;margin-top:12px;min-height:1.4em}
 .brief-side ul+p{margin-top:1em}
+.deliver{display:grid;gap:20px 40px;margin-top:22px}
+@media (min-width:760px){.deliver{grid-template-columns:1fr 1.4fr}}
+.deliver h3{font-size:1.15rem;margin-bottom:.4em}
+.deliver ul{list-style:none}
+.deliver li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--line)}
+.deliver li:last-child{border-bottom:0}
+.deliver li::before{content:"\2713";position:absolute;left:0;color:var(--red);font-weight:600}
+.deliver p{color:#333;max-width:34em}
