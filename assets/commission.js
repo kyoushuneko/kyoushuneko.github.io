@@ -17,6 +17,7 @@
     ['range', 'Range / setting'],
     ['scale', 'Scale'],
     ['poses', 'Number of poses'],
+    ['parts', 'Physically separate parts'],
     ['use', 'Intended use'],
     ['vision', 'Description'],
     ['refs', 'Reference links'],
