@@ -15,7 +15,7 @@ NAV = [("/", "Home"), ("/gallery/", "Gallery"), ("/factions/", "Factions"), ("/m
        ("/where-to-buy/", "Physical prints"), ("/faq/", "FAQ")]
 JOIN = "/join/"
 
-HEADER_CSS = '<link rel="stylesheet" href="/assets/header.css?v=5">'
+HEADER_CSS = '<link rel="stylesheet" href="/assets/header.css?v=6">'
 
 START, END = "<!-- site-header -->", "<!-- /site-header -->"
 
