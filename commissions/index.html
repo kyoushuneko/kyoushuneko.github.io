@@ -37,7 +37,7 @@
 <!-- /site-header -->
 <main>
 
-<link rel="stylesheet" href="/assets/commission.css?v=2">
+<link rel="stylesheet" href="/assets/commission.css?v=3">
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Commissions</div>
@@ -58,8 +58,14 @@
       <div><h3>What you get</h3>
         <ul><li><b>STL</b>, unsupported</li><li><b>Pre-supported STL</b>, ready for resin</li><li><b>Lychee file</b> with our supports</li></ul></div>
       <div><h3>Built to customise</h3>
-        <p>Every sculpt is multi-shelled: parts like heads, arms and weapons are separate shells, so you can
-        kitbash, swap parts and customise your model further.</p></div>
+        <p>Every sculpt is multi-shelled in the file: heads, arms and weapons are separate shells you can
+        rearrange, swap or kitbash digitally before you print. Want physically separate parts that print and
+        assemble on their own? We can do that too. Just ask in your brief.</p></div>
+    </div>
+    <div class="notice timing">
+      <b>Commissions take time.</b> We sculpt them alongside our monthly Patreon and MyMiniFactory releases,
+      so please don't expect a quick turnaround. We'll give you a realistic timeline with your quote. If you
+      have a hard deadline, tell us up front so we can say honestly whether we can meet it.
     </div>
   </div>
 </section>
@@ -104,6 +110,12 @@
           <div class="field"><label for="f-poses">Number of poses</label>
             <input id="f-poses" name="poses" type="number" min="1" value="1" inputmode="numeric">
             <small>$400 for the first pose, +$50 for each extra pose.</small></div>
+          <div class="field full"><label for="f-parts">Physically separate parts?</label>
+            <select id="f-parts" name="parts">
+              <option>No, multi-shelled file is fine</option>
+              <option>Yes, I'd like parts that print separately and assemble</option>
+            </select>
+            <small>Every sculpt is multi-shelled in the file. Physically separate parts are optional.</small></div>
           <div class="field full"><label for="f-use">Intended use</label>
             <select id="f-use" name="use">
               <option>My own table or collection</option><option>An event, gift or club</option>
@@ -118,7 +130,8 @@
           <div class="field"><label for="f-budget">Budget (USD)</label>
             <input id="f-budget" name="budget" placeholder="e.g. $400–600, or open"></div>
           <div class="field"><label for="f-deadline">Deadline</label>
-            <input id="f-deadline" name="deadline" placeholder="Target date, or flexible"></div>
+            <input id="f-deadline" name="deadline" placeholder="Target date, or flexible">
+            <small>Commissions run alongside our monthly releases, so allow extra time.</small></div>
         </div>
         <div class="btns"><button class="btn btn-red" type="submit">Review your brief</button></div>
       </form>
@@ -137,7 +150,7 @@
     </div>
   </div>
 </section>
-<script src="/assets/commission.js?v=3" defer></script>
+<script src="/assets/commission.js?v=4" defer></script>
 
 </main>
 <footer class="site-footer">

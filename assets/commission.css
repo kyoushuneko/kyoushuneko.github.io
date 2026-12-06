@@ -45,3 +45,4 @@ button.btn-red{background:var(--red)}
 .deliver li:last-child{border-bottom:0}
 .deliver li::before{content:"\2713";position:absolute;left:0;color:var(--red);font-weight:600}
 .deliver p{color:#333;max-width:34em}
+.notice.timing{margin-top:28px;max-width:none}
