@@ -48,8 +48,20 @@
       if (!v || r[0] === 'project') return;
       lines.push(r[0] === 'vision' || r[0] === 'refs' ? r[1] + ':\n' + v + '\n' : r[1] + ': ' + v);
     });
-    lines.push('', 'Base rate shown on the site: $400 USD for one character, one pose.', '', '(Reference images: attached to this email, if any.)');
+    lines.push('', estimate(), '', '(Reference images: attached to this email, if any.)');
     return lines.join('\n').replace(/\n{3,}/g, '\n\n');
+  }
+
+  // Site rates: $400 for the first pose, +$50 per extra pose. Vehicles/creatures are quoted.
+  function estimate() {
+    var kind = val('kind');
+    var poses = Math.max(1, parseInt(val('poses'), 10) || 1);
+    if (/vehicle|creature|other/i.test(kind)) {
+      return 'Price: to be quoted by the studio (site rate for characters: $400 for one pose, +$50 per extra pose).';
+    }
+    var total = 400 + 50 * (poses - 1);
+    return 'Estimate from site rates: $' + total + ' USD (' + poses + (poses === 1 ? ' pose' : ' poses') +
+      ': $400 + ' + (poses - 1) + ' x $50). Final price confirmed by the studio.';
   }
 
   form.addEventListener('submit', function (e) {
