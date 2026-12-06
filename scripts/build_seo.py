@@ -52,6 +52,22 @@ CROSS_LIST = [
     (re.compile(r"Chinese\s+Mutant Synths NRA", re.I), "WW2 Chinese NRA / Nationalists"),
 ]
 
+# What's in each WW2 range, in one line (shown under the faction heading and used
+# in the search description). Written from the catalogue's unit names. IP rules:
+# no Warlord unit names, no stat lines, compatibility wording only.
+FACTION_COPY = {
+    "WW2 Australia": "Australian infantry squads, Bush Walker recon walkers, PIAT and medic teams, and heroes including General Thomas Blamey and Sgt. Kelly.",
+    "WW2 Chinese NRA / Nationalists": "Nationalist riflemen, SMG and LMG teams, cavalry with dadao swords, pack mules, an M116 howitzer and light tanks.",
+    "WW2 Finland": "Finnish riflemen, sniper and mortar teams, Weird War ice shock troopers, Frost Seers, Ice Trolls and the Sisu Ice Golem, plus the White Death hero.",
+    "WW2 German Army": "Night Stalkers, Vampiric Werebat Mutants, Rift Blood Commandos, Luftwaffe officers and auxiliaries, and a Luftwaffe flying saucer.",
+    "WW2 Great Britain": "British rifle, LMG and MMG teams, Heavy Tesla Rifle teams, a Corgi dog handler team, and Automaton walkers in skirmisher, artillery, anti-tank and anti-aircraft builds.",
+    "WW2 Imperial Japan": "Imperial Japanese riflemen, SMG and HMG teams, Assault Shadow Ninja, naval escorts, armored infantry, the Type 9 Ika naval walker and Admiral Yamamoto.",
+    "WW2 India": "Indian infantry with sniper, mortar, PIAT, anti-tank and HMG teams, a flamethrower, forward scouts and an Indian Pattern Carrier.",
+    "WW2 Papuan New Guinea": "Papuan Infantry riflemen and NCOs for Pacific theatre forces.",
+    "WW2 Soviet": "Maidens of War infantry and commissars, Armored Assault Bears, flamethrower teams and NCOs.",
+    "WW2 USA": "USMC riflemen, BAR, bazooka, flamethrower and combat shotgun teams, armored shock infantry, a Heavy Assault Walker, a Jeep and an M3 105mm howitzer.",
+}
+
 # Intro text per category. Compatibility language follows the studio's IP rules:
 # Bolt Action / Konflikt '47 for WW2 only; no Games Workshop names anywhere.
 CATEGORY_COPY = {
@@ -247,13 +263,23 @@ def main():
         slug = slugify(col)
         url = f"{SITE_URL}/factions/{slug}/"
         newest = items[0]
-        title = f"{col} STL Miniatures | Kyoushuneko"
-        desc = (f"{len(items)} 3D-printable {col} miniatures from Kyoushuneko: {blurb}. "
-                f"Print-ready STL files.")[:300]
+        intro = FACTION_COPY.get(col, "")
+        if cat == "WW2":
+            title = f"{col}: Weird War & WW2 STL Miniatures, 28mm | Kyoushuneko"
+            heading = f"{col}: Weird War & WW2 STL miniatures"
+        else:
+            title = f"{col} STL Miniatures | Kyoushuneko"
+            heading = f"{col} STL miniatures"
+        if intro:
+            desc = (f"{intro} {len(items)} print-ready 28mm STL files, "
+                    f"compatible with Bolt Action and Konflikt '47.")[:300]
+        else:
+            desc = (f"{len(items)} 3D-printable {col} miniatures from Kyoushuneko: {blurb}. "
+                    f"Print-ready STL files.")[:300]
         latest = newest.get("published_at", "")[:10]
         body = f"""<div class="crumbs"><a href="/factions/">Factions</a> › {esc(cat)}</div>
-<h1>{esc(col)} STL miniatures</h1>
-<p class="lead">{len(items)} 3D-printable {esc(col)} miniatures: {esc(blurb)}.
+<h1>{esc(heading)}</h1>
+<p class="lead">{len(items)} 3D-printable {esc(col)} miniatures: {esc(blurb)}.{f" {esc(intro)}" if intro else ""}
 Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['name'])}</b>{f' ({latest})' if latest else ''}.</p>
 <div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
 <a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
