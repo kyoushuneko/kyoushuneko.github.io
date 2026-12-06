@@ -890,6 +890,7 @@ def commissions():
 # ── As seen on: community videos, posts and painted armies ─────────────────────
 # Add a video: (YouTube id, title, channel or "", "video" or "short").
 SEEN_VIDEOS = [
+    ("kRP1f57AF7A", "The Samurai Army Of Your Dreams? Kyoushuneko on #OTTWeekender", "OnTableTop", "video"),
     ("vSIk2oVO1PQ", "Adventures in 3D Printing: Kyoushuneko Miniatures WW2 Japanese", "All Miniatures Great and Small", "video"),
     ("F1E1jldJ_pk", "Painting FDM Printed Zombies for Konflikt 47", "", "video"),
     ("fRQfPPUoo14", "Kyoushuneko Samurai figures!", "Obscurities in Miniature", "video"),
@@ -897,9 +898,18 @@ SEEN_VIDEOS = [
     ("qhnjU4x4qcE", "Miniature Camel Fest: 32/28mm 3D printed miniatures by Kyoushuneko", "Great Southern Ancient Miniature Man", "video"),
     ("u2IbxS1K0ps", "Sky Dwarves, Admiral", "", "video"),
     ("BSS1xCJmRJg", "3D Printed Bear Rider, Kyoushuneko Miniatures", "Zymetheuy", "video"),
+    ("nGR3K2vjNh8", "Kyoushuneko breaks WEIRD!!! (Weird WWII minis livestream)", "Weird WWII", "video"),
+    ("u0CsQWq2XQ0", "28mm WW2 Kettenkrad by Kyoushuneko", "The Old Wargamer", "video"),
+    ("zs0MLgH9HDY", "Kyoushuneko Miniatures: Ninja, Tengu, and Oni (oh my)!", "Obscurities in Miniature", "video"),
+    ("MVu0ilm8Qo8", "Sky Dwarves, Kyoushuneko Miniatures", "Gamers Web", "video"),
+    ("AAxSfMU3C6s", "Warhammer Fantasy Nippon Samurais", "Xp3zai", "video"),
+    ("z_5KOfQPNtk", "Sikh Desert Raiders: Hobby Progress Report", "Miniature Empires", "video"),
     ("LGV_HWo1HBc", "Spanish Maid at Arms at Forja3D", "Forja3D, licensed merchant", "short"),
+    ("xPFQNlAPyOw", "Kyoushuneko Samurai", "", "short"),
     ("qkzSK3dA3N8", "Samurai from Kyoushuneko Minis", "Obscurities in Miniature", "short"),
 ]
+# Videos where Kyoushuneko is one segment of a longer show: start the embed there (seconds).
+SEEN_START = {"kRP1f57AF7A": 4196}  # OnTableTop, segment at 1:09:56
 # Add a community post: (title, where, url).
 SEEN_POSTS = [
     ("German Weird War Falcon Infantry, painted", "r/Konflikt47_v2 on Reddit",
@@ -944,7 +954,7 @@ def as_seen_on():
     def vid(v):
         vid_id, title, channel, kind = v
         return (f'<figure class="video{" short" if kind == "short" else ""}" id="v-{vid_id}"><div class="frame">'
-                f'<iframe src="https://www.youtube-nocookie.com/embed/{vid_id}" title="{esc(title)}" loading="lazy" '
+                f'<iframe src="https://www.youtube-nocookie.com/embed/{vid_id}{f"?start={SEEN_START[vid_id]}" if vid_id in SEEN_START else ""}" title="{esc(title)}" loading="lazy" '
                 f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
                 f'<figcaption><h3>{esc(title)}</h3>{f"<p>{esc(channel)}</p>" if channel else ""}</figcaption></figure>')
     longs = "".join(vid(v) for v in SEEN_VIDEOS if v[3] == "video")
