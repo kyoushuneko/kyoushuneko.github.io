@@ -331,8 +331,8 @@ def showcase_html():
         panes.append(
             f'<a class="slide{" is-on" if on else ""}" id="sc-{i}" href="{s["link"]}" role="tabpanel" '
             f'aria-labelledby="sct-{i}"{"" if on else " hidden"}>'
-            f'<img src="{s["img"]}" alt="{esc(s["alt"])}" width="720" height="720" decoding="async"'
-            f'{" fetchpriority=\"high\"" if on else " loading=\"lazy\""}>'
+            f'<span class="slide-img"><img src="{s["img"]}" alt="{esc(s["alt"])}" width="720" height="720" decoding="async"'
+            f'{" fetchpriority=\"high\"" if on else " loading=\"lazy\""}></span>'
             f'<span class="slide-cap"><span class="slide-kind">{esc(s["kind"])} &middot; {esc(s["faction"])}</span>'
             f'<span class="slide-name">{esc(s["name"])}</span></span></a>')
         rows.setdefault(s["kind"], []).append(
