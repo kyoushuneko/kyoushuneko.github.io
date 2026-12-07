@@ -95,7 +95,7 @@ body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-
 /* ── TOP BAR ── */
 .topbar{
   position:sticky;top:var(--header-h);z-index:40;
-  background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);
+  background:#fff;
   border-bottom:1px solid var(--border);
   padding:.6rem 1.5rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
 }
@@ -135,7 +135,7 @@ body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-
 .card{
   background:#fff;border:1px solid var(--border);border-radius:4px;
   overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;
-  animation:fadeUp .3s ease both;
+  
 }
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .card:hover{transform:translateY(-2px);border-color:var(--red);box-shadow:0 4px 20px rgba(224,32,32,0.12)}
