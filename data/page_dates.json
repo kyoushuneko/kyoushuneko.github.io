@@ -1,0 +1,34 @@
+{
+ "/about/": {
+  "date": "2026-12-07",
+  "hash": "1ece0b86f1706dc0965389cca8b9b9d089e470e0"
+ },
+ "/as-seen-on/": {
+  "date": "2026-12-07",
+  "hash": "b0e77846adace92d3143cd8d0074d5e53a181c71"
+ },
+ "/commissions/": {
+  "date": "2026-12-07",
+  "hash": "7fe008ab708b7db6f8b562f6cd8569249a12a1a1"
+ },
+ "/faq/": {
+  "date": "2026-12-07",
+  "hash": "98d94a81ca60786707bb128dbc300edb7af70a9a"
+ },
+ "/join/": {
+  "date": "2026-12-07",
+  "hash": "06c296c65515ad7e6827358c645cf2a57a12a67a"
+ },
+ "/merchants/": {
+  "date": "2026-12-07",
+  "hash": "5a06f8d843884fd5338939f00c89a34070462257"
+ },
+ "/welcome/": {
+  "date": "2026-12-07",
+  "hash": "923b14b314f6d4cca0512c9660bcbcd8e9a76c41"
+ },
+ "/where-to-buy/": {
+  "date": "2026-12-07",
+  "hash": "202f6dc354e07acc0df61335c29fd5f2e8b9c35c"
+ }
+}

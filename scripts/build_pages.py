@@ -133,7 +133,9 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=15">
+<link rel="stylesheet" href="/assets/site.css?v=16">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/site.js?v=1" defer></script>
 {HEADER_CSS}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
@@ -265,10 +267,85 @@ def pick_hero(today=None):
     return [(r["image_url"], _hero_alt(r["name"]), _hero_link(r["collection"], r["url"])) for r in order]
 
 
+# ── Home page showcase: 3 Weird War + 3 Fantasy factions, one slide each ───────
+# Same picking rules as the old image grid (favourites + newest, new set every 2 days),
+# but every slide is a different faction, so each tab can be named after its faction.
+def faction_label(collection):
+    label = re.sub(r"\s*\((9th|WP).*?\)", "", collection, flags=re.I).replace("WW2 ", "").strip()
+    return {"Scifi": "Sci-Fi", "Chinese NRA / Nationalists": "Chinese NRA"}.get(label, label)
+
+
+TAB_SHORT = {"Japanese Samurai Army": "Samurai Army", "High Elves Army": "High Elves"}
+CAPTION_DROP = re.compile(r"weird war|\bww2\b|feudal jap|far east|9th age|\bsci-?fi\b", re.I)
+
+
+def _slide_name(name):
+    """'Assault Rifle | Rift Blood Commando | German Weird War' -> 'Assault Rifle · Rift Blood Commando'"""
+    parts = [p.strip() for p in name.split("|") if p.strip()]
+    keep = [p for p in parts if not CAPTION_DROP.search(p)] or parts[:1]
+    return " · ".join(re.sub(r"\s+ww2$", "", p, flags=re.I) for p in keep[:2])
+
+
+def pick_showcase(today=None):
+    import datetime, random
+    fallback = [{"img": src, "alt": alt, "link": link, "kind": "Weird War", "name": alt.replace(" STL miniature", ""),
+                 "faction": faction_label(link.strip("/").split("/")[-1].replace("ww2-", "").replace("-", " ").title())}
+                for src, alt, link in FALLBACK_HERO]
+    try:
+        rows = list(csv.DictReader(open(ROOT / "kyoushuneko_products.csv", encoding="utf-8-sig")))
+    except OSError:
+        return fallback
+    ok = [r for r in rows if r.get("image_url") and r.get("collection") and not HERO_SKIP.search(r["name"])
+          and "Bundle" not in r["collection"]
+          and not any(s in r["collection"] for s in HERO_SKIP_COLLECTIONS)]
+    ww = [r for r in ok if HERO_WW.search(r["name"]) and (r["collection"] in WW2_FACTIONS or r["collection"] == "Scifi")]
+    fan = [r for r in ok if r.get("category") == "Fantasy" and not HERO_WW.search(r["name"])]
+    rng = random.Random((today or datetime.date.today()).toordinal() // HERO_DAYS)
+
+    def choose(pool, k):
+        liked = sorted(pool, key=lambda r: -int(r.get("likes_count") or 0))
+        newest = sorted(pool, key=lambda r: r.get("published_at") or "", reverse=True)
+        front = list({r["url"]: r for r in liked[:HERO_TOP] + newest[:HERO_NEW]}.values())
+        rng.shuffle(front)
+        picked, seen = [], set()
+        for r in front + liked:               # one mini per faction; widen the pool if needed
+            if r["collection"] not in seen:
+                picked.append(r); seen.add(r["collection"])
+            if len(picked) == k:
+                return picked
+        return None
+
+    w, f = choose(ww, 3), choose(fan, 3)
+    if not w or not f:
+        return fallback
+    return [{"img": r["image_url"], "alt": _hero_alt(r["name"]), "link": _hero_link(r["collection"], r["url"]),
+             "kind": kind, "name": _slide_name(r["name"]), "faction": faction_label(r["collection"])}
+            for kind, group in (("Weird War", w), ("Fantasy", f)) for r in group]
+
+
+def showcase_html():
+    slides = pick_showcase()
+    panes, rows = [], {}
+    for i, s in enumerate(slides):
+        on = i == 0
+        panes.append(
+            f'<a class="slide{" is-on" if on else ""}" id="sc-{i}" href="{s["link"]}" role="tabpanel" '
+            f'aria-labelledby="sct-{i}"{"" if on else " hidden"}>'
+            f'<img src="{s["img"]}" alt="{esc(s["alt"])}" width="720" height="720" decoding="async"'
+            f'{" fetchpriority=\"high\"" if on else " loading=\"lazy\""}>'
+            f'<span class="slide-cap"><span class="slide-kind">{esc(s["kind"])} &middot; {esc(s["faction"])}</span>'
+            f'<span class="slide-name">{esc(s["name"])}</span></span></a>')
+        rows.setdefault(s["kind"], []).append(
+            f'<button type="button" role="tab" id="sct-{i}" aria-controls="sc-{i}" '
+            f'aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}" title="{esc(s["faction"])}">'
+            f'{esc(TAB_SHORT.get(s["faction"], s["faction"]))}</button>')
+    tabs = "".join(f'<div class="sc-row"><span class="sc-group">{esc(k)}</span>{"".join(b)}</div>'
+                   for k, b in rows.items())
+    return (f'<div class="showcase" data-showcase><div class="sc-stage">{"".join(panes)}</div>'
+            f'<div class="sc-tabs" role="tablist" aria-label="Featured factions">{tabs}</div></div>')
+
+
 def home(total, counts):
-    tiles = "".join(f'<a href="{link}"><img src="{src}" alt="{esc(alt)}" width="720" height="720"'
-                    f'{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}></a>'
-                    for i, (src, alt, link) in enumerate(pick_hero()))
     rounded = f"{(total // 100) * 100:,}+"
     countries = len({place.split(", ")[-1] for shops in STOCKISTS.values() for _, _, place in shops})
     seller_names = list(dict.fromkeys(n.replace(" (US store)", "") for shops in STOCKISTS.values() for n, _, _ in shops))
@@ -292,7 +369,7 @@ def home(total, counts):
         <a class="btn" href="#sell">Sell prints of our minis</a>
       </div>{free_link}
     </div>
-    <div class="mosaic">{tiles}</div>
+    {showcase_html()}
   </div>
 </section>
 
