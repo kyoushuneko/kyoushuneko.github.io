@@ -75,12 +75,7 @@ p+p{margin-top:.9em}
 @media (min-width:960px){.hero .wrap{grid-template-columns:1fr 1.1fr;gap:56px}}
 .hero h1{max-width:10.5em}
 .hero .lead{margin-top:22px}
-.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mosaic a{display:block;position:relative;border-radius:3px;overflow:hidden;aspect-ratio:1;background:linear-gradient(160deg,#2b3035,#16191c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
-.mosaic a:hover img{transform:scale(1.05)}
-.mosaic a:first-child{grid-column:span 2;grid-row:span 2}
-@media (prefers-reduced-motion:reduce){.mosaic img,.btn,.nav a{transition:none}}
+@media (prefers-reduced-motion:reduce){.btn,.nav a{transition:none}}
 
 /* Paths */
 .paths{display:grid;gap:36px}
@@ -233,7 +228,6 @@ p+p{margin-top:.9em}
 .map-box .pin-label{font:600 15px 'Oswald',sans-serif;fill:#000;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
 
 /* Live-site components */
-.mosaic img{color:transparent;font-size:0}
 .btn-green{background:#1db954;border-color:#1db954;color:#fff}
 .btn-green:hover{background:#17a348;border-color:#17a348;color:#fff}
 .hero .btn-green,.page-head .btn-green{border-color:#1db954}
@@ -276,3 +270,62 @@ h3.sub{margin-top:44px}
 .insta-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:24px 0}
 .insta-grid .instagram-media{min-width:0!important;margin:0!important}
 @media (prefers-reduced-motion:reduce){.seen-thumbs img{transition:none}}
+
+/* Home showcase: one catalogue plate per faction, 3 Weird War + 3 Fantasy tabs */
+.showcase{width:100%;max-width:520px;justify-self:center}
+.sc-stage{display:grid;border-radius:3px;overflow:hidden;background:var(--steel-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.slide{grid-area:1/1;display:flex;flex-direction:column;color:#fff;text-decoration:none}
+.slide-img{display:block;overflow:hidden}
+.slide img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;background:linear-gradient(160deg,#2b3035,#16191c);color:transparent;font-size:0}
+.slide-cap{display:flex;flex-direction:column;gap:2px;padding:12px 16px 14px;background:var(--steel-2);border-top:1px solid var(--steel-line)}
+.slide:hover .slide-name{color:#ff8a84}
+.slide-kind{font:500 12px 'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ff8a84}
+.slide-name{font:500 1.15rem/1.25 'Oswald',sans-serif;transition:color .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-tabs{display:none}
+.js .sc-tabs{display:grid;gap:6px;margin-top:14px}
+.sc-row{display:grid;grid-template-columns:76px repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.sc-group{font:500 11px/1.2 'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7d838a;align-self:center}
+.sc-tabs button{position:relative;overflow:hidden;font:500 14px/1.2 'Oswald',sans-serif;letter-spacing:.02em;color:var(--steel-ink);
+  background:var(--steel-2);border:1px solid var(--steel-line);border-radius:2px;padding:9px 8px 11px;cursor:pointer;
+  white-space:nowrap;text-overflow:ellipsis;transition:color .2s,border-color .2s,background .2s}
+.sc-tabs button:hover{color:#fff;border-color:#4a5057}
+.sc-tabs button[aria-selected="true"]{color:#fff;border-color:#4a5057;background:#23272b}
+.sc-tabs button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.sc-tabs button[aria-selected="true"]::after{transform:scaleX(1)}
+@media (max-width:420px){.sc-row{grid-template-columns:repeat(3,minmax(0,1fr))}.sc-group{grid-column:1/-1}}
+
+/* Gentle motion, switched on by /assets/site.js. Nothing moves for reduced-motion users. */
+@media (prefers-reduced-motion:no-preference){
+  .js .slide{opacity:0;transition:opacity .7s ease;pointer-events:none}
+  .js .slide.is-on{pointer-events:auto}
+  .js .slide img{transform:scale(1.04);transition:transform 6s ease-out}
+  .js .slide.is-on{opacity:1}
+  .js .slide img{will-change:transform}
+  .js .slide.is-on img{transform:scale(1)}
+  .js .slide-cap>*{transform:translateY(6px);opacity:0;transition:transform .5s ease .25s,opacity .5s ease .25s}
+  .js .slide.is-on .slide-cap>*{transform:none;opacity:1}
+  .js .showcase.is-auto .sc-tabs button[aria-selected="true"]::after{animation:sc-progress var(--sc-dur,6s) linear forwards}
+  .js .showcase.is-auto.is-paused .sc-tabs button[aria-selected="true"]::after{animation-play-state:paused}
+  @keyframes sc-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  .hero .wrap>div:first-child>*,.page-head .wrap>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  .hero .wrap>div:first-child>:nth-child(2),.page-head .wrap>:nth-child(2){animation-delay:.08s}
+  .hero .wrap>div:first-child>:nth-child(3),.page-head .wrap>:nth-child(3){animation-delay:.16s}
+  .hero .wrap>div:first-child>:nth-child(n+4),.page-head .wrap>:nth-child(n+4){animation-delay:.24s}
+  .showcase{animation:rise .8s cubic-bezier(.2,.7,.2,1) .12s both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js .reveal.is-in{opacity:1;transform:none}
+
+  .btn{transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px)}
+  .choice{transition:transform .25s ease,box-shadow .25s ease}
+  .choice:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 36px -18px rgba(0,0,0,.35)}
+  .seen-thumbs .th img{transition:transform .4s ease}
+  .seen-thumbs a:hover .th img{transform:scale(1.04)}
+}
+.js .slide:not(.is-on){visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.js .slide.is-on{visibility:visible;transition:opacity .7s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.js .slide:not(.is-on),.js .slide.is-on{transition:none}}

@@ -101,6 +101,9 @@ def main():
 
     data = json.dumps(new, ensure_ascii=False)
     updated = html[:m.start(2)] + data + html[m.end(2):]
+    # Keep the "Browse 1,300+ ..." count in the page description in step with the catalogue.
+    rounded = f"{(len(new) // 100) * 100:,}+"
+    updated = re.sub(r'(<meta name="description" content="Browse )[\d,]+\+', lambda mm: mm.group(1) + rounded, updated, count=1)
 
     if updated == html:
         print(f"No changes. {len(new)} listings.")

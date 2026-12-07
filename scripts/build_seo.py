@@ -16,7 +16,7 @@ from site_header import HEADER_CSS, header_html  # one shared header
 import os
 import re
 import shutil
-from datetime import datetime
+from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -224,6 +224,33 @@ def product_card(p):
             f'</div></div>')
 
 
+
+def static_lastmods():
+    """lastmod for the hand-written pages: the day each page's HTML last changed.
+    Hashes live in data/page_dates.json so the date only moves when the page really changes."""
+    import hashlib
+    store = ROOT / "data" / "page_dates.json"
+    try:
+        known = json.loads(store.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        known = {}
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    out = {}
+    for path in STATIC_PAGES:
+        f = ROOT / path.strip("/") / "index.html"
+        if not f.exists():
+            out[path] = ""
+            continue
+        digest = hashlib.sha1(f.read_bytes()).hexdigest()
+        entry = known.get(path)
+        if not entry or entry.get("hash") != digest:
+            entry = {"hash": digest, "date": today}
+        known[path] = entry
+        out[path] = entry["date"]
+    store.parent.mkdir(exist_ok=True)
+    store.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return out
+
 def main():
     products = load_products()
     by_col = defaultdict(list)
@@ -339,7 +366,7 @@ A new, usable army release lands every month.</p>
 
     newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
     urls = ([(SITE_URL + "/", newest_all), (SITE_URL + "/gallery/", newest_all), (SITE_URL + "/factions/", newest_all)]
-            + [(SITE_URL + path, "") for path in STATIC_PAGES] + pages)
+            + [(SITE_URL + path, lm) for path, lm in static_lastmods().items()] + pages)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:
