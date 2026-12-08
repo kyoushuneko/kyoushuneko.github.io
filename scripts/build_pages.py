@@ -29,7 +29,7 @@ CULTS = "https://cults3d.com/en/users/kyoushuneko_miniatures/3d-models"
 DISCORD = "https://discord.gg/TsUdkq4"
 FACEBOOK = "https://www.facebook.com/Kyoushuneko.Miniatures"
 INSTAGRAM = "https://www.instagram.com/kyoushuneko_miniatures/"
-GA_ID = "G-Z3SQDCF8Z5"
+GA_ID = "G-M75M78D95H"
 ASSET_ROOT = "/"  # prefix for fetched assets
 
 IMG = "https://assets.myminifactory.com/object-images/"
