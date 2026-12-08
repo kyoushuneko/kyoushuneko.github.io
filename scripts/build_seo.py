@@ -138,8 +138,8 @@ def page(title, description, canonical, body, jsonld=None):
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z3SQDCF8Z5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-Z3SQDCF8Z5');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M75M78D95H"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-M75M78D95H');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 {HEADER_CSS}
