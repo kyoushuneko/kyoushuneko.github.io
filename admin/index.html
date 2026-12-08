@@ -3,12 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="refresh" content="0; url=https://kyoushuneko-admin.kyoushuneko.workers.dev">
   <title>Kyoushuneko Admin</title>
+  <link rel="icon" type="image/png" href="https://kyoushuneko-admin.kyoushuneko.workers.dev/icon192.png">
+  <link rel="apple-touch-icon" href="https://kyoushuneko-admin.kyoushuneko.workers.dev/icon192.png">
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #f4f4f2; }
+    .direct {
+      position: fixed; left: 10px; bottom: 10px; z-index: 10;
+      font: 500 12px/1 system-ui, sans-serif; color: #ddd; background: rgba(0,0,0,.72);
+      padding: 6px 10px; border-radius: 4px; text-decoration: none; opacity: .55; transition: opacity .15s;
+    }
+    .direct:hover { opacity: 1; color: #fff; }
+  </style>
 </head>
 <body>
-  <p><a href="https://kyoushuneko-admin.kyoushuneko.workers.dev" rel="noreferrer">Open Kyoushuneko Admin</a></p>
+  <iframe
+    src="https://kyoushuneko-admin.kyoushuneko.workers.dev/"
+    title="Kyoushuneko Admin"
+    allow="clipboard-read; clipboard-write; fullscreen"
+    referrerpolicy="no-referrer"
+  ></iframe>
+  <a class="direct" href="https://kyoushuneko-admin.kyoushuneko.workers.dev/" target="_blank" rel="noopener noreferrer">Open directly ↗</a>
 </body>
 </html>
