@@ -61,10 +61,11 @@ p+p{margin-top:.9em}
 /* Dark bands: home hero and inner page heads share one plate */
 .hero,.page-head{background:var(--steel);color:#fff;position:relative;isolation:isolate;overflow:hidden}
 .hero::before,.page-head::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:
+  background-image:
     radial-gradient(60% 80% at 85% 10%,rgba(215,38,30,.16),transparent 60%),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 48px),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 48px)}
+    radial-gradient(circle,rgba(255,255,255,.11) 1px,transparent 1px);
+  background-size:100% 100%,18px 18px;
+  background-position:0 0,9px 9px}
 .hero .lead,.page-head .lead{color:var(--steel-ink)}
 .hero .btn:not(.btn-red),.page-head .btn:not(.btn-red){border-color:#5a6067;color:#fff}
 .hero .btn:not(.btn-red):hover{background:#fff;border-color:#fff;color:var(--ink)}
