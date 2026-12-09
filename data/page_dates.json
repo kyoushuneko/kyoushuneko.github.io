@@ -1,34 +1,34 @@
 {
  "/about/": {
-  "date": "2026-12-07",
-  "hash": "1ece0b86f1706dc0965389cca8b9b9d089e470e0"
+  "date": "2026-12-09",
+  "hash": "e3b7ee1beddadd22f650e5a580c753d0ecb3ba15"
  },
  "/as-seen-on/": {
-  "date": "2026-12-07",
-  "hash": "b0e77846adace92d3143cd8d0074d5e53a181c71"
+  "date": "2026-12-09",
+  "hash": "0a4fcc30231880b7d75e3af2d2d1dbb202acf31d"
  },
  "/commissions/": {
-  "date": "2026-12-07",
-  "hash": "7fe008ab708b7db6f8b562f6cd8569249a12a1a1"
+  "date": "2026-12-09",
+  "hash": "cc8c43b3edf26f880a87b7eba8db72f76c5232af"
  },
  "/faq/": {
-  "date": "2026-12-07",
-  "hash": "98d94a81ca60786707bb128dbc300edb7af70a9a"
+  "date": "2026-12-09",
+  "hash": "dd121bd88653e062f2cfcd92e9e9496755c6eec9"
  },
  "/join/": {
-  "date": "2026-12-07",
-  "hash": "06c296c65515ad7e6827358c645cf2a57a12a67a"
+  "date": "2026-12-09",
+  "hash": "4ea8087ed51f3b28f65f3e62071d83fbee8b6e1d"
  },
  "/merchants/": {
-  "date": "2026-12-07",
-  "hash": "5a06f8d843884fd5338939f00c89a34070462257"
+  "date": "2026-12-09",
+  "hash": "ad5a022d7963f096894f8080119dc7a25363cae8"
  },
  "/welcome/": {
-  "date": "2026-12-07",
-  "hash": "923b14b314f6d4cca0512c9660bcbcd8e9a76c41"
+  "date": "2026-12-09",
+  "hash": "97256d4793f173d338d3470cbfc7426209fda58e"
  },
  "/where-to-buy/": {
-  "date": "2026-12-07",
-  "hash": "202f6dc354e07acc0df61335c29fd5f2e8b9c35c"
+  "date": "2026-12-09",
+  "hash": "4ffbe5256aaba2ec497a57347705a5eafa13b7c0"
  }
 }
