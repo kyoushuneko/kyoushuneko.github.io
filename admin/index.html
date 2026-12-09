@@ -21,11 +21,53 @@
 </head>
 <body>
   <iframe
+    id="adminFrame"
     src="https://kyoushuneko-admin.kyoushuneko.workers.dev/"
     title="Kyoushuneko Admin"
     allow="clipboard-read; clipboard-write; fullscreen"
     referrerpolicy="no-referrer"
   ></iframe>
-  <a class="direct" href="https://kyoushuneko-admin.kyoushuneko.workers.dev/" target="_blank" rel="noopener noreferrer">Open directly ↗</a>
+  <a class="direct" id="directLink" href="https://kyoushuneko-admin.kyoushuneko.workers.dev/" target="_blank" rel="noopener noreferrer">Open directly ↗</a>
+  <script>
+    (function () {
+      var BASE = 'https://kyoushuneko-admin.kyoushuneko.workers.dev/';
+      var frame = document.getElementById('adminFrame');
+      var direct = document.getElementById('directLink');
+      var valid = /^#(?:month|team|merchants|members|retention|history|store|revenue|releases|winback|finances)$/;
+      var saved = '';
+      try { saved = localStorage.getItem('kyou_admin_wrap_hash') || ''; } catch (e) {}
+      var initHash = valid.test(location.hash) ? location.hash : (valid.test(saved) ? saved : '');
+      if (initHash) {
+        frame.src = BASE + initHash;
+        direct.href = BASE + initHash;
+        if (location.hash !== initHash) try { history.replaceState(null, '', initHash); } catch (e) {}
+      }
+      window.addEventListener('message', function (e) {
+        if (e.origin !== 'https://kyoushuneko-admin.kyoushuneko.workers.dev') return;
+        var d = e.data;
+        if (!d || typeof d !== 'object') return;
+        if (d.type === 'kyou-hash' && valid.test(d.hash)) {
+          try { localStorage.setItem('kyou_admin_wrap_hash', d.hash); } catch (ex) {}
+          direct.href = BASE + d.hash;
+          if (location.hash !== d.hash) try { history.replaceState(null, '', d.hash); } catch (ex) {}
+        } else if (d.type === 'kyou-theme' && (d.theme === 'dark' || d.theme === 'light')) {
+          try { localStorage.setItem('kyou_theme', d.theme); } catch (ex) {}
+        }
+      });
+      window.addEventListener('hashchange', function () {
+        if (valid.test(location.hash) && frame.contentWindow) {
+          try { localStorage.setItem('kyou_admin_wrap_hash', location.hash); } catch (e) {}
+          frame.contentWindow.postMessage({ type: 'kyou-set-hash', hash: location.hash }, 'https://kyoushuneko-admin.kyoushuneko.workers.dev');
+        }
+      });
+      frame.addEventListener('load', function () {
+        var t = '';
+        try { t = localStorage.getItem('kyou_theme') || ''; } catch (e) {}
+        if ((t === 'dark' || t === 'light') && frame.contentWindow) {
+          frame.contentWindow.postMessage({ type: 'kyou-theme', theme: t }, 'https://kyoushuneko-admin.kyoushuneko.workers.dev');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
