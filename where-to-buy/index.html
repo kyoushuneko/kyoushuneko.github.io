@@ -129,6 +129,26 @@ document.querySelectorAll('.region-btn').forEach(b => b.addEventListener('click'
 }));
 list.addEventListener('mouseover', e => { const li = e.target.closest('li'); if (li) box.querySelectorAll('.pin').forEach(c => c.classList.toggle('hot', c.dataset.i === li.dataset.i)); });
 list.addEventListener('mouseleave', () => box.querySelectorAll('.pin').forEach(c => c.classList.remove('hot')));
+/* Live sync from Kyoushuneko Admin (falls back silently to the static list above if empty or offline) */
+fetch('https://kyoushuneko-admin.kyoushuneko.workers.dev/public/merchants.json').then(r => r.ok ? r.json() : null).then(data => {
+  if (!data || !data.ok || !Array.isArray(data.merchants) || !data.merchants.length) return;
+  const pinByName = new Map(PINS.map(p => [p.name.toLowerCase().replace(/[^a-z0-9]/g, ''), p]));
+  const normReg = reg => reg === 'Oceania' ? 'Australia' : (reg || 'Other');
+  const escH = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const nextPins = [];
+  list.innerHTML = data.merchants.map((m, idx) => {
+    const reg = normReg(m.region);
+    const key = m.store.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const oldPin = pinByName.get(key);
+    if (oldPin) nextPins.push({ i: idx, name: m.store, place: m.location || oldPin.place, lat: oldPin.lat, lng: oldPin.lng });
+    const href = m.url || (m.customerEmail ? 'mailto:' + m.customerEmail : '');
+    const titleEl = href ? '<a href="' + escH(href) + '" rel="noopener" target="_blank">' + escH(m.store) + '</a>' : '<strong>' + escH(m.store) + '</strong>';
+    return '<li data-i="' + idx + '" data-region="' + escH(reg) + '">' + titleEl + '<span>' + escH(m.location || reg) + '</span></li>';
+  }).join('');
+  if (nextPins.length) { PINS.length = 0; nextPins.forEach(p => PINS.push(p)); }
+  list.querySelectorAll('li').forEach(li => li.hidden = region !== 'World' && li.dataset.region !== region);
+  draw();
+}).catch(() => {});
 fetch('/assets/world-110m.json').then(r => r.json()).then(w => {
   land = topojson.feature(w, w.objects.land); draw();
   new ResizeObserver(draw).observe(box);
