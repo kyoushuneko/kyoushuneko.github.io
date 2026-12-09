@@ -1,8 +1,40 @@
-/* Kyoushuneko main site: light interactivity.
-   1. Home showcase: faction tabs that rotate on their own (paused on hover, focus or when off screen).
-   2. Sections fade up gently as they scroll into view.
+/* Kyoushuneko main site: light interactivity + Day/Night mode toggle.
+   1. Day / Night theme toggle in the shared header (persisted via localStorage).
+   2. Home showcase: faction tabs that rotate on their own (paused on hover, focus or when off screen).
+   3. Sections fade up gently as they scroll into view.
    Both respect "reduce motion": no autoplay, no fades. */
 (function () {
+  /* 0. Day / Night Theme Toggle */
+  function applySiteTheme(mode) {
+    var dark = mode === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var btn = document.getElementById('kyouThemeBtn');
+    if (btn) {
+      btn.textContent = dark ? '☀' : '☾';
+      btn.title = dark ? 'Switch to Day mode' : 'Switch to Night mode';
+      btn.setAttribute('aria-label', btn.title);
+    }
+    try { localStorage.setItem('kyou_theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  var savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('kyou_theme') || 'light'; } catch (e) {}
+  applySiteTheme(savedTheme);
+  var navEl = document.querySelector('.site-header .nav');
+  if (navEl && !document.getElementById('kyouThemeBtn')) {
+    var tBtn = document.createElement('button');
+    tBtn.type = 'button';
+    tBtn.id = 'kyouThemeBtn';
+    tBtn.className = 'theme-toggle-btn';
+    tBtn.textContent = savedTheme === 'dark' ? '☀' : '☾';
+    tBtn.title = savedTheme === 'dark' ? 'Switch to Day mode' : 'Switch to Night mode';
+    tBtn.setAttribute('aria-label', tBtn.title);
+    tBtn.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applySiteTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+    navEl.appendChild(tBtn);
+  }
+
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* 1. Showcase */
