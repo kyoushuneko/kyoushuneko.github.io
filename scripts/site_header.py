@@ -15,9 +15,19 @@ NAV = [("/", "Home"), ("/gallery/", "Gallery"), ("/factions/", "Factions"), ("/m
        ("/where-to-buy/", "Physical prints"), ("/faq/", "FAQ")]
 JOIN = "/join/"
 
-HEADER_CSS = '<link rel="stylesheet" href="/assets/header.css?v=6">'
+HEADER_CSS = '<link rel="stylesheet" href="/assets/header.css?v=7">'
 
 START, END = "<!-- site-header -->", "<!-- /site-header -->"
+
+THEME_SCRIPT = (
+    "<script>(function(){function a(m){var d=m==='dark';"
+    "document.documentElement.setAttribute('data-theme',d?'dark':'light');"
+    "var b=document.getElementById('kyouThemeBtn');"
+    "if(b){b.textContent=d?'\\u2600':'\\u263E';b.title=d?'Switch to Day mode':'Switch to Night mode';b.setAttribute('aria-label',b.title);}"
+    "try{localStorage.setItem('kyou_theme',d?'dark':'light');}catch(e){}}"
+    "window.__kyouToggleTheme=function(){a(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};"
+    "var s='light';try{s=localStorage.getItem('kyou_theme')||'light';}catch(e){}a(s);})();</script>"
+)
 
 
 def _current(href, path):
@@ -31,14 +41,16 @@ def header_html(path="/"):
     links = "".join(f'<a href="{href}"{_current(href, path)}>{html.escape(label)}</a>'
                     for href, label in NAV)
     join = f'<a class="nav-join" href="{JOIN}"{_current(JOIN, path)}>Join</a>'
+    theme_btn = '<button type="button" id="kyouThemeBtn" class="theme-toggle-btn" onclick="window.__kyouToggleTheme()" title="Switch to Night mode" aria-label="Switch to Night mode">&#9790;</button>'
     return f"""{START}
 <header class="site-header">
   <div class="sh-wrap">
     <a class="brand" href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures home" width="160" height="40"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main">{links}{join}</nav>
+    <nav class="nav" id="nav" aria-label="Main">{links}{join}{theme_btn}</nav>
   </div>
 </header>
+{THEME_SCRIPT}
 {END}"""
 
 
