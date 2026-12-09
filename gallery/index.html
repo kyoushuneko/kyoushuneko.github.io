@@ -21,7 +21,7 @@
 <meta name="description" content="Browse 1,300+ digital STL miniatures from Kyoushuneko — WW2, Fantasy, Grimdark, Sci-Fi wargaming figures for 3D printing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/header.css?v=6">
+<link rel="stylesheet" href="/assets/header.css?v=7">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -253,6 +253,22 @@ footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-
 .gcta-btn-green{display:inline-block;padding:11px 22px;background:#1db954;color:#fff;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap}
 .gcta-btn-green:hover{background:#17a348}
 
+/* ── DAY / NIGHT MODE (lightweight CSS-only overrides) ── */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121417;--bg2:#181b20;--bg3:#22262e;
+  --surface:#1a1d21;--border:#2a2e33;--border2:#3a3f47;
+  --text:#eceef0;--muted:#a1a6ad;--faint:#7a8089;
+}
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .card{background:var(--surface)}
+html[data-theme="dark"] .topbar{background:rgba(18,20,23,0.96)}
+html[data-theme="dark"] .search-wrap input,
+html[data-theme="dark"] .select-wrap select{background:#121417;color:var(--text);border-color:var(--border2)}
+html[data-theme="dark"] .sidebar-col.active{background:#2d1719;color:#ff6b6b}
+html[data-theme="dark"] .hamburger{background:#1a1d21;color:var(--text);border-color:var(--border2)}
+html[data-theme="dark"] .card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.45)}
+
 </style>
 </head>
 <body>
@@ -263,9 +279,10 @@ footer{background:#000;border-top:3px solid var(--red);padding:1.5rem 2rem;text-
   <div class="sh-wrap">
     <a class="brand" href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures home" width="160" height="40"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/gallery/" aria-current="page">Gallery</a><a href="/factions/">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/">Physical prints</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/gallery/" aria-current="page">Gallery</a><a href="/factions/">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/">Physical prints</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a><button type="button" id="kyouThemeBtn" class="theme-toggle-btn" onclick="window.__kyouToggleTheme()" title="Switch to Night mode" aria-label="Switch to Night mode">&#9790;</button></nav>
   </div>
 </header>
+<script>(function(){function a(m){var d=m==='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');var b=document.getElementById('kyouThemeBtn');if(b){b.textContent=d?'\u2600':'\u263E';b.title=d?'Switch to Day mode':'Switch to Night mode';b.setAttribute('aria-label',b.title);}try{localStorage.setItem('kyou_theme',d?'dark':'light');}catch(e){}}window.__kyouToggleTheme=function(){a(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};var s='light';try{s=localStorage.getItem('kyou_theme')||'light';}catch(e){}a(s);})();</script>
 <!-- /site-header -->
 
 <div class="overlay" id="overlay" onclick="closeSidebar()"></div>

@@ -189,6 +189,19 @@ details.cat .cols{{padding:0 18px 18px}}
 .col img{{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#f5f5f5}}
 .col b{{font-family:Oswald,sans-serif;font-weight:500;display:block;line-height:1.2}} .col span{{font-size:13px;color:#666}}
 footer{{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666;text-align:center}}
+html[data-theme="dark"]{{color-scheme:dark}}
+html[data-theme="dark"] body{{background:#121417;color:#eceef0}}
+html[data-theme="dark"] .crumbs,html[data-theme="dark"] .crumbs a{{color:#9aa1aa}}
+html[data-theme="dark"] .lead{{color:#c6cbd1}}
+html[data-theme="dark"] .btn:not(.red):not(.green){{color:#eceef0;border-color:#e02020;background:transparent}}
+html[data-theme="dark"] .btn:not(.red):not(.green):hover{{background:#e02020;color:#fff}}
+html[data-theme="dark"] .card,html[data-theme="dark"] details.cat,html[data-theme="dark"] .col{{background:#1a1d21;border-color:#2a2e33;color:#eceef0}}
+html[data-theme="dark"] .card-img-wrap,html[data-theme="dark"] .col img{{background:#23272d}}
+html[data-theme="dark"] .card-body{{border-top-color:#2a2e33}}
+html[data-theme="dark"] .card-date,html[data-theme="dark"] .cat-meta,html[data-theme="dark"] .col span{{color:#9aa1aa}}
+html[data-theme="dark"] details.cat summary:hover{{background:#22262c}}
+html[data-theme="dark"] details.cat[open],html[data-theme="dark"] .col:hover,html[data-theme="dark"] .card:hover{{border-color:#e02020}}
+html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#9aa1aa}}
 </style>
 {ld}
 </head>

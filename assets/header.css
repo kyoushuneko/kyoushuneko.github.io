@@ -14,6 +14,8 @@
 .site-header .nav a.nav-join{background:#d7261e;color:#fff;margin-left:10px;padding:9px 20px}
 .site-header .nav a.nav-join:hover{background:#b01b14}
 .site-header .nav a.nav-join[aria-current="page"]{box-shadow:none;background:#b01b14}
+.site-header .nav .theme-toggle-btn{background:transparent;border:1px solid #3a3f45;color:#d6d9dd;font:500 15px/1 system-ui,sans-serif;padding:7px 11px;border-radius:2px;cursor:pointer;margin-left:8px;min-height:36px;transition:border-color .15s,color .15s,background .15s}
+.site-header .nav .theme-toggle-btn:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
 .site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #d7261e;outline-offset:2px}
 .site-header .menu-btn{display:none;background:none;border:1px solid #3a3f45;color:#fff;font:500 15px 'Oswald',sans-serif;padding:8px 14px;border-radius:2px;cursor:pointer;min-height:40px}
 @media (max-width:900px){
@@ -23,5 +25,6 @@
   .site-header .nav a{padding:13px 2px;border-bottom:1px solid #1f2225;font-size:17px}
   .site-header .nav a[aria-current="page"]{box-shadow:inset 3px 0 0 #d7261e;padding-left:12px}
   .site-header .nav a.nav-join{margin:14px 0 0;text-align:center;padding:12px}
+  .site-header .nav .theme-toggle-btn{margin:10px 0 0;width:100%;text-align:center;padding:10px}
 }
 @media (prefers-reduced-motion:reduce){.site-header .nav a{transition:none}}
