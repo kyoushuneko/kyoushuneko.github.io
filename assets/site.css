@@ -329,3 +329,20 @@ h3.sub{margin-top:44px}
 .js .slide:not(.is-on){visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
 .js .slide.is-on{visibility:visible;transition:opacity .7s ease,visibility 0s}
 @media (prefers-reduced-motion:reduce){.js .slide:not(.is-on),.js .slide.is-on{transition:none}}
+
+/* Day / Night Theme Toggle & Dark Mode */
+.site-header .nav .theme-toggle-btn{background:transparent;border:1px solid #3a3f45;color:#d6d9dd;font:500 15px/1 system-ui,sans-serif;padding:7px 11px;border-radius:2px;cursor:pointer;margin-left:8px;min-height:36px;transition:border-color .15s,color .15s,background .15s}
+.site-header .nav .theme-toggle-btn:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
+@media (max-width:900px){.site-header .nav .theme-toggle-btn{margin:10px 0 0;width:100%;text-align:center;padding:10px}}
+html[data-theme="dark"]{color-scheme:dark;--bg:#121417;--panel:#1a1d21;--ink:#eceef0;--muted:#a1a6ad;--line:#2a2e33}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .lead{color:#c6cbd1}
+html[data-theme="dark"] .choice,html[data-theme="dark"] .card,html[data-theme="dark"] .faq details,html[data-theme="dark"] .finder-list li,html[data-theme="dark"] .map-box,html[data-theme="dark"] .brief-box,html[data-theme="dark"] .seller-names li,html[data-theme="dark"] .faction-links a{background:#1a1d21;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .finder-list li.on,html[data-theme="dark"] .finder-list li:hover{background:#23272d}
+html[data-theme="dark"] .region-btn{background:#1a1d21;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .region-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+html[data-theme="dark"] .map-box .land{fill:#2b3038;stroke:#3e4550}
+html[data-theme="dark"] .map-box .pin-label{fill:#eceef0}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#121417;color:var(--ink);border-color:#3a3f47}
+html[data-theme="dark"] .btn:not(.btn-red):not(.btn-mmf){border-color:#5a6067;color:var(--ink)}
+html[data-theme="dark"] .btn:not(.btn-red):not(.btn-mmf):hover{background:var(--ink);color:#121417}
