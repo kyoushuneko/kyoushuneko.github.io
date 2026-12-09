@@ -23,10 +23,57 @@
 <body>
 <!-- The Kyoushuneko Unit Database (Google Apps Script web app). The team passcode protects all data. -->
 <iframe
+  id="teamFrame"
   src="https://script.google.com/macros/s/AKfycbyO_h-6tu1stzEPuCmaALSlSW2kWo6lRVeTsNpRg9XqHXgE5HhLvw4Z8pI_AcxjPeRCXg/exec"
   title="Kyoushuneko Unit Database"
   allow="clipboard-read; clipboard-write; fullscreen"></iframe>
 <a class="direct" href="https://script.google.com/macros/s/AKfycbyO_h-6tu1stzEPuCmaALSlSW2kWo6lRVeTsNpRg9XqHXgE5HhLvw4Z8pI_AcxjPeRCXg/exec"
    target="_blank" rel="noopener noreferrer" title="Use this if the database doesn't load here">Open directly ↗</a>
+<script>
+(function () {
+  var frame = document.getElementById('teamFrame');
+  var valid = /^#(?:home|sprints|board|campaigns|units|unit\/[A-Za-z0-9_-]+)$/;
+  function getSavedHash() {
+    if (valid.test(location.hash)) return location.hash;
+    try {
+      var s = localStorage.getItem('kyou_team_wrap_hash') || '';
+      if (valid.test(s)) return s;
+    } catch (e) {}
+    return '';
+  }
+  function pushToFrame() {
+    if (!frame.contentWindow) return;
+    var h = getSavedHash();
+    if (h) {
+      if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) {}
+      frame.contentWindow.postMessage({ type: 'kyou-set-hash', hash: h }, '*');
+    }
+    var t = '';
+    try { t = localStorage.getItem('kyou_theme') || ''; } catch (e) {}
+    if (t === 'dark' || t === 'light') {
+      frame.contentWindow.postMessage({ type: 'kyou-theme', theme: t }, '*');
+    }
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || typeof d !== 'object') return;
+    if (d.type === 'kyou-ready' && d.app === 'team') {
+      pushToFrame();
+    } else if (d.type === 'kyou-hash' && d.app === 'team' && valid.test(d.hash)) {
+      try { localStorage.setItem('kyou_team_wrap_hash', d.hash); } catch (ex) {}
+      if (location.hash !== d.hash) try { history.replaceState(null, '', d.hash); } catch (ex) {}
+    } else if (d.type === 'kyou-theme' && (d.theme === 'dark' || d.theme === 'light')) {
+      try { localStorage.setItem('kyou_theme', d.theme); } catch (ex) {}
+    }
+  });
+  window.addEventListener('hashchange', function () {
+    if (valid.test(location.hash) && frame.contentWindow) {
+      try { localStorage.setItem('kyou_team_wrap_hash', location.hash); } catch (e) {}
+      frame.contentWindow.postMessage({ type: 'kyou-set-hash', hash: location.hash }, '*');
+    }
+  });
+  frame.addEventListener('load', function () { setTimeout(pushToFrame, 250); });
+})();
+</script>
 </body>
 </html>
