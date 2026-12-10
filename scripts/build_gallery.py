@@ -21,8 +21,10 @@ import re
 import sys
 from pathlib import Path
 
+from product_catalog import local_images, media_manifest, product_path
+
 FIELDS = ["name", "url", "category", "price", "image_url",
-          "is_free", "published_at", "tags", "collection"]
+          "is_free", "published_at", "tags", "collection", "currency"]
 PATTERN = re.compile(r"(allProducts = )(\[.*?\])(;\n)", re.S)
 
 
@@ -88,10 +90,17 @@ def main():
             p["category"] = col_cat[p["collection"]]
             kept.append(f"{p['name']} (category from its collection: {p['category']})")
     # Duplicates by URL: keep the first occurrence.
+    site_root = html_path.resolve().parent.parent
+    manifest = media_manifest(site_root)
     seen, deduped = set(), []
     for p in new:
         if p["url"] not in seen:
             seen.add(p["url"])
+            p["product_path"] = product_path(p)
+            if p["product_path"]:
+                cached = local_images(p, site_root, manifest)
+                if cached:
+                    p["image_url"] = cached[0]
             deduped.append(p)
     new = sorted(deduped, key=lambda p: p["published_at"], reverse=True)
 
@@ -99,7 +108,7 @@ def main():
     new_urls = {p["url"] for p in new}
     removed = [p["name"] for p in current if p["url"] not in new_urls]
 
-    data = json.dumps(new, ensure_ascii=False)
+    data = json.dumps(new, ensure_ascii=False).replace("<", "\\u003c")
     updated = html[:m.start(2)] + data + html[m.end(2):]
     # Keep the "Browse 1,300+ ..." count in the page description in step with the catalogue.
     rounded = f"{(len(new) // 100) * 100:,}+"

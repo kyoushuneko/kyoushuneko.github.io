@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: update-gallery
@@ -27,45 +28,59 @@ jobs:
         run: |
           if [ -f scripts/requirements.txt ]; then pip install -r scripts/requirements.txt; fi
 
-      - name: Scrape MMF listings
+      - name: Scrape MMF listings and cache public product images
         env:
           MMF_API_KEY: ${{ secrets.MMF_API_KEY }}   # only needed if your scraper uses the MMF API
-        run: python scripts/scrape_mmf.py
+        shell: bash
+        run: python scripts/scrape_mmf.py | tee "$RUNNER_TEMP/mmf-cache.log"
 
       - name: Rebuild the gallery (gallery/index.html) from the CSV
-        id: build
-        run: |
-          python scripts/build_gallery.py | tee build_log.txt
-          {
-            echo "summary<<EOF"
-            cat build_log.txt
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
+        shell: bash
+        run: python scripts/build_gallery.py | tee build_log.txt
 
-      - name: Rebuild faction pages and sitemap
+      - name: Rebuild faction and product pages and sitemap
         run: python scripts/build_seo.py
 
       - name: Rebuild main-site pages (faction counts on home and merchants)
         run: python scripts/build_pages.py
+
+      - name: Check generated site size
+        run: python scripts/check_site_size.py
 
       - name: Commit and publish if anything changed
         run: |
           git config user.name "gallery-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Only publish when the site changed (likes counts alone shouldn't create daily commits)
-          git add -A gallery/index.html factions sitemap.xml robots.txt index.html merchants where-to-buy data/page_dates.json
+          git add -A gallery/index.html factions products assets/products sitemap.xml robots.txt index.html merchants where-to-buy data/page_dates.json
           if git diff --cached --quiet; then
             echo "Nothing new to publish."
           else
             git add kyoushuneko_products.csv
-            git commit -m "Auto-update gallery" -m "${{ steps.build.outputs.summary }}"
+            git commit -m "Auto-update gallery and product pages"
             git push
           fi
 
+
+      # A GITHUB_TOKEN push does not trigger branch-based GitHub Pages builds.
+      - name: Request a Pages build for the updated main branch
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          builds="repos/$GITHUB_REPOSITORY/pages/builds"
+          head="$(git rev-parse HEAD)"
+          latest="$(gh api "$builds/latest" --jq '[.commit, .status] | join(" ")' 2>/dev/null || true)"
+          case "$latest" in
+            "$head built"|"$head building"|"$head queued") ;;
+            *) gh api --method POST "$builds" >/dev/null ;;
+          esac
       - name: Write run summary
         if: always()
         run: |
           echo '### Gallery update' >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep "^Product image cache:" "$RUNNER_TEMP/mmf-cache.log" >> "$GITHUB_STEP_SUMMARY" || true
           cat build_log.txt >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || echo "Build did not run (scraper failed)." >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"

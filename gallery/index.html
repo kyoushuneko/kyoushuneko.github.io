@@ -166,7 +166,9 @@ body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ── FOOTER ── */
-.grid .card-img-wrap:focus-visible{outline-offset:-2px}
+.card-media-link{display:block}
+.card-name a{color:inherit}
+.grid .card-media-link:focus-visible{outline-offset:-2px}
 footer a:focus-visible,.gallery-cta-banner a:focus-visible{outline:2px solid var(--on-dark);outline-offset:2px}
 footer{background:#000;color:#c9cdd1;border-top:3px solid var(--red);padding:1.5rem 2rem;text-align:center;margin-left:var(--sidebar-w)}
 .footer-logo{height:32px;margin-bottom:10px;opacity:.9}
@@ -706,13 +708,15 @@ function buildCard(p, i) {
   const ph = `<div class="card-placeholder" style="${p.image_url?'display:none':''}">⚔</div>`;
   const badge = isFree ? `<span class="free-badge">Free</span>` : "";
   const url = p.url || "https://www.myminifactory.com/stores/kyoushuneko";
+  const detail = p.product_path || "";
+  const media = `<div class="card-img-wrap">${imgEl}${ph}${badge}</div>`;
   const dateStr = p.published_at ? new Date(p.published_at).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}) : "";
   const dateTag = dateStr ? `<div class="card-date">${dateStr}</div>` : "";
   return `<div class="card" style="animation-delay:${Math.min(i*.02,.5)}s">
-    <div class="card-img-wrap">${imgEl}${ph}${badge}</div>
+    ${detail ? `<a class="card-media-link" href="${esc(detail)}" aria-label="${esc(p.name)} details">${media}</a>` : media}
     <div class="card-body">
       <div class="card-collection">${esc(p.collection||"Uncategorized")}</div>
-      <div class="card-name">${esc(p.name)}</div>
+      <div class="card-name">${detail ? `<a href="${esc(detail)}">${esc(p.name)}</a>` : esc(p.name)}</div>
       ${dateTag}
       <div class="card-footer">${price}<a class="mmf-btn" href="${esc(url)}" target="_blank" rel="noopener">Get STL</a></div>
     </div></div>`;
