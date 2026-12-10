@@ -109,6 +109,7 @@ def slugify(s):
 
 def shell(path, title, desc, body, jsonld=None, image=None):
     canonical = SITE + path
+    video_page = path in ("/", "/as-seen-on/")
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     og_image = image or FALLBACK_HERO[0][0]
@@ -130,13 +131,13 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<link rel="stylesheet" href="/assets/site.css?v=19">
+<link rel="stylesheet" href="/assets/site.css?v={20 if video_page else 19}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/site.js?v=1" defer></script>
 {HEADER_CSS}
 {ld}
-<link rel="stylesheet" href="/assets/privacy.css?v=2">
-<script src="/assets/privacy.js" defer></script>
+<link rel="stylesheet" href="/assets/privacy.css?v={3 if video_page else 2}">
+<script src="/assets/privacy.js{'?v=2' if video_page else ''}" defer></script>
 </head>
 <body>
 {header_html(path)}
@@ -1119,7 +1120,7 @@ SEEN_VIDEOS = [
     ("xPFQNlAPyOw", "Kyoushuneko Samurai", "", "short"),
     ("qkzSK3dA3N8", "Samurai from Kyoushuneko Minis", "Obscurities in Miniature", "short"),
 ]
-# Videos where Kyoushuneko is one segment of a longer show: start the embed there (seconds).
+# Link directly to the Kyoushuneko segment of a longer video (seconds).
 SEEN_START = {"kRP1f57AF7A": 4196}  # OnTableTop, segment at 1:09:56
 # Add a community post: (title, where, url).
 SEEN_POSTS = [
@@ -1146,13 +1147,20 @@ def video_thumbnail(video_id):
             'loading="lazy" decoding="async">')
 
 
+def youtube_link_attrs(video_id, title):
+    start = f"&t={SEEN_START[video_id]}s" if video_id in SEEN_START else ""
+    url = f"https://www.youtube.com/watch?v={video_id}{start}"
+    return (f'href="{esc(url)}" target="_blank" rel="noopener noreferrer" '
+            f'aria-label="{esc(title)} (opens on YouTube in a new tab)"')
+
+
 def seen_strip():
     vids = {v[0]: v for v in SEEN_VIDEOS}
     picks = [vids[i] for i in SEEN_HOME if i in vids]
     if not picks:
         return ""
     thumbs = "".join(
-        f'<a href="/as-seen-on/#v-{vid_id}"><span class="th" aria-hidden="true">{video_thumbnail(vid_id)}</span>'
+        f'<a {youtube_link_attrs(vid_id, title)}><span class="th" aria-hidden="true">{video_thumbnail(vid_id)}</span>'
         f'<b>{esc(title)}</b>{f"<small>{esc(channel)}</small>" if channel else ""}</a>'
         for vid_id, title, channel, _ in picks)
     names = [v[2] for v in SEEN_VIDEOS if v[2] and "merchant" not in v[2]]
@@ -1171,11 +1179,12 @@ def seen_strip():
 def as_seen_on():
     def vid(v):
         vid_id, title, channel, kind = v
-        start = f"?start={SEEN_START[vid_id]}" if vid_id in SEEN_START else ""
-        return (f'<figure class="video{" short" if kind == "short" else ""}" id="v-{vid_id}"><div class="frame">'
-                f'<button class="video-load" type="button" data-youtube="https://www.youtube-nocookie.com/embed/{vid_id}{start}" '
-                f'aria-label="Load YouTube video: {esc(title)}">{video_thumbnail(vid_id)}</button></div>'
-                f'<figcaption><h3>{esc(title)}</h3>{f"<p>{esc(channel)}</p>" if channel else ""}</figcaption></figure>')
+        variant = " short" if kind == "short" else ""
+        credit = f"<p>{esc(channel)}</p>" if channel else ""
+        return (f'<a class="video-link" {youtube_link_attrs(vid_id, title)}>'
+                f'<figure class="video{variant}" id="v-{vid_id}">'
+                f'<div class="frame" aria-hidden="true">{video_thumbnail(vid_id)}</div>'
+                f'<figcaption><h3>{esc(title)}</h3>{credit}</figcaption></figure></a>')
     longs = "".join(vid(v) for v in SEEN_VIDEOS if v[3] == "video")
     shorts = "".join(vid(v) for v in SEEN_VIDEOS if v[3] == "short")
     posts = "".join(f'<li><a href="{esc(u)}" rel="noopener">{esc(t)}</a> <span class="muted">· {esc(w)}</span></li>'
@@ -1197,7 +1206,6 @@ def as_seen_on():
 <section class="section">
   <div class="wrap">
     <h2>On YouTube</h2>
-    <p>Loading a video connects to YouTube, which may use cookies or browser storage.</p>
     <div class="videos">{longs}</div>
     <h3 class="sub">Shorts</h3>
     <div class="videos shorts">{shorts}</div>
