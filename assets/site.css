@@ -63,9 +63,9 @@ p+p{margin-top:.9em}
 .hero::before,.page-head::before{content:"";position:absolute;inset:0;z-index:-1;
   background-image:
     radial-gradient(60% 80% at 85% 10%,rgba(215,38,30,.16),transparent 60%),
-    radial-gradient(circle,rgba(255,255,255,.11) 1px,transparent 1px);
-  background-size:100% 100%,18px 18px;
-  background-position:0 0,9px 9px}
+    radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:100% 100%,11px 11px;
+  background-position:0 0,5.5px 5.5px}
 .hero .lead,.page-head .lead{color:var(--steel-ink)}
 .hero .btn:not(.btn-red),.page-head .btn:not(.btn-red){border-color:#5a6067;color:#fff}
 .hero .btn:not(.btn-red):hover{background:#fff;border-color:#fff;color:var(--ink)}
