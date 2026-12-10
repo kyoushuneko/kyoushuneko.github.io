@@ -24,6 +24,7 @@ PATREON = "https://www.patreon.com/c/Kyoushuneko_Miniatures"
 PATREON_JOIN = "https://www.patreon.com/c/Kyoushuneko_Miniatures/membership"
 PATREON_MERCHANT = "https://www.patreon.com/checkout/Kyoushuneko_Miniatures?rid=10095922"
 MMF = "https://www.myminifactory.com/users/kyoushuneko"
+MMF_TRIBES = "https://www.myminifactory.com/tribes/kyoushuneko"
 MMF_STORE = "https://www.myminifactory.com/users/kyoushuneko?show=store"
 CULTS = "https://cults3d.com/en/users/kyoushuneko_miniatures/3d-models"
 DISCORD = "https://discord.gg/TsUdkq4"
@@ -129,7 +130,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<link rel="stylesheet" href="/assets/site.css?v=17">
+<link rel="stylesheet" href="/assets/site.css?v={18 if path in ('/', '/as-seen-on/') else 17}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/site.js?v=1" defer></script>
 {HEADER_CSS}
@@ -368,8 +369,9 @@ def home(total, counts):
       <p class="lead">Full 28mm Weird War and WW2 forces compatible with Bolt Action and Konflikt '47, plus
       32mm Fantasy regiments. Designed as complete units, so your army looks like one army. A new release every month.</p>
       <div class="btns">
-        <a class="btn btn-red" href="#subscribe">Get this month's release</a>
-        <a class="btn" href="#sell">Sell prints of our minis</a>
+        <a class="btn btn-red" href="/gallery/">Browse STL files</a>
+        <a class="btn" href="/where-to-buy/">Buy physical prints</a>
+        <a class="btn" href="#subscribe">Join monthly releases</a>
       </div>{free_link}
     </div>
     {showcase_html()}
@@ -392,7 +394,7 @@ def home(total, counts):
         </ul>
         <div class="btns">
           <a class="btn btn-red" href="{PATREON_JOIN}" rel="noopener">Join on Patreon</a>
-          <a class="btn btn-green" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+          <a class="btn btn-green" href="{MMF_TRIBES}" rel="noopener">Join on MyMiniFactory Tribes</a>
         </div>
         <p class="muted small"><a href="/join/">Compare the tiers</a></p>
       </div>
@@ -1136,13 +1138,21 @@ INSTAGRAM_HANDLE = "kyoushuneko_miniatures"
 SEEN_HOME = ["vSIk2oVO1PQ", "fRQfPPUoo14", "F1E1jldJ_pk"]  # the three videos shown on the home page
 
 
+def video_thumbnail(video_id):
+    filename = f"{video_id}.jpg"
+    if not (ROOT / "assets" / "video-thumbs" / filename).is_file():
+        return ""
+    return (f'<img src="/assets/video-thumbs/{filename}" alt="" width="480" height="270" '
+            'loading="lazy" decoding="async">')
+
+
 def seen_strip():
     vids = {v[0]: v for v in SEEN_VIDEOS}
     picks = [vids[i] for i in SEEN_HOME if i in vids]
     if not picks:
         return ""
     thumbs = "".join(
-        f'<a href="/as-seen-on/#v-{vid_id}"><span class="th" aria-hidden="true"></span>'
+        f'<a href="/as-seen-on/#v-{vid_id}"><span class="th" aria-hidden="true">{video_thumbnail(vid_id)}</span>'
         f'<b>{esc(title)}</b>{f"<small>{esc(channel)}</small>" if channel else ""}</a>'
         for vid_id, title, channel, _ in picks)
     names = [v[2] for v in SEEN_VIDEOS if v[2] and "merchant" not in v[2]]
@@ -1164,7 +1174,7 @@ def as_seen_on():
         start = f"?start={SEEN_START[vid_id]}" if vid_id in SEEN_START else ""
         return (f'<figure class="video{" short" if kind == "short" else ""}" id="v-{vid_id}"><div class="frame">'
                 f'<button class="video-load" type="button" data-youtube="https://www.youtube-nocookie.com/embed/{vid_id}{start}" '
-                f'aria-label="Load YouTube video: {esc(title)}">Load YouTube video</button></div>'
+                f'aria-label="Load YouTube video: {esc(title)}">{video_thumbnail(vid_id)}</button></div>'
                 f'<figcaption><h3>{esc(title)}</h3>{f"<p>{esc(channel)}</p>" if channel else ""}</figcaption></figure>')
     longs = "".join(vid(v) for v in SEEN_VIDEOS if v[3] == "video")
     shorts = "".join(vid(v) for v in SEEN_VIDEOS if v[3] == "short")
