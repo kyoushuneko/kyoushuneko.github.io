@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<link rel="stylesheet" href="/assets/header.css?v=7">
+<link rel="stylesheet" href="/assets/header.css?v=8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Barlow,system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}
@@ -26,8 +26,8 @@ h2{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin:
 .lead{max-width:760px;margin:12px 0 18px;color:#333;font-size:17px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
 .btn{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:9px 16px;border:2px solid #e02020;text-decoration:none;border-radius:3px}
-.btn.red{background:#e02020;color:#fff} .btn:hover{background:#ff3030;color:#fff;border-color:#ff3030}
-.btn.green{background:#1db954;border-color:#1db954;color:#fff} .btn.green:hover{background:#17a348;border-color:#17a348}
+.btn.red{background:#c9231d;color:#fff} .btn:hover{background:#aa1c17;color:#fff;border-color:#aa1c17}
+.btn.green{background:#15743b;border-color:#15743b;color:#fff} .btn.green:hover{background:#105e2f;border-color:#105e2f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin-top:18px}
 .card{background:#fff;border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
 .card:hover{transform:translateY(-2px);border-color:#e02020;box-shadow:0 4px 20px rgba(224,32,32,0.12)}
@@ -37,12 +37,12 @@ h2{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin:
 .card-body{padding:9px 11px 11px;border-top:1px solid #e0e0e0}
 .card-collection{font-size:9px;font-family:Oswald,sans-serif;letter-spacing:.1em;color:#e02020;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
 .card-name{font-size:13px;font-weight:500;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
-.card-date{font-size:11px;color:#aaa;margin-bottom:4px;letter-spacing:.03em}
+.card-date{font-size:11px;color:#676d75;margin-bottom:4px;letter-spacing:.03em}
 .card-footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .card-price{font-family:Oswald,sans-serif;font-size:14px;font-weight:700}
 .card-price.free{color:#e02020;font-size:11px}
-.mmf-btn{display:inline-block;padding:4px 12px;background:#e02020;color:#fff;font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
-.mmf-btn:hover{background:#ff3030}
+.mmf-btn{display:inline-block;padding:4px 12px;background:#c9231d;color:#fff;font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
+.mmf-btn:hover{background:#aa1c17}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
 .cats{margin-top:28px;display:flex;flex-direction:column;gap:10px}
 details.cat{border:1px solid #e0e0e0;border-radius:4px;background:#fff}
@@ -66,10 +66,14 @@ html[data-theme="dark"] body{background:#121417;color:#eceef0}
 html[data-theme="dark"] .crumbs,html[data-theme="dark"] .crumbs a{color:#9aa1aa}
 html[data-theme="dark"] .lead{color:#c6cbd1}
 html[data-theme="dark"] .btn:not(.red):not(.green){color:#eceef0;border-color:#e02020;background:transparent}
-html[data-theme="dark"] .btn:not(.red):not(.green):hover{background:#e02020;color:#fff}
+html[data-theme="dark"] .btn:not(.red):not(.green):hover{background:#c9231d;color:#fff}
 html[data-theme="dark"] .card,html[data-theme="dark"] details.cat,html[data-theme="dark"] .col{background:#1a1d21;border-color:#2a2e33;color:#eceef0}
 html[data-theme="dark"] .card-img-wrap,html[data-theme="dark"] .col img{background:#23272d}
 html[data-theme="dark"] .card-body{border-top-color:#2a2e33}
+a:focus-visible,summary:focus-visible{outline:2px solid #b5201a;outline-offset:2px}
+.card-img-wrap:focus-visible,.card .mmf-btn:focus-visible{outline-offset:-2px}
+html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] summary:focus-visible{outline-color:#ff827a}
+html[data-theme="dark"] .card-collection,html[data-theme="dark"] .card-price.free,html[data-theme="dark"] .chev{color:#ff827a}
 html[data-theme="dark"] .card-date,html[data-theme="dark"] .cat-meta,html[data-theme="dark"] .col span{color:#9aa1aa}
 html[data-theme="dark"] details.cat summary:hover{background:#22262c}
 html[data-theme="dark"] details.cat[open],html[data-theme="dark"] .col:hover,html[data-theme="dark"] .card:hover{border-color:#e02020}
@@ -77,7 +81,7 @@ html[data-theme="dark"] footer{border-top-color:#2a2e33;color:#9aa1aa}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Vampire Army (9th age / WP) STL Miniatures", "description": "13 3D-printable Vampire Army (9th age / WP) miniatures from Kyoushuneko: 32mm Fantasy wargaming army miniatures: rank-and-file regiments, command groups and heroes for mass-battle and skirmish games. Print-ready STL files.", "url": "https://www.kyoushuneko.com/factions/vampire-army-9th-age-wp/", "isPartOf": {"@type": "WebSite", "name": "Kyoushuneko Miniatures", "url": "https://www.kyoushuneko.com/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 13, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.myminifactory.com/object/3d-print-count-morgenstern-313230", "name": "Count Morgenstern"}, {"@type": "ListItem", "position": 2, "url": "https://www.myminifactory.com/object/3d-print-hamelin-sewer-king-313232", "name": "Hamelin - Sewer King"}, {"@type": "ListItem", "position": 3, "url": "https://www.myminifactory.com/object/3d-print-hell-bats-313233", "name": "Hell Bats"}, {"@type": "ListItem", "position": 4, "url": "https://www.myminifactory.com/object/3d-print-isnael-undead-king-313236", "name": "Isnael - Undead King"}, {"@type": "ListItem", "position": 5, "url": "https://www.myminifactory.com/object/3d-print-lady-anastasia-vampire-queen-313239", "name": "Lady Anastasia - Vampire Queen"}, {"@type": "ListItem", "position": 6, "url": "https://www.myminifactory.com/object/3d-print-verne-the-necromancer-313240", "name": "Verne - The Necromancer"}, {"@type": "ListItem", "position": 7, "url": "https://www.myminifactory.com/object/3d-print-undead-wolves-ten-313242", "name": "Undead Wolves (Ten)"}, {"@type": "ListItem", "position": 8, "url": "https://www.myminifactory.com/object/3d-print-vampire-bats-313244", "name": "Vampire Bats"}, {"@type": "ListItem", "position": 9, "url": "https://www.myminifactory.com/object/3d-print-squeleton-swordsmen-313245", "name": "Squeleton Swordsmen"}, {"@type": "ListItem", "position": 10, "url": "https://www.myminifactory.com/object/3d-print-squeleton-spearmen-313247", "name": "Squeleton Spearmen"}, {"@type": "ListItem", "position": 11, "url": "https://www.myminifactory.com/object/3d-print-mistress-anyanka-vampire-noble-313249", "name": "Mistress Anyanka - Vampire Noble"}, {"@type": "ListItem", "position": 12, "url": "https://www.myminifactory.com/object/3d-print-squeleton-archers-313248", "name": "Squeleton Archers"}, {"@type": "ListItem", "position": 13, "url": "https://www.myminifactory.com/object/3d-print-squeleton-command-group-313251", "name": "Squeleton Command Group"}]}}</script>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/privacy.css">
+<link rel="stylesheet" href="/assets/privacy.css?v=2">
 <script src="/assets/privacy.js" defer></script>
 </head>
 <body>

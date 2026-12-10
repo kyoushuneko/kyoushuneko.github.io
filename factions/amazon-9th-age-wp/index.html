@@ -14,7 +14,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<link rel="stylesheet" href="/assets/header.css?v=7">
+<link rel="stylesheet" href="/assets/header.css?v=8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Barlow,system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}
@@ -26,8 +26,8 @@ h2{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin:
 .lead{max-width:760px;margin:12px 0 18px;color:#333;font-size:17px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
 .btn{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:9px 16px;border:2px solid #e02020;text-decoration:none;border-radius:3px}
-.btn.red{background:#e02020;color:#fff} .btn:hover{background:#ff3030;color:#fff;border-color:#ff3030}
-.btn.green{background:#1db954;border-color:#1db954;color:#fff} .btn.green:hover{background:#17a348;border-color:#17a348}
+.btn.red{background:#c9231d;color:#fff} .btn:hover{background:#aa1c17;color:#fff;border-color:#aa1c17}
+.btn.green{background:#15743b;border-color:#15743b;color:#fff} .btn.green:hover{background:#105e2f;border-color:#105e2f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin-top:18px}
 .card{background:#fff;border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
 .card:hover{transform:translateY(-2px);border-color:#e02020;box-shadow:0 4px 20px rgba(224,32,32,0.12)}
@@ -37,12 +37,12 @@ h2{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin:
 .card-body{padding:9px 11px 11px;border-top:1px solid #e0e0e0}
 .card-collection{font-size:9px;font-family:Oswald,sans-serif;letter-spacing:.1em;color:#e02020;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
 .card-name{font-size:13px;font-weight:500;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
-.card-date{font-size:11px;color:#aaa;margin-bottom:4px;letter-spacing:.03em}
+.card-date{font-size:11px;color:#676d75;margin-bottom:4px;letter-spacing:.03em}
 .card-footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .card-price{font-family:Oswald,sans-serif;font-size:14px;font-weight:700}
 .card-price.free{color:#e02020;font-size:11px}
-.mmf-btn{display:inline-block;padding:4px 12px;background:#e02020;color:#fff;font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
-.mmf-btn:hover{background:#ff3030}
+.mmf-btn{display:inline-block;padding:4px 12px;background:#c9231d;color:#fff;font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
+.mmf-btn:hover{background:#aa1c17}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
 .cats{margin-top:28px;display:flex;flex-direction:column;gap:10px}
 details.cat{border:1px solid #e0e0e0;border-radius:4px;background:#fff}
@@ -66,10 +66,14 @@ html[data-theme="dark"] body{background:#121417;color:#eceef0}
 html[data-theme="dark"] .crumbs,html[data-theme="dark"] .crumbs a{color:#9aa1aa}
 html[data-theme="dark"] .lead{color:#c6cbd1}
 html[data-theme="dark"] .btn:not(.red):not(.green){color:#eceef0;border-color:#e02020;background:transparent}
-html[data-theme="dark"] .btn:not(.red):not(.green):hover{background:#e02020;color:#fff}
+html[data-theme="dark"] .btn:not(.red):not(.green):hover{background:#c9231d;color:#fff}
 html[data-theme="dark"] .card,html[data-theme="dark"] details.cat,html[data-theme="dark"] .col{background:#1a1d21;border-color:#2a2e33;color:#eceef0}
 html[data-theme="dark"] .card-img-wrap,html[data-theme="dark"] .col img{background:#23272d}
 html[data-theme="dark"] .card-body{border-top-color:#2a2e33}
+a:focus-visible,summary:focus-visible{outline:2px solid #b5201a;outline-offset:2px}
+.card-img-wrap:focus-visible,.card .mmf-btn:focus-visible{outline-offset:-2px}
+html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] summary:focus-visible{outline-color:#ff827a}
+html[data-theme="dark"] .card-collection,html[data-theme="dark"] .card-price.free,html[data-theme="dark"] .chev{color:#ff827a}
 html[data-theme="dark"] .card-date,html[data-theme="dark"] .cat-meta,html[data-theme="dark"] .col span{color:#9aa1aa}
 html[data-theme="dark"] details.cat summary:hover{background:#22262c}
 html[data-theme="dark"] details.cat[open],html[data-theme="dark"] .col:hover,html[data-theme="dark"] .card:hover{border-color:#e02020}
@@ -77,7 +81,7 @@ html[data-theme="dark"] footer{border-top-color:#2a2e33;color:#9aa1aa}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Amazon (9th age/ WP) STL Miniatures", "description": "35 3D-printable Amazon (9th age/ WP) miniatures from Kyoushuneko: 32mm Fantasy wargaming army miniatures: rank-and-file regiments, command groups and heroes for mass-battle and skirmish games. Print-ready STL files.", "url": "https://www.kyoushuneko.com/factions/amazon-9th-age-wp/", "isPartOf": {"@type": "WebSite", "name": "Kyoushuneko Miniatures", "url": "https://www.kyoushuneko.com/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 35, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.myminifactory.com/object/3d-print-spear-amazon-warriors-322367", "name": "Spear - Amazon Warriors"}, {"@type": "ListItem", "position": 2, "url": "https://www.myminifactory.com/object/3d-print-lwaxana-the-cursed-witch-322372", "name": "Lwaxana the Cursed Witch"}, {"@type": "ListItem", "position": 3, "url": "https://www.myminifactory.com/object/3d-print-macana-amazon-warriors-322362", "name": "Macana - Amazon Warriors"}, {"@type": "ListItem", "position": 4, "url": "https://www.myminifactory.com/object/3d-print-amazon-guardian-golem-322312", "name": "Amazon Guardian Golem"}, {"@type": "ListItem", "position": 5, "url": "https://www.myminifactory.com/object/3d-print-atlat-javelin-amazon-pirahna-warriors-322314", "name": "Atlat Javelin - Amazon Pirahna Warriors"}, {"@type": "ListItem", "position": 6, "url": "https://www.myminifactory.com/object/3d-print-amazon-terradon-rider-a-322317", "name": "Amazon Terradon Rider - A"}, {"@type": "ListItem", "position": 7, "url": "https://www.myminifactory.com/object/3d-print-amazon-terradon-rider-b-322320", "name": "Amazon Terradon Rider - B"}, {"@type": "ListItem", "position": 8, "url": "https://www.myminifactory.com/object/3d-print-amazon-terradon-rider-c-322325", "name": "Amazon Terradon Rider - C"}, {"@type": "ListItem", "position": 9, "url": "https://www.myminifactory.com/object/3d-print-amazon-warriors-command-group-322329", "name": "Amazon Warriors Command Group"}, {"@type": "ListItem", "position": 10, "url": "https://www.myminifactory.com/object/3d-print-amazon-culchan-rider-spear-313223", "name": "Amazon Culchan Rider - Spear"}, {"@type": "ListItem", "position": 11, "url": "https://www.myminifactory.com/object/3d-print-amazon-culchan-rider-command-group-313228", "name": "Amazon Culchan Rider - Command Group"}, {"@type": "ListItem", "position": 12, "url": "https://www.myminifactory.com/object/3d-print-lyssie-the-mounted-avenger-312131", "name": "Lyssie the Mounted Avenger"}, {"@type": "ListItem", "position": 13, "url": "https://www.myminifactory.com/object/3d-print-amazon-huntress-bow-312117", "name": "Amazon Huntress - Bow"}, {"@type": "ListItem", "position": 14, "url": "https://www.myminifactory.com/object/3d-print-amazon-culchan-riders-bow-312116", "name": "Amazon Culchan Riders - Bow"}, {"@type": "ListItem", "position": 15, "url": "https://www.myminifactory.com/object/3d-print-amazon-huntress-command-group-312118", "name": "Amazon Huntress - Command Group"}, {"@type": "ListItem", "position": 16, "url": "https://www.myminifactory.com/object/3d-print-amazon-huntress-spear-312124", "name": "Amazon Huntress - Spear"}, {"@type": "ListItem", "position": 17, "url": "https://www.myminifactory.com/object/3d-print-amazon-priestess-sun-gauntlet-312126", "name": "Amazon Priestess - Sun Gauntlet"}, {"@type": "ListItem", "position": 18, "url": "https://www.myminifactory.com/object/3d-print-amazon-priestess-sun-wand-312128", "name": "Amazon Priestess - Sun Wand"}, {"@type": "ListItem", "position": 19, "url": "https://www.myminifactory.com/object/3d-print-amazon-priestess-sun-staff-312127", "name": "Amazon Priestess - Sun Staff"}, {"@type": "ListItem", "position": 20, "url": "https://www.myminifactory.com/object/3d-print-milandra-hawkeye-bow-312130", "name": "Milandra Hawkeye - Bow"}, {"@type": "ListItem", "position": 21, "url": "https://www.myminifactory.com/object/3d-print-milandra-hawkeye-dagger-312129", "name": "Milandra Hawkeye - Dagger"}, {"@type": "ListItem", "position": 22, "url": "https://www.myminifactory.com/object/3d-print-amazon-eagle-warrior-sun-staff-306548", "name": "Amazon Eagle Warrior Sun Staff"}, {"@type": "ListItem", "position": 23, "url": "https://www.myminifactory.com/object/3d-print-amazon-eagle-warrior-spear-306553", "name": "Amazon Eagle Warrior Spear"}, {"@type": "ListItem", "position": 24, "url": "https://www.myminifactory.com/object/3d-print-amazon-eagle-warrior-macuahuitl-306555", "name": "Amazon Eagle Warrior Macuahuitl"}, {"@type": "ListItem", "position": 25, "url": "https://www.myminifactory.com/object/3d-print-amazon-eagle-warrior-command-group-306558", "name": "Amazon Eagle Warrior Command Group"}, {"@type": "ListItem", "position": 26, "url": "https://www.myminifactory.com/object/3d-print-atlat-javelin-amazon-eagle-warrior-306561", "name": "Atlat Javelin Amazon Eagle Warrior"}, {"@type": "ListItem", "position": 27, "url": "https://www.myminifactory.com/object/3d-print-amazon-beast-tamer-whip-300128", "name": "Amazon Beast Tamer - Whip"}, {"@type": "ListItem", "position": 28, "url": "https://www.myminifactory.com/object/3d-print-amazon-jaguar-beast-pack-300130", "name": "Amazon Jaguar Beast Pack"}, {"@type": "ListItem", "position": 29, "url": "https://www.myminifactory.com/object/3d-print-queen-of-amazon-macuahuitl-300134", "name": "Queen of Amazon - Macuahuitl"}, {"@type": "ListItem", "position": 30, "url": "https://www.myminifactory.com/object/3d-print-queen-of-amazon-bow-300132", "name": "Queen of Amazon - Bow"}, {"@type": "ListItem", "position": 31, "url": "https://www.myminifactory.com/object/3d-print-amazon-jaguar-warrior-claw-300138", "name": "Amazon Jaguar Warrior - Claw"}, {"@type": "ListItem", "position": 32, "url": "https://www.myminifactory.com/object/3d-print-amazon-beast-tamer-prod-300148", "name": "Amazon Beast Tamer - Prod"}, {"@type": "ListItem", "position": 33, "url": "https://www.myminifactory.com/object/3d-print-amazon-beast-tamer-macana-300152", "name": "Amazon Beast Tamer - Macana"}, {"@type": "ListItem", "position": 34, "url": "https://www.myminifactory.com/object/3d-print-command-group-amazon-jaguar-warriors-295237", "name": "Command Group - Amazon Jaguar Warriors"}, {"@type": "ListItem", "position": 35, "url": "https://www.myminifactory.com/object/3d-print-macuahuitl-amazon-jaguar-warriors-295239", "name": "Macuahuitl - Amazon Jaguar Warriors"}]}}</script>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/privacy.css">
+<link rel="stylesheet" href="/assets/privacy.css?v=2">
 <script src="/assets/privacy.js" defer></script>
 </head>
 <body>

@@ -109,18 +109,6 @@
     });
   });
 
-  document.querySelectorAll('button[data-youtube]').forEach(button => {
-    button.addEventListener('click', () => {
-      const player = document.createElement('iframe');
-      player.title = button.getAttribute('aria-label').replace('Load YouTube video: ', '');
-      player.allow = 'encrypted-media; picture-in-picture';
-      player.allowFullscreen = true;
-      player.src = button.dataset.youtube;
-      button.replaceWith(player);
-      player.focus();
-    });
-  });
-
   window.addEventListener('storage', event => {
     if (event.key !== preferenceKey && event.key !== null) return;
     if (started && preference() !== 'accepted') {
