@@ -130,12 +130,12 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<link rel="stylesheet" href="/assets/site.css?v={18 if path in ('/', '/as-seen-on/') else 17}">
+<link rel="stylesheet" href="/assets/site.css?v=19">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/site.js?v=1" defer></script>
 {HEADER_CSS}
 {ld}
-<link rel="stylesheet" href="/assets/privacy.css">
+<link rel="stylesheet" href="/assets/privacy.css?v=2">
 <script src="/assets/privacy.js" defer></script>
 </head>
 <body>
@@ -796,7 +796,7 @@ fetch('{ASSET_ROOT}assets/world-110m.json').then(r => r.json()).then(w => {{
 
 def welcome():
     body = f"""
-<link rel="stylesheet" href="/assets/welcome.css?v=1">
+<link rel="stylesheet" href="/assets/welcome.css?v=2">
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Welcome</div>
@@ -964,7 +964,7 @@ def faq():
 
 def commissions():
     body = f"""
-<link rel="stylesheet" href="/assets/commission.css?v=4">
+<link rel="stylesheet" href="/assets/commission.css?v=5">
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Commissions</div>
@@ -1239,7 +1239,7 @@ def about():
         f'<b>{name}</b><span>{role}</span>'
         + '</li>' for slug, name, role in team)
     body = f"""
-<link rel="stylesheet" href="/assets/about.css?v=2">
+<link rel="stylesheet" href="/assets/about.css?v=3">
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / About</div>

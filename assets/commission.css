@@ -12,30 +12,33 @@
 .brief-side ul{margin:.8em 0 0 1.2em}
 .brief-side li+li{margin-top:.4em}
 
-.brief{background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:3px;padding:clamp(22px,3vw,34px);box-shadow:var(--shadow)}
+.brief{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:3px;padding:clamp(22px,3vw,34px);box-shadow:var(--shadow)}
 .brief h2{font-size:1.7rem;margin-bottom:.2em}
 .brief .hint{color:var(--muted);font-size:.95rem;margin-bottom:22px}
 .fields{display:grid;gap:18px 20px}
 @media (min-width:640px){.fields{grid-template-columns:1fr 1fr}.fields .full{grid-column:1/-1}}
 .field label{display:block;font:500 15px 'Oswald',sans-serif;letter-spacing:.02em;margin-bottom:6px}
 .field label .req{font:400 13px 'Barlow',sans-serif;color:var(--muted);margin-left:4px}
-.field input,.field select,.field textarea{width:100%;font:16px/1.4 'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid #cfd2d5;border-radius:2px;padding:11px 12px;min-height:46px}
+.field input,.field select,.field textarea{width:100%;font:16px/1.4 'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--field-border);border-radius:2px;padding:11px 12px;min-height:46px}
 .field textarea{min-height:130px;resize:vertical}
 .field textarea.short{min-height:82px}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(215,38,30,.18)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:1}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--focus);outline-offset:2px;background:var(--bg)}
 .field small{display:block;color:var(--muted);font-size:.88rem;margin-top:5px}
-.field.bad input,.field.bad textarea{border-color:var(--red)}
-.field .err{display:none;color:var(--red);font-size:.9rem;margin-top:5px}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--accent)}
+.field .err{display:none;color:var(--accent);font-size:.9rem;margin-top:5px}
 .field.bad .err{display:block}
 .brief .btns{margin-top:24px}
 button.btn{cursor:pointer;background:transparent}
 button.btn-red{background:var(--red)}
+button.btn-red:hover{background:var(--red-dark)}
+button.btn:not(.btn-red):hover{background:var(--ink);color:var(--bg)}
 
 .review{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
 .review[hidden]{display:none}
 .review h3{font-size:1.35rem}
 .review pre{white-space:pre-wrap;font:15px/1.55 'Barlow',system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:16px 18px;margin-top:12px;max-height:420px;overflow:auto}
-.review .status{color:#1d7a35;font-weight:500;margin-top:12px;min-height:1.4em}
+.review .status{color:var(--success);font-weight:500;margin-top:12px;min-height:1.4em}
 .brief-side ul+p{margin-top:1em}
 .deliver{display:grid;gap:20px 40px;margin-top:22px}
 @media (min-width:760px){.deliver{grid-template-columns:1fr 1.4fr}}
@@ -43,10 +46,10 @@ button.btn-red{background:var(--red)}
 .deliver ul{list-style:none}
 .deliver li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid var(--line)}
 .deliver li:last-child{border-bottom:0}
-.deliver li::before{content:"\2713";position:absolute;left:0;color:var(--red);font-weight:600}
-.deliver p{color:#333;max-width:34em}
+.deliver li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:600}
+.deliver p{color:var(--ink);max-width:34em}
 .notice.timing{margin-top:28px;max-width:none}
 .terms-title{margin-top:48px}
 .terms-steps h3{font-size:1.15rem}
-.terms-steps p{color:#333}
+.terms-steps p{color:var(--ink)}
 .notice.own{margin-top:28px;max-width:none}
