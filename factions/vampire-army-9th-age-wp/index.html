@@ -18,7 +18,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-M75M78D95H');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/header.css?v=6">
+<link rel="stylesheet" href="/assets/header.css?v=7">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Barlow,system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}
@@ -65,6 +65,19 @@ details.cat .cols{padding:0 18px 18px}
 .col img{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#f5f5f5}
 .col b{font-family:Oswald,sans-serif;font-weight:500;display:block;line-height:1.2} .col span{font-size:13px;color:#666}
 footer{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666;text-align:center}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#121417;color:#eceef0}
+html[data-theme="dark"] .crumbs,html[data-theme="dark"] .crumbs a{color:#9aa1aa}
+html[data-theme="dark"] .lead{color:#c6cbd1}
+html[data-theme="dark"] .btn:not(.red):not(.green){color:#eceef0;border-color:#e02020;background:transparent}
+html[data-theme="dark"] .btn:not(.red):not(.green):hover{background:#e02020;color:#fff}
+html[data-theme="dark"] .card,html[data-theme="dark"] details.cat,html[data-theme="dark"] .col{background:#1a1d21;border-color:#2a2e33;color:#eceef0}
+html[data-theme="dark"] .card-img-wrap,html[data-theme="dark"] .col img{background:#23272d}
+html[data-theme="dark"] .card-body{border-top-color:#2a2e33}
+html[data-theme="dark"] .card-date,html[data-theme="dark"] .cat-meta,html[data-theme="dark"] .col span{color:#9aa1aa}
+html[data-theme="dark"] details.cat summary:hover{background:#22262c}
+html[data-theme="dark"] details.cat[open],html[data-theme="dark"] .col:hover,html[data-theme="dark"] .card:hover{border-color:#e02020}
+html[data-theme="dark"] footer{border-top-color:#2a2e33;color:#9aa1aa}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Vampire Army (9th age / WP) STL Miniatures", "description": "13 3D-printable Vampire Army (9th age / WP) miniatures from Kyoushuneko: 32mm Fantasy wargaming army miniatures: rank-and-file regiments, command groups and heroes for mass-battle and skirmish games. Print-ready STL files.", "url": "https://www.kyoushuneko.com/factions/vampire-army-9th-age-wp/", "isPartOf": {"@type": "WebSite", "name": "Kyoushuneko Miniatures", "url": "https://www.kyoushuneko.com/"}, "mainEntity": {"@type": "ItemList", "numberOfItems": 13, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.myminifactory.com/object/3d-print-count-morgenstern-313230", "name": "Count Morgenstern"}, {"@type": "ListItem", "position": 2, "url": "https://www.myminifactory.com/object/3d-print-hamelin-sewer-king-313232", "name": "Hamelin - Sewer King"}, {"@type": "ListItem", "position": 3, "url": "https://www.myminifactory.com/object/3d-print-hell-bats-313233", "name": "Hell Bats"}, {"@type": "ListItem", "position": 4, "url": "https://www.myminifactory.com/object/3d-print-isnael-undead-king-313236", "name": "Isnael - Undead King"}, {"@type": "ListItem", "position": 5, "url": "https://www.myminifactory.com/object/3d-print-lady-anastasia-vampire-queen-313239", "name": "Lady Anastasia - Vampire Queen"}, {"@type": "ListItem", "position": 6, "url": "https://www.myminifactory.com/object/3d-print-verne-the-necromancer-313240", "name": "Verne - The Necromancer"}, {"@type": "ListItem", "position": 7, "url": "https://www.myminifactory.com/object/3d-print-undead-wolves-ten-313242", "name": "Undead Wolves (Ten)"}, {"@type": "ListItem", "position": 8, "url": "https://www.myminifactory.com/object/3d-print-vampire-bats-313244", "name": "Vampire Bats"}, {"@type": "ListItem", "position": 9, "url": "https://www.myminifactory.com/object/3d-print-squeleton-swordsmen-313245", "name": "Squeleton Swordsmen"}, {"@type": "ListItem", "position": 10, "url": "https://www.myminifactory.com/object/3d-print-squeleton-spearmen-313247", "name": "Squeleton Spearmen"}, {"@type": "ListItem", "position": 11, "url": "https://www.myminifactory.com/object/3d-print-mistress-anyanka-vampire-noble-313249", "name": "Mistress Anyanka - Vampire Noble"}, {"@type": "ListItem", "position": 12, "url": "https://www.myminifactory.com/object/3d-print-squeleton-archers-313248", "name": "Squeleton Archers"}, {"@type": "ListItem", "position": 13, "url": "https://www.myminifactory.com/object/3d-print-squeleton-command-group-313251", "name": "Squeleton Command Group"}]}}</script>
 </head>
@@ -74,9 +87,10 @@ footer{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666;
   <div class="sh-wrap">
     <a class="brand" href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures home" width="160" height="40"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/gallery/">Gallery</a><a href="/factions/" aria-current="page">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/">Physical prints</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/gallery/">Gallery</a><a href="/factions/" aria-current="page">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/">Physical prints</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a><button type="button" id="kyouThemeBtn" class="theme-toggle-btn" onclick="window.__kyouToggleTheme()" title="Switch to Night mode" aria-label="Switch to Night mode">&#9790;</button></nav>
   </div>
 </header>
+<script>(function(){function a(m){var d=m==='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');var b=document.getElementById('kyouThemeBtn');if(b){b.textContent=d?'\u2600':'\u263E';b.title=d?'Switch to Day mode':'Switch to Night mode';b.setAttribute('aria-label',b.title);}try{localStorage.setItem('kyou_theme',d?'dark':'light');}catch(e){}}window.__kyouToggleTheme=function(){a(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};var s='light';try{s=localStorage.getItem('kyou_theme')||'light';}catch(e){}a(s);})();</script>
 <!-- /site-header -->
 <main>
 <div class="crumbs"><a href="/factions/">Factions</a> › Fantasy</div>

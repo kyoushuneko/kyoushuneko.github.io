@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=16">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/site.js?v=1" defer></script>
-<link rel="stylesheet" href="/assets/header.css?v=6">
+<link rel="stylesheet" href="/assets/header.css?v=7">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M75M78D95H"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-M75M78D95H');</script>
 
@@ -33,9 +33,10 @@
   <div class="sh-wrap">
     <a class="brand" href="/"><img src="/Transparent-Black-Bg-Logo-Horizontal.png" alt="Kyoushuneko Miniatures home" width="160" height="40"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/gallery/">Gallery</a><a href="/factions/">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/" aria-current="page">Physical prints</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/gallery/">Gallery</a><a href="/factions/">Factions</a><a href="/merchants/">Merchants</a><a href="/where-to-buy/" aria-current="page">Physical prints</a><a href="/faq/">FAQ</a><a class="nav-join" href="/join/">Join</a><button type="button" id="kyouThemeBtn" class="theme-toggle-btn" onclick="window.__kyouToggleTheme()" title="Switch to Night mode" aria-label="Switch to Night mode">&#9790;</button></nav>
   </div>
 </header>
+<script>(function(){function a(m){var d=m==='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');var b=document.getElementById('kyouThemeBtn');if(b){b.textContent=d?'\u2600':'\u263E';b.title=d?'Switch to Day mode':'Switch to Night mode';b.setAttribute('aria-label',b.title);}try{localStorage.setItem('kyou_theme',d?'dark':'light');}catch(e){}}window.__kyouToggleTheme=function(){a(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};var s='light';try{s=localStorage.getItem('kyou_theme')||'light';}catch(e){}a(s);})();</script>
 <!-- /site-header -->
 <main>
 
@@ -129,26 +130,6 @@ document.querySelectorAll('.region-btn').forEach(b => b.addEventListener('click'
 }));
 list.addEventListener('mouseover', e => { const li = e.target.closest('li'); if (li) box.querySelectorAll('.pin').forEach(c => c.classList.toggle('hot', c.dataset.i === li.dataset.i)); });
 list.addEventListener('mouseleave', () => box.querySelectorAll('.pin').forEach(c => c.classList.remove('hot')));
-/* Live sync from Kyoushuneko Admin (falls back silently to the static list above if empty or offline) */
-fetch('https://kyoushuneko-admin.kyoushuneko.workers.dev/public/merchants.json').then(r => r.ok ? r.json() : null).then(data => {
-  if (!data || !data.ok || !Array.isArray(data.merchants) || !data.merchants.length) return;
-  const pinByName = new Map(PINS.map(p => [p.name.toLowerCase().replace(/[^a-z0-9]/g, ''), p]));
-  const normReg = reg => reg === 'Oceania' ? 'Australia' : (reg || 'Other');
-  const escH = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  const nextPins = [];
-  list.innerHTML = data.merchants.map((m, idx) => {
-    const reg = normReg(m.region);
-    const key = m.store.toLowerCase().replace(/[^a-z0-9]/g, '');
-    const oldPin = pinByName.get(key);
-    if (oldPin) nextPins.push({ i: idx, name: m.store, place: m.location || oldPin.place, lat: oldPin.lat, lng: oldPin.lng });
-    const href = m.url || (m.customerEmail ? 'mailto:' + m.customerEmail : '');
-    const titleEl = href ? '<a href="' + escH(href) + '" rel="noopener" target="_blank">' + escH(m.store) + '</a>' : '<strong>' + escH(m.store) + '</strong>';
-    return '<li data-i="' + idx + '" data-region="' + escH(reg) + '">' + titleEl + '<span>' + escH(m.location || reg) + '</span></li>';
-  }).join('');
-  if (nextPins.length) { PINS.length = 0; nextPins.forEach(p => PINS.push(p)); }
-  list.querySelectorAll('li').forEach(li => li.hidden = region !== 'World' && li.dataset.region !== region);
-  draw();
-}).catch(() => {});
 fetch('/assets/world-110m.json').then(r => r.json()).then(w => {
   land = topojson.feature(w, w.objects.land); draw();
   new ResizeObserver(draw).observe(box);
