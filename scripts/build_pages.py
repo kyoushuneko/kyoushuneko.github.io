@@ -29,7 +29,6 @@ CULTS = "https://cults3d.com/en/users/kyoushuneko_miniatures/3d-models"
 DISCORD = "https://discord.gg/TsUdkq4"
 FACEBOOK = "https://www.facebook.com/Kyoushuneko.Miniatures"
 INSTAGRAM = "https://www.instagram.com/kyoushuneko_miniatures/"
-GA_ID = "G-M75M78D95H"
 ASSET_ROOT = "/"  # prefix for fetched assets
 
 IMG = "https://assets.myminifactory.com/object-images/"
@@ -130,16 +129,13 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=17">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/site.js?v=1" defer></script>
 {HEADER_CSS}
-<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 {ld}
+<link rel="stylesheet" href="/assets/privacy.css">
+<script src="/assets/privacy.js" defer></script>
 </head>
 <body>
 {header_html(path)}
@@ -181,6 +177,13 @@ def shell(path, title, desc, body, jsonld=None, image=None):
     </div>
     <p class="copy">&copy; Kyoushuneko Miniatures. All rights reserved. Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games. Game names are used only to describe compatibility.</p>
   </div>
+
+<nav class="legal-links" aria-label="Legal">
+  <a href="/privacy-policy/">Privacy Policy</a>
+  <a href="/cookie-policy/">Cookie Policy</a>
+  <a href="/legal-notice/">Legal Notice (Aviso Legal)</a>
+  <a href="/cookie-policy/#cookie-settings" data-cookie-settings>Cookie Settings</a>
+</nav>
 </footer>
 </body>
 </html>
@@ -429,15 +432,14 @@ def home(total, counts):
   <div class="wrap prose">
     <h2>Who we are</h2>
     <p>Kyoushuneko Miniatures started in 2020 with a simple goal: make the miniatures we wanted on our own
-    tables and couldn't find anywhere else. It began as a solo studio and grew into a small team of
-    friends and family in the Philippines, all doing work we love and getting paid fairly for it.</p>
+    tables and couldn't find anywhere else. It began as a solo studio and grew into a small team of artists.</p>
     <p>Our Weird War factions are grounded in real uniforms, real kit and believable military design, then
     given the twist. Our Fantasy line fills the gaps for underserved armies like Feudal Japan, Araby and
     Amazons. Either way, the goal is cohesive, tabletop-ready units that look like they belong on the same
     battlefield.</p>
     <p>Every subscription and purchase funds the next faction. Thank you for helping us build it.
     <a href="/about/">See how we make each release and meet the team</a>.</p>
-    <p class="muted">Andrei, Founder &amp; Creative Director</p>
+    <p class="muted">Kyoushuneko Miniatures</p>
   </div>
 </section>
 
@@ -1140,8 +1142,7 @@ def seen_strip():
     if not picks:
         return ""
     thumbs = "".join(
-        f'<a href="/as-seen-on/#v-{vid_id}"><span class="th"><img src="https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg" '
-        f'alt="{esc(title)}" width="480" height="360" loading="lazy"></span>'
+        f'<a href="/as-seen-on/#v-{vid_id}"><span class="th" aria-hidden="true"></span>'
         f'<b>{esc(title)}</b>{f"<small>{esc(channel)}</small>" if channel else ""}</a>'
         for vid_id, title, channel, _ in picks)
     names = [v[2] for v in SEEN_VIDEOS if v[2] and "merchant" not in v[2]]
@@ -1160,18 +1161,18 @@ def seen_strip():
 def as_seen_on():
     def vid(v):
         vid_id, title, channel, kind = v
+        start = f"?start={SEEN_START[vid_id]}" if vid_id in SEEN_START else ""
         return (f'<figure class="video{" short" if kind == "short" else ""}" id="v-{vid_id}"><div class="frame">'
-                f'<iframe src="https://www.youtube-nocookie.com/embed/{vid_id}{f"?start={SEEN_START[vid_id]}" if vid_id in SEEN_START else ""}" title="{esc(title)}" loading="lazy" '
-                f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+                f'<button class="video-load" type="button" data-youtube="https://www.youtube-nocookie.com/embed/{vid_id}{start}" '
+                f'aria-label="Load YouTube video: {esc(title)}">Load YouTube video</button></div>'
                 f'<figcaption><h3>{esc(title)}</h3>{f"<p>{esc(channel)}</p>" if channel else ""}</figcaption></figure>')
     longs = "".join(vid(v) for v in SEEN_VIDEOS if v[3] == "video")
     shorts = "".join(vid(v) for v in SEEN_VIDEOS if v[3] == "short")
     posts = "".join(f'<li><a href="{esc(u)}" rel="noopener">{esc(t)}</a> <span class="muted">· {esc(w)}</span></li>'
                     for t, w, u in SEEN_POSTS)
-    insta_posts = "".join(f'<blockquote class="instagram-media" data-instgrm-permalink="{esc(u)}" '
-                          f'data-instgrm-version="14"><a href="{esc(u)}" rel="noopener">View on Instagram</a></blockquote>'
+    insta_posts = "".join(f'<div><a href="{esc(u)}" rel="noopener">View on Instagram</a></div>'
                           for u in SEEN_INSTAGRAM)
-    insta = (f'<div class="insta-grid">{insta_posts}</div><script async src="https://www.instagram.com/embed.js"></script>'
+    insta = (f'<div class="insta-grid">{insta_posts}</div>'
              if SEEN_INSTAGRAM else "")
     body = f"""
 <section class="page-head">
@@ -1186,6 +1187,7 @@ def as_seen_on():
 <section class="section">
   <div class="wrap">
     <h2>On YouTube</h2>
+    <p>Loading a video connects to YouTube, which may use cookies or browser storage.</p>
     <div class="videos">{longs}</div>
     <h3 class="sub">Shorts</h3>
     <div class="videos shorts">{shorts}</div>
@@ -1217,18 +1219,14 @@ def as_seen_on():
                  "and Fantasy STL miniatures.", body)
 
 
-TEAM_LINKS = {"andrei": "https://www.linkedin.com/in/andreilanes/"}
-
-
 def about():
-    team = [("andrei", "Andrei", "Founder &amp; Creative Director"), ("niko", "Niko", "Fantasy Project Lead"),
+    team = [("andrei", "Studio founder", "Creative Director"), ("niko", "Niko", "Fantasy Project Lead"),
             ("tito-boi", "Tito Boi", "Hard Surface Sculptor"), ("dreo", "Dreo", "Lead Character Sculptor"),
             ("jean", "Jean", "Presupport Artist")]
     cards = "".join(
         f'<li><picture><source srcset="/assets/team/{slug}.webp" type="image/webp">'
         f'<img src="/assets/team/{slug}.jpg" alt="{name}" width="112" height="112" loading="lazy"></picture>'
         f'<b>{name}</b><span>{role}</span>'
-        + (f'<a class="li" href="{TEAM_LINKS[slug]}" rel="noopener" target="_blank">LinkedIn</a>' if slug in TEAM_LINKS else "")
         + '</li>' for slug, name, role in team)
     body = f"""
 <link rel="stylesheet" href="/assets/about.css?v=2">
@@ -1236,7 +1234,7 @@ def about():
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / About</div>
     <h1>How we make an army</h1>
-    <p class="lead">A small team of friends and family in the Philippines, releasing a complete, playable
+    <p class="lead">A small studio team releasing a complete, playable
     army every month since 2020.</p>
   </div>
 </section>

@@ -28,7 +28,7 @@ MMF_PROFILE = "https://www.myminifactory.com/users/kyoushuneko"
 MMF_TRIBES = "https://www.myminifactory.com/users/kyoushuneko"
 
 # Hand-written main-site pages (paths), added to the sitemap every run.
-STATIC_PAGES = ["/merchants/", "/join/", "/where-to-buy/", "/faq/", "/welcome/", "/commissions/", "/as-seen-on/", "/about/"]
+STATIC_PAGES = ["/merchants/", "/join/", "/where-to-buy/", "/faq/", "/welcome/", "/commissions/", "/as-seen-on/", "/about/", "/privacy-policy/", "/cookie-policy/", "/legal-notice/"]
 
 # Category order on the hub page: Weird War first (core), Fantasy second (2027 focus), then the rest.
 CATEGORY_ORDER = ["WW2", "Fantasy", "Sci-Fi", "Historical", "Modern Warfare", "Bundles", "Other"]
@@ -138,10 +138,6 @@ def page(title, description, canonical, body, jsonld=None):
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-M75M78D95H"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-M75M78D95H');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 {HEADER_CSS}
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -204,6 +200,9 @@ html[data-theme="dark"] details.cat[open],html[data-theme="dark"] .col:hover,htm
 html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#9aa1aa}}
 </style>
 {ld}
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/privacy.css">
+<script src="/assets/privacy.js" defer></script>
 </head>
 <body>
 {header_html("/factions/")}
@@ -212,7 +211,14 @@ html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#9aa1aa}}
 </main>
 <footer>Kyoushuneko Miniatures: 3D-printable STL tabletop miniatures. Files available on
 <a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.<br>
-<small>Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games.</small></footer>
+<small>Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games.</small>
+<nav class="legal-links" aria-label="Legal">
+  <a href="/privacy-policy/">Privacy Policy</a>
+  <a href="/cookie-policy/">Cookie Policy</a>
+  <a href="/legal-notice/">Legal Notice (Aviso Legal)</a>
+  <a href="/cookie-policy/#cookie-settings" data-cookie-settings>Cookie Settings</a>
+</nav>
+</footer>
 </body>
 </html>
 """
