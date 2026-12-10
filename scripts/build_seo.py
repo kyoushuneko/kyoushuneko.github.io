@@ -224,10 +224,11 @@ html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#9aa1aa}}
 """
 
 
-def product_card(p):
+def product_card(p, free_samples=False):
     free = price_label(p) == "Free"
     price = ('<span class="card-price free">FREE</span>' if free
              else f'<span class="card-price">{price_label(p)}</span>')
+    action = "Download free STL" if free_samples and free else "Get STL"
     date = ""
     if p.get("published_at"):
         try:
@@ -239,7 +240,7 @@ def product_card(p):
             f'<div class="card-body"><div class="card-collection">{esc(p.get("collection") or "")}</div>'
             f'<div class="card-name">{esc(p["name"])}</div>'
             + (f'<div class="card-date">{date}</div>' if date else "")
-            + f'<div class="card-footer">{price}<a class="mmf-btn" href="{esc(p["url"])}" rel="noopener">Get STL</a></div>'
+            + f'<div class="card-footer">{price}<a class="mmf-btn" href="{esc(p["url"])}" rel="noopener">{action}</a></div>'
             f'</div></div>')
 
 
@@ -323,14 +324,21 @@ def main():
             desc = (f"{len(items)} 3D-printable {col} miniatures from Kyoushuneko: {blurb}. "
                     f"Print-ready STL files.")[:300]
         latest = newest.get("published_at", "")[:10]
+        free_samples = slug == "free-stl"
+        if free_samples:
+            title = "Free STL Samples | Kyoushuneko"
+            heading = "Free STL samples"
+            desc = "Download free resin-printable STL samples from Kyoushuneko Miniatures."
+        grid = f'<div class="grid">{"".join(product_card(p, free_samples=free_samples) for p in items)}</div>'
+        cta = f"""<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
+<a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
+<a class="btn" href="/merchants/">Sell prints? Commercial licence</a></div>"""
         body = f"""<div class="crumbs"><a href="/factions/">Factions</a> › {esc(cat)}</div>
 <h1>{esc(heading)}</h1>
 <p class="lead">{len(items)} 3D-printable {esc(col)} miniatures: {esc(blurb)}.{f" {esc(intro)}" if intro else ""}
 Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['name'])}</b>{f' ({latest})' if latest else ''}.</p>
-<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
-<a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
-<a class="btn" href="/merchants/">Sell prints? Commercial licence</a></div>
-<div class="grid">{''.join(product_card(p) for p in items)}</div>"""
+{grid if free_samples else cta}
+{cta if free_samples else grid}"""
         jsonld = {
             "@context": "https://schema.org", "@type": "CollectionPage",
             "name": f"{col} STL Miniatures", "description": desc, "url": url,
