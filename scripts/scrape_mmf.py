@@ -4,7 +4,9 @@ import sys
 import time
 import json
 import os
-import tempfile
+from pathlib import Path
+
+from cache_product_images import cache_images, gallery_urls
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR   = os.path.dirname(SCRIPT_DIR)   # CSV goes in the repo root, next to index.html
@@ -25,7 +27,7 @@ def load_api_key():
 
 
 # ── CONFIG ──────────────────────────────────────────────────────────────────
-API_KEY      = load_api_key()
+API_KEY      = None
 USERNAME     = "kyoushuneko"
 PER_PAGE     = 20
 OUTPUT_FILE  = os.path.join(REPO_DIR, "kyoushuneko_products.csv")
@@ -42,12 +44,12 @@ def api_get(path, params):
     params = dict(params, key=API_KEY)
     for attempt in range(3):
         try:
-            r = requests.get(f"{BASE_URL}{path}", headers=HEADERS, params=params, timeout=60)
+            r = requests.get(f"{BASE_URL}{path}", headers=HEADERS, params=params, timeout=60, allow_redirects=False)
             if r.status_code == 200:
                 return r.json()
             msg = f"{path} page {params.get('page')}: HTTP {r.status_code}"
         except requests.RequestException as e:
-            msg = f"{path} page {params.get('page')}: {e}"
+            msg = f"{path} page {params.get('page')}: {type(e).__name__}"
         time.sleep(3 * (attempt + 1))
     print(f"  ERROR {msg}")
     ERRORS.append(msg)
@@ -107,7 +109,7 @@ SLUG_TO_CATEGORY = {
 CSV_FIELDS = [
     "id", "name", "url", "category", "collection", "collection_id",
     "description", "price", "currency", "published_at",
-    "tags", "image_url", "likes_count", "is_free", "status",
+    "tags", "image_url", "image_urls", "likes_count", "is_free", "status",
 ]
 
 
@@ -208,20 +210,8 @@ def extract_fields(obj, collection_map):
     else:
         tags = ", ".join(str(t) for t in tags_raw)
 
-    image_url = ""
-    images = obj.get("images") or []
-    if isinstance(images, list) and images:
-        primary = next((img for img in images if img.get("is_primary")), images[0])
-        image_url = (primary.get("standard", {}).get("url") or
-                     primary.get("thumbnail", {}).get("url") or
-                     primary.get("original", {}).get("url") or "")
-    elif isinstance(images, dict):
-        imgs = images.get("items") or []
-        if imgs:
-            primary = next((img for img in imgs if img.get("is_primary")), imgs[0])
-            image_url = (primary.get("standard", {}).get("url") or
-                         primary.get("thumbnail", {}).get("url") or
-                         primary.get("original", {}).get("url") or "")
+    images = gallery_urls(obj)
+    covers = gallery_urls(obj, variants=("standard", "thumbnail", "original"))
 
     price_info = obj.get("price") or {}
     if isinstance(price_info, dict):
@@ -245,7 +235,8 @@ def extract_fields(obj, collection_map):
         "currency":      currency,
         "published_at":  obj.get("published_at") or obj.get("created_at", ""),
         "tags":          tags,
-        "image_url":     image_url,
+        "image_url":     covers[0] if covers else "",
+        "image_urls":    json.dumps(images, separators=(",", ":")),
         "likes_count":   obj.get("likes", obj.get("likes_count", 0)),
         "is_free":       is_free,
         "status":        obj.get("status_name", obj.get("status", "approved")),
@@ -268,9 +259,12 @@ def save_to_csv(objects, collection_map, filename):
     print("\n   Category breakdown:")
     for cat, count in sorted(cat_counts.items(), key=lambda x: -x[1]):
         print(f"   • {cat}: {count} products")
+    return rows
 
 
 def main():
+    global API_KEY
+    API_KEY = load_api_key()
     objects = fetch_all_objects()
     if not objects:
         sys.exit("ERROR: no products fetched. Check the API key / MMF API status.")
@@ -287,11 +281,9 @@ def main():
         sys.exit(f"ERROR: {len(ERRORS)} API request(s) failed, so the data may be incomplete. "
                  "Nothing was saved; the next run will try again.")
 
-    # Debug sample goes to the temp folder so it never lands in the repo.
-    with open(os.path.join(tempfile.gettempdir(), "raw_mmf_response.json"), "w", encoding="utf-8") as f:
-        json.dump(objects[:3], f, indent=2)
-
-    save_to_csv(objects, collection_map, OUTPUT_FILE)
+    rows = save_to_csv(objects, collection_map, OUTPUT_FILE)
+    with requests.Session() as image_session:
+        cache_images(rows, Path(REPO_DIR) / "assets/products", image_session)
 
     if UNMAPPED:
         print("\n⚠ Collections with no category in SLUG_TO_CATEGORY (add them to the map):")

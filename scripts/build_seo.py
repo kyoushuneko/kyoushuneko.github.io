@@ -4,6 +4,7 @@ Generate search-engine pages from the product data in gallery/index.html.
 Creates (all regenerated every run, so they always match the gallery):
   factions/index.html            hub page: every faction, grouped by category
   factions/<slug>/index.html     one page per collection, real HTML Google can read
+  products/<slug>/index.html     one page per eligible listing
   sitemap.xml, robots.txt
 
 Run after build_gallery.py.  Usage: python scripts/build_seo.py
@@ -20,6 +21,9 @@ from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from build_products import build_product_pages
+from product_catalog import DISPLAY_NAME, SEO_EXCLUDE, product_path
+
 SITE_URL = os.environ.get("SITE_URL", "https://www.kyoushuneko.com").rstrip("/")
 ROOT = Path(__file__).resolve().parent.parent
 MAIN_SITE = SITE_URL
@@ -33,15 +37,6 @@ STATIC_PAGES = ["/merchants/", "/join/", "/where-to-buy/", "/faq/", "/welcome/",
 # Category order on the hub page: Weird War first (core), Fantasy second (2027 focus), then the rest.
 CATEGORY_ORDER = ["WW2", "Fantasy", "Sci-Fi", "Historical", "Modern Warfare", "Bundles", "Other"]
 
-# Collections that never get their own search page (third-party IP in the name/content).
-SEO_EXCLUDE = {"Anime Fanart", "Anime Fan Art", "Dungeons and Dragons"}
-
-# Public name on faction pages when the MMF collection name uses third-party terms.
-# (Gallery and MMF keep the original name.)
-DISPLAY_NAME = {
-    "Cyberpunk Squat Dwarves (Grimdark)": "Cyberpunk Dwarves (Grimdark)",
-    "Shi Gun-Tai Death Korps (Grimdark)": "Shi Gun-Tai (Grimdark)",
-}
 MIN_ITEMS = 3          # smaller collections are too thin for their own page
 
 # Models that also belong on another faction page. MMF keeps each model in one
@@ -101,6 +96,8 @@ def load_products():
     h = (ROOT / "gallery" / "index.html").read_text(encoding="utf-8")
     m = re.search(r"allProducts = (\[.*?\]);\n", h, re.S)
     products = json.loads(m.group(1))
+    for p in products:
+        p["product_path"] = product_path(p)
     for p in products:  # same rule as the gallery: monthly release bundles live under Bundles
         if re.search(r"release", p["name"], re.I):
             if re.search(r"sci[\s_-]?fi", p["name"], re.I):
@@ -239,10 +236,11 @@ def product_card(p, free_samples=False):
             date = datetime.fromisoformat(p["published_at"].replace("Z", "+00:00")).strftime("%b %-d, %Y")
         except ValueError:
             pass
-    return (f'<div class="card"><a class="card-img-wrap" href="{esc(p["url"])}" rel="noopener" style="display:block">'
+    detail_url = p["product_path"] or p["url"]
+    return (f'<div class="card"><a class="card-img-wrap" href="{esc(detail_url)}" rel="noopener" style="display:block">'
             f'<img class="card-img" src="{esc(p["image_url"])}" alt="{esc(p["name"])} STL miniature" loading="lazy"></a>'
             f'<div class="card-body"><div class="card-collection">{esc(p.get("collection") or "")}</div>'
-            f'<div class="card-name">{esc(p["name"])}</div>'
+            f'<div class="card-name"><a href="{esc(detail_url)}">{esc(p["name"])}</a></div>'
             + (f'<div class="card-date">{date}</div>' if date else "")
             + f'<div class="card-footer">{price}<a class="mmf-btn" href="{esc(p["url"])}" rel="noopener">{action}</a></div>'
             f'</div></div>')
@@ -395,9 +393,10 @@ A new, usable army release lands every month.</p>
         page("Kyoushuneko Miniatures: Weird War, WW2 & Fantasy Army STL Miniatures",
              hub_desc, SITE_URL + "/factions/", hub_body, hub_ld), encoding="utf-8")
 
+    product_pages = build_product_pages(products, ROOT, SITE_URL)
     newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
     urls = ([(SITE_URL + "/", newest_all), (SITE_URL + "/gallery/", newest_all), (SITE_URL + "/factions/", newest_all)]
-            + [(SITE_URL + path, lm) for path, lm in static_lastmods().items()] + pages)
+            + [(SITE_URL + path, lm) for path, lm in static_lastmods().items()] + pages + product_pages)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:
@@ -407,7 +406,7 @@ A new, usable army release lands every month.</p>
     (ROOT / "robots.txt").write_text(
         f"User-agent: *\nDisallow: /scripts/\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
 
-    print(f"SEO pages: hub + {len(pages)} collection pages, sitemap with {len(urls)} URLs")
+    print(f"SEO pages: hub + {len(pages)} collection pages + {len(product_pages)} product pages, sitemap with {len(urls)} URLs")
 
 
 if __name__ == "__main__":
