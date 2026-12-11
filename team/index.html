@@ -33,6 +33,14 @@
 (function () {
   var frame = document.getElementById('teamFrame');
   var valid = /^#(?:home|sprints|board|campaigns|units|unit\/[A-Za-z0-9_-]+(?:\/comment\/[A-Za-z0-9_-]+)?)$/;
+  var appWindow = null;
+  var appOrigin = '';
+  var pendingCard = /^#unit\//.test(location.hash) && valid.test(location.hash) ? location.hash : '';
+
+  function isAppsScriptOrigin(origin) {
+    return /^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+-)?script\.googleusercontent\.com)$/.test(origin);
+  }
+
   function getSavedHash() {
     if (valid.test(location.hash)) return location.hash;
     try {
@@ -42,24 +50,38 @@
     return '';
   }
   function pushToFrame() {
-    if (!frame.contentWindow) return;
-    var h = getSavedHash();
+    var target = appWindow || frame.contentWindow;
+    var origin = appOrigin || 'https://script.google.com';
+    if (!target) return;
+    var h = pendingCard || getSavedHash();
     if (h) {
       if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) {}
-      frame.contentWindow.postMessage({ type: 'kyou-set-hash', hash: h }, '*');
+      target.postMessage({ type: 'kyou-set-hash', hash: h }, origin);
     }
     var t = '';
     try { t = localStorage.getItem('kyou_theme') || ''; } catch (e) {}
     if (t === 'dark' || t === 'light') {
-      frame.contentWindow.postMessage({ type: 'kyou-theme', theme: t }, '*');
+      target.postMessage({ type: 'kyou-theme', theme: t }, origin);
     }
   }
   window.addEventListener('message', function (e) {
     var d = e.data;
-    if (!d || typeof d !== 'object') return;
+    if (!d || typeof d !== 'object' || !e.source || !isAppsScriptOrigin(e.origin)) return;
     if (d.type === 'kyou-ready' && d.app === 'team') {
+      appWindow = e.source;
+      appOrigin = e.origin;
       pushToFrame();
+    } else if (e.source !== appWindow || e.origin !== appOrigin) {
+      return;
     } else if (d.type === 'kyou-hash' && d.app === 'team' && valid.test(d.hash)) {
+      if (pendingCard) {
+        if (d.hash !== pendingCard) {
+          var requested = pendingCard;
+          setTimeout(function () { if (pendingCard === requested) pendingCard = ''; }, 10000);
+          return;
+        }
+        pendingCard = '';
+      }
       try { localStorage.setItem('kyou_team_wrap_hash', d.hash); } catch (ex) {}
       if (location.hash !== d.hash) try { history.replaceState(null, '', d.hash); } catch (ex) {}
     } else if (d.type === 'kyou-theme' && (d.theme === 'dark' || d.theme === 'light')) {
@@ -69,10 +91,10 @@
   window.addEventListener('hashchange', function () {
     if (valid.test(location.hash) && frame.contentWindow) {
       try { localStorage.setItem('kyou_team_wrap_hash', location.hash); } catch (e) {}
-      frame.contentWindow.postMessage({ type: 'kyou-set-hash', hash: location.hash }, '*');
+      pendingCard = /^#unit\//.test(location.hash) ? location.hash : '';
+      pushToFrame();
     }
   });
-  frame.addEventListener('load', function () { setTimeout(pushToFrame, 250); });
 })();
 </script>
 </body>
