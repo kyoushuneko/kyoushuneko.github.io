@@ -32,7 +32,7 @@
 <script>
 (function () {
   var frame = document.getElementById('teamFrame');
-  var valid = /^#(?:home|sprints|board|campaigns|units|unit\/[A-Za-z0-9_-]+)$/;
+  var valid = /^#(?:home|sprints|board|campaigns|units|unit\/[A-Za-z0-9_-]+(?:\/comment\/[A-Za-z0-9_-]+)?)$/;
   function getSavedHash() {
     if (valid.test(location.hash)) return location.hash;
     try {
