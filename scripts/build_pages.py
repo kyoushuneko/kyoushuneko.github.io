@@ -919,6 +919,8 @@ FAQ = [
      "<li>Open the object you want and download it.</li></ol>"
      "<p>Patreon members get a MyMiniFactory redeem link by email when each release is posted. Check the email address on your Patreon account, and make sure your MyMiniFactory account uses the same email, or the files won't show up.</p>"
      "<p>New member? See <a href=\"/welcome/\">the welcome guide</a>.</p>"),
+    ("rar", "I only got a .rar file. Where are the STLs?",
+     "<p>Your STL files are inside the .rar file. We compress them to keep the download smaller. This doesn't change the size or detail of your miniatures. On Windows, open the .rar file with <a href=\"https://www.win-rar.com/start.html\" rel=\"noopener\">WinRAR</a>, choose <b>Extract To</b>, and select a folder. Then open the .stl files from that folder in your slicer.</p>"),
     ("schedule", "When are new miniatures released?",
      "<p>Each month's release is posted within the month. Watch your email for the download links.</p>"),
     ("billing", "When will I be charged, and which month's files do I get?",
