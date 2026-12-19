@@ -28,8 +28,8 @@
   "hash": "c501ea66cfb4f2f6cb9c570a91bca6b7f1b6dc16"
  },
  "/merchants/": {
-  "date": "2026-12-10",
-  "hash": "c852b23d9cf6e0adac60041ac366a654510ea6ea"
+  "date": "2026-12-19",
+  "hash": "d8a7be344243fe8ac6d8a742c812d124a2c9d792"
  },
  "/privacy-policy/": {
   "date": "2026-12-10",
@@ -40,7 +40,7 @@
   "hash": "7130a17cd6896a8122be85b08a1971dd6a7432d3"
  },
  "/where-to-buy/": {
-  "date": "2026-12-11",
-  "hash": "a406a12b3484f9002c558b3cad3295ab86e96a73"
+  "date": "2026-12-19",
+  "hash": "a66f9006badd82edb9fe6f652a2529992dfa781e"
  }
 }
