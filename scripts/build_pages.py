@@ -12,6 +12,7 @@ import csv
 import html
 import json
 import re
+import urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from site_header import HEADER_CSS, header_html, sync_header  # one shared heade
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.kyoushuneko.com"
+MERCHANTS_API = "https://kyoushuneko-admin.kyoushuneko.workers.dev/public/merchants.json"
 EMAIL = "kyoushuneko.miniatures@gmail.com"
 PATREON = "https://www.patreon.com/c/Kyoushuneko_Miniatures"
 PATREON_JOIN = "https://www.patreon.com/c/Kyoushuneko_Miniatures/membership"
@@ -55,13 +57,68 @@ FANTASY_FACTIONS = ["Japanese Samurai Army (9th Age / WP)", "Chinese Cathay (9th
                     "Araby (9th age/ WP)", "Dwarf Army (9th Age / WP)", "Amazon (9th age/ WP)",
                     "High Elves Army (9th age / WP)", "Spanish Maid at Arms"]
 
+def _merchant_href(m):
+    for key in ("url", "otherUrls", "fb", "ig", "tiktok"):
+        val = str(m.get(key) or "").strip()
+        if val.startswith(("https://", "http://")):
+            return val
+    email = str(m.get("customerEmail") or "").strip()
+    if email and "@" in email:
+        return f"mailto:{email}"
+    return ""
+
+
 def load_sellers():
-    """Licensed merchants from data/sellers.csv (public fields only)."""
-    rows = list(csv.DictReader(open(ROOT / "data" / "sellers.csv", encoding="utf-8")))
-    for r in rows:
+    """Licensed merchants synced from Admin /public/merchants.json with data/sellers.csv fallback."""
+    csv_rows = list(csv.DictReader(open(ROOT / "data" / "sellers.csv", encoding="utf-8")))
+    for r in csv_rows:
         r["place"] = ", ".join(x for x in (r["city"], r["country"]) if x and x != "Online")
         if r["city"] == "Online":
             r["place"] = f"Online store, {r['country']}"
+        r["official"] = "kyoushuneko" in r["name"].lower()
+
+    try:
+        req = urllib.request.Request(MERCHANTS_API, headers={"User-Agent": "kyoushuneko-site-build/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        live = payload.get("merchants") if isinstance(payload, dict) and payload.get("ok") else None
+    except Exception:
+        live = None
+
+    if not live:
+        return csv_rows
+
+    rows = []
+    seen = set()
+    for m in live:
+        name = str(m.get("store") or "").strip()
+        if not name:
+            continue
+        seen.add(re.sub(r"[^a-z0-9]", "", name.lower()))
+        city = str(m.get("city") or "").strip()
+        state = str(m.get("state") or "").strip()
+        country = str(m.get("country") or "").strip()
+        place = str(m.get("location") or "").strip() or ", ".join(x for x in (city, state, country) if x)
+        lat = m.get("lat")
+        lng = m.get("lng")
+        rows.append({
+            "name": name,
+            "url": _merchant_href(m),
+            "city": city,
+            "country": country,
+            "region": str(m.get("region") or "Other").strip() or "Other",
+            "lat": "" if lat is None else str(lat),
+            "lng": "" if lng is None else str(lng),
+            "place": place,
+            "official": False,
+        })
+
+    for r in csv_rows:
+        if r.get("official") and re.sub(r"[^a-z0-9]", "", r["name"].lower()) not in seen:
+            rows.append(r)
+
+    region_order = {"Europe": 0, "North America": 1, "Oceania": 2, "Australia": 2, "Asia": 3, "South America": 4, "Other": 5}
+    rows.sort(key=lambda r: (region_order.get(r["region"], 9), r["name"].lower()))
     return rows
 
 
@@ -674,8 +731,11 @@ REGION_VIEWS = {  # map bounds per region: [[west, south], [east, north]]
     "World": [[-165, -50], [178, 72]],
     "Europe": [[-11, 35], [30, 59]],
     "North America": [[-126, 25], [-66, 50]],
+    "Oceania": [[112, -44], [179, -10]],
     "Australia": [[112, -44], [155, -10]],
     "Asia": [[95, 15], [148, 46]],
+    "South America": [[-82, -55], [-34, 13]],
+    "Other": [[-165, -50], [178, 72]],
 }
 
 
@@ -686,18 +746,25 @@ def where_to_buy():
         f'{"All regions" if r == "World" else esc(r)}</button>'
         for r in ["World"] + regions_used)
     items = "".join(
-        f'<li data-i="{i}" data-region="{esc(r["region"])}"><a href="{esc(r["url"])}" rel="noopener">{esc(r["name"])}</a>'
-        f'<span>{esc(r["place"])}</span></li>'
+        f'<li data-i="{i}" data-region="{esc(r["region"])}"{" data-official=\"1\"" if r.get("official") else ""}>'
+        + (f'<a href="{esc(r["url"])}" rel="noopener">{esc(r["name"])}</a>' if r["url"] else f'<strong>{esc(r["name"])}</strong>')
+        + f'<span>{esc(r["place"])}</span></li>'
         for i, r in enumerate(SELLERS))
     pins = [{"i": i, "name": r["name"], "place": r["place"], "lat": float(r["lat"]), "lng": float(r["lng"])}
             for i, r in enumerate(SELLERS) if r["lat"] and r["lng"]]
-    countries = len({r["country"] for r in SELLERS})
+    official_rows = [
+        {"store": r["name"], "url": r["url"], "location": r["place"], "country": r["country"],
+         "region": r["region"], "lat": float(r["lat"]) if r["lat"] else None,
+         "lng": float(r["lng"]) if r["lng"] else None, "official": True}
+        for r in SELLERS if r.get("official")
+    ]
+    countries = len({r["country"] for r in SELLERS if r.get("country")})
     body = f"""
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Physical prints</div>
     <h1>Licensed Kyoushuneko merchants</h1>
-    <p class="lead">No 3D printer? These licensed merchants in {countries} countries hold our
+    <p class="lead">No 3D printer? These licensed merchants in <span id="merchant-country-count">{countries}</span> countries hold our
     commercial licence and sell physical prints of our designs. Contact each shop directly for prices,
     materials and shipping.</p>
     <p class="muted" style="max-width:42em;margin-top:12px">Kyoushuneko Miniatures makes digital STL files only. Each merchant
@@ -707,7 +774,7 @@ def where_to_buy():
 </section>
 <section class="section-tight">
   <div class="wrap seller-finder">
-    <div class="region-btns" role="group" aria-label="Show merchants in">{buttons}</div>
+    <div class="region-btns" id="region-btns" role="group" aria-label="Show merchants in">{buttons}</div>
     <div class="finder-grid">
       <div class="map-box" id="map" role="img" aria-label="World map of licensed Kyoushuneko merchants"></div>
       <ul class="stockists finder-list" id="seller-list">{items}</ul>
@@ -739,9 +806,13 @@ def where_to_buy():
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 {{
-const PINS = {json.dumps(pins)};
+let PINS = {json.dumps(pins)};
 const VIEWS = {json.dumps(REGION_VIEWS)};
+const OFFICIAL_STORES = {json.dumps(official_rows)};
+const MERCHANTS_API = {json.dumps(MERCHANTS_API)};
+const REGION_ORDER = ['Europe', 'North America', 'Oceania', 'Australia', 'Asia', 'South America', 'Other'];
 const box = document.getElementById('map'), list = document.getElementById('seller-list');
+const regionBar = document.getElementById('region-btns'), countryCountEl = document.getElementById('merchant-country-count');
 let land = null, region = 'World', active = null;
 function select(i) {{
   active = i;
@@ -750,6 +821,22 @@ function select(i) {{
   const li = list.querySelector('li[data-i="' + i + '"]');
   if (li) li.scrollIntoView({{block: 'nearest'}});
 }}
+function deoverlap(pins, minDist) {{
+  const out = pins.map(p => ({{...p}}));
+  for (let i = 0; i < out.length; i++) {{
+    let hits = 0;
+    for (let j = 0; j < i; j++) {{
+      const dx = out[i].x - out[j].x, dy = out[i].y - out[j].y;
+      if (Math.hypot(dx, dy) < minDist) hits++;
+    }}
+    if (hits > 0) {{
+      const ang = (hits * 2.39996);
+      out[i].x += Math.cos(ang) * minDist;
+      out[i].y += Math.sin(ang) * minDist;
+    }}
+  }}
+  return out;
+}}
 function draw() {{
   if (!land || !window.d3) return;
   const W = box.clientWidth, H = box.clientHeight, v = VIEWS[region] || VIEWS.World;
@@ -757,8 +844,9 @@ function draw() {{
     {{type: 'MultiPoint', coordinates: [v[0], v[1], [v[0][0], v[1][1]], [v[1][0], v[0][1]]]}});
   const path = d3.geoPath(proj);
   const r = region === 'World' ? 6 : 8;
-  const pins = PINS.map(p => {{ const xy = proj([p.lng, p.lat]); return {{...p, x: xy[0], y: xy[1]}}; }})
-    .filter(p => p.x > -20 && p.x < W + 20 && p.y > -20 && p.y < H + 20);
+  const rawPins = PINS.map(p => {{ const xy = proj([p.lng, p.lat]); return xy ? {{...p, x: xy[0], y: xy[1]}} : null; }})
+    .filter(p => p && p.x > -20 && p.x < W + 20 && p.y > -20 && p.y < H + 20);
+  const pins = deoverlap(rawPins, r * 1.9);
   box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
     '<path class="land" d="' + path(land) + '"/>' +
     pins.map(p => '<circle class="pin' + (p.i === active ? ' on' : '') + '" tabindex="0" data-i="' + p.i +
@@ -770,23 +858,118 @@ function draw() {{
     lab.setAttribute('text-anchor', right ? 'start' : 'end'); }}
   box.querySelectorAll('.pin').forEach(c => {{
     const p = PINS.find(q => q.i === +c.dataset.i);
-    c.querySelector('title').textContent = p.name + ' (' + p.place + ')';
+    if (!p) return;
+    c.querySelector('title').textContent = p.name + (p.place ? ' (' + p.place + ')' : '');
     c.addEventListener('click', () => select(p.i));
     c.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); select(p.i); }} }});
   }});
 }}
-document.querySelectorAll('.region-btn').forEach(b => b.addEventListener('click', () => {{
-  region = b.dataset.region;
-  document.querySelectorAll('.region-btn').forEach(x => x.setAttribute('aria-pressed', x === b));
+function setRegion(nextRegion) {{
+  region = nextRegion;
+  regionBar.querySelectorAll('.region-btn').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.region === region)));
   list.querySelectorAll('li').forEach(li => li.hidden = region !== 'World' && li.dataset.region !== region);
   draw();
-}}));
+}}
+regionBar.addEventListener('click', e => {{
+  const b = e.target.closest('.region-btn');
+  if (b) setRegion(b.dataset.region);
+}});
 list.addEventListener('mouseover', e => {{ const li = e.target.closest('li'); if (li) box.querySelectorAll('.pin').forEach(c => c.classList.toggle('hot', c.dataset.i === li.dataset.i)); }});
 list.addEventListener('mouseleave', () => box.querySelectorAll('.pin').forEach(c => c.classList.remove('hot')));
+function merchantHref(m) {{
+  for (const k of ['url', 'otherUrls', 'fb', 'ig', 'tiktok']) {{
+    const v = String(m[k] || '').trim();
+    if (/^https?:\\/\\//i.test(v)) return v;
+  }}
+  const em = String(m.customerEmail || '').trim();
+  return em && em.includes('@') ? 'mailto:' + em : '';
+}}
+function applyLiveMerchants(merchants) {{
+  const seen = new Set();
+  const rows = [];
+  for (const m of merchants) {{
+    const name = String(m.store || '').trim();
+    if (!name) continue;
+    seen.add(name.toLowerCase().replace(/[^a-z0-9]/g, ''));
+    rows.push({{
+      name,
+      href: merchantHref(m),
+      place: String(m.location || [m.city, m.state, m.country].filter(Boolean).join(', ')).trim(),
+      country: String(m.country || '').trim(),
+      region: String(m.region || 'Other').trim() || 'Other',
+      lat: typeof m.lat === 'number' && isFinite(m.lat) ? m.lat : null,
+      lng: typeof m.lng === 'number' && isFinite(m.lng) ? m.lng : null,
+    }});
+  }}
+  for (const off of OFFICIAL_STORES) {{
+    const key = String(off.store || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!seen.has(key)) {{
+      rows.push({{
+        name: off.store,
+        href: off.url || '',
+        place: off.location || '',
+        country: off.country || '',
+        region: off.region || 'Europe',
+        lat: typeof off.lat === 'number' ? off.lat : null,
+        lng: typeof off.lng === 'number' ? off.lng : null,
+      }});
+    }}
+  }}
+  rows.sort((a, b) => {{
+    const ra = REGION_ORDER.indexOf(a.region), rb = REGION_ORDER.indexOf(b.region);
+    return (ra < 0 ? 9 : ra) - (rb < 0 ? 9 : rb) || a.name.localeCompare(b.name);
+  }});
+  const regionsUsed = [...new Set(rows.map(r => r.region))];
+  if (region !== 'World' && !regionsUsed.includes(region)) region = 'World';
+  regionBar.innerHTML = '';
+  for (const r of ['World', ...regionsUsed]) {{
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'region-btn';
+    btn.dataset.region = r;
+    btn.setAttribute('aria-pressed', String(r === region));
+    btn.textContent = r === 'World' ? 'All regions' : r;
+    regionBar.appendChild(btn);
+  }}
+  list.innerHTML = '';
+  const nextPins = [];
+  rows.forEach((r, i) => {{
+    const li = document.createElement('li');
+    li.dataset.i = String(i);
+    li.dataset.region = r.region;
+    if (region !== 'World' && r.region !== region) li.hidden = true;
+    if (r.href) {{
+      const a = document.createElement('a');
+      a.href = r.href;
+      a.rel = 'noopener';
+      a.textContent = r.name;
+      li.appendChild(a);
+    }} else {{
+      const strong = document.createElement('strong');
+      strong.textContent = r.name;
+      li.appendChild(strong);
+    }}
+    const sp = document.createElement('span');
+    sp.textContent = r.place;
+    li.appendChild(sp);
+    list.appendChild(li);
+    if (r.lat !== null && r.lng !== null) {{
+      nextPins.push({{i, name: r.name, place: r.place, lat: r.lat, lng: r.lng}});
+    }}
+  }});
+  PINS = nextPins;
+  active = null;
+  const distinctCountries = new Set(rows.map(r => r.country).filter(Boolean)).size;
+  if (countryCountEl && distinctCountries > 0) countryCountEl.textContent = String(distinctCountries);
+  draw();
+}}
 fetch('{ASSET_ROOT}assets/world-110m.json').then(r => r.json()).then(w => {{
   land = topojson.feature(w, w.objects.land); draw();
   new ResizeObserver(draw).observe(box);
 }}).catch(() => box.hidden = true);
+fetch(MERCHANTS_API).then(r => r.ok ? r.json() : null).then(d => {{
+  if (d && d.ok && Array.isArray(d.merchants) && d.merchants.length) applyLiveMerchants(d.merchants);
+}}).catch(() => {{}});
 }}
 </script>
 """
