@@ -143,7 +143,7 @@ p+p{margin-top:.9em}
 .stockists{list-style:none;display:grid;gap:0 28px}
 @media (min-width:700px){.stockists{grid-template-columns:1fr 1fr}}
 .stockists li{padding:12px 0;border-bottom:1px solid var(--line)}
-.stockists a{font:500 1.1rem 'Oswald',sans-serif;text-decoration:none}
+.stockists a,.stockists strong{font:500 1.1rem 'Oswald',sans-serif;text-decoration:none}
 .stockists a:hover{color:var(--accent)}
 .stockists span{display:block;color:var(--muted);font-size:.95rem}
 
@@ -227,8 +227,15 @@ p+p{margin-top:.9em}
 .map-box .pin{fill:var(--red);stroke:#fff;stroke-width:2;cursor:pointer;transition:r .15s}
 .map-box .pin.hot,.map-box .pin.on,.map-box .pin:focus{fill:#000;stroke-width:3.5;outline:none}
 .finder-list{display:block;max-height:clamp(280px,42vw,480px);overflow-y:auto;border-top:1px solid var(--line)}
-.finder-list li{padding:10px 8px}
+.finder-list li{display:flex;align-items:center;gap:12px;padding:10px 8px}
+.finder-list li[hidden]{display:none}
 .finder-list li.on{background:#fdf0ef}
+.finder-list .seller-logo{flex:0 0 40px;width:40px;height:40px;border-radius:4px;border:1px solid var(--line);background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:2px}
+.finder-list .seller-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.finder-list .seller-logo-fallback{background:var(--panel);color:var(--muted);font:600 14px/1 'Oswald',sans-serif;letter-spacing:.04em;padding:0;user-select:none}
+.finder-list .seller-meta{flex:1;min-width:0}
+.finder-list .seller-meta a,.finder-list .seller-meta strong{display:block;line-height:1.25}
+.finder-list .seller-meta span{display:block;color:var(--muted);font-size:.92rem;line-height:1.35}
 .notice{margin-top:20px;padding:16px 18px;border-left:3px solid var(--red);background:var(--panel);max-width:52em}
 @media (prefers-reduced-motion:reduce){.map-box .pin{transition:none}}
 .map-box .pin-label{font:600 15px 'Oswald',sans-serif;fill:#000;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
@@ -347,6 +354,8 @@ html[data-theme="dark"] .lead{color:#c6cbd1}
 html[data-theme="dark"] .tiers tr.highlight{background:#382322}
 html[data-theme="dark"] .choice,html[data-theme="dark"] .card,html[data-theme="dark"] .faq details,html[data-theme="dark"] .finder-list li,html[data-theme="dark"] .map-box,html[data-theme="dark"] .brief-box,html[data-theme="dark"] .seller-names li,html[data-theme="dark"] .faction-links a{background:#1a1d21;border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .finder-list li.on,html[data-theme="dark"] .finder-list li:hover{background:#23272d}
+html[data-theme="dark"] .finder-list .seller-logo{background:#fff;border-color:#3a3f46}
+html[data-theme="dark"] .finder-list .seller-logo-fallback{background:#23272d;color:#a1a6ad;border-color:var(--line)}
 html[data-theme="dark"] .region-btn{background:#1a1d21;color:var(--ink);border-color:var(--field-border)}
 html[data-theme="dark"] .region-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
 html[data-theme="dark"] .map-box .land{fill:#333b45}

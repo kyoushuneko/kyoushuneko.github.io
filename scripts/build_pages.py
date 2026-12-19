@@ -170,6 +170,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     og_image = image or FALLBACK_HERO[0][0]
+    site_css_v = 21 if path == "/where-to-buy/" else (20 if video_page else 19)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -188,7 +189,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<link rel="stylesheet" href="/assets/site.css?v={20 if video_page else 19}">
+<link rel="stylesheet" href="/assets/site.css?v={site_css_v}">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/site.js?v=1" defer></script>
 {HEADER_CSS}
@@ -739,22 +740,34 @@ REGION_VIEWS = {  # map bounds per region: [[west, south], [east, north]]
 }
 
 
+def _store_initials(name):
+    words = re.findall(r"[A-Za-z0-9]+", str(name or ""))
+    if len(words) >= 2:
+        return (words[0][0] + words[1][0]).upper()
+    return (words[0][:2] if words else "").upper()
+
+
 def where_to_buy():
     regions_used = list(STOCKISTS)
     buttons = "".join(
         f'<button type="button" class="region-btn" data-region="{esc(r)}"{" aria-pressed=\"true\"" if r == "World" else " aria-pressed=\"false\""}>'
         f'{"All regions" if r == "World" else esc(r)}</button>'
         for r in ["World"] + regions_used)
+    # Keep static HTML light (no ~175 KB of inline base64 logos); live JS swaps in merchant logos on load.
     items = "".join(
         f'<li data-i="{i}" data-region="{esc(r["region"])}"{" data-official=\"1\"" if r.get("official") else ""}>'
+        + ('<span class="seller-logo"><img src="/icons/icon-180.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span>'
+           if r.get("official")
+           else f'<span class="seller-logo seller-logo-fallback" aria-hidden="true">{esc(_store_initials(r["name"]))}</span>')
+        + '<div class="seller-meta">'
         + (f'<a href="{esc(r["url"])}" rel="noopener">{esc(r["name"])}</a>' if r["url"] else f'<strong>{esc(r["name"])}</strong>')
-        + f'<span>{esc(r["place"])}</span></li>'
+        + f'<span>{esc(r["place"])}</span></div></li>'
         for i, r in enumerate(SELLERS))
     pins = [{"i": i, "name": r["name"], "place": r["place"], "lat": float(r["lat"]), "lng": float(r["lng"])}
             for i, r in enumerate(SELLERS) if r["lat"] and r["lng"]]
     official_rows = [
-        {"store": r["name"], "url": r["url"], "location": r["place"], "country": r["country"],
-         "region": r["region"], "lat": float(r["lat"]) if r["lat"] else None,
+        {"store": r["name"], "logo": "/icons/icon-180.png", "url": r["url"], "location": r["place"],
+         "country": r["country"], "region": r["region"], "lat": float(r["lat"]) if r["lat"] else None,
          "lng": float(r["lng"]) if r["lng"] else None, "official": True}
         for r in SELLERS if r.get("official")
     ]
@@ -884,6 +897,23 @@ function merchantHref(m) {{
   const em = String(m.customerEmail || '').trim();
   return em && em.includes('@') ? 'mailto:' + em : '';
 }}
+function safeLogo(v) {{
+  const s = String(v || '').trim();
+  if (/^data:image\\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
+  if (/^(https?:\\/\\/|\\/icons\\/)/i.test(s)) return s;
+  return '';
+}}
+function storeInitials(name) {{
+  const w = String(name || '').match(/[A-Za-z0-9]+/g) || [];
+  return (w.length >= 2 ? w[0][0] + w[1][0] : (w[0] || '').slice(0, 2)).toUpperCase();
+}}
+function makeLogoFallback(name) {{
+  const el = document.createElement('span');
+  el.className = 'seller-logo seller-logo-fallback';
+  el.setAttribute('aria-hidden', 'true');
+  el.textContent = storeInitials(name);
+  return el;
+}}
 function applyLiveMerchants(merchants) {{
   const seen = new Set();
   const rows = [];
@@ -893,6 +923,7 @@ function applyLiveMerchants(merchants) {{
     seen.add(name.toLowerCase().replace(/[^a-z0-9]/g, ''));
     rows.push({{
       name,
+      logo: safeLogo(m.logo),
       href: merchantHref(m),
       place: String(m.location || [m.city, m.state, m.country].filter(Boolean).join(', ')).trim(),
       country: String(m.country || '').trim(),
@@ -906,6 +937,7 @@ function applyLiveMerchants(merchants) {{
     if (!seen.has(key)) {{
       rows.push({{
         name: off.store,
+        logo: safeLogo(off.logo),
         href: off.url || '',
         place: off.location || '',
         country: off.country || '',
@@ -938,20 +970,39 @@ function applyLiveMerchants(merchants) {{
     li.dataset.i = String(i);
     li.dataset.region = r.region;
     if (region !== 'World' && r.region !== region) li.hidden = true;
+    if (r.logo) {{
+      const wrap = document.createElement('span');
+      wrap.className = 'seller-logo';
+      const img = document.createElement('img');
+      img.src = r.logo;
+      img.alt = '';
+      img.width = 40;
+      img.height = 40;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => wrap.replaceWith(makeLogoFallback(r.name)));
+      wrap.appendChild(img);
+      li.appendChild(wrap);
+    }} else {{
+      li.appendChild(makeLogoFallback(r.name));
+    }}
+    const meta = document.createElement('div');
+    meta.className = 'seller-meta';
     if (r.href) {{
       const a = document.createElement('a');
       a.href = r.href;
       a.rel = 'noopener';
       a.textContent = r.name;
-      li.appendChild(a);
+      meta.appendChild(a);
     }} else {{
       const strong = document.createElement('strong');
       strong.textContent = r.name;
-      li.appendChild(strong);
+      meta.appendChild(strong);
     }}
     const sp = document.createElement('span');
     sp.textContent = r.place;
-    li.appendChild(sp);
+    meta.appendChild(sp);
+    li.appendChild(meta);
     list.appendChild(li);
     if (r.lat !== null && r.lng !== null) {{
       nextPins.push({{i, name: r.name, place: r.place, lat: r.lat, lng: r.lng}});
