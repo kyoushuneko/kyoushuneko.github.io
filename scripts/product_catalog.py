@@ -3,20 +3,66 @@ import html
 import json
 import re
 import unicodedata
+import struct
 from urllib.parse import urlsplit
 
-SEO_EXCLUDE = {"Anime Fanart", "Anime Fan Art", "Dungeons and Dragons"}
+SEO_EXCLUDE = {"Anime Fanart", "Anime Fan Art"}
 DISPLAY_NAME = {
     "Cyberpunk Squat Dwarves (Grimdark)": "Cyberpunk Dwarves (Grimdark)",
     "Shi Gun-Tai Death Korps (Grimdark)": "Shi Gun-Tai (Grimdark)",
 }
 EXCLUDED_LABELS = {name.casefold() for name in SEO_EXCLUDE}
 RESTRICTED_NAME = re.compile(
-    r"\b(?:warhammer|l5r|clan\s+wars|festung\s+europa|pike\s+and\s+shotte)\b", re.I
+    r"\b(?:warhammer|l5r|clan\s+wars|festung\s+europa|pike\s+and\s+shotte|authorized\s+sellers?)\b", re.I
 )
 CACHE_FILENAME = re.compile(r"[0-9a-f]{20}\.webp")
 MAX_PRODUCT_IMAGES = 6
 OBJECT_PATH = re.compile(r"/object/[^/]+-([0-9]+)/?$")
+RELEASE_NAME = re.compile(r"release", re.I)
+SCIFI_NAME = re.compile(r"sci[\s_-]?fi", re.I)
+FANTASY_NAME = re.compile(r"fantasy", re.I)
+
+
+def normalize_release_bundle(name, collection, category=""):
+    """Keep monthly release bundles in Bundles even if MMF also listed them under another collection."""
+    name_str = str(name or "")
+    if RELEASE_NAME.search(name_str):
+        if SCIFI_NAME.search(name_str):
+            return "SCI-FI Bundle Set Collection", "Bundles"
+        if FANTASY_NAME.search(name_str):
+            return "Fantasy Bundle Set Collection", "Bundles"
+    return collection or "", category or ""
+
+
+def sanitize_tags(value):
+    """Strip restricted terms from tag lists in generated output without altering source CSV."""
+    if not value:
+        return ""
+    parts = [t.strip() for t in str(value).split(",")]
+    clean = [t for t in parts if t and not RESTRICTED_NAME.search(t)]
+    return ", ".join(clean)
+
+
+def webp_dimensions(path):
+    """Read (width, height) from a WebP file header without external dependencies."""
+    try:
+        data = path.read_bytes()[:40]
+    except OSError:
+        return None
+    if len(data) < 30 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None
+    chunk = data[12:16]
+    if chunk == b"VP8 ":
+        w, h = struct.unpack("<HH", data[26:30])
+        return (w & 0x3FFF, h & 0x3FFF)
+    if chunk == b"VP8L":
+        bits = struct.unpack("<I", data[21:25])[0]
+        return ((bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1)
+    if chunk == b"VP8X":
+        w = 1 + int.from_bytes(data[24:27], "little")
+        h = 1 + int.from_bytes(data[27:30], "little")
+        return (w, h)
+    return None
 
 
 def public_name(value):
@@ -38,9 +84,12 @@ def product_id(product):
 def product_path(product):
     object_id = product_id(product)
     name = public_name(product.get("name"))
+    norm_col, norm_cat = normalize_release_bundle(
+        name, product.get("collection"), product.get("category")
+    )
     labels = [
-        public_name(product.get("collection")),
-        public_name(product.get("category")),
+        public_name(norm_col),
+        public_name(norm_cat),
     ]
     if not object_id or not name or any(label.casefold() in EXCLUDED_LABELS for label in labels):
         return ""

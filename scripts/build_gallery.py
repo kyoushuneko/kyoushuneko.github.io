@@ -16,16 +16,162 @@ Exit codes: 0 = updated or no change, 1 = safety stop / error.
 """
 import argparse
 import csv
+import html as html_lib
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
-from product_catalog import local_images, media_manifest, product_path
+from product_catalog import (
+    local_images,
+    media_manifest,
+    normalize_release_bundle,
+    product_path,
+    public_name,
+    sanitize_tags,
+    webp_dimensions,
+)
+
+SITE_URL = os.environ.get("SITE_URL", "https://www.kyoushuneko.com").rstrip("/")
+GALLERY_URL = f"{SITE_URL}/gallery/"
+OG_IMAGE_URL = f"{SITE_URL}/assets/og-gallery.jpg"
+OG_IMAGE_ALT = (
+    "Kyoushuneko Miniatures STL Gallery showcasing 28mm Weird War WW2, "
+    "feudal Japanese Fantasy, and Grimdark Sci-Fi miniatures"
+)
+ITEM_LIST_LIMIT = 36
 
 FIELDS = ["name", "url", "category", "price", "image_url",
           "is_free", "published_at", "tags", "collection", "currency"]
 PATTERN = re.compile(r"(allProducts = )(\[.*?\])(;\n)", re.S)
+
+
+def esc(value):
+    return html_lib.escape(str(value or ""), quote=True)
+
+
+def replace_block(page, marker, content):
+    start, end = f"<!-- {marker} -->", f"<!-- /{marker} -->"
+    pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
+    if not pat.search(page):
+        sys.exit(f"ERROR: could not find `{start}...{end}` markers in gallery/index.html")
+    return pat.sub(lambda _: f"{start}\n{content}\n{end}", page, count=1)
+
+
+def build_gallery_meta(products):
+    total = len(products)
+    rounded = f"{(total // 100) * 100:,}+"
+    title = f"STL Gallery: {rounded} Weird War & WW2 Miniatures | Kyoushuneko"
+    desc = (
+        f"Browse {total:,} STL miniatures for 3D printing: 28mm Weird War WW2, "
+        "feudal Japanese & 32mm Fantasy, Sci-Fi & Grimdark, Historical & Modern tabletop lines."
+    )
+    meta_html = "\n".join([
+        f'<link rel="canonical" href="{esc(GALLERY_URL)}">',
+        f"<title>{esc(title)}</title>",
+        f'<meta name="description" content="{esc(desc)}">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Kyoushuneko Miniatures">',
+        f'<meta property="og:title" content="{esc(title)}">',
+        f'<meta property="og:description" content="{esc(desc)}">',
+        f'<meta property="og:url" content="{esc(GALLERY_URL)}">',
+        f'<meta property="og:image" content="{esc(OG_IMAGE_URL)}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{esc(OG_IMAGE_ALT)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{esc(title)}">',
+        f'<meta name="twitter:description" content="{esc(desc)}">',
+        f'<meta name="twitter:image" content="{esc(OG_IMAGE_URL)}">',
+        f'<meta name="twitter:image:alt" content="{esc(OG_IMAGE_ALT)}">',
+    ])
+    return title, desc, meta_html
+
+
+def build_gallery_jsonld(products, title, desc):
+    newest = [p for p in products if p.get("product_path")][:ITEM_LIST_LIMIT]
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": f"{GALLERY_URL}#collection",
+                "name": title,
+                "description": desc,
+                "url": GALLERY_URL,
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "Kyoushuneko Miniatures",
+                    "url": f"{SITE_URL}/",
+                },
+                "breadcrumb": {"@id": f"{GALLERY_URL}#breadcrumb"},
+                "mainEntity": {"@id": f"{GALLERY_URL}#newest-items"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "@id": f"{GALLERY_URL}#breadcrumb",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": f"{SITE_URL}/",
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Gallery",
+                        "item": GALLERY_URL,
+                    },
+                ],
+            },
+            {
+                "@type": "ItemList",
+                "@id": f"{GALLERY_URL}#newest-items",
+                "name": "Newest STL Miniatures",
+                "numberOfItems": len(newest),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": idx,
+                        "url": f"{SITE_URL}{p['product_path']}",
+                        "name": public_name(p["name"]),
+                    }
+                    for idx, p in enumerate(newest, 1)
+                ],
+            },
+        ],
+    }
+    payload = json.dumps(graph, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
+def build_gallery_intro(products):
+    total = len(products)
+    cols = set()
+    ww2_count = 0
+    fantasy_count = 0
+    for p in products:
+        col, _ = normalize_release_bundle(p.get("name"), p.get("collection"), p.get("category"))
+        if col:
+            cols.add(col)
+        cat = p.get("category") or ""
+        if cat == "WW2":
+            ww2_count += 1
+        elif cat == "Fantasy":
+            fantasy_count += 1
+    return (
+        '<section class="gallery-intro" aria-labelledby="gallery-heading">\n'
+        '      <h1 id="gallery-heading">STL Miniature Gallery</h1>\n'
+        f'      <p>Browse {total:,} 3D-printable STL miniatures across {len(cols)} collections, '
+        f'including {ww2_count:,} 28mm Weird War and historical WW2 figures compatible with Bolt Action '
+        f"and Konflikt &#x27;47, {fantasy_count:,} feudal Japanese and 32mm Fantasy models, plus Sci-Fi, "
+        'Grimdark, Historical, and Modern lines. Available on MyMiniFactory and Patreon, or find physical '
+        'prints via our <a href="/merchants/">licensed merchants</a> and '
+        '<a href="/factions/">browse by faction</a>.</p>\n'
+        '    </section>'
+    )
 
 
 def load_current(html: str):
@@ -96,11 +242,16 @@ def main():
     for p in new:
         if p["url"] not in seen:
             seen.add(p["url"])
+            p["tags"] = sanitize_tags(p.get("tags", ""))
             p["product_path"] = product_path(p)
+            dims = None
             if p["product_path"]:
                 cached = local_images(p, site_root, manifest)
                 if cached:
                     p["image_url"] = cached[0]
+                    dims = webp_dimensions(site_root / cached[0].lstrip("/"))
+            if dims and dims != (720, 720):
+                p["w"], p["h"] = dims
             deduped.append(p)
     new = sorted(deduped, key=lambda p: p["published_at"], reverse=True)
 
@@ -110,15 +261,16 @@ def main():
 
     data = json.dumps(new, ensure_ascii=False).replace("<", "\\u003c")
     updated = html[:m.start(2)] + data + html[m.end(2):]
-    # Keep the "Browse 1,300+ ..." count in the page description in step with the catalogue.
-    rounded = f"{(len(new) // 100) * 100:,}+"
-    updated = re.sub(r'(<meta name="description" content="Browse )[\d,]+\+', lambda mm: mm.group(1) + rounded, updated, count=1)
+    title, desc, meta_html = build_gallery_meta(new)
+    updated = replace_block(updated, "gallery-meta", meta_html)
+    updated = replace_block(updated, "gallery-jsonld", build_gallery_jsonld(new, title, desc))
+    updated = replace_block(updated, "gallery-intro", build_gallery_intro(new))
 
     if updated == html:
         print(f"No changes. {len(new)} listings.")
         return
 
-    html_path.write_text(updated, encoding="utf-8")
+    html_path.write_text(updated, encoding="utf-8", newline="\n")
     print(f"Gallery updated: {len(current)} -> {len(new)} listings")
     for label, items in (("Added", added), ("Removed", removed), ("Blank field protected", kept)):
         if items:
