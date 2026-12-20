@@ -10,10 +10,28 @@ SEO_EXCLUDE = {"Anime Fanart", "Anime Fan Art"}
 DISPLAY_NAME = {
     "Cyberpunk Squat Dwarves (Grimdark)": "Cyberpunk Dwarves (Grimdark)",
     "Shi Gun-Tai Death Korps (Grimdark)": "Shi Gun-Tai (Grimdark)",
+    "Amazon (9th age/ WP)": "Amazon Fantasy",
+    "Araby (9th age/ WP)": "Araby",
+    "Chinese Cathay (9th age/ WP)": "Chinese Cathay",
+    "Dwarf Army (9th Age / WP)": "Fantasy Dwarf",
+    "Gaelic Wood Elf Army (9th Age / WP)": "Gaelic Wood Elf",
+    "High Elves Army (9th age / WP)": "High Elf",
+    "Japanese Samurai Army (9th Age / WP)": "Japanese Samurai",
+    "Krishnev Army (9th Age / WP)": "Krishnev",
+    "Vampire Army (9th age / WP)": "Vampire",
 }
+CATALOG_TYPOS = (
+    (re.compile(r"\bInfatry\b"), "Infantry"),
+    (re.compile(r"\binfatry\b"), "infantry"),
+)
 EXCLUDED_LABELS = {name.casefold() for name in SEO_EXCLUDE}
 RESTRICTED_NAME = re.compile(
     r"\b(?:warhammer|l5r|clan\s+wars|festung\s+europa|pike\s+and\s+shotte|authorized\s+sellers?)\b", re.I
+)
+RESTRICTED_TAG = re.compile(
+    r"\b(?:warhammer|l5r|clan\s+wars|festung\s+europa|pike\s+and\s+shotte|"
+    r"games\s+workshop|age\s+of\s+sigmar|40k|40,000|authorized\s+sellers?)\b",
+    re.I,
 )
 CACHE_FILENAME = re.compile(r"[0-9a-f]{20}\.webp")
 MAX_PRODUCT_IMAGES = 6
@@ -39,7 +57,7 @@ def sanitize_tags(value):
     if not value:
         return ""
     parts = [t.strip() for t in str(value).split(",")]
-    clean = [t for t in parts if t and not RESTRICTED_NAME.search(t)]
+    clean = [t for t in parts if t and not RESTRICTED_TAG.search(t)]
     return ", ".join(clean)
 
 
@@ -65,10 +83,13 @@ def webp_dimensions(path):
     return None
 
 
-def public_name(value):
+def public_name(value, preserve_slug=False):
     name = " ".join(html.unescape(str(value or "")).split())
     for source, display in DISPLAY_NAME.items():
         name = re.sub(re.escape(source), lambda match: display, name, flags=re.I)
+    if not preserve_slug:
+        for pattern, replacement in CATALOG_TYPOS:
+            name = pattern.sub(replacement, name)
     return name
 
 
@@ -83,7 +104,7 @@ def product_id(product):
 
 def product_path(product):
     object_id = product_id(product)
-    name = public_name(product.get("name"))
+    name = public_name(product.get("name"), preserve_slug=True)
     norm_col, norm_cat = normalize_release_bundle(
         name, product.get("collection"), product.get("category")
     )
