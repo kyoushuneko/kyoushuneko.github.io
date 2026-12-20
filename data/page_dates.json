@@ -16,8 +16,8 @@
   "hash": "1a76ce2f0f3a65e6cfe4fd2a3d19da5db6145c95"
  },
  "/faq/": {
-  "date": "2026-12-17",
-  "hash": "06c0f55d1a271db26c8337f65b2ce8c3ebc59c92"
+  "date": "2026-12-20",
+  "hash": "e881315a155b5b26b4d7f1632bbe6c95e5c84732"
  },
  "/join/": {
   "date": "2026-12-10",
@@ -28,8 +28,8 @@
   "hash": "c501ea66cfb4f2f6cb9c570a91bca6b7f1b6dc16"
  },
  "/merchants/": {
-  "date": "2026-12-19",
-  "hash": "d8a7be344243fe8ac6d8a742c812d124a2c9d792"
+  "date": "2026-12-20",
+  "hash": "84e34bcd30faeff451482925790d407035495661"
  },
  "/privacy-policy/": {
   "date": "2026-12-10",
@@ -40,7 +40,7 @@
   "hash": "7130a17cd6896a8122be85b08a1971dd6a7432d3"
  },
  "/where-to-buy/": {
-  "date": "2026-12-19",
-  "hash": "a66f9006badd82edb9fe6f652a2529992dfa781e"
+  "date": "2026-12-20",
+  "hash": "86394bebf2bae261679f6b75dc0652f8f6ca77a5"
  }
 }
