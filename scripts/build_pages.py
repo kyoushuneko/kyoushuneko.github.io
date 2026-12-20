@@ -1136,7 +1136,7 @@ FAQ = [
     ("about", "What is Kyoushuneko Miniatures?",
      "<p>We're a studio that designs 3D-printable tabletop miniatures: Weird War and WW2 armies at 28mm, "
      "and Fantasy armies at 32mm. Our armies are generic, so they fit alongside the collections and games "
-     "you already play.</p>"),
+     "you already play. See everything we've released in the <a href=\"/gallery/\">gallery</a>.</p>"),
     ("stl", "What is an STL file?",
      "<p>STL is the most common file format for 3D printing. You open it in a slicer such as Lychee or "
      "Chitubox, which prepares it for your printer.</p>"),
@@ -1146,6 +1146,8 @@ FAQ = [
      f'<p>Subscribe on <a href="{PATREON_JOIN}" rel="noopener">Patreon</a> or '
      f'<a href="{MMF}" rel="noopener">MyMiniFactory Tribes</a> from $9 a month, or buy single models in our '
      f'<a href="/where-to-buy/#digital">digital stores</a>. See <a href="/join/">the tiers</a>.</p>'),
+    ("previous", "Can I see your previous releases?",
+     '<p>Yes. Browse every army and model we\'ve released in the <a href="/gallery/">gallery</a>.</p>'),
     ("download", "How do I download the monthly files?",
      "<ol><li>Create a free account at <a href=\"https://www.myminifactory.com/\" rel=\"noopener\">MyMiniFactory</a>.</li>"
      "<li>Open the menu and go to <b>Library</b>.</li>"
