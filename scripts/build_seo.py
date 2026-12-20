@@ -22,7 +22,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from build_products import build_product_pages
-from product_catalog import DISPLAY_NAME, SEO_EXCLUDE, product_path
+from product_catalog import DISPLAY_NAME, SEO_EXCLUDE, normalize_release_bundle, product_path
 
 SITE_URL = os.environ.get("SITE_URL", "https://www.kyoushuneko.com").rstrip("/")
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,6 +61,7 @@ FACTION_COPY = {
     "WW2 Papuan New Guinea": "Papuan Infantry riflemen and NCOs for Pacific theatre forces.",
     "WW2 Soviet": "Maidens of War infantry and commissars, Armored Assault Bears, flamethrower teams and NCOs.",
     "WW2 USA": "USMC riflemen, BAR, bazooka, flamethrower and combat shotgun teams, armored shock infantry, a Heavy Assault Walker, a Jeep and an M3 105mm howitzer.",
+    "Dungeons and Dragons": "32mm fantasy tabletop RPG adventurers and characters including dwarf magicians, desert rangers, gunslingers, explorers, fisherfolk and a musketeer, compatible with Dungeons and Dragons and similar RPGs.",
 }
 
 # Intro text per category. Compatibility language follows the studio's IP rules:
@@ -96,14 +97,13 @@ def load_products():
     h = (ROOT / "gallery" / "index.html").read_text(encoding="utf-8")
     m = re.search(r"allProducts = (\[.*?\]);\n", h, re.S)
     products = json.loads(m.group(1))
+    for p in products:  # same rule as the gallery: monthly release bundles live under Bundles
+        col, cat = normalize_release_bundle(p.get("name"), p.get("collection"), p.get("category"))
+        if col != (p.get("collection") or ""):
+            p["collection"] = col
+            p["category"] = cat
     for p in products:
         p["product_path"] = product_path(p)
-    for p in products:  # same rule as the gallery: monthly release bundles live under Bundles
-        if re.search(r"release", p["name"], re.I):
-            if re.search(r"sci[\s_-]?fi", p["name"], re.I):
-                p["collection"] = "SCI-FI Bundle Set Collection"
-            elif re.search(r"fantasy", p["name"], re.I):
-                p["collection"] = "Fantasy Bundle Set Collection"
     for p in products:
         if p.get("collection") in DISPLAY_NAME:
             p["collection"] = DISPLAY_NAME[p["collection"]]
@@ -116,9 +116,10 @@ def price_label(p):
     return f"${float(p['price']):.2f}"
 
 
-def page(title, description, canonical, body, jsonld=None):
+def page(title, description, canonical, body, jsonld=None, disclaimer=None):
     ld = (f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
           if jsonld else "")
+    note = disclaimer or "Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games."
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -212,7 +213,7 @@ html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#9aa1aa}}
 </main>
 <footer>Kyoushuneko Miniatures: 3D-printable STL tabletop miniatures. Files available on
 <a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.<br>
-<small>Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games.</small>
+<small>{html.escape(str(note), quote=False)}</small>
 <nav class="legal-links" aria-label="Legal">
   <a href="/privacy-policy/">Privacy Policy</a>
   <a href="/cookie-policy/">Cookie Policy</a>
@@ -233,7 +234,8 @@ def product_card(p, free_samples=False):
     date = ""
     if p.get("published_at"):
         try:
-            date = datetime.fromisoformat(p["published_at"].replace("Z", "+00:00")).strftime("%b %-d, %Y")
+            dt = datetime.fromisoformat(p["published_at"].replace("Z", "+00:00"))
+            date = f"{dt.strftime('%b')} {dt.day}, {dt.year}"
         except ValueError:
             pass
     detail_url = p["product_path"] or p["url"]
@@ -316,10 +318,16 @@ def main():
         if cat == "WW2":
             title = f"{col}: Weird War & WW2 STL Miniatures, 28mm | Kyoushuneko"
             heading = f"{col}: Weird War & WW2 STL miniatures"
+        elif slug == "dungeons-and-dragons":
+            title = "Dungeons and Dragons-Compatible Fantasy STL Miniatures | Kyoushuneko"
+            heading = "Dungeons and Dragons-compatible fantasy STL miniatures"
         else:
             title = f"{col} STL Miniatures | Kyoushuneko"
             heading = f"{col} STL miniatures"
-        if intro:
+        if slug == "dungeons-and-dragons":
+            desc = (f"{len(items)} 3D-printable fantasy RPG miniatures compatible with Dungeons and Dragons: "
+                    f"{intro} Print-ready STL files.")[:300]
+        elif intro:
             desc = (f"{intro} {len(items)} print-ready 28mm STL files, "
                     f"compatible with Bolt Action and Konflikt '47.")[:300]
         else:
@@ -335,15 +343,22 @@ def main():
         cta = f"""<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
 <a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
 <a class="btn" href="/merchants/">Sell prints? Commercial licence</a></div>"""
+        lead_text = (
+            f"{len(items)} 3D-printable tabletop fantasy miniatures compatible with Dungeons and Dragons: {esc(intro)}"
+            if slug == "dungeons-and-dragons"
+            else f"{len(items)} 3D-printable {esc(col)} miniatures: {esc(blurb)}.{f' {esc(intro)}' if intro else ''}"
+        )
         body = f"""<div class="crumbs"><a href="/factions/">Factions</a> › {esc(cat)}</div>
 <h1>{esc(heading)}</h1>
-<p class="lead">{len(items)} 3D-printable {esc(col)} miniatures: {esc(blurb)}.{f" {esc(intro)}" if intro else ""}
+<p class="lead">{lead_text}
 Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['name'])}</b>{f' ({latest})' if latest else ''}.</p>
 {grid if free_samples else cta}
 {cta if free_samples else grid}"""
         jsonld = {
             "@context": "https://schema.org", "@type": "CollectionPage",
-            "name": f"{col} STL Miniatures", "description": desc, "url": url,
+            "name": ("Dungeons and Dragons-Compatible Fantasy STL Miniatures"
+                     if slug == "dungeons-and-dragons" else f"{col} STL Miniatures"),
+            "description": desc, "url": url,
             "isPartOf": {"@type": "WebSite", "name": "Kyoushuneko Miniatures", "url": SITE_URL + "/"},
             "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "url": p["url"], "name": p["name"]}
@@ -351,7 +366,12 @@ Every file is print-ready for resin printing. Latest addition: <b>{esc(newest['n
         }
         d = out_dir / slug
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(title, desc, url, body, jsonld), encoding="utf-8")
+        dnd_note = (
+            "Dungeons & Dragons is a trademark of Wizards of the Coast. "
+            "Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Wizards of the Coast."
+            if slug == "dungeons-and-dragons" else None
+        )
+        (d / "index.html").write_text(page(title, desc, url, body, jsonld, disclaimer=dnd_note), encoding="utf-8", newline="\n")
         pages.append((url, latest))
         hub_sections[cat].append((col, slug, len(items), newest))
 
@@ -391,7 +411,7 @@ A new, usable army release lands every month.</p>
                             "sameAs": [PATREON, MMF_PROFILE]}}
     (out_dir / "index.html").write_text(
         page("Kyoushuneko Miniatures: Weird War, WW2 & Fantasy Army STL Miniatures",
-             hub_desc, SITE_URL + "/factions/", hub_body, hub_ld), encoding="utf-8")
+             hub_desc, SITE_URL + "/factions/", hub_body, hub_ld), encoding="utf-8", newline="\n")
 
     product_pages = build_product_pages(products, ROOT, SITE_URL)
     newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
@@ -402,9 +422,9 @@ A new, usable army release lands every month.</p>
     for u, lm in urls:
         sm.append(f"  <url><loc>{esc(u)}</loc>" + (f"<lastmod>{lm}</lastmod>" if lm else "") + "</url>")
     sm.append("</urlset>")
-    (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
+    (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(
-        f"User-agent: *\nDisallow: /scripts/\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+        f"User-agent: *\nDisallow: /scripts/\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
 
     print(f"SEO pages: hub + {len(pages)} collection pages + {len(product_pages)} product pages, sitemap with {len(urls)} URLs")
 
