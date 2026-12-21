@@ -417,7 +417,7 @@ def clean_csv_description(raw_desc):
                     para_lines = []
                     for chunk in SECTION_SPLIT_RE.split(para_text):
                         cleaned = _clean_segment(chunk, is_first=(len(blocks) == 0 and not current_list))
-                        if cleaned and (len(cleaned) >= 20 or cleaned.endswith(":")):
+                        if _keep_description_block(cleaned):
                             blocks.append(cleaned)
                 item = deglue_text(bullet.group(1).strip(" |-–—"))
                 if item:
@@ -430,23 +430,71 @@ def clean_csv_description(raw_desc):
             # Break structured MMF sections (INCLUDED, TABLETOP USE, What's included:) into clean paragraphs
             for chunk in SECTION_SPLIT_RE.split(para_text):
                 cleaned = _clean_segment(chunk, is_first=(len(blocks) == 0))
-                if cleaned and (len(cleaned) >= 20 or cleaned.endswith(":")):
+                if _keep_description_block(cleaned):
                     blocks.append(cleaned)
     _flush_list()
     # Drop trailing heading-like labels (ending in ":") if nothing follows them
-    while blocks and isinstance(blocks[-1], str) and blocks[-1].endswith(":"):
+    while blocks and isinstance(blocks[-1], str) and _strip_bold_markers(blocks[-1]).endswith(":"):
         blocks.pop()
-    return blocks[:16]
+    return blocks[:22]
+
+
+_BOLD_SPAN_RE = re.compile(r"\*\*(.+?)\*\*")
+_MMF_HEADING_LINE_RE = re.compile(
+    r"^(?:"
+    r"INCLUDED|TABLETOP\s+USE|CONTENTS|PRINTING\s+NOTES|UNIT\s+LORE|COMPATIBILITY|"
+    r"FILES?\s+INCLUDED|WHAT'?S\s+INCLUDED|SCALE\s*:.*|"
+    r"[A-Z0-9][A-Z0-9'&/\- ]{2,70}(?:\|\s*[^|]+)+|"
+    r"[A-Z0-9][A-Z0-9'&/\- ]{4,70}\s*\(\d+\s+MODELS?\)|"
+    r".*\bCompatible\s*\|\s*.*\bSTL\b.*"
+    r")$",
+    re.I,
+)
+
+
+def _strip_bold_markers(text):
+    return _BOLD_SPAN_RE.sub(r"\1", str(text or ""))
+
+
+def _keep_description_block(cleaned):
+    plain = _strip_bold_markers(cleaned).strip()
+    if not plain:
+        return False
+    if len(plain) >= 20 or plain.endswith(":"):
+        return True
+    if "**" in cleaned and len(plain) >= 3:
+        return True
+    return bool(_MMF_HEADING_LINE_RE.match(plain))
+
+
+def _format_inline_html(text):
+    """HTML-escape text and render **bold** spans as <strong>; auto-bold standalone MMF section headers."""
+    s = str(text or "")
+    if "**" in s:
+        out = []
+        pos = 0
+        for m in _BOLD_SPAN_RE.finditer(s):
+            out.append(escape(s[pos:m.start()]))
+            inner = m.group(1).strip()
+            if inner:
+                out.append(f"<strong>{escape(inner)}</strong>")
+            pos = m.end()
+        out.append(escape(s[pos:]))
+        return "".join(out)
+    stripped = s.strip()
+    if stripped and _MMF_HEADING_LINE_RE.match(stripped):
+        return f"<strong>{escape(stripped)}</strong>"
+    return escape(s)
 
 
 def render_copy_html(blocks):
     parts = []
     for block in blocks:
         if isinstance(block, list):
-            items = "".join(f"<li>{escape(item)}</li>" for item in block)
+            items = "".join(f"<li>{_format_inline_html(item)}</li>" for item in block)
             parts.append(f"<ul>{items}</ul>")
         else:
-            parts.append(f"<p>{escape(block)}</p>")
+            parts.append(f"<p>{_format_inline_html(block)}</p>")
     return "".join(parts)
 
 
@@ -1055,7 +1103,7 @@ def render_product(
 <meta property="og:url" content="{escape(canonical)}">
 <meta property="og:image" content="{escape(social)}">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/assets/site.css?v=26">
+<link rel="stylesheet" href="/assets/site.css?v=27">
 {HEADER_CSS}
 <link rel="stylesheet" href="/assets/product.css?v=5">
 <link rel="stylesheet" href="/assets/privacy.css?v=4">

@@ -182,7 +182,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</", "<\\/")}</script>' for x in lds)
     og_image = image or FALLBACK_HERO[0][0]
-    site_css_v = 26
+    site_css_v = 27
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -805,20 +805,16 @@ def where_to_buy():
             if r.get("official")
             else f'<span class="seller-logo seller-logo-fallback" aria-hidden="true">{esc(_store_initials(r["name"]))}</span>'
         )
+        inner = (
+            f'{logo_html}<div class="seller-meta"><strong>{esc(r["name"])}</strong>'
+            f'<span>{esc(r["place"])}</span></div><span class="seller-open" aria-hidden="true">&#8250;</span>'
+        )
         href = r["url"] or (f'mailto:{r["email"]}' if r.get("email") else "")
         if href:
-            is_web = href.startswith(("http://", "https://"))
-            attrs = ' target="_blank" rel="noopener"' if is_web else ""
-            btn_label = "Visit shop" if is_web else "Email shop"
-            action_html = f'<a class="visit-shop-btn" href="{esc(href)}"{attrs} aria-label="{btn_label}: {esc(r["name"])}">{btn_label}</a>'
+            attrs = ' target="_blank" rel="noopener"' if href.startswith(("http://", "https://")) else ""
+            row_html = f'<a class="seller-row" href="{esc(href)}"{attrs}>{inner}</a>'
         else:
-            action_html = ""
-        row_html = (
-            f'<div class="seller-row">'
-            f'<div class="seller-head">{logo_html}<div class="seller-meta"><strong>{esc(r["name"])}</strong><span>{esc(r["place"])}</span></div></div>'
-            f'{action_html}'
-            f'</div>'
-        )
+            row_html = f'<div class="seller-row">{inner}</div>'
         item_parts.append(
             f'<li data-i="{i}" data-region="{esc(r["region"])}"{" data-official=\"1\"" if r.get("official") else ""}>{row_html}</li>'
         )
@@ -943,7 +939,7 @@ def where_to_buy():
 <script src="{ASSET_ROOT}assets/vendor/d3-array.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/d3-geo.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/topojson-client.min.js" defer></script>
-<script src="{ASSET_ROOT}assets/merchants.js?v=5" defer></script>
+<script src="{ASSET_ROOT}assets/merchants.js?v=6" defer></script>
 """
     return shell("/where-to-buy/", wtb_title, wtb_desc, body, wtb_ld)
 

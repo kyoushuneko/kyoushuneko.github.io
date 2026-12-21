@@ -432,8 +432,8 @@ def load_csv(path: Path):
 
 def include_viewer(updated):
     for asset in (
-        '<link rel="stylesheet" href="/gallery/viewer.css">',
-        '<script defer src="/gallery/viewer.js"></script>',
+        '<link rel="stylesheet" href="/gallery/viewer.css?v=2">',
+        '<script defer src="/gallery/viewer.js?v=2"></script>',
     ):
         if asset not in updated:
             updated = updated.replace("</head>", asset + "\n</head>", 1)

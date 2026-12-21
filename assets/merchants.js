@@ -212,12 +212,19 @@
       if (m.official) li.dataset.official = '1';
       if (m.id === state.activeId) li.classList.add('on');
 
-      var row = document.createElement('div');
+      var row;
+      if (m.href) {
+        row = document.createElement('a');
+        row.href = m.href;
+        if (!/^mailto:/i.test(m.href)) {
+          row.target = '_blank';
+          row.rel = 'noopener';
+        }
+      } else {
+        row = document.createElement('div');
+      }
       row.className = 'seller-row';
-
-      var head = document.createElement('div');
-      head.className = 'seller-head';
-      head.appendChild(makeLogoNode(m.name, m.logo, 44));
+      row.appendChild(makeLogoNode(m.name, m.logo, 44));
 
       var meta = document.createElement('div');
       meta.className = 'seller-meta';
@@ -227,23 +234,13 @@
       var sp = document.createElement('span');
       sp.textContent = m.place;
       meta.appendChild(sp);
-      head.appendChild(meta);
-      row.appendChild(head);
+      row.appendChild(meta);
 
-      if (m.href) {
-        var btn = document.createElement('a');
-        btn.className = 'visit-shop-btn';
-        btn.href = m.href;
-        var isWeb = /^https?:\/\//i.test(m.href);
-        if (isWeb) {
-          btn.target = '_blank';
-          btn.rel = 'noopener';
-        }
-        var label = isWeb ? 'Visit shop' : 'Email shop';
-        btn.textContent = label;
-        btn.setAttribute('aria-label', label + ': ' + m.name);
-        row.appendChild(btn);
-      }
+      var chev = document.createElement('span');
+      chev.className = 'seller-open';
+      chev.setAttribute('aria-hidden', 'true');
+      chev.textContent = '›';
+      row.appendChild(chev);
 
       li.appendChild(row);
       list.appendChild(li);
@@ -520,8 +517,13 @@
     }
     if (scrollRow) {
       var li = list.querySelector('li[data-i="' + id + '"]');
-      if (li && typeof li.scrollIntoView === 'function') {
-        li.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      if (li) {
+        if (list.scrollHeight > list.clientHeight + 2 && typeof list.scrollTo === 'function') {
+          var targetTop = li.offsetTop - Math.max(0, (list.clientHeight - li.offsetHeight) / 2);
+          list.scrollTo({ top: Math.max(0, targetTop), behavior: reduceMotion ? 'auto' : 'smooth' });
+        } else if (typeof li.scrollIntoView === 'function') {
+          li.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        }
       }
     }
   }
