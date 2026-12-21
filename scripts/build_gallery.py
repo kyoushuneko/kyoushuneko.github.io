@@ -430,6 +430,16 @@ def load_csv(path: Path):
     return out
 
 
+def include_viewer(updated):
+    for asset in (
+        '<link rel="stylesheet" href="/gallery/viewer.css">',
+        '<script defer src="/gallery/viewer.js"></script>',
+    ):
+        if asset not in updated:
+            updated = updated.replace("</head>", asset + "\n</head>", 1)
+    return updated
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default="kyoushuneko_products.csv")
@@ -534,6 +544,7 @@ def main():
     script = '<script defer src="/assets/category-nav.js"></script>'
     if script not in updated:
         updated = updated.replace("</head>", script + "\n</head>", 1)
+    updated = include_viewer(updated)
     if updated == html:
         print(f"No changes. {len(new)} listings.")
         return
