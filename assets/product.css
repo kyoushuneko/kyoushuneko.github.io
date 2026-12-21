@@ -76,6 +76,37 @@
 .product-copy ul + p { margin-top: .85rem; }
 .product-copy a { color: var(--accent); font-weight: 500; }
 
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1.25rem;
+}
+.product-tags-label {
+  font: 600 .8rem 'Oswald', sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: .2rem;
+}
+.product-tags a.product-tag {
+  display: inline-block;
+  padding: .25rem .65rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.35;
+}
+.product-tags a.product-tag:hover {
+  border-color: var(--red);
+  color: var(--accent);
+}
+
 .product-specs {
   background: var(--panel);
   border: 1px solid var(--line);

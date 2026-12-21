@@ -5,20 +5,21 @@ from decimal import Decimal, InvalidOperation
 from html import escape
 import json
 import re
+import sys
+from urllib.parse import quote_plus
 
-from product_catalog import local_images, media_manifest, product_id, public_name
+from product_catalog import (
+    RESTRICTED_TAG as RESTRICTED_COPY,
+    local_images,
+    media_manifest,
+    product_id,
+    public_name,
+    sanitize_tags,
+)
 from site_header import HEADER_CSS, header_html
 
 STORE_NAME = "Kyoushuneko Miniatures"
 DEFAULT_IMAGE = "/icons/icon-512.png"
-
-# Strict IP / brand guardrail: never publish these strings in generated copy.
-RESTRICTED_COPY = re.compile(
-    r"\b(?:warhammer|l5r|clan\s+wars|festung\s+europa|pike\s+and\s+shotte|"
-    r"games\s+workshop|age\s+of\s+sigmar|40k|40,000|authorized\s+sellers?|"
-    r"squats?|death\s+korps|grots?|gretchin|krieg)\b",
-    re.I,
-)
 LEADING_BRAND_PREFIX = re.compile(
     r"^\s*(?:(?:games\s+workshop|age\s+of\s+sigmar)\s*\|\s*)+",
     re.I,
@@ -47,11 +48,19 @@ DIMENSIONS_RE = re.compile(r"Assembled\s+Dimensions\s*:[^\n.]*", re.I)
 GENERIC_TAGS = {
     "stl", "stls", "3dprint", "3dprinting", "3d-printing", "3dprintable", "miniature",
     "miniatures", "mini", "minis", "wargaming", "wargame", "wargames", "tabletop",
-    "resin", "patreon", "myminifactory", "mmf", "kyoushuneko", "ww2", "wwii",
-    "fantasy", "scifi", "sci-fi", "28mm", "32mm", "9thage", "the9thage", "k47",
-    "konflikt47", "boltaction", "grimdark", "models", "model", "kitbash", "files",
+    "resin", "patreon", "myminifactory", "mmf", "kyoushuneko", "kyoushunekominiatures",
+    "ww2", "wwii", "fantasy", "scifi", "sci-fi", "28mm", "32mm", "9thage", "the9thage",
+    "k47", "konflikt47", "boltaction", "grimdark", "models", "model", "kitbash", "files",
     "free", "historical", "weirdwar", "alternatehistory", "printable", "rpg",
 }
+TAG_CHIP_STOPWORDS = {
+    "stl", "stls", "3dprint", "3dprinting", "3dprintable", "miniature", "miniatures",
+    "mini", "minis", "models", "model", "files", "file", "printable", "patreon",
+    "myminifactory", "mmf", "kyoushuneko", "kyoushunekominiatures", "free", "resin",
+    "wargaming", "wargame", "wargames", "tabletop", "tabltop", "war", "world",
+    "group", "high", "of", "the", "and", "for",
+}
+SHORT_KEEP_TAGS = {"hq", "uk", "us"}
 
 UNIT_TYPE_ORDER = [
     "Heroes & Command",
@@ -239,7 +248,7 @@ def clean_tags(tags_str, name="", collection=""):
     existing_words = set(re.findall(r"[a-z0-9]+", f"{name} {collection}".lower()))
     out = []
     for raw in str(tags_str).split(","):
-        t = " ".join(raw.split()).strip("# ")
+        t = " ".join(raw.split()).strip("#\\ ")
         if not t or len(t) < 3 or len(t) > 28:
             continue
         if RESTRICTED_COPY.search(t):
@@ -251,6 +260,65 @@ def clean_tags(tags_str, name="", collection=""):
         out.append(t)
         if len(out) >= 4:
             break
+    return out
+
+
+def extract_display_tags(tags_str, limit=8):
+    """Extract up to `limit` clean hobby/theme tags for JSON-LD keywords and visible tag chips."""
+    if not tags_str:
+        return []
+    seen = set()
+    out = []
+    for raw in str(tags_str).split(","):
+        t = " ".join(raw.split()).strip("#\\ ")
+        if not t or len(t) > 32:
+            continue
+        if RESTRICTED_COPY.search(t):
+            continue
+        key = re.sub(r"[^a-z0-9]+", "", t.lower())
+        if not key or key in TAG_CHIP_STOPWORDS or key in seen:
+            continue
+        if len(key) < 3 and key not in SHORT_KEEP_TAGS:
+            continue
+        seen.add(key)
+        out.append(t)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _safe_override_str(override, field, pid):
+    val = override.get(field)
+    if not isinstance(val, str):
+        return ""
+    cleaned = " ".join(val.split()).strip()
+    if not cleaned:
+        return ""
+    if RESTRICTED_COPY.search(cleaned):
+        print(f"WARNING: skipped restricted override {field!r} for product {pid}", file=sys.stderr)
+        return ""
+    return cleaned
+
+
+def _safe_override_body(override, pid):
+    raw = override.get("body")
+    if isinstance(raw, str):
+        items = [raw]
+    elif isinstance(raw, list):
+        items = raw
+    else:
+        return []
+    out = []
+    for item in items:
+        if not isinstance(item, str):
+            continue
+        cleaned = " ".join(item.split()).strip()
+        if not cleaned:
+            continue
+        if RESTRICTED_COPY.search(cleaned):
+            print(f"WARNING: skipped restricted override body paragraph for product {pid}", file=sys.stderr)
+            return []
+        out.append(cleaned)
     return out
 
 
@@ -770,20 +838,34 @@ def render_product(
     short_name="",
     id_suffix="",
     extra_factions=None,
+    override=None,
 ):
+    override = override if isinstance(override, dict) else {}
+    pid = product_id(product)
     name = public_name(product["name"])
     collection = public_name(product.get("collection"))
     clean_faction = clean_collection_label(collection)
     is_dnd = clean_faction.casefold() == "dungeons and dragons"
     category = faction_category or product.get("category") or "Other"
-    unit_type = classify_unit_type(name, collection)
-    scale, scale_explicit = extract_scale(product, raw_desc, category_override=category)
+    unit_type = _safe_override_str(override, "unit_type", pid) or classify_unit_type(name, collection)
+    ov_scale = _safe_override_str(override, "scale", pid)
+    if ov_scale:
+        scale, scale_explicit = ov_scale, True
+    else:
+        scale, scale_explicit = extract_scale(product, raw_desc, category_override=category)
     pub_date = format_date(product.get("published_at"))
 
-    qualifier = f" · {product_id(product)}" if duplicate else ""
-    title = f"{name}{qualifier} | {STORE_NAME} STL"
+    effective_tags = (
+        sanitize_tags(override["tags"])
+        if "tags" in override and override["tags"]
+        else sanitize_tags(product.get("tags", ""))
+    )
+    product_for_copy = {**product, "tags": effective_tags} if effective_tags != product.get("tags", "") else product
+
+    qualifier = f" · {pid}" if duplicate else ""
+    title = _safe_override_str(override, "title", pid) or f"{name}{qualifier} | {STORE_NAME} STL"
     description, lead, body_paragraphs = build_product_copy(
-        product,
+        product_for_copy,
         raw_desc,
         collection,
         category,
@@ -793,6 +875,12 @@ def render_product(
         short_name=short_name,
         id_suffix=id_suffix,
     )
+    description = _safe_override_str(override, "description", pid) or description
+    lead = _safe_override_str(override, "lead", pid) or lead
+    ov_body = _safe_override_body(override, pid)
+    if ov_body:
+        body_paragraphs = ov_body
+    display_tags = extract_display_tags(effective_tags, limit=8)
     canonical = site_url + path
     social = site_url + (images[0] if images else DEFAULT_IMAGE)
 
@@ -820,6 +908,8 @@ def render_product(
         "brand": {"@type": "Brand", "name": STORE_NAME},
         "additionalProperty": additional_props,
     }
+    if display_tags:
+        product_ld["keywords"] = ", ".join(display_tags)
     if images:
         product_ld["image"] = [site_url + image for image in images]
     offer = store_offer(product)
@@ -885,6 +975,16 @@ def render_product(
 
     about_heading = "About this bundle" if category == "Bundles" else "About this miniature"
     copy_html = render_copy_html(body_paragraphs)
+    tags_html = ""
+    if display_tags:
+        tag_links = "".join(
+            f'<a class="product-tag" href="/gallery/?q={quote_plus(tag)}">{escape(tag)}</a>'
+            for tag in display_tags
+        )
+        tags_html = (
+            f'\n      <nav class="product-tags" aria-label="Related tags">'
+            f'<span class="product-tags-label">Tags</span>{tag_links}</nav>'
+        )
 
     compat = DND_COMPAT if is_dnd else CATEGORY_COMPAT.get(category, CATEGORY_COMPAT["Other"])
     spec_rows = []
@@ -956,7 +1056,7 @@ def render_product(
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/site.css?v=20">
 {HEADER_CSS}
-<link rel="stylesheet" href="/assets/product.css?v=3">
+<link rel="stylesheet" href="/assets/product.css?v=4">
 <link rel="stylesheet" href="/assets/privacy.css?v=3">
 <script src="/assets/privacy.js?v=2" defer></script>
 {gallery_script}
@@ -982,7 +1082,7 @@ def render_product(
   <section class="product-about" aria-labelledby="about-heading">
     <div class="product-copy">
       <h2 id="about-heading">{escape(about_heading)}</h2>
-      {copy_html}
+      {copy_html}{tags_html}
     </div>
     <aside class="product-specs" aria-label="Miniature specifications">
       <h3>Key details</h3>
@@ -1011,11 +1111,13 @@ def build_product_pages(
     descriptions_by_url=None,
     faction_meta=None,
     product_factions=None,
+    seo_overrides=None,
 ):
     manifest = media_manifest(root)
     descriptions_by_url = descriptions_by_url or {}
     faction_meta = faction_meta or {}
     product_factions = product_factions or {}
+    seo_overrides = seo_overrides or {}
     valid = [(p, p["product_path"]) for p in products]
     names = Counter(public_name(p["name"]).casefold() for p, route in valid if route)
 
@@ -1075,6 +1177,7 @@ def build_product_pages(
             short_name=short_nm,
             id_suffix=id_suffix,
             extra_factions=extra_factions,
+            override=seo_overrides.get(product_id(product)),
         )
         if not file.is_file() or file.read_text(encoding="utf-8") != page:
             file.write_text(page, encoding="utf-8", newline="\n")
