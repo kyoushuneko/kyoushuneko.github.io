@@ -1,4 +1,6 @@
 /* Licensed Kyoushuneko Merchants directory & world map (/where-to-buy/).
+   Option A continent layout: big continent buttons, desktop sticky map + full
+   non-scrolling shop list with clear "Visit shop" buttons, map hidden on phone.
    Uses self-hosted d3-geo + topojson-client (zero third-party CDN calls). */
 (function () {
   var initEl = document.getElementById('merchant-init');
@@ -6,9 +8,6 @@
   var stage = document.getElementById('map-stage');
   var list = document.getElementById('seller-list');
   var regionBar = document.getElementById('region-btns');
-  var searchInput = document.getElementById('merchant-search');
-  var searchClear = document.getElementById('merchant-search-clear');
-  var nearestBtn = document.getElementById('merchant-nearest');
   var statusEl = document.getElementById('merchant-status');
   var countryCountEl = document.getElementById('merchant-country-count');
   var tooltipEl = document.getElementById('map-tooltip');
@@ -36,10 +35,6 @@
     'us': 'USA',
     'usa': 'USA'
   };
-  var SEARCH_EXPANSIONS = {
-    'UK': 'uk united kingdom britain england',
-    'USA': 'usa us united states america'
-  };
   var BASE_W = 1000, BASE_H = 520;
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,8 +45,6 @@
 
   var state = {
     region: 'World',
-    query: '',
-    nearest: null,
     activeId: null
   };
 
@@ -90,8 +83,8 @@
       var img = document.createElement('img');
       img.src = logo;
       img.alt = '';
-      img.width = size || 40;
-      img.height = size || 40;
+      img.width = size || 44;
+      img.height = size || 44;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.addEventListener('error', function () {
@@ -107,24 +100,6 @@
     return fb;
   }
 
-  function haversineKm(lat1, lng1, lat2, lng2) {
-    var R = 6371;
-    var toRad = Math.PI / 180;
-    var dLat = (lat2 - lat1) * toRad;
-    var dLng = (lng2 - lng1) * toRad;
-    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  }
-
-  function formatDistance(km) {
-    if (km == null || !isFinite(km)) return '';
-    if (km < 10) return '< 10 km';
-    if (km < 100) return '~' + (Math.round(km / 5) * 5) + ' km';
-    if (km < 1000) return '~' + (Math.round(km / 10) * 10) + ' km';
-    return '~' + (Math.round(km / 100) * 100).toLocaleString() + ' km';
-  }
-
   function normalizeRow(m, id) {
     var name = String(m.store || m.name || '').trim();
     if (!name) return null;
@@ -136,25 +111,17 @@
     var region = String(m.region || 'Other').trim() || 'Other';
     var lat = typeof m.lat === 'number' && isFinite(m.lat) ? m.lat : null;
     var lng = typeof m.lng === 'number' && isFinite(m.lng) ? m.lng : null;
-    var searchHay = [
-      name, place, city, st, countryRaw, country, region,
-      SEARCH_EXPANSIONS[country] || ''
-    ].join(' ').toLowerCase();
     return {
       id: id,
       name: name,
       logo: safeLogo(m.logo),
       href: merchantHref(m),
       place: place,
-      city: city,
-      state: st,
       country: country,
-      countryRaw: countryRaw,
       region: region,
       lat: lat,
       lng: lng,
-      official: Boolean(m.official),
-      searchHay: searchHay
+      official: Boolean(m.official)
     };
   }
 
@@ -186,24 +153,8 @@
   }
 
   function getFiltered() {
-    var q = state.query.trim().toLowerCase();
-    var terms = q ? q.split(/\s+/).filter(Boolean) : [];
-    var out = merchants.filter(function (m) {
-      if (state.region !== 'World' && m.region !== state.region) return false;
-      for (var i = 0; i < terms.length; i++) {
-        if (m.searchHay.indexOf(terms[i]) === -1) return false;
-      }
-      return true;
-    });
-    if (state.nearest) {
-      var uLat = state.nearest.lat, uLng = state.nearest.lng;
-      out = out.slice().sort(function (a, b) {
-        var da = a.lat != null && a.lng != null ? haversineKm(uLat, uLng, a.lat, a.lng) : Infinity;
-        var db = b.lat != null && b.lng != null ? haversineKm(uLat, uLng, b.lat, b.lng) : Infinity;
-        return da - db || a.name.localeCompare(b.name);
-      });
-    }
-    return out;
+    if (state.region === 'World') return merchants;
+    return merchants.filter(function (m) { return m.region === state.region; });
   }
 
   function updateCountryCount() {
@@ -249,7 +200,7 @@
     if (!filtered.length) {
       var empty = document.createElement('li');
       empty.className = 'finder-empty';
-      empty.textContent = 'No licensed merchants match your filter.';
+      empty.textContent = 'No licensed merchants in this region.';
       list.appendChild(empty);
       return;
     }
@@ -261,59 +212,54 @@
       if (m.official) li.dataset.official = '1';
       if (m.id === state.activeId) li.classList.add('on');
 
-      var row;
-      if (m.href) {
-        row = document.createElement('a');
-        row.href = m.href;
-        if (!/^mailto:/i.test(m.href)) {
-          row.target = '_blank';
-          row.rel = 'noopener';
-        }
-      } else {
-        row = document.createElement('div');
-      }
+      var row = document.createElement('div');
       row.className = 'seller-row';
-      row.appendChild(makeLogoNode(m.name, m.logo, 40));
+
+      var head = document.createElement('div');
+      head.className = 'seller-head';
+      head.appendChild(makeLogoNode(m.name, m.logo, 44));
 
       var meta = document.createElement('div');
       meta.className = 'seller-meta';
       var titleEl = document.createElement('strong');
       titleEl.textContent = m.name;
       meta.appendChild(titleEl);
-
-      var placeText = m.place;
-      if (state.nearest && m.lat != null && m.lng != null) {
-        var dist = formatDistance(haversineKm(state.nearest.lat, state.nearest.lng, m.lat, m.lng));
-        placeText = placeText ? placeText + ' · ' + dist : dist;
-      }
       var sp = document.createElement('span');
-      sp.textContent = placeText;
+      sp.textContent = m.place;
       meta.appendChild(sp);
-      row.appendChild(meta);
+      head.appendChild(meta);
+      row.appendChild(head);
 
-      var chev = document.createElement('span');
-      chev.className = 'seller-open';
-      chev.setAttribute('aria-hidden', 'true');
-      chev.textContent = '›';
-      row.appendChild(chev);
+      if (m.href) {
+        var btn = document.createElement('a');
+        btn.className = 'visit-shop-btn';
+        btn.href = m.href;
+        var isWeb = /^https?:\/\//i.test(m.href);
+        if (isWeb) {
+          btn.target = '_blank';
+          btn.rel = 'noopener';
+        }
+        var label = isWeb ? 'Visit shop' : 'Email shop';
+        btn.textContent = label;
+        btn.setAttribute('aria-label', label + ': ' + m.name);
+        row.appendChild(btn);
+      }
 
       li.appendChild(row);
       list.appendChild(li);
     }
   }
 
-  function updateStatus(filteredCount, extraMsg) {
+  function updateStatus(filteredCount) {
     if (!statusEl) return;
-    if (extraMsg) {
-      statusEl.textContent = extraMsg;
-      return;
+    if (state.region === 'World') {
+      statusEl.textContent = 'Showing all ' + filteredCount + ' licensed merchants';
+    } else {
+      statusEl.textContent = 'Showing ' + filteredCount + ' licensed ' + (filteredCount === 1 ? 'merchant' : 'merchants') + ' in ' + state.region;
     }
-    var parts = ['Showing ' + filteredCount + ' of ' + merchants.length + ' licensed merchants'];
-    if (state.nearest) parts.push('sorted nearest to you');
-    statusEl.textContent = parts.join(' · ');
   }
 
-  /* ---- Map projection & smooth viewBox animation ---- */
+  /* ---- Map projection & unclustered pins (desktop only; hidden on phone) ---- */
   function initBaseProjection(worldTopo) {
     if (!window.d3 || !window.topojson) return false;
     var land = window.topojson.feature(worldTopo, worldTopo.objects.land);
@@ -364,7 +310,6 @@
     return boxToViewBox(minX, minY, maxX, maxY, 0.04);
   }
 
-  /* Deterministically nudge overlapping pins apart by a few pixels so every merchant stays clickable. */
   function spreadPins(pts, vb, W, H, minSepPx) {
     var scale = Math.min(W / vb[2], H / vb[3]);
     var items = [];
@@ -376,7 +321,6 @@
       var sy = (xy[1] - vb[1]) * scale;
       items.push({ m: m, origBx: xy[0], origBy: xy[1], origSx: sx, origSy: sy, sx: sx, sy: sy });
     }
-    /* First place exact/co-located points on a tiny fixed ring so pairwise repulsion has clean vectors. */
     var used = new Array(items.length);
     for (var a = 0; a < items.length; a++) {
       if (used[a]) continue;
@@ -397,7 +341,6 @@
         }
       }
     }
-    /* Iterative symmetric repulsion in screen px keeps nearby pins (UK, Poland, US Midwest) distinct. */
     for (var iter = 0; iter < 10; iter++) {
       var moved = false;
       for (var p1 = 0; p1 < items.length; p1++) {
@@ -448,8 +391,8 @@
     tooltipEl.hidden = false;
     var tw = tooltipEl.offsetWidth || 120;
     var left = Math.max(8, Math.min(W - tw - 8, sx - tw / 2));
-    var top = sy - 38;
-    if (top < 8) top = sy + 16;
+    var top = sy - 42;
+    if (top < 8) top = sy + 18;
     tooltipEl.style.left = left.toFixed(1) + 'px';
     tooltipEl.style.top = top.toFixed(1) + 'px';
   }
@@ -466,13 +409,12 @@
     currentVb = vb;
     var filtered = getFiltered();
     var geoMerchants = filtered.filter(function (m) { return m.lat != null && m.lng != null; });
-    var isPhone = window.matchMedia && window.matchMedia('(max-width: 899px)').matches;
     var scale = Math.min(W / vb[2], H / vb[3]);
     var pxToVb = 1 / scale;
     var isWorld = vb[2] > 600;
-    var pinRPx = isWorld ? (isPhone ? 4 : 5) : (isPhone ? 5.5 : 6.5);
-    var hitRPx = isPhone ? (isWorld ? 13 : 14) : 12;
-    var minSepPx = isPhone ? (isWorld ? 9.5 : 13) : 12.5;
+    var pinRPx = isWorld ? 5.5 : 7;
+    var hitRPx = 13;
+    var minSepPx = 13;
     var pins = spreadPins(geoMerchants, vb, W, H, minSepPx);
 
     var svgNS = 'http://www.w3.org/2000/svg';
@@ -488,7 +430,6 @@
     landEl.setAttribute('d', landPathD);
     svg.appendChild(landEl);
 
-    /* Render invisible 24-28px tap targets underneath visible dots so no halo covers a neighbor's dot. */
     var hitsLayer = document.createElementNS(svgNS, 'g');
     var dotsLayer = document.createElementNS(svgNS, 'g');
     svg.appendChild(hitsLayer);
@@ -524,7 +465,7 @@
       g.setAttribute('class', 'pin-group' + (m.id === state.activeId ? ' on' : ''));
       g.setAttribute('role', 'button');
       g.setAttribute('tabindex', '0');
-      g.setAttribute('aria-label', m.name + (m.place ? ' (' + m.place + ')' : '') + ' — highlight in list');
+      g.setAttribute('aria-label', m.name + (m.place ? ' (' + m.place + ')' : '') + ' — scroll to shop');
       g.dataset.i = String(m.id);
 
       var dot = document.createElementNS(svgNS, 'circle');
@@ -579,9 +520,8 @@
     }
     if (scrollRow) {
       var li = list.querySelector('li[data-i="' + id + '"]');
-      if (li && typeof list.scrollTo === 'function') {
-        var targetTop = li.offsetTop - Math.max(0, (list.clientHeight - li.offsetHeight) / 2);
-        list.scrollTo({ top: Math.max(0, targetTop), behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (li && typeof li.scrollIntoView === 'function') {
+        li.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       }
     }
   }
@@ -593,64 +533,16 @@
     drawMap(opts && opts.zoom ? viewBoxForRegion(state.region) : currentVb);
   }
 
-  /* ---- Event bindings ---- */
   regionBar.addEventListener('click', function (e) {
     var b = e.target.closest('.region-btn');
     if (!b) return;
     state.region = b.dataset.region;
+    state.activeId = null;
     regionBar.querySelectorAll('.region-btn').forEach(function (x) {
       x.setAttribute('aria-pressed', String(x.dataset.region === state.region));
     });
     syncUI({ zoom: true });
   });
-
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      state.query = searchInput.value || '';
-      if (searchClear) searchClear.hidden = !state.query;
-      syncUI({ zoom: false });
-    });
-  }
-  if (searchClear && searchInput) {
-    searchClear.addEventListener('click', function () {
-      searchInput.value = '';
-      state.query = '';
-      searchClear.hidden = true;
-      syncUI({ zoom: false });
-      searchInput.focus();
-    });
-  }
-
-  if (nearestBtn) {
-    nearestBtn.addEventListener('click', function () {
-      if (state.nearest) {
-        state.nearest = null;
-        nearestBtn.setAttribute('aria-pressed', 'false');
-        syncUI({ zoom: false });
-        return;
-      }
-      if (!navigator.geolocation) {
-        updateStatus(getFiltered().length, 'Location is not supported by this browser.');
-        return;
-      }
-      nearestBtn.disabled = true;
-      updateStatus(getFiltered().length, 'Checking your approximate location in your browser…');
-      navigator.geolocation.getCurrentPosition(
-        function (pos) {
-          nearestBtn.disabled = false;
-          state.nearest = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-          nearestBtn.setAttribute('aria-pressed', 'true');
-          syncUI({ zoom: false });
-        },
-        function () {
-          nearestBtn.disabled = false;
-          nearestBtn.setAttribute('aria-pressed', 'false');
-          updateStatus(getFiltered().length, 'Location permission declined — showing default order.');
-        },
-        { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
-      );
-    });
-  }
 
   list.addEventListener('mouseover', function (e) {
     var li = e.target.closest('li[data-i]');
@@ -686,7 +578,6 @@
     }
   }
 
-  /* ---- Initial hydration ---- */
   applyMerchants(Array.isArray(cfg.merchants) ? cfg.merchants : [], false);
 
   if (box && window.d3 && window.topojson) {
@@ -698,6 +589,7 @@
         drawMap(currentVb);
         if (window.ResizeObserver) {
           new ResizeObserver(function () {
+            if (!box.clientWidth || !box.clientHeight) return;
             currentVb = viewBoxForRegion(state.region);
             drawMap(currentVb);
           }).observe(box);
