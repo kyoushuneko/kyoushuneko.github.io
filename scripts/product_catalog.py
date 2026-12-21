@@ -1,15 +1,20 @@
 """Shared eligibility and stable route rules for public catalogue links."""
+import hashlib
 import html
 import json
 import re
-import unicodedata
 import struct
+import unicodedata
+from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 SEO_EXCLUDE = {"Anime Fanart", "Anime Fan Art"}
-DISPLAY_NAME = {
+GW_NEUTRAL_COLLECTIONS = {
     "Cyberpunk Squat Dwarves (Grimdark)": "Cyberpunk Dwarves (Grimdark)",
     "Shi Gun-Tai Death Korps (Grimdark)": "Shi Gun-Tai (Grimdark)",
+}
+DISPLAY_NAME = {
+    **GW_NEUTRAL_COLLECTIONS,
     "Amazon (9th age/ WP)": "Amazon Fantasy",
     "Araby (9th age/ WP)": "Araby",
     "Chinese Cathay (9th age/ WP)": "Chinese Cathay",
@@ -30,7 +35,8 @@ RESTRICTED_NAME = re.compile(
 )
 RESTRICTED_TAG = re.compile(
     r"\b(?:warhammer|l5r|clan\s+wars|festung\s+europa|pike\s+and\s+shotte|"
-    r"games\s+workshop|age\s+of\s+sigmar|40k|40,000|authorized\s+sellers?)\b",
+    r"games\s+workshop|age\s+of\s+sigmar|40k|40,000|authorized\s+sellers?|"
+    r"squats?|death\s+korps|grots?|gretchin|krieg)\b",
     re.I,
 )
 CACHE_FILENAME = re.compile(r"[0-9a-f]{20}\.webp")
@@ -41,6 +47,12 @@ SCIFI_NAME = re.compile(r"sci[\s_-]?fi", re.I)
 FANTASY_NAME = re.compile(r"fantasy", re.I)
 
 
+def normalize_collection_name(value):
+    """Map GW-adjacent MMF collection names to neutral public keys consistently across CSV rebuilds."""
+    text = str(value or "").strip()
+    return GW_NEUTRAL_COLLECTIONS.get(text, text)
+
+
 def normalize_release_bundle(name, collection, category=""):
     """Keep monthly release bundles in Bundles even if MMF also listed them under another collection."""
     name_str = str(name or "")
@@ -49,7 +61,7 @@ def normalize_release_bundle(name, collection, category=""):
             return "SCI-FI Bundle Set Collection", "Bundles"
         if FANTASY_NAME.search(name_str):
             return "Fantasy Bundle Set Collection", "Bundles"
-    return collection or "", category or ""
+    return normalize_collection_name(collection), category or ""
 
 
 def sanitize_tags(value):
@@ -137,3 +149,85 @@ def local_images(product, root, manifest):
         if CACHE_FILENAME.fullmatch(filename) and
         (root / "assets/products" / object_id / filename).is_file()
     ]
+
+
+def page_file_for_route(root, route):
+    """Return the index.html path on disk for a canonical route like '/' or '/gallery/'."""
+    stripped = str(route or "").strip("/")
+    return root / "index.html" if not stripped else root / stripped / "index.html"
+
+
+def page_html_hash(path):
+    """Stable SHA-1 hash of a generated HTML file, normalizing CRLF to LF."""
+    if not path.is_file():
+        return ""
+    return hashlib.sha1(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def load_page_dates(root):
+    store = root / "data" / "page_dates.json"
+    try:
+        data = json.loads(store.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_page_dates(root, known):
+    store = root / "data" / "page_dates.json"
+    store.parent.mkdir(exist_ok=True)
+    payload = json.dumps(known, indent=1, sort_keys=True) + "\n"
+    if not store.is_file() or store.read_text(encoding="utf-8") != payload:
+        store.write_text(payload, encoding="utf-8", newline="\n")
+
+
+def resolve_page_lastmod(known, route, file_path, today, min_date="", prev_hash="", seed_today_if_new=False):
+    """Update known[route] from the page HTML hash and return the effective YYYY-MM-DD lastmod."""
+    digest = page_html_hash(file_path)
+    if not digest:
+        return min_date
+    entry = known.get(route)
+    if isinstance(entry, dict) and entry.get("hash"):
+        if entry.get("hash") == digest:
+            date = max(entry.get("date", ""), min_date)
+        else:
+            date = max(today, min_date)
+    else:
+        if seed_today_if_new or (prev_hash and prev_hash != digest):
+            date = max(today, min_date)
+        else:
+            date = min_date or today
+    known[route] = {"hash": digest, "date": date}
+    return date
+
+
+def sync_sitemap_lastmods(root, site_url, routes):
+    """Refresh data/page_dates.json and sitemap.xml lastmods for pages written after build_seo.py."""
+    known = load_page_dates(root)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    resolved = {}
+    for route in routes:
+        file_path = page_file_for_route(root, route)
+        if not file_path.is_file():
+            continue
+        entry = known.get(route)
+        min_date = entry.get("date", "") if isinstance(entry, dict) else ""
+        resolved[route] = resolve_page_lastmod(known, route, file_path, today, min_date=min_date)
+    save_page_dates(root, known)
+
+    sitemap_path = root / "sitemap.xml"
+    if not sitemap_path.is_file() or not resolved:
+        return
+    sitemap_text = sitemap_path.read_text(encoding="utf-8")
+    updated = sitemap_text
+    base = site_url.rstrip("/")
+    for route, lastmod in resolved.items():
+        if not lastmod:
+            continue
+        loc = html.escape(base + route, quote=True)
+        pat = re.compile(
+            rf"(<url><loc>{re.escape(loc)}</loc>)(?:<lastmod>[^<]*</lastmod>)?(</url>)"
+        )
+        updated = pat.sub(rf"\1<lastmod>{lastmod}</lastmod>\2", updated, count=1)
+    if updated != sitemap_text:
+        sitemap_path.write_text(updated, encoding="utf-8", newline="\n")

@@ -15,7 +15,8 @@ DEFAULT_IMAGE = "/icons/icon-512.png"
 # Strict IP / brand guardrail: never publish these strings in generated copy.
 RESTRICTED_COPY = re.compile(
     r"\b(?:warhammer|l5r|clan\s+wars|festung\s+europa|pike\s+and\s+shotte|"
-    r"games\s+workshop|age\s+of\s+sigmar|40k|40,000|authorized\s+sellers?)\b",
+    r"games\s+workshop|age\s+of\s+sigmar|40k|40,000|authorized\s+sellers?|"
+    r"squats?|death\s+korps|grots?|gretchin|krieg)\b",
     re.I,
 )
 LEADING_BRAND_PREFIX = re.compile(
