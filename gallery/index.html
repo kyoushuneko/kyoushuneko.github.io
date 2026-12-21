@@ -95,6 +95,7 @@ body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .sidebar-col:hover{color:var(--accent);background:var(--bg2)}
+.sidebar-col-all{font-weight:500;color:var(--text)}
 .sidebar-col.active{color:var(--accent);font-weight:600;background:#fff0f0}
 
 /* ── MAIN CONTENT ── */
@@ -297,7 +298,7 @@ html[data-theme="dark"] .card:hover{border-color:var(--red)}
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/privacy.css?v=4">
 <script src="/assets/privacy.js" defer></script>
-<script defer src="/assets/category-nav.js"></script>
+<script defer src="/assets/category-nav.js?v=2"></script>
 <link rel="stylesheet" href="/gallery/viewer.css?v=2">
 <script defer src="/gallery/viewer.js?v=2"></script>
 </head>
@@ -335,60 +336,48 @@ html[data-theme="dark"] .card:hover{border-color:var(--red)}
     <!-- Dynamic category sections injected by build_gallery.py / JS -->
     <!-- gallery-sidebar -->
     <div id="sidebar-cats"><div class="sidebar-section">
-      <button class="sidebar-cat" onclick="toggleCat(this,'Free STL')" data-cat="Free STL">
-        Free STL <span class="arrow">›</span>
+      <button class="sidebar-cat sidebar-cat-direct" type="button" onclick="setCategory('Free STL',this)" data-cat="Free STL" data-col="FREE STL">
+        Free STL
       </button>
-      <div class="sidebar-collections">
-        <button class="sidebar-col" onclick="setCollection('FREE STL',this)" data-col="FREE STL">FREE STL</button>
-      </div>
     </div><div class="sidebar-section">
-      <button class="sidebar-cat" onclick="toggleCat(this,'WW2')" data-cat="WW2">
+      <button class="sidebar-cat" type="button" aria-expanded="false" onclick="toggleCat(this,'WW2')" data-cat="WW2">
         WW2 <span class="arrow">›</span>
       </button>
       <div class="sidebar-collections">
-        <button class="sidebar-col" onclick="setCollection('WW2 Finland',this)" data-col="WW2 Finland">WW2 Finland</button><button class="sidebar-col" onclick="setCollection('WW2 Soviet',this)" data-col="WW2 Soviet">WW2 Soviet</button><button class="sidebar-col" onclick="setCollection('WW2 German Army',this)" data-col="WW2 German Army">WW2 German Army</button><button class="sidebar-col" onclick="setCollection('WW2 Australia',this)" data-col="WW2 Australia">WW2 Australia</button><button class="sidebar-col" onclick="setCollection('WW2 Imperial Japan',this)" data-col="WW2 Imperial Japan">WW2 Imperial Japan</button><button class="sidebar-col" onclick="setCollection('WW2 Chinese NRA / Nationalists',this)" data-col="WW2 Chinese NRA / Nationalists">WW2 Chinese NRA / Nationalists</button><button class="sidebar-col" onclick="setCollection('WW2 Great Britain',this)" data-col="WW2 Great Britain">WW2 Great Britain</button><button class="sidebar-col" onclick="setCollection('WW2 USA',this)" data-col="WW2 USA">WW2 USA</button><button class="sidebar-col" onclick="setCollection('WW2 India',this)" data-col="WW2 India">WW2 India</button><button class="sidebar-col" onclick="setCollection('WW2 Papuan New Guinea',this)" data-col="WW2 Papuan New Guinea">WW2 Papuan New Guinea</button><button class="sidebar-col" onclick="setCollection('WW2 British Commonwealth',this)" data-col="WW2 British Commonwealth">WW2 British Commonwealth</button>
+        <button class="sidebar-col sidebar-col-all" type="button" onclick="setCategory('WW2',this)" data-cat-all="WW2">All WW2</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 Finland',this)" data-col="WW2 Finland">WW2 Finland</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 Soviet',this)" data-col="WW2 Soviet">WW2 Soviet</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 German Army',this)" data-col="WW2 German Army">WW2 German Army</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 Australia',this)" data-col="WW2 Australia">WW2 Australia</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 Imperial Japan',this)" data-col="WW2 Imperial Japan">WW2 Imperial Japan</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 Chinese NRA / Nationalists',this)" data-col="WW2 Chinese NRA / Nationalists">WW2 Chinese NRA / Nationalists</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 Great Britain',this)" data-col="WW2 Great Britain">WW2 Great Britain</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 USA',this)" data-col="WW2 USA">WW2 USA</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 India',this)" data-col="WW2 India">WW2 India</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 Papuan New Guinea',this)" data-col="WW2 Papuan New Guinea">WW2 Papuan New Guinea</button><button class="sidebar-col" type="button" onclick="setCollection('WW2 British Commonwealth',this)" data-col="WW2 British Commonwealth">WW2 British Commonwealth</button>
       </div>
     </div><div class="sidebar-section">
-      <button class="sidebar-cat" onclick="toggleCat(this,'Fantasy')" data-cat="Fantasy">
+      <button class="sidebar-cat" type="button" aria-expanded="false" onclick="toggleCat(this,'Fantasy')" data-cat="Fantasy">
         Fantasy <span class="arrow">›</span>
       </button>
       <div class="sidebar-collections">
-        <button class="sidebar-col" onclick="setCollection('Japanese Samurai Army (9th Age / WP)',this)" data-col="Japanese Samurai Army (9th Age / WP)">Japanese Samurai Army (9th Age / WP)</button><button class="sidebar-col" onclick="setCollection('Chinese Cathay (9th age/ WP)',this)" data-col="Chinese Cathay (9th age/ WP)">Chinese Cathay (9th age/ WP)</button><button class="sidebar-col" onclick="setCollection('Araby (9th age/ WP)',this)" data-col="Araby (9th age/ WP)">Araby (9th age/ WP)</button><button class="sidebar-col" onclick="setCollection('Dwarf Army (9th Age / WP)',this)" data-col="Dwarf Army (9th Age / WP)">Dwarf Army (9th Age / WP)</button><button class="sidebar-col" onclick="setCollection('High Elves Army (9th age / WP)',this)" data-col="High Elves Army (9th age / WP)">High Elves Army (9th age / WP)</button><button class="sidebar-col" onclick="setCollection('Gaelic Wood Elf Army (9th Age / WP)',this)" data-col="Gaelic Wood Elf Army (9th Age / WP)">Gaelic Wood Elf Army (9th Age / WP)</button><button class="sidebar-col" onclick="setCollection('Vampire Army (9th age / WP)',this)" data-col="Vampire Army (9th age / WP)">Vampire Army (9th age / WP)</button><button class="sidebar-col" onclick="setCollection('Amazon (9th age/ WP)',this)" data-col="Amazon (9th age/ WP)">Amazon (9th age/ WP)</button><button class="sidebar-col" onclick="setCollection('Krishnev Army (9th Age / WP)',this)" data-col="Krishnev Army (9th Age / WP)">Krishnev Army (9th Age / WP)</button><button class="sidebar-col" onclick="setCollection('Krizhnev Army',this)" data-col="Krizhnev Army">Krizhnev Army</button><button class="sidebar-col" onclick="setCollection('Japanese Dwarf Army',this)" data-col="Japanese Dwarf Army">Japanese Dwarf Army</button><button class="sidebar-col" onclick="setCollection('Dungeons and Dragons',this)" data-col="Dungeons and Dragons">Dungeons and Dragons</button><button class="sidebar-col" onclick="setCollection('Roman Orc Legion',this)" data-col="Roman Orc Legion">Roman Orc Legion</button><button class="sidebar-col" onclick="setCollection('Green Skins Army',this)" data-col="Green Skins Army">Green Skins Army</button><button class="sidebar-col" onclick="setCollection('Ordo Luminis',this)" data-col="Ordo Luminis">Ordo Luminis</button><button class="sidebar-col" onclick="setCollection('Vikings Historical',this)" data-col="Vikings Historical">Vikings Historical</button><button class="sidebar-col" onclick="setCollection('Sky Dwarves',this)" data-col="Sky Dwarves">Sky Dwarves</button><button class="sidebar-col" onclick="setCollection('Spanish Maid at Arms',this)" data-col="Spanish Maid at Arms">Spanish Maid at Arms</button>
+        <button class="sidebar-col sidebar-col-all" type="button" onclick="setCategory('Fantasy',this)" data-cat-all="Fantasy">All Fantasy</button><button class="sidebar-col" type="button" onclick="setCollection('Japanese Samurai Army (9th Age / WP)',this)" data-col="Japanese Samurai Army (9th Age / WP)">Japanese Samurai Army (9th Age / WP)</button><button class="sidebar-col" type="button" onclick="setCollection('Chinese Cathay (9th age/ WP)',this)" data-col="Chinese Cathay (9th age/ WP)">Chinese Cathay (9th age/ WP)</button><button class="sidebar-col" type="button" onclick="setCollection('Araby (9th age/ WP)',this)" data-col="Araby (9th age/ WP)">Araby (9th age/ WP)</button><button class="sidebar-col" type="button" onclick="setCollection('Dwarf Army (9th Age / WP)',this)" data-col="Dwarf Army (9th Age / WP)">Dwarf Army (9th Age / WP)</button><button class="sidebar-col" type="button" onclick="setCollection('High Elves Army (9th age / WP)',this)" data-col="High Elves Army (9th age / WP)">High Elves Army (9th age / WP)</button><button class="sidebar-col" type="button" onclick="setCollection('Gaelic Wood Elf Army (9th Age / WP)',this)" data-col="Gaelic Wood Elf Army (9th Age / WP)">Gaelic Wood Elf Army (9th Age / WP)</button><button class="sidebar-col" type="button" onclick="setCollection('Vampire Army (9th age / WP)',this)" data-col="Vampire Army (9th age / WP)">Vampire Army (9th age / WP)</button><button class="sidebar-col" type="button" onclick="setCollection('Amazon (9th age/ WP)',this)" data-col="Amazon (9th age/ WP)">Amazon (9th age/ WP)</button><button class="sidebar-col" type="button" onclick="setCollection('Krishnev Army (9th Age / WP)',this)" data-col="Krishnev Army (9th Age / WP)">Krishnev Army (9th Age / WP)</button><button class="sidebar-col" type="button" onclick="setCollection('Krizhnev Army',this)" data-col="Krizhnev Army">Krizhnev Army</button><button class="sidebar-col" type="button" onclick="setCollection('Japanese Dwarf Army',this)" data-col="Japanese Dwarf Army">Japanese Dwarf Army</button><button class="sidebar-col" type="button" onclick="setCollection('Dungeons and Dragons',this)" data-col="Dungeons and Dragons">Dungeons and Dragons</button><button class="sidebar-col" type="button" onclick="setCollection('Roman Orc Legion',this)" data-col="Roman Orc Legion">Roman Orc Legion</button><button class="sidebar-col" type="button" onclick="setCollection('Green Skins Army',this)" data-col="Green Skins Army">Green Skins Army</button><button class="sidebar-col" type="button" onclick="setCollection('Ordo Luminis',this)" data-col="Ordo Luminis">Ordo Luminis</button><button class="sidebar-col" type="button" onclick="setCollection('Vikings Historical',this)" data-col="Vikings Historical">Vikings Historical</button><button class="sidebar-col" type="button" onclick="setCollection('Sky Dwarves',this)" data-col="Sky Dwarves">Sky Dwarves</button><button class="sidebar-col" type="button" onclick="setCollection('Spanish Maid at Arms',this)" data-col="Spanish Maid at Arms">Spanish Maid at Arms</button>
       </div>
     </div><div class="sidebar-section">
-      <button class="sidebar-cat" onclick="toggleCat(this,'Sci-Fi')" data-cat="Sci-Fi">
+      <button class="sidebar-cat" type="button" aria-expanded="false" onclick="toggleCat(this,'Sci-Fi')" data-cat="Sci-Fi">
         Sci-Fi <span class="arrow">›</span>
       </button>
       <div class="sidebar-collections">
-        <button class="sidebar-col" onclick="setCollection('Scifi',this)" data-col="Scifi">Scifi</button><button class="sidebar-col" onclick="setCollection('Cyberpunk Dwarves (Grimdark)',this)" data-col="Cyberpunk Dwarves (Grimdark)">Cyberpunk Dwarves (Grimdark)</button><button class="sidebar-col" onclick="setCollection('Sikh Desert Raiders (Grimdark)',this)" data-col="Sikh Desert Raiders (Grimdark)">Sikh Desert Raiders (Grimdark)</button><button class="sidebar-col" onclick="setCollection('Shi Gun-Tai (Grimdark)',this)" data-col="Shi Gun-Tai (Grimdark)">Shi Gun-Tai (Grimdark)</button><button class="sidebar-col" onclick="setCollection('Cyberpunk Green Skins (Grimdark)',this)" data-col="Cyberpunk Green Skins (Grimdark)">Cyberpunk Green Skins (Grimdark)</button>
+        <button class="sidebar-col sidebar-col-all" type="button" onclick="setCategory('Sci-Fi',this)" data-cat-all="Sci-Fi">All Sci-Fi</button><button class="sidebar-col" type="button" onclick="setCollection('Scifi',this)" data-col="Scifi">Scifi</button><button class="sidebar-col" type="button" onclick="setCollection('Cyberpunk Dwarves (Grimdark)',this)" data-col="Cyberpunk Dwarves (Grimdark)">Cyberpunk Dwarves (Grimdark)</button><button class="sidebar-col" type="button" onclick="setCollection('Sikh Desert Raiders (Grimdark)',this)" data-col="Sikh Desert Raiders (Grimdark)">Sikh Desert Raiders (Grimdark)</button><button class="sidebar-col" type="button" onclick="setCollection('Shi Gun-Tai (Grimdark)',this)" data-col="Shi Gun-Tai (Grimdark)">Shi Gun-Tai (Grimdark)</button><button class="sidebar-col" type="button" onclick="setCollection('Cyberpunk Green Skins (Grimdark)',this)" data-col="Cyberpunk Green Skins (Grimdark)">Cyberpunk Green Skins (Grimdark)</button>
       </div>
     </div><div class="sidebar-section">
-      <button class="sidebar-cat" onclick="toggleCat(this,'Historical')" data-cat="Historical">
-        Historical <span class="arrow">›</span>
+      <button class="sidebar-cat sidebar-cat-direct" type="button" onclick="setCategory('Historical',this)" data-cat="Historical" data-col="Mongol Horde">
+        Historical
       </button>
-      <div class="sidebar-collections">
-        <button class="sidebar-col" onclick="setCollection('Mongol Horde',this)" data-col="Mongol Horde">Mongol Horde</button>
-      </div>
     </div><div class="sidebar-section">
-      <button class="sidebar-cat" onclick="toggleCat(this,'Modern Warfare')" data-cat="Modern Warfare">
-        Modern Warfare <span class="arrow">›</span>
+      <button class="sidebar-cat sidebar-cat-direct" type="button" onclick="setCategory('Modern Warfare',this)" data-cat="Modern Warfare" data-col="Russian Modern Warfare">
+        Modern Warfare
       </button>
-      <div class="sidebar-collections">
-        <button class="sidebar-col" onclick="setCollection('Russian Modern Warfare',this)" data-col="Russian Modern Warfare">Russian Modern Warfare</button>
-      </div>
     </div><div class="sidebar-section">
-      <button class="sidebar-cat" onclick="toggleCat(this,'Anime Fan Art')" data-cat="Anime Fan Art">
-        Anime Fan Art <span class="arrow">›</span>
+      <button class="sidebar-cat sidebar-cat-direct" type="button" onclick="setCategory('Anime Fan Art',this)" data-cat="Anime Fan Art" data-col="Anime Fanart">
+        Anime Fan Art
       </button>
-      <div class="sidebar-collections">
-        <button class="sidebar-col" onclick="setCollection('Anime Fanart',this)" data-col="Anime Fanart">Anime Fanart</button>
-      </div>
     </div><div class="sidebar-section">
-      <button class="sidebar-cat" onclick="toggleCat(this,'Bundles')" data-cat="Bundles">
+      <button class="sidebar-cat" type="button" aria-expanded="false" onclick="toggleCat(this,'Bundles')" data-cat="Bundles">
         Bundles <span class="arrow">›</span>
       </button>
       <div class="sidebar-collections">
-        <button class="sidebar-col" onclick="setCollection('SCI-FI Bundle Set Collection',this)" data-col="SCI-FI Bundle Set Collection">SCI-FI Bundle Set Collection</button><button class="sidebar-col" onclick="setCollection('Fantasy Bundle Set Collection',this)" data-col="Fantasy Bundle Set Collection">Fantasy Bundle Set Collection</button>
+        <button class="sidebar-col sidebar-col-all" type="button" onclick="setCategory('Bundles',this)" data-cat-all="Bundles">All Bundles</button><button class="sidebar-col" type="button" onclick="setCollection('SCI-FI Bundle Set Collection',this)" data-col="SCI-FI Bundle Set Collection">SCI-FI Bundle Set Collection</button><button class="sidebar-col" type="button" onclick="setCollection('Fantasy Bundle Set Collection',this)" data-col="Fantasy Bundle Set Collection">Fantasy Bundle Set Collection</button>
       </div>
     </div></div>
 <!-- /gallery-sidebar -->
@@ -857,7 +846,6 @@ function init() {
   document.getElementById("collection-count").textContent = cols.length;
   const sidebarCats = document.getElementById("sidebar-cats");
   if (!sidebarCats || !sidebarCats.children.length) buildSidebar();
-  renderTabs();
   const qParam = new URLSearchParams(window.location.search).get("q");
   const searchEl = document.getElementById("search-input");
   if (qParam && searchEl) searchEl.value = qParam.trim();
@@ -888,78 +876,97 @@ function buildSidebar() {
   container.innerHTML = Object.keys(CATEGORY_MAP).map(cat => {
     const catCols = getCollectionsForCategory(cat);
     if (!catCols.length) return "";
+    const catJs = cat.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    if (catCols.length === 1) {
+      return `<div class="sidebar-section">
+      <button class="sidebar-cat sidebar-cat-direct" type="button" onclick="setCategory('${catJs}',this)" data-cat="${esc(cat)}" data-col="${esc(catCols[0])}">
+        ${esc(cat)}
+      </button>
+    </div>`;
+    }
     return `<div class="sidebar-section">
-      <button class="sidebar-cat" onclick="toggleCat(this,'${cat}')" data-cat="${cat}">
-        ${cat} <span class="arrow">›</span>
+      <button class="sidebar-cat" type="button" aria-expanded="false" onclick="toggleCat(this,'${catJs}')" data-cat="${esc(cat)}">
+        ${esc(cat)} <span class="arrow">›</span>
       </button>
       <div class="sidebar-collections">
-        ${catCols.map(c=>`<button class="sidebar-col" onclick="setCollection('${c.replace(/'/g,"\'")}',this)" data-col="${c.replace(/"/g,'&quot;')}">${c}</button>`).join("")}
+        <button class="sidebar-col sidebar-col-all" type="button" onclick="setCategory('${catJs}',this)" data-cat-all="${esc(cat)}">All ${esc(cat)}</button>
+        ${catCols.map(c=>`<button class="sidebar-col" type="button" onclick="setCollection('${c.replace(/\\/g,"\\\\").replace(/'/g,"\\'")}',this)" data-col="${esc(c)}">${esc(c)}</button>`).join("")}
       </div>
     </div>`;
   }).join("");
 }
 
-function renderTabs() {
-  // Defensive: an earlier design used a horizontal tab bar (#tabs-bar) that
-  // no longer exists in the HTML (navigation now lives in the sidebar only).
-  // Without this guard, a missing element here throws and silently halts
-  // init() before it ever reaches applyFilters()/renderGrid() — which is
-  // why the page used to hang on "Loading miniatures" until a sidebar
-  // click triggered a render through a different code path.
-  const tabsBar = document.getElementById("tabs-bar");
-  if (!tabsBar) return;
-  tabsBar.innerHTML = getCategories().map(cat =>
-    `<button class="tab${cat===activeCategory?' active':''}" onclick="setCategory('${cat}',this)">${cat}</button>`
-  ).join("");
-}
-
 function setCategory(cat, btn) {
-  document.querySelectorAll(".sidebar-cat").forEach(b=>b.classList.remove("open","active"));
+  document.querySelectorAll(".sidebar-cat").forEach(b=>b.classList.remove("active"));
   document.querySelectorAll(".sidebar-col").forEach(b=>b.classList.remove("active"));
-  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  else document.querySelector(`.tab[onclick*="'${cat}'"]`)?.classList.add("active");
+  if (cat === "All") {
+    document.querySelectorAll(".sidebar-cat.open").forEach(b=>{
+      b.classList.remove("open");
+      b.setAttribute("aria-expanded","false");
+    });
+    const allEl = btn || document.getElementById("cat-all");
+    if (allEl) allEl.classList.add("active");
+  } else {
+    let target = btn;
+    if (!target) {
+      target = Array.from(document.querySelectorAll(".sidebar-col[data-cat-all]")).find(el => el.dataset.catAll === cat)
+        || Array.from(document.querySelectorAll(".sidebar-cat[data-cat]")).find(el => el.dataset.cat === cat);
+    }
+    const parent = target?.closest(".sidebar-collections");
+    const catBtn = parent ? parent.previousElementSibling : target;
+    document.querySelectorAll(".sidebar-cat.open").forEach(b=>{
+      if (b !== catBtn) {
+        b.classList.remove("open");
+        b.setAttribute("aria-expanded","false");
+      }
+    });
+    if (target) target.classList.add("active");
+    if (parent && catBtn) {
+      catBtn.classList.add("open","active");
+      catBtn.setAttribute("aria-expanded","true");
+    }
+  }
   activeCategory = cat;
   activeCollection = "All";
   updateBreadcrumb(cat, null);
   applyFilters();
+  if (window.innerWidth <= 1024) closeSidebar();
 }
 
-function toggleCat(btn, cat) {
-  const isOpen = btn.classList.contains("open");
-  document.querySelectorAll(".sidebar-cat").forEach(b=>b.classList.remove("open","active"));
-  document.querySelectorAll(".sidebar-col").forEach(b=>b.classList.remove("active"));
-  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-  if (!isOpen) {
-    btn.classList.add("open","active");
-    activeCategory = cat;
-    activeCollection = "All";
-    updateBreadcrumb(cat, null);
-  } else {
-    activeCategory = "All";
-    activeCollection = "All";
-    document.getElementById("cat-all").classList.add("active");
-    document.querySelector(".tab")?.classList.add("active");
-    updateBreadcrumb("All", null);
-  }
-  applyFilters();
+function toggleCat(btn) {
+  const willOpen = !btn.classList.contains("open");
+  document.querySelectorAll(".sidebar-cat.open").forEach(b=>{
+    if (b !== btn) {
+      b.classList.remove("open");
+      b.setAttribute("aria-expanded","false");
+    }
+  });
+  btn.classList.toggle("open", willOpen);
+  btn.setAttribute("aria-expanded", String(willOpen));
 }
 
 function setCollection(col, btn) {
   document.querySelectorAll(".sidebar-col").forEach(b=>b.classList.remove("active"));
   document.querySelectorAll(".sidebar-cat").forEach(b=>b.classList.remove("active"));
-  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  const parent = btn?.closest(".sidebar-collections");
-  if (parent) {
-    const catBtn = parent.previousElementSibling;
-    if (catBtn) catBtn.classList.add("open","active");
+  const target = btn || Array.from(document.querySelectorAll(".sidebar-col[data-col]")).find(el => el.dataset.col === col);
+  if (target) target.classList.add("active");
+  const parent = target?.closest(".sidebar-collections");
+  const catBtn = parent ? parent.previousElementSibling : null;
+  document.querySelectorAll(".sidebar-cat.open").forEach(b=>{
+    if (b !== catBtn) {
+      b.classList.remove("open");
+      b.setAttribute("aria-expanded","false");
+    }
+  });
+  if (catBtn) {
+    catBtn.classList.add("open","active");
+    catBtn.setAttribute("aria-expanded","true");
   }
   activeCollection = col;
   activeCategory = COL_TO_CAT[col] || "All";
   updateBreadcrumb(activeCategory, col);
   applyFilters();
-  if (window.innerWidth <= 900) closeSidebar();
+  if (window.innerWidth <= 1024) closeSidebar();
 }
 
 function updateBreadcrumb(cat, col) {
@@ -1248,11 +1255,11 @@ function closeNav(){document.getElementById('sidenav').classList.remove('open');
   });
   // Category / collection browsing in the sidebar
   document.addEventListener("click", function(e){
-    var b = e.target.closest && e.target.closest(".sidebar-col, .sidebar-cat");
+    var b = e.target.closest && e.target.closest(".sidebar-col, .sidebar-cat-direct, #cat-all");
     if (!b) return;
     send("browse_collection", {
       collection: b.dataset.col || "",
-      category: b.dataset.cat || (b.id === "cat-all" ? "All" : "")
+      category: b.dataset.catAll || b.dataset.cat || (b.id === "cat-all" ? "All" : "")
     });
   });
 })();

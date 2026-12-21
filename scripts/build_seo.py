@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from build_gallery import category_nav, catalog_categories, CATEGORY_MAP as GALLERY_CATEGORY_MAP
+from build_gallery import catalog_categories, CATEGORY_MAP as GALLERY_CATEGORY_MAP
 from build_products import (
     UNIT_TYPE_ORDER,
     build_product_pages,
@@ -374,7 +374,6 @@ def load_products():
     h = (ROOT / "gallery" / "index.html").read_text(encoding="utf-8")
     m = re.search(r"allProducts = (\[.*?\]);\r?\n", h, re.S)
     products = json.loads(m.group(1))
-    nav = category_nav(products)
     categories, _ = catalog_categories(products)
     col_to_cat = {col: cat for cat, cols in categories.items() for col in cols}
     for p in products:  # same rule as the gallery: monthly release bundles live under Bundles
@@ -385,14 +384,16 @@ def load_products():
     for p in products:
         p["product_path"] = product_path(p)
     for p in products:
-        p["nav_categories"] = {col_to_cat.get(c) for c in product_collections(p)}
+        raw_cols = product_collections(p)
+        p["nav_categories"] = {col_to_cat.get(c) for c in raw_cols}
+        p["gallery_collection"] = raw_cols[0] if raw_cols else (p.get("collection") or "")
         cols = product_collections(p, display=True)
         p["collections"] = cols
         if cols:
             p["collection"] = cols[0]
         elif p.get("collection") in DISPLAY_NAME:
             p["collection"] = DISPLAY_NAME[p["collection"]]
-    return products, nav
+    return products
 
 
 def load_csv_descriptions():
@@ -417,8 +418,8 @@ def price_label(p):
 
 
 def page(title, description, canonical, body, jsonld=None, disclaimer=None):
-    ld = (f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False).replace("<", "\\u003c")}</script>'
-          if jsonld else "")
+    ld_payload = json.dumps(jsonld, ensure_ascii=False).replace("<", "\\u003c") if jsonld else ""
+    ld = f'<script type="application/ld+json">{ld_payload}</script>' if ld_payload else ""
     note = disclaimer or "Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games."
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -714,10 +715,7 @@ def main():
     known_dates = load_page_dates(ROOT)
     seo_overrides = load_seo_overrides(ROOT)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    products, nav = load_products()
-
-    def product_nav(product):
-        return nav(product["nav_categories"])
+    products = load_products()
 
 
     csv_descriptions = load_csv_descriptions()
@@ -1005,7 +1003,6 @@ A new, usable army release lands every month.</p>
         products,
         ROOT,
         SITE_URL,
-        navigation=product_nav,
         descriptions_by_url=csv_descriptions,
         faction_meta=faction_meta,
         product_factions=product_factions,
