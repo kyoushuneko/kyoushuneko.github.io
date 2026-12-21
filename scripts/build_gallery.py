@@ -280,14 +280,27 @@ def build_gallery_stats_and_sidebar(products):
         if not cat_cols:
             continue
         cat_js = cat.replace("\\", "\\\\").replace("'", "\\'")
-        col_buttons = "".join(
-            f'<button class="sidebar-col" onclick="setCollection(\'{esc(c.replace(chr(92), chr(92)*2).replace(chr(39), chr(92)+chr(39)))}\',this)" '
+        if len(cat_cols) == 1:
+            sections.append(
+                '<div class="sidebar-section">\n'
+                f'      <button class="sidebar-cat sidebar-cat-direct" type="button" onclick="setCategory(\'{esc(cat_js)}\',this)" data-cat="{esc(cat)}" data-col="{esc(cat_cols[0])}">\n'
+                f'        {esc(cat)}\n'
+                '      </button>\n'
+                '    </div>'
+            )
+            continue
+        all_btn = (
+            f'<button class="sidebar-col sidebar-col-all" type="button" onclick="setCategory(\'{esc(cat_js)}\',this)" '
+            f'data-cat-all="{esc(cat)}">All {esc(cat)}</button>'
+        )
+        col_buttons = all_btn + "".join(
+            f'<button class="sidebar-col" type="button" onclick="setCollection(\'{esc(c.replace(chr(92), chr(92)*2).replace(chr(39), chr(92)+chr(39)))}\',this)" '
             f'data-col="{esc(c)}">{esc(c)}</button>'
             for c in cat_cols
         )
         sections.append(
             '<div class="sidebar-section">\n'
-            f'      <button class="sidebar-cat" onclick="toggleCat(this,\'{esc(cat_js)}\')" data-cat="{esc(cat)}">\n'
+            f'      <button class="sidebar-cat" type="button" aria-expanded="false" onclick="toggleCat(this,\'{esc(cat_js)}\')" data-cat="{esc(cat)}">\n'
             f'        {esc(cat)} <span class="arrow">›</span>\n'
             '      </button>\n'
             '      <div class="sidebar-collections">\n'
@@ -541,7 +554,12 @@ def main():
     updated = replace_block(updated, "gallery-grid", build_gallery_grid(new))
 
     # The generated gallery doubles as the next build's input.
-    script = '<script defer src="/assets/category-nav.js"></script>'
+    script = '<script defer src="/assets/category-nav.js?v=2"></script>'
+    updated = re.sub(
+        r'<script defer src="/assets/category-nav\.js(?:\?v=\d+)?"></script>',
+        script,
+        updated,
+    )
     if script not in updated:
         updated = updated.replace("</head>", script + "\n</head>", 1)
     updated = include_viewer(updated)
