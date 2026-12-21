@@ -392,7 +392,7 @@ def load_products():
             p["collection"] = cols[0]
         elif p.get("collection") in DISPLAY_NAME:
             p["collection"] = DISPLAY_NAME[p["collection"]]
-    return products, nav, {DISPLAY_NAME.get(c, c): cat for c, cat in col_to_cat.items()}
+    return products, nav
 
 
 def load_csv_descriptions():
@@ -416,7 +416,7 @@ def price_label(p):
     return f"${float(p['price']):.2f}"
 
 
-def page(title, description, canonical, body, jsonld=None, disclaimer=None, navigation=""):
+def page(title, description, canonical, body, jsonld=None, disclaimer=None):
     ld = (f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False).replace("<", "\\u003c")}</script>'
           if jsonld else "")
     note = disclaimer or "Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games."
@@ -524,16 +524,12 @@ html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#9aa1aa}}
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/privacy.css?v=2">
 <script src="/assets/privacy.js" defer></script>
-<link rel="stylesheet" href="/assets/category-nav.css">
 </head>
 <body>
 {header_html("/factions/")}
-<div class="catalog-layout">
-{navigation}
 <main>
 {body}
 </main>
-</div>
 <footer>Kyoushuneko Miniatures: 3D-printable STL tabletop miniatures. Files available on
 <a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.<br>
 <small>{html.escape(str(note), quote=False)}</small>
@@ -713,7 +709,7 @@ def main():
     known_dates = load_page_dates(ROOT)
     seo_overrides = load_seo_overrides(ROOT)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    products, nav, col_to_cat = load_products()
+    products, nav = load_products()
 
     def product_nav(product):
         return nav(product["nav_categories"])
@@ -929,7 +925,7 @@ def main():
             else None
         )
         (d / "index.html").write_text(
-            page(title, desc, url, body, jsonld, disclaimer=dnd_note, navigation=nav([col_to_cat.get(col)])),
+            page(title, desc, url, body, jsonld, disclaimer=dnd_note),
             encoding="utf-8",
             newline="\n",
         )
@@ -973,7 +969,7 @@ A new, usable army release lands every month.</p>
                             "sameAs": [PATREON, MMF_PROFILE]}}
     (out_dir / "index.html").write_text(
         page("Kyoushuneko Miniatures: Weird War, WW2 & Fantasy Army STL Miniatures",
-             hub_desc, SITE_URL + "/factions/", hub_body, hub_ld, navigation=nav()), encoding="utf-8", newline="\n")
+             hub_desc, SITE_URL + "/factions/", hub_body, hub_ld), encoding="utf-8", newline="\n")
 
     product_pages = build_product_pages(
         products,
