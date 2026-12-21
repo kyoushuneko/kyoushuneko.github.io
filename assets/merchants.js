@@ -12,10 +12,7 @@
   var nearestBtn = document.getElementById('merchant-nearest');
   var statusEl = document.getElementById('merchant-status');
   var countryCountEl = document.getElementById('merchant-country-count');
-  var resetZoomBtn = document.getElementById('map-reset-zoom');
   var tooltipEl = document.getElementById('map-tooltip');
-  var cardEl = document.getElementById('merchant-card');
-  var backdropEl = document.getElementById('merchant-backdrop');
   var finderEl = document.querySelector('.seller-finder');
   if (!initEl || !list || !regionBar) return;
 
@@ -45,16 +42,12 @@
     'USA': 'usa us united states america'
   };
   var BASE_W = 1000, BASE_H = 520;
-  var CLUSTER_PX = 22;
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var merchants = [];
   var landPathD = '';
   var baseProj = null;
   var currentVb = null;
-  var targetVb = null;
-  var animRaf = 0;
-  var customZoom = false;
 
   var state = {
     region: 'World',
@@ -63,8 +56,6 @@
     nearest: null,
     activeId: null
   };
-  var lastTrigger = null;
-  var activeClusters = [];
 
   function normalizeCountry(c) {
     var raw = String(c || '').trim();
@@ -80,11 +71,6 @@
     }
     var em = String(m.customerEmail || m.email || '').trim();
     return em && em.indexOf('@') > 0 ? 'mailto:' + em : '';
-  }
-
-  function safeEmail(v) {
-    var em = String(v || '').trim();
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) ? em : '';
   }
 
   function safeLogo(v) {
@@ -161,7 +147,6 @@
       name: name,
       logo: safeLogo(m.logo),
       href: merchantHref(m),
-      email: safeEmail(m.customerEmail || m.email),
       place: place,
       city: city,
       state: st,
@@ -202,13 +187,12 @@
     return rows;
   }
 
-  function getFiltered(opts) {
-    var ignoreCountry = opts && opts.ignoreCountry;
+  function getFiltered() {
     var q = state.query.trim().toLowerCase();
     var terms = q ? q.split(/\s+/).filter(Boolean) : [];
     var out = merchants.filter(function (m) {
       if (state.region !== 'World' && m.region !== state.region) return false;
-      if (!ignoreCountry && state.country && m.country !== state.country) return false;
+      if (state.country && m.country !== state.country) return false;
       for (var i = 0; i < terms.length; i++) {
         if (m.searchHay.indexOf(terms[i]) === -1) return false;
       }
@@ -308,24 +292,26 @@
       var li = document.createElement('li');
       li.dataset.i = String(m.id);
       li.dataset.region = m.region;
-      li.tabIndex = 0;
-      li.setAttribute('role', 'button');
-      li.setAttribute('aria-label', m.name + (m.place ? ', ' + m.place : '') + ' — view merchant details');
       if (m.official) li.dataset.official = '1';
       if (m.id === state.activeId) li.classList.add('on');
-      li.appendChild(makeLogoNode(m.name, m.logo, 40));
+
+      var row;
+      if (m.href) {
+        row = document.createElement('a');
+        row.href = m.href;
+        if (!/^mailto:/i.test(m.href)) {
+          row.target = '_blank';
+          row.rel = 'noopener';
+        }
+      } else {
+        row = document.createElement('div');
+      }
+      row.className = 'seller-row';
+      row.appendChild(makeLogoNode(m.name, m.logo, 40));
 
       var meta = document.createElement('div');
       meta.className = 'seller-meta';
-      var titleEl;
-      if (m.href) {
-        titleEl = document.createElement('a');
-        titleEl.href = m.href;
-        titleEl.rel = 'noopener noreferrer';
-        titleEl.tabIndex = -1;
-      } else {
-        titleEl = document.createElement('strong');
-      }
+      var titleEl = document.createElement('strong');
       titleEl.textContent = m.name;
       meta.appendChild(titleEl);
 
@@ -337,13 +323,15 @@
       var sp = document.createElement('span');
       sp.textContent = placeText;
       meta.appendChild(sp);
-      li.appendChild(meta);
+      row.appendChild(meta);
 
       var chev = document.createElement('span');
       chev.className = 'seller-open';
       chev.setAttribute('aria-hidden', 'true');
       chev.textContent = '›';
-      li.appendChild(chev);
+      row.appendChild(chev);
+
+      li.appendChild(row);
       list.appendChild(li);
     }
   }
@@ -428,91 +416,86 @@
     return boxToViewBox(minX, minY, maxX, maxY, 0.2);
   }
 
-  function clusterPins(pts, vb, W, H) {
-    var scaleX = W / vb[2], scaleY = H / vb[3];
-    var threshPx = (state.country || customZoom) ? 14 : CLUSTER_PX;
+  /* Deterministically nudge overlapping pins apart by a few pixels so every merchant stays clickable. */
+  function spreadPins(pts, vb, W, H, minSepPx) {
+    var scale = Math.min(W / vb[2], H / vb[3]);
     var items = [];
     for (var i = 0; i < pts.length; i++) {
       var m = pts[i];
       var xy = projectLngLat(m.lng, m.lat);
       if (!xy) continue;
-      var sx = (xy[0] - vb[0]) * scaleX;
-      var sy = (xy[1] - vb[1]) * scaleY;
-      items.push({ m: m, bx: xy[0], by: xy[1], sx: sx, sy: sy });
+      var sx = (xy[0] - vb[0]) * scale;
+      var sy = (xy[1] - vb[1]) * scale;
+      items.push({ m: m, origBx: xy[0], origBy: xy[1], origSx: sx, origSy: sy, sx: sx, sy: sy });
     }
-    var clusters = [];
-    for (var j = 0; j < items.length; j++) {
-      var it = items[j];
-      var best = null, bestD = threshPx;
-      for (var c = 0; c < clusters.length; c++) {
-        var cl = clusters[c];
-        var d = Math.hypot(it.sx - cl.sx, it.sy - cl.sy);
-        if (d < bestD) { bestD = d; best = cl; }
+    /* First place exact/co-located points on a tiny fixed ring so pairwise repulsion has clean vectors. */
+    var used = new Array(items.length);
+    for (var a = 0; a < items.length; a++) {
+      if (used[a]) continue;
+      var stack = [a];
+      for (var b = a + 1; b < items.length; b++) {
+        if (!used[b] && Math.hypot(items[b].sx - items[a].sx, items[b].sy - items[a].sy) < 1.5) {
+          stack.push(b);
+          used[b] = true;
+        }
       }
-      if (best) {
-        best.items.push(it);
-        var n = best.items.length;
-        best.bx = best.bx + (it.bx - best.bx) / n;
-        best.by = best.by + (it.by - best.by) / n;
-        best.sx = best.sx + (it.sx - best.sx) / n;
-        best.sy = best.sy + (it.sy - best.sy) / n;
-      } else {
-        clusters.push({ bx: it.bx, by: it.by, sx: it.sx, sy: it.sy, items: [it] });
-      }
-    }
-
-    var outPins = [];
-    var outClusters = [];
-    for (var k = 0; k < clusters.length; k++) {
-      var grp = clusters[k];
-      if (grp.items.length === 1) {
-        outPins.push({
-          m: grp.items[0].m,
-          bx: grp.items[0].bx,
-          by: grp.items[0].by
-        });
-        continue;
-      }
-      var minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
-      for (var t = 0; t < grp.items.length; t++) {
-        var gm = grp.items[t].m;
-        if (gm.lat < minLat) minLat = gm.lat;
-        if (gm.lat > maxLat) maxLat = gm.lat;
-        if (gm.lng < minLng) minLng = gm.lng;
-        if (gm.lng > maxLng) maxLng = gm.lng;
-      }
-      var separable = (maxLat - minLat > 0.08 || maxLng - minLng > 0.08) && vb[2] > 55 && !state.country;
-      if (separable) {
-        outClusters.push({
-          id: 'cl-' + k,
-          bx: grp.bx,
-          by: grp.by,
-          members: grp.items.map(function (x) { return x.m; })
-        });
-      } else {
-        /* Co-located or tightly zoomed pins: spread radially in base units so each is clickable. */
-        var count = grp.items.length;
-        var spreadPx = Math.max(11, Math.min(20, 7 + count * 2.5));
-        var spreadBase = spreadPx / scaleX;
-        for (var u = 0; u < count; u++) {
-          var ang = (u * (Math.PI * 2) / count) - Math.PI / 2;
-          outPins.push({
-            m: grp.items[u].m,
-            bx: grp.items[u].bx + Math.cos(ang) * spreadBase,
-            by: grp.items[u].by + Math.sin(ang) * spreadBase
-          });
+      if (stack.length > 1) {
+        var r = minSepPx * (stack.length === 2 ? 0.52 : 0.62);
+        for (var u = 0; u < stack.length; u++) {
+          var ang = (u * Math.PI * 2 / stack.length) - Math.PI / 2;
+          var p = items[stack[u]];
+          p.sx += Math.cos(ang) * r;
+          p.sy += Math.sin(ang) * r;
         }
       }
     }
-    return { pins: outPins, clusters: outClusters };
+    /* Iterative symmetric repulsion in screen px keeps nearby pins (UK, Poland, US Midwest) distinct. */
+    for (var iter = 0; iter < 10; iter++) {
+      var moved = false;
+      for (var p1 = 0; p1 < items.length; p1++) {
+        for (var p2 = p1 + 1; p2 < items.length; p2++) {
+          var dx = items[p2].sx - items[p1].sx;
+          var dy = items[p2].sy - items[p1].sy;
+          var d = Math.hypot(dx, dy);
+          if (d < minSepPx) {
+            var ux, uy;
+            if (d < 0.001) {
+              var fa = (p1 + p2) * 2.39996;
+              ux = Math.cos(fa);
+              uy = Math.sin(fa);
+            } else {
+              ux = dx / d;
+              uy = dy / d;
+            }
+            var push = (minSepPx - d) * 0.52;
+            items[p1].sx -= ux * push;
+            items[p1].sy -= uy * push;
+            items[p2].sx += ux * push;
+            items[p2].sy += uy * push;
+            moved = true;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+    return items.map(function (it) {
+      return {
+        m: it.m,
+        bx: it.origBx + (it.sx - it.origSx) / scale,
+        by: it.origBy + (it.sy - it.origSy) / scale
+      };
+    });
   }
 
   function showTooltip(text, bx, by) {
     if (!tooltipEl || !box || !currentVb) return;
     var W = box.clientWidth, H = box.clientHeight;
     if (!W || !H) return;
-    var sx = (bx - currentVb[0]) * (W / currentVb[2]);
-    var sy = (by - currentVb[1]) * (H / currentVb[3]);
+    var scale = Math.min(W / currentVb[2], H / currentVb[3]);
+    var offX = (W - currentVb[2] * scale) / 2;
+    var offY = (H - currentVb[3] * scale) / 2;
+    var sx = offX + (bx - currentVb[0]) * scale;
+    var sy = offY + (by - currentVb[1]) * scale;
     tooltipEl.textContent = text;
     tooltipEl.hidden = false;
     var tw = tooltipEl.offsetWidth || 120;
@@ -535,14 +518,14 @@
     currentVb = vb;
     var filtered = getFiltered();
     var geoMerchants = filtered.filter(function (m) { return m.lat != null && m.lng != null; });
-    var layout = clusterPins(geoMerchants, vb, W, H);
-    activeClusters = layout.clusters;
-
-    var pxToVb = vb[2] / W;
-    var pinR = (vb[2] > 600 ? 6 : 7.5) * pxToVb;
-    var hitR = 16 * pxToVb;
-    var clR = 12 * pxToVb;
-    var fontSz = 12 * pxToVb;
+    var isPhone = window.matchMedia && window.matchMedia('(max-width: 899px)').matches;
+    var scale = Math.min(W / vb[2], H / vb[3]);
+    var pxToVb = 1 / scale;
+    var isWorld = vb[2] > 600;
+    var pinRPx = isWorld ? (isPhone ? 4 : 5) : (isPhone ? 5.5 : 6.5);
+    var hitRPx = isPhone ? (isWorld ? 13 : 14) : 12;
+    var minSepPx = isPhone ? (isWorld ? 9.5 : 13) : 12.5;
+    var pins = spreadPins(geoMerchants, vb, W, H, minSepPx);
 
     var svgNS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(svgNS, 'svg');
@@ -557,151 +540,70 @@
     landEl.setAttribute('d', landPathD);
     svg.appendChild(landEl);
 
-    layout.clusters.forEach(function (cl) {
-      var g = document.createElementNS(svgNS, 'g');
-      var hasActive = cl.members.some(function (m) { return m.id === state.activeId; });
-      g.setAttribute('class', 'pin-cluster' + (hasActive ? ' on' : ''));
-      g.setAttribute('role', 'button');
-      g.setAttribute('tabindex', '0');
-      var names = cl.members.map(function (m) { return m.name; });
-      var label = cl.members.length + ' merchants: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? '…' : '');
-      g.setAttribute('aria-label', label + ' — click to zoom in');
-      g.dataset.ids = cl.members.map(function (m) { return m.id; }).join(',');
+    /* Render invisible 24-28px tap targets underneath visible dots so no halo covers a neighbor's dot. */
+    var hitsLayer = document.createElementNS(svgNS, 'g');
+    var dotsLayer = document.createElementNS(svgNS, 'g');
+    svg.appendChild(hitsLayer);
+    svg.appendChild(dotsLayer);
 
-      var hit = document.createElementNS(svgNS, 'circle');
-      hit.setAttribute('class', 'pin-hit');
-      hit.setAttribute('cx', cl.bx.toFixed(2));
-      hit.setAttribute('cy', cl.by.toFixed(2));
-      hit.setAttribute('r', Math.max(hitR, clR * 1.25).toFixed(2));
-      g.appendChild(hit);
-
-      var c = document.createElementNS(svgNS, 'circle');
-      c.setAttribute('class', 'cluster-dot');
-      c.setAttribute('vector-effect', 'non-scaling-stroke');
-      c.setAttribute('cx', cl.bx.toFixed(2));
-      c.setAttribute('cy', cl.by.toFixed(2));
-      c.setAttribute('r', clR.toFixed(2));
-      g.appendChild(c);
-
-      var tx = document.createElementNS(svgNS, 'text');
-      tx.setAttribute('class', 'cluster-count');
-      tx.setAttribute('x', cl.bx.toFixed(2));
-      tx.setAttribute('y', cl.by.toFixed(2));
-      tx.setAttribute('font-size', fontSz.toFixed(2));
-      tx.textContent = String(cl.members.length);
-      g.appendChild(tx);
-
-      var title = document.createElementNS(svgNS, 'title');
-      title.textContent = label + ' (click to zoom)';
-      g.appendChild(title);
-
-      var tipText = cl.members.length + ' merchants — ' + names.slice(0, 2).join(', ') +
-        (names.length > 2 ? ' +' + (names.length - 2) : '') + ' (click to zoom)';
-      g.addEventListener('mouseenter', function () { showTooltip(tipText, cl.bx, cl.by); });
-      g.addEventListener('mouseleave', hideTooltip);
-      g.addEventListener('focus', function () { showTooltip(tipText, cl.bx, cl.by); });
-      g.addEventListener('blur', hideTooltip);
-      function zoomCluster() {
-        hideTooltip();
-        customZoom = true;
-        if (resetZoomBtn) resetZoomBtn.hidden = false;
-        animateToViewBox(viewBoxForPoints(cl.members));
-      }
-      g.addEventListener('click', zoomCluster);
-      g.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoomCluster(); }
-      });
-      svg.appendChild(g);
-    });
-
-    layout.pins.forEach(function (p) {
+    pins.forEach(function (p) {
       var m = p.m;
-      var g = document.createElementNS(svgNS, 'g');
-      g.setAttribute('class', 'pin-group' + (m.id === state.activeId ? ' on' : ''));
-      g.setAttribute('role', 'button');
-      g.setAttribute('tabindex', '0');
-      g.setAttribute('aria-label', m.name + (m.place ? ' (' + m.place + ')' : ''));
-      g.dataset.i = String(m.id);
+      var tip = m.name + (m.place ? ' · ' + m.place : '');
+      function onEnter() {
+        showTooltip(tip, p.bx, p.by);
+        highlightListRow(m.id, true);
+        highlightPinForMerchant(m.id, true);
+      }
+      function onLeave() {
+        hideTooltip();
+        highlightListRow(m.id, false);
+        highlightPinForMerchant(-1, false);
+      }
+      function onPick() { selectMerchant(m.id, true); }
 
       var hit = document.createElementNS(svgNS, 'circle');
       hit.setAttribute('class', 'pin-hit');
       hit.setAttribute('cx', p.bx.toFixed(2));
       hit.setAttribute('cy', p.by.toFixed(2));
-      hit.setAttribute('r', hitR.toFixed(2));
-      g.appendChild(hit);
+      hit.setAttribute('r', (hitRPx * pxToVb).toFixed(2));
+      hit.dataset.i = String(m.id);
+      hit.addEventListener('mouseenter', onEnter);
+      hit.addEventListener('mouseleave', onLeave);
+      hit.addEventListener('click', onPick);
+      hitsLayer.appendChild(hit);
+
+      var g = document.createElementNS(svgNS, 'g');
+      g.setAttribute('class', 'pin-group' + (m.id === state.activeId ? ' on' : ''));
+      g.setAttribute('role', 'button');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('aria-label', m.name + (m.place ? ' (' + m.place + ')' : '') + ' — highlight in list');
+      g.dataset.i = String(m.id);
 
       var dot = document.createElementNS(svgNS, 'circle');
-      dot.setAttribute('class', 'pin' + (m.id === state.activeId ? ' on' : ''));
+      dot.setAttribute('class', 'pin');
       dot.setAttribute('vector-effect', 'non-scaling-stroke');
       dot.setAttribute('cx', p.bx.toFixed(2));
       dot.setAttribute('cy', p.by.toFixed(2));
-      dot.setAttribute('r', pinR.toFixed(2));
+      dot.setAttribute('r', (pinRPx * pxToVb).toFixed(2));
       g.appendChild(dot);
 
       var title = document.createElementNS(svgNS, 'title');
       title.textContent = m.name + (m.place ? ' (' + m.place + ')' : '');
       g.appendChild(title);
 
-      var tip = m.name + (m.place ? ' · ' + m.place : '');
-      g.addEventListener('mouseenter', function () {
-        showTooltip(tip, p.bx, p.by);
-        highlightListRow(m.id, true);
-      });
-      g.addEventListener('mouseleave', function () {
-        hideTooltip();
-        highlightListRow(m.id, false);
-      });
-      g.addEventListener('focus', function () {
-        showTooltip(tip, p.bx, p.by);
-        highlightListRow(m.id, true);
-      });
-      g.addEventListener('blur', function () {
-        hideTooltip();
-        highlightListRow(m.id, false);
-      });
-      g.addEventListener('click', function () { selectMerchant(m.id, g, true); });
+      g.addEventListener('mouseenter', onEnter);
+      g.addEventListener('mouseleave', onLeave);
+      g.addEventListener('focus', onEnter);
+      g.addEventListener('blur', onLeave);
+      g.addEventListener('click', onPick);
       g.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectMerchant(m.id, g, true); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(); }
       });
-      svg.appendChild(g);
+      dotsLayer.appendChild(g);
     });
 
     box.innerHTML = '';
     box.appendChild(svg);
-  }
-
-  function animateToViewBox(nextVb) {
-    if (!nextVb) return;
-    if (animRaf) { cancelAnimationFrame(animRaf); animRaf = 0; }
-    targetVb = nextVb;
-    if (reduceMotion || !currentVb) {
-      drawMap(nextVb);
-      return;
-    }
-    var from = currentVb.slice();
-    var start = performance.now();
-    var dur = 320;
-    var svg = box && box.querySelector('svg');
-    if (!svg) { drawMap(nextVb); return; }
-    function step(now) {
-      var t = Math.min(1, (now - start) / dur);
-      var ease = 1 - Math.pow(1 - t, 3);
-      var cur = [
-        from[0] + (nextVb[0] - from[0]) * ease,
-        from[1] + (nextVb[1] - from[1]) * ease,
-        from[2] + (nextVb[2] - from[2]) * ease,
-        from[3] + (nextVb[3] - from[3]) * ease
-      ];
-      currentVb = cur;
-      svg.setAttribute('viewBox', cur.map(function (n) { return n.toFixed(2); }).join(' '));
-      if (t < 1) {
-        animRaf = requestAnimationFrame(step);
-      } else {
-        animRaf = 0;
-        drawMap(nextVb);
-      }
-    }
-    animRaf = requestAnimationFrame(step);
   }
 
   function highlightListRow(id, on) {
@@ -714,82 +616,26 @@
     box.querySelectorAll('.pin-group').forEach(function (g) {
       g.classList.toggle('hot', Boolean(on) && g.dataset.i === String(id));
     });
-    box.querySelectorAll('.pin-cluster').forEach(function (g) {
-      var ids = (g.dataset.ids || '').split(',');
-      g.classList.toggle('hot', Boolean(on) && ids.indexOf(String(id)) !== -1);
-    });
   }
 
-  /* ---- Hovering Detail Card / Mobile Bottom Sheet ---- */
-  function openCard(m, triggerEl) {
-    if (!cardEl || !m) return;
-    lastTrigger = triggerEl || lastTrigger;
-    var logoSlot = cardEl.querySelector('#mc-logo');
-    var nameEl = cardEl.querySelector('#mc-name');
-    var placeEl = cardEl.querySelector('#mc-place');
-    var visitEl = cardEl.querySelector('#mc-visit');
-    var emailEl = cardEl.querySelector('#mc-email');
-
-    if (logoSlot) {
-      logoSlot.innerHTML = '';
-      logoSlot.appendChild(makeLogoNode(m.name, m.logo, 52));
-    }
-    if (nameEl) nameEl.textContent = m.name;
-    if (placeEl) placeEl.textContent = m.place || m.country || m.region;
-
-    if (visitEl) {
-      if (m.href && !/^mailto:/i.test(m.href)) {
-        visitEl.href = m.href;
-        visitEl.hidden = false;
-      } else {
-        visitEl.hidden = true;
-      }
-    }
-    if (emailEl) {
-      if (m.email) {
-        emailEl.href = 'mailto:' + m.email;
-        emailEl.textContent = m.email;
-        emailEl.hidden = false;
-      } else {
-        emailEl.hidden = true;
-      }
-    }
-    var isMobile = window.matchMedia && window.matchMedia('(max-width: 899px)').matches;
-    cardEl.setAttribute('aria-modal', isMobile ? 'true' : 'false');
-    cardEl.hidden = false;
-    if (backdropEl) backdropEl.hidden = !isMobile;
-    if (!isMobile && cardEl.scrollIntoView) cardEl.scrollIntoView({ block: 'nearest' });
-  }
-
-  function closeCard(restoreFocus) {
-    state.activeId = null;
-    if (cardEl) cardEl.hidden = true;
-    if (backdropEl) backdropEl.hidden = true;
-    list.querySelectorAll('li.on').forEach(function (li) { li.classList.remove('on'); });
-    if (box) {
-      box.querySelectorAll('.pin-group.on, .pin.on').forEach(function (el) { el.classList.remove('on'); });
-    }
-    if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
-      try { lastTrigger.focus(); } catch (e) {}
-    }
-    lastTrigger = null;
-  }
-
-  function selectMerchant(id, triggerEl, scrollRow) {
-    var m = merchants.find(function (x) { return x.id === id; });
-    if (!m) return;
+  function selectMerchant(id, scrollRow) {
+    hideTooltip();
     state.activeId = id;
-    list.querySelectorAll('li').forEach(function (li) {
+    list.querySelectorAll('li[data-i]').forEach(function (li) {
       li.classList.toggle('on', Number(li.dataset.i) === id);
     });
+    if (box) {
+      box.querySelectorAll('.pin-group').forEach(function (g) {
+        g.classList.toggle('on', Number(g.dataset.i) === id);
+      });
+    }
     if (scrollRow) {
       var li = list.querySelector('li[data-i="' + id + '"]');
-      if (li && typeof li.scrollIntoView === 'function') {
-        li.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (li && typeof list.scrollTo === 'function') {
+        var targetTop = li.offsetTop - Math.max(0, (list.clientHeight - li.offsetHeight) / 2);
+        list.scrollTo({ top: Math.max(0, targetTop), behavior: reduceMotion ? 'auto' : 'smooth' });
       }
     }
-    drawMap(currentVb);
-    openCard(m, triggerEl);
   }
 
   function syncUI(opts) {
@@ -797,12 +643,10 @@
     renderList(filtered);
     updateStatus(filtered.length);
     if (opts && opts.zoom) {
-      customZoom = false;
-      if (resetZoomBtn) resetZoomBtn.hidden = true;
       var target = state.country
         ? viewBoxForPoints(filtered.filter(function (m) { return m.lat != null && m.lng != null; }))
         : viewBoxForRegion(state.region);
-      animateToViewBox(target);
+      drawMap(target);
     } else {
       drawMap(currentVb);
     }
@@ -881,17 +725,6 @@
     });
   }
 
-  if (resetZoomBtn) {
-    resetZoomBtn.addEventListener('click', function () {
-      customZoom = false;
-      resetZoomBtn.hidden = true;
-      var target = state.country
-        ? viewBoxForPoints(getFiltered().filter(function (m) { return m.lat != null && m.lng != null; }))
-        : viewBoxForRegion(state.region);
-      animateToViewBox(target);
-    });
-  }
-
   list.addEventListener('mouseover', function (e) {
     var li = e.target.closest('li[data-i]');
     if (!li) return;
@@ -900,35 +733,18 @@
   list.addEventListener('mouseleave', function () {
     highlightPinForMerchant(-1, false);
   });
+  list.addEventListener('focusin', function (e) {
+    var li = e.target.closest('li[data-i]');
+    if (!li) return;
+    highlightPinForMerchant(Number(li.dataset.i), true);
+  });
+  list.addEventListener('focusout', function () {
+    highlightPinForMerchant(-1, false);
+  });
   list.addEventListener('click', function (e) {
     var li = e.target.closest('li[data-i]');
     if (!li) return;
-    /* Preserve Ctrl/Cmd/Shift-click on the store anchor for power users. */
-    if (e.target.closest('a') && (e.ctrlKey || e.metaKey || e.shiftKey)) return;
-    e.preventDefault();
-    selectMerchant(Number(li.dataset.i), li, false);
-  });
-  list.addEventListener('keydown', function (e) {
-    var li = e.target.closest('li[data-i]');
-    if (!li) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      selectMerchant(Number(li.dataset.i), li, false);
-    }
-  });
-
-  if (cardEl) {
-    var closeBtn = cardEl.querySelector('#mc-close');
-    if (closeBtn) closeBtn.addEventListener('click', function () { closeCard(true); });
-  }
-  if (backdropEl) {
-    backdropEl.addEventListener('click', function () { closeCard(true); });
-  }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && cardEl && !cardEl.hidden) {
-      e.preventDefault();
-      closeCard(true);
-    }
+    selectMerchant(Number(li.dataset.i), false);
   });
 
   function applyMerchants(rawList, keepView) {
@@ -939,11 +755,6 @@
     var filtered = getFiltered();
     renderList(filtered);
     updateStatus(filtered.length);
-    if (state.activeId != null) {
-      var activeM = merchants.find(function (m) { return m.id === state.activeId; });
-      if (activeM && cardEl && !cardEl.hidden) openCard(activeM);
-      else if (!activeM) closeCard(false);
-    }
     if (landPathD) {
       drawMap(keepView && currentVb ? currentVb : viewBoxForRegion(state.region));
     }
@@ -961,7 +772,7 @@
         drawMap(currentVb);
         if (window.ResizeObserver) {
           new ResizeObserver(function () {
-            if (!customZoom) currentVb = state.country
+            currentVb = state.country
               ? viewBoxForPoints(getFiltered().filter(function (m) { return m.lat != null && m.lng != null; }))
               : viewBoxForRegion(state.region);
             drawMap(currentVb);
