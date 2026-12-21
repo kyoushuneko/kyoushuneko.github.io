@@ -182,7 +182,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</", "<\\/")}</script>' for x in lds)
     og_image = image or FALLBACK_HERO[0][0]
-    site_css_v = 23 if path == "/where-to-buy/" else (20 if video_page else 19)
+    site_css_v = 24 if path == "/where-to-buy/" else (20 if video_page else 19)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -804,15 +804,24 @@ def where_to_buy():
         f'{esc(c)} ({n})</button>'
         for c, n in sorted(country_counts.items(), key=lambda kv: (-kv[1], kv[0].lower())))
     # Keep static HTML light (no ~175 KB of inline base64 logos); live JS swaps in merchant logos on load.
-    items = "".join(
-        f'<li data-i="{i}" data-region="{esc(r["region"])}"{" data-official=\"1\"" if r.get("official") else ""}>'
-        + ('<span class="seller-logo"><img src="/icons/icon-180.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span>'
-           if r.get("official")
-           else f'<span class="seller-logo seller-logo-fallback" aria-hidden="true">{esc(_store_initials(r["name"]))}</span>')
-        + '<div class="seller-meta">'
-        + (f'<a href="{esc(r["url"])}" rel="noopener noreferrer">{esc(r["name"])}</a>' if r["url"] else f'<strong>{esc(r["name"])}</strong>')
-        + f'<span>{esc(r["place"])}</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li>'
-        for i, r in enumerate(SELLERS))
+    item_parts = []
+    for i, r in enumerate(SELLERS):
+        logo_html = (
+            '<span class="seller-logo"><img src="/icons/icon-180.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span>'
+            if r.get("official")
+            else f'<span class="seller-logo seller-logo-fallback" aria-hidden="true">{esc(_store_initials(r["name"]))}</span>'
+        )
+        inner = f'{logo_html}<div class="seller-meta"><strong>{esc(r["name"])}</strong><span>{esc(r["place"])}</span></div><span class="seller-open" aria-hidden="true">&#8250;</span>'
+        href = r["url"] or (f'mailto:{r["email"]}' if r.get("email") else "")
+        if href:
+            attrs = ' target="_blank" rel="noopener"' if href.startswith(("http://", "https://")) else ""
+            row_html = f'<a class="seller-row" href="{esc(href)}"{attrs}>{inner}</a>'
+        else:
+            row_html = f'<div class="seller-row">{inner}</div>'
+        item_parts.append(
+            f'<li data-i="{i}" data-region="{esc(r["region"])}"{" data-official=\"1\"" if r.get("official") else ""}>{row_html}</li>'
+        )
+    items = "".join(item_parts)
     ssr_merchants = [
         {
             "store": r["name"],
@@ -915,25 +924,8 @@ def where_to_buy():
     <div class="finder-grid">
       <div class="map-stage" id="map-stage">
         <div class="map-box" id="map" role="region" aria-label="World map of licensed Kyoushuneko merchants"></div>
-        <button type="button" id="map-reset-zoom" class="map-reset-btn" hidden>Reset zoom</button>
         <div class="map-tooltip" id="map-tooltip" role="tooltip" hidden></div>
       </div>
-      <div class="merchant-backdrop" id="merchant-backdrop" hidden></div>
-      <aside class="merchant-card" id="merchant-card" role="dialog" aria-modal="false" aria-labelledby="mc-name" hidden>
-        <div class="mc-handle" aria-hidden="true"></div>
-        <div class="mc-head">
-          <div class="mc-logo" id="mc-logo"></div>
-          <div class="mc-title-wrap">
-            <h3 id="mc-name"></h3>
-            <p class="mc-place" id="mc-place"></p>
-          </div>
-        </div>
-        <div class="mc-actions">
-          <a class="btn btn-red" id="mc-visit" href="#" rel="noopener noreferrer" target="_blank">Visit store</a>
-          <a class="mc-email" id="mc-email" href="#" hidden></a>
-        </div>
-        <button type="button" class="mc-close" id="mc-close" aria-label="Close merchant details">&times;</button>
-      </aside>
       <ul class="stockists finder-list" id="seller-list">{items}</ul>
     </div>
     <p class="merchant-disclaimer">Sellers not shown on this list are not current licensed Kyoushuneko Merchants. Kyoushuneko cannot offer support for purchases made from sellers who are not on this list.</p>
@@ -964,7 +956,7 @@ def where_to_buy():
 <script src="{ASSET_ROOT}assets/vendor/d3-array.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/d3-geo.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/topojson-client.min.js" defer></script>
-<script src="{ASSET_ROOT}assets/merchants.js?v=2" defer></script>
+<script src="{ASSET_ROOT}assets/merchants.js?v=3" defer></script>
 """
     return shell("/where-to-buy/", wtb_title, wtb_desc, body, wtb_ld)
 
