@@ -4,6 +4,7 @@ import html
 import json
 import re
 import struct
+import sys
 import unicodedata
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
@@ -35,8 +36,8 @@ RESTRICTED_NAME = re.compile(
 )
 RESTRICTED_TAG = re.compile(
     r"\b(?:warhammer|l5r|clan\s+wars|festung\s+europa|pike\s+and\s+shotte|"
-    r"games\s+workshop|age\s+of\s+sigmar|40k|40,000|authorized\s+sellers?|"
-    r"squats?|death\s+korps|grots?|gretchin|krieg)\b",
+    r"games\s+workshop|age\s+of\s+sigmar|sigmar|aos|wh40k|whfb|40k|40,000|authorized\s+sellers?|"
+    r"squats?|death\s+korps|grots?|gretchin|greenskingrot|krieg)\b",
     re.I,
 )
 CACHE_FILENAME = re.compile(r"[0-9a-f]{20}\.webp")
@@ -120,13 +121,49 @@ def product_collections(product, display=False):
     return out
 
 
+def is_restricted_text(value):
+    """Return True if value contains any restricted IP or brand term."""
+    return bool(RESTRICTED_TAG.search(str(value or "")))
+
+
 def sanitize_tags(value):
     """Strip restricted terms from tag lists in generated output without altering source CSV."""
     if not value:
         return ""
-    parts = [t.strip() for t in str(value).split(",")]
+    if isinstance(value, (list, tuple)):
+        raw_parts = [str(t) for t in value]
+    else:
+        raw_parts = str(value).split(",")
+    parts = [" ".join(t.split()).strip("#\\ ") for t in raw_parts]
     clean = [t for t in parts if t and not RESTRICTED_TAG.search(t)]
     return ", ".join(clean)
+
+
+def load_seo_overrides(root):
+    """Load optional manual SEO overrides from data/seo_overrides.json."""
+    store = root / "data" / "seo_overrides.json"
+    empty = {"products": {}, "factions": {}}
+    if not store.is_file():
+        return empty
+    try:
+        raw = json.loads(store.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"WARNING: could not parse {store}: {exc}", file=sys.stderr)
+        return empty
+    if not isinstance(raw, dict):
+        return empty
+    out = {}
+    for section in ("products", "factions"):
+        bucket = raw.get(section)
+        if isinstance(bucket, dict):
+            out[section] = {
+                str(k).strip(): v
+                for k, v in bucket.items()
+                if not str(k).startswith("_") and isinstance(v, dict)
+            }
+        else:
+            out[section] = {}
+    return out
 
 
 def webp_dimensions(path):

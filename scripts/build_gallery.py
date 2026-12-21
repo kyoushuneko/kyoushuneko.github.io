@@ -25,12 +25,14 @@ import sys
 from pathlib import Path
 
 from product_catalog import (
+    load_seo_overrides,
     local_images,
     media_manifest,
     normalize_collection_name,
     normalize_release_bundle,
     parse_collections,
     product_collections,
+    product_id,
     product_path,
     public_name,
     sanitize_tags,
@@ -459,11 +461,14 @@ def main():
     # Duplicates by URL: keep the first occurrence.
     site_root = html_path.resolve().parent.parent
     manifest = media_manifest(site_root)
+    product_overrides = load_seo_overrides(site_root).get("products", {})
     seen, deduped = set(), []
     for p in new:
         if p["url"] not in seen:
             seen.add(p["url"])
-            p["tags"] = sanitize_tags(p.get("tags", ""))
+            ov = product_overrides.get(product_id(p)) or {}
+            raw_tags = ov["tags"] if "tags" in ov and ov["tags"] else p.get("tags", "")
+            p["tags"] = sanitize_tags(raw_tags)
             p["product_path"] = product_path(p)
             dims = None
             if p["product_path"]:

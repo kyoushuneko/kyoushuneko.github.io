@@ -1,0 +1,5 @@
+{
+  "_comment": "Optional manual SEO overrides applied by build_seo.py, build_products.py, and build_gallery.py (survives nightly MMF scrapes). Keys under 'products' are MMF object IDs (e.g. '899286'); keys under 'factions' are faction slugs (e.g. 'ww2-soviet'). Product fields: title, description, lead, body (list of paragraphs), tags (comma string or list), scale, unit_type. Faction fields: title, heading, description, intro (list of paragraphs), short_intro. Restricted-IP text is rejected.",
+  "products": {},
+  "factions": {}
+}

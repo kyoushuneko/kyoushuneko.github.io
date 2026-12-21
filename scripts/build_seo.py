@@ -18,6 +18,7 @@ from site_header import HEADER_CSS, header_html  # one shared header
 import os
 import re
 import shutil
+import sys
 from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -32,7 +33,9 @@ from build_products import (
 from product_catalog import (
     DISPLAY_NAME,
     SEO_EXCLUDE,
+    is_restricted_text,
     load_page_dates,
+    load_seo_overrides,
     normalize_release_bundle,
     page_file_for_route,
     page_html_hash,
@@ -662,9 +665,45 @@ def snapshot_existing_hashes():
     return hashes
 
 
+def _safe_faction_str(override, field, slug):
+    val = override.get(field)
+    if not isinstance(val, str):
+        return ""
+    cleaned = " ".join(val.split()).strip()
+    if not cleaned:
+        return ""
+    if is_restricted_text(cleaned):
+        print(f"WARNING: skipped restricted override {field!r} for faction {slug}", file=sys.stderr)
+        return ""
+    return cleaned
+
+
+def _safe_faction_intro(override, slug):
+    raw = override.get("intro")
+    if isinstance(raw, str):
+        items = [raw]
+    elif isinstance(raw, list):
+        items = raw
+    else:
+        return None
+    out = []
+    for item in items:
+        if not isinstance(item, str):
+            continue
+        cleaned = " ".join(item.split()).strip()
+        if not cleaned:
+            continue
+        if is_restricted_text(cleaned):
+            print(f"WARNING: skipped restricted override intro for faction {slug}", file=sys.stderr)
+            return None
+        out.append(cleaned)
+    return tuple(out) if out else None
+
+
 def main():
     prev_hashes = snapshot_existing_hashes()
     known_dates = load_page_dates(ROOT)
+    seo_overrides = load_seo_overrides(ROOT)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     products = load_products()
     csv_descriptions = load_csv_descriptions()
@@ -739,8 +778,9 @@ def main():
         url = f"{SITE_URL}/factions/{slug}/"
         newest = items[0]
         clean_col = clean_collection_label(col)
-        short_intro = FACTION_COPY.get(col, "")
-        long_intro = FACTION_INTROS.get(col)
+        faction_ov = seo_overrides["factions"].get(slug) or {}
+        short_intro = _safe_faction_str(faction_ov, "short_intro", slug) or FACTION_COPY.get(col, "")
+        long_intro = _safe_faction_intro(faction_ov, slug) or FACTION_INTROS.get(col)
         matched_bundles = matching_releases(col, all_bundles)
 
         faction_meta[col] = {
@@ -775,6 +815,9 @@ def main():
             title = "Free STL Samples | Kyoushuneko"
             heading = "Free STL samples"
             desc = "Download free resin-printable STL samples from Kyoushuneko Miniatures."
+        title = _safe_faction_str(faction_ov, "title", slug) or title
+        heading = _safe_faction_str(faction_ov, "heading", slug) or heading
+        desc = _safe_faction_str(faction_ov, "description", slug) or desc
 
         if long_intro:
             intro_html = (
@@ -926,6 +969,7 @@ A new, usable army release lands every month.</p>
         descriptions_by_url=csv_descriptions,
         faction_meta=faction_meta,
         product_factions=product_factions,
+        seo_overrides=seo_overrides["products"],
     )
     newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
 
