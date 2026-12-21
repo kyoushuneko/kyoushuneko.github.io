@@ -58,5 +58,3 @@ html:has(#mini-viewer[open]) { overflow:hidden; scrollbar-gutter:stable }
     &.large { overflow:hidden }
   }
 }
-
-#mini-viewer .release-links { padding-left:18px; line-height:1.8 }

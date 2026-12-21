@@ -17,33 +17,6 @@
       a.setAttribute('aria-current', String(i === index)));
   }
 
-  // The product page selects the newest faction bundle, which may be
-  // newer than this sculpt. Offer the faction's other releases too.
-  async function releases(related, path) {
-    const link = related.querySelector('.related-all');
-    const note = related.querySelector('.product-release-note');
-    if (note) note.replaceChildren('Monthly collection bundle — ', note.querySelector('a'));
-    if (!link) return;
-    try {
-      const response = await fetch(link.href, {signal:request.signal});
-      if (!response.ok) return;
-      const template = document.createElement('template');
-      template.innerHTML = await response.text();
-      const list = template.content.querySelector('.release-links');
-      if (!list) return;
-      for (const a of list.querySelectorAll('a')) {
-        if (a.getAttribute('href') === path) a.closest('li').remove();
-      }
-      if (!list.children.length) return;
-      const title = document.createElement('h2');
-      title.textContent = 'Monthly releases from this collection';
-      note?.remove();
-      related.append(title, list);
-    } catch {
-      // Keep the original collection link when offline.
-    }
-  }
-
   function render(page, path) {
     const get = selector => page.querySelector(selector);
     images = Array.from(page.querySelectorAll('.product-thumbs a'), a => a.getAttribute('href'));
@@ -74,7 +47,9 @@
       const link = related.querySelector('.related-all');
       if (link) link.textContent = 'View All →';
       info.append(related);
-      releases(related, path);
+      const note = related.querySelector('.product-release-note');
+      // The underlying page supplies the latest faction bundle.
+      if (note) note.replaceChildren('Monthly collection bundle — ', note.querySelector('a'));
     }
     viewer.classList.toggle('single', images.length === 1);
     showImage(0);
@@ -85,8 +60,8 @@
   async function open(path) {
     const controller = request = new AbortController();
     viewer.innerHTML = '<button class="dismiss" aria-label="Close viewer">×</button><p role="status">Loading miniature…</p>';
-    viewer.showModal();
     try {
+      viewer.showModal();
       const response = await fetch(path, {signal:controller.signal});
       if (!response.ok) throw Error('Product unavailable');
       // Parse inertly so unrelated page assets and scripts stay unloaded.
@@ -103,9 +78,16 @@
     if (!a || a.target || a.hasAttribute('download') || event.defaultPrevented ||
         event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     history.pushState({...history.state, miniPath:a.pathname}, '', a.href);
+    open(a.pathname).catch(() => location.replace(a.href));
     event.preventDefault();
-    open(a.pathname);
   });
+
+  // Returning to a gallery hash must not reapply its initial category
+  // over the collection the visitor subsequently selected.
+  window.addEventListener('hashchange', event => {
+    if (new URL(event.oldURL).pathname.startsWith('/products/') &&
+        location.pathname === '/gallery/') event.stopImmediatePropagation();
+  }, true);
 
   window.addEventListener('popstate', event => {
     returning = false;
