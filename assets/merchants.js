@@ -48,7 +48,6 @@
   var landPathD = '';
   var baseProj = null;
   var currentVb = null;
-  var animRaf = 0;
 
   var state = {
     region: 'World',
@@ -607,39 +606,6 @@
     box.appendChild(svg);
   }
 
-  function animateToViewBox(nextVb) {
-    if (!nextVb) return;
-    if (animRaf) { cancelAnimationFrame(animRaf); animRaf = 0; }
-    if (reduceMotion || !currentVb) {
-      drawMap(nextVb);
-      return;
-    }
-    var from = currentVb.slice();
-    var start = performance.now();
-    var dur = 320;
-    var svg = box && box.querySelector('svg');
-    if (!svg) { drawMap(nextVb); return; }
-    function step(now) {
-      var t = Math.min(1, (now - start) / dur);
-      var ease = 1 - Math.pow(1 - t, 3);
-      var cur = [
-        from[0] + (nextVb[0] - from[0]) * ease,
-        from[1] + (nextVb[1] - from[1]) * ease,
-        from[2] + (nextVb[2] - from[2]) * ease,
-        from[3] + (nextVb[3] - from[3]) * ease
-      ];
-      currentVb = cur;
-      svg.setAttribute('viewBox', cur.map(function (n) { return n.toFixed(2); }).join(' '));
-      if (t < 1) {
-        animRaf = requestAnimationFrame(step);
-      } else {
-        animRaf = 0;
-        drawMap(nextVb);
-      }
-    }
-    animRaf = requestAnimationFrame(step);
-  }
-
   function highlightListRow(id, on) {
     var li = list.querySelector('li[data-i="' + id + '"]');
     if (li) li.classList.toggle('hot', Boolean(on));
@@ -680,7 +646,7 @@
       var target = state.country
         ? viewBoxForPoints(filtered.filter(function (m) { return m.lat != null && m.lng != null; }))
         : viewBoxForRegion(state.region);
-      animateToViewBox(target);
+      drawMap(target);
     } else {
       drawMap(currentVb);
     }
