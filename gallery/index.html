@@ -775,6 +775,12 @@ Object.entries(CATEGORY_MAP).forEach(([cat, cols]) => {
 
 let allProducts=[], activeCategory="All", activeCollection="All";
 
+function getProductCollections(p) {
+  return (Array.isArray(p.collections) && p.collections.length)
+    ? p.collections
+    : (p.collection ? [p.collection] : []);
+}
+
 function getProductCategory(p) {
   return COL_TO_CAT[p.collection] || p.category || "";
 }
@@ -784,9 +790,9 @@ function getCategories() {
 }
 
 function getCollectionsForCategory(cat) {
-  if (cat === "All") return [...new Set(allProducts.map(p=>p.collection).filter(Boolean))].sort();
+  if (cat === "All") return [...new Set(allProducts.flatMap(getProductCollections))].sort();
   const catCols = CATEGORY_MAP[cat] || [];
-  return catCols.filter(c => allProducts.some(p => p.collection === c));
+  return catCols.filter(c => allProducts.some(p => getProductCollections(p).includes(c)));
 }
 
 async function loadProducts() {
@@ -802,11 +808,12 @@ async function loadProducts() {
 // and a collection with no category goes under "Other".
 function autoMapNewCollections() {
   allProducts.forEach(p => {
-    const col = p.collection;
-    if (!col || COL_TO_CAT[col]) return;
-    const cat = p.category || "Other";
-    (CATEGORY_MAP[cat] = CATEGORY_MAP[cat] || []).push(col);
-    COL_TO_CAT[col] = cat;
+    getProductCollections(p).forEach(col => {
+      if (!col || COL_TO_CAT[col]) return;
+      const cat = (col === p.collection && p.category) ? p.category : "Other";
+      (CATEGORY_MAP[cat] = CATEGORY_MAP[cat] || []).push(col);
+      COL_TO_CAT[col] = cat;
+    });
   });
 }
 
@@ -815,8 +822,8 @@ function normalizeReleaseBundles() {
   const isSci = /sci[\s_-]?fi/i, isFan = /fantasy/i, isRel = /release/i;
   allProducts.forEach(p => {
     if (!isRel.test(p.name)) return;
-    if (isSci.test(p.name)) p.collection = "SCI-FI Bundle Set Collection";
-    else if (isFan.test(p.name)) p.collection = "Fantasy Bundle Set Collection";
+    if (isSci.test(p.name)) { p.collection = "SCI-FI Bundle Set Collection"; delete p.collections; }
+    else if (isFan.test(p.name)) { p.collection = "Fantasy Bundle Set Collection"; delete p.collections; }
   });
 }
 
@@ -841,7 +848,7 @@ function parseCSVLine(line) {
 }
 
 function init() {
-  const cols = [...new Set(allProducts.map(p=>p.collection).filter(Boolean))].sort();
+  const cols = [...new Set(allProducts.flatMap(getProductCollections))].sort();
   document.getElementById("total-count").textContent = allProducts.length.toLocaleString();
   document.getElementById("collection-count").textContent = cols.length;
   const sidebarCats = document.getElementById("sidebar-cats");
@@ -960,13 +967,14 @@ function applyFilters() {
   const sort = document.getElementById("sort-select").value;
 
   let results = allProducts.filter(p => {
+    const pCols = getProductCollections(p);
     if (activeCollection !== "All") {
-      if (p.collection !== activeCollection) return false;
+      if (!pCols.includes(activeCollection)) return false;
     } else if (activeCategory !== "All") {
-      if (COL_TO_CAT[p.collection] !== activeCategory) return false;
+      if (!pCols.some(c => (COL_TO_CAT[c] || (c === p.collection ? p.category : "")) === activeCategory)) return false;
     }
     if (q) {
-      const hay = (p.name + " " + p.tags + " " + p.collection).toLowerCase();
+      const hay = (p.name + " " + p.tags + " " + pCols.join(" ")).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;

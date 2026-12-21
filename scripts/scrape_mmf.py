@@ -109,7 +109,7 @@ SLUG_TO_CATEGORY = {
 }
 
 CSV_FIELDS = [
-    "id", "name", "url", "category", "collection", "collection_id",
+    "id", "name", "url", "category", "collection", "collection_id", "collections",
     "description", "price", "currency", "published_at",
     "tags", "image_url", "image_urls", "likes_count", "is_free", "status",
 ]
@@ -159,8 +159,23 @@ def fetch_all_collections():
     return all_collections
 
 
+def _primary_collection_rank(entry):
+    """Prefer specific mapped faction collections over catch-all, excluded, or FREE STL buckets."""
+    slug = (entry.get("slug") or "").lower()
+    cat = entry.get("category") or ""
+    if slug == "free-stl":
+        return 4
+    if not cat:
+        return 3
+    if slug == "anime-fanart":
+        return 2
+    if slug == "scifi" or cat == "Bundles":
+        return 1
+    return 0
+
+
 def build_product_collection_map(collections):
-    mapping = {}
+    by_object = {}
     print(f"\n[3/3] Mapping products to {len(collections)} collections...")
     print("-" * 50)
     for col in collections:
@@ -172,7 +187,8 @@ def build_product_collection_map(collections):
         category = SLUG_TO_CATEGORY.get(slug, "")
 
         page = 1
-        col_count = 0
+        seen_ids = set()
+        fetched_in_col = 0
         while True:
             data = api_get(f"/collections/{col_id}/objects", {"per_page": PER_PAGE, "page": page})
             if data is None:
@@ -180,25 +196,46 @@ def build_product_collection_map(collections):
             items = data.get("items") or data.get("objects") or data.get("results") or []
             if not items:
                 break
+            fetched_in_col += len(items)
             for obj in items:
                 obj_id = obj.get("id")
-                if obj_id and obj_id not in mapping:
-                    mapping[obj_id] = {
+                if obj_id and obj_id not in seen_ids:
+                    seen_ids.add(obj_id)
+                    by_object.setdefault(obj_id, []).append({
                         "collection":    col_name,
                         "collection_id": col_id,
                         "category":      category,
                         "slug":          slug,
-                    }
-                    col_count += 1
+                    })
             total = data.get("total_count") or data.get("total") or 0
-            if (total and col_count >= total) or len(items) < PER_PAGE:
+            if (total and fetched_in_col >= total) or len(items) < PER_PAGE:
                 break
             page += 1
             time.sleep(0.3)
         if not category:
             UNMAPPED.append(f"{col_name} (slug: {slug})")
         cat_label = f"[{category}]" if category else "[unmapped]"
-        print(f"  ✓ {cat_label} '{col_name}' — {col_count} products  (slug: {slug})")
+        print(f"  ✓ {cat_label} '{col_name}' — {len(seen_ids)} products  (slug: {slug})")
+
+    mapping = {}
+    multi_count = 0
+    for obj_id, entries in by_object.items():
+        primary = min(entries, key=_primary_collection_rank)
+        col_names = [primary["collection"]]
+        for entry in entries:
+            name = entry["collection"]
+            if name and name not in col_names:
+                col_names.append(name)
+        if len(col_names) > 1:
+            multi_count += 1
+        mapping[obj_id] = {
+            "collection":    primary["collection"],
+            "collection_id": primary["collection_id"],
+            "category":      primary["category"],
+            "slug":          primary["slug"],
+            "collections":   col_names,
+        }
+    print(f"  Total mapped products: {len(mapping)} ({multi_count} in multiple collections)")
     return mapping
 
 
@@ -308,6 +345,7 @@ def extract_fields(obj, collection_map):
         "category":      col_info.get("category", ""),
         "collection":    col_info.get("collection", ""),
         "collection_id": col_info.get("collection_id", ""),
+        "collections":   json.dumps(col_info.get("collections", []), separators=(",", ":"), ensure_ascii=False),
         "description":   extract_description(obj),
         "price":         price,
         "currency":      currency,

@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from build_gallery import CATEGORY_MAP as GALLERY_CATEGORY_MAP
 from build_products import (
     UNIT_TYPE_ORDER,
     build_product_pages,
@@ -35,6 +36,7 @@ from product_catalog import (
     normalize_release_bundle,
     page_file_for_route,
     page_html_hash,
+    product_collections,
     product_path,
     public_name,
     resolve_page_lastmod,
@@ -377,7 +379,11 @@ def load_products():
     for p in products:
         p["product_path"] = product_path(p)
     for p in products:
-        if p.get("collection") in DISPLAY_NAME:
+        cols = product_collections(p, display=True)
+        p["collections"] = cols
+        if cols:
+            p["collection"] = cols[0]
+        elif p.get("collection") in DISPLAY_NAME:
             p["collection"] = DISPLAY_NAME[p["collection"]]
     return products
 
@@ -662,25 +668,48 @@ def main():
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     products = load_products()
     csv_descriptions = load_csv_descriptions()
+    primary_by_col = defaultdict(list)
     by_col = defaultdict(list)
+    seen_in_col = defaultdict(set)
+    product_factions = defaultdict(list)
     for p in products:
+        url = p["url"]
         if p.get("collection"):
-            by_col[p["collection"]].append(p)
+            primary_by_col[p["collection"]].append(p)
+        for col in p.get("collections") or ([p["collection"]] if p.get("collection") else []):
+            if url not in seen_in_col[col]:
+                seen_in_col[col].add(url)
+                by_col[col].append(p)
+                product_factions[url].append(col)
 
-    # Collection -> category (majority vote of its products; blank -> Other)
+    # Fallback map for secondary-only collections (e.g. FREE STL if all freebies also belong to a faction)
+    fallback_col_cat = {}
+    for gcat, gcols in GALLERY_CATEGORY_MAP.items():
+        seo_cat = "Other" if gcat == "Free STL" else gcat
+        for gcol in gcols:
+            fallback_col_cat[DISPLAY_NAME.get(gcol, gcol)] = seo_cat
+
+    # Collection -> category (majority vote of primary products so guest models never skew a page's category)
     col_cat = {}
-    for col, items in by_col.items():
-        cats = Counter(p.get("category") or "Other" for p in items)
-        col_cat[col] = cats.most_common(1)[0][0]
+    for col in by_col:
+        primary_items = primary_by_col.get(col)
+        if primary_items:
+            cats = Counter(p.get("category") or "Other" for p in primary_items)
+            col_cat[col] = cats.most_common(1)[0][0]
+        else:
+            col_cat[col] = fallback_col_cat.get(col, "Other")
         if col_cat[col] not in CATEGORY_COPY:
             CATEGORY_COPY[col_cat[col]] = CATEGORY_COPY["Other"]
             CATEGORY_ORDER.insert(-1, col_cat[col])
 
-    # Cross-list (after the category vote, so a guest model never changes a page's category)
+    # Cross-list fallback for models still tagged in one MMF collection (deduped against multi-collection)
     for p in products:
+        url = p["url"]
         for pat, target in CROSS_LIST:
-            if target in by_col and p.get("collection") != target and pat.search(p.get("name", "")):
+            if target in by_col and url not in seen_in_col[target] and pat.search(p.get("name", "")):
+                seen_in_col[target].add(url)
                 by_col[target].append(p)
+                product_factions[url].append(target)
 
     # All monthly release bundles sorted newest-first for cross-linking
     all_bundles = sorted(
@@ -697,6 +726,7 @@ def main():
 
     pages = []  # (url, lastmod)
     hub_sections = defaultdict(list)
+    hub_cat_urls = defaultdict(set)
     faction_meta = {}
 
     for col, items in sorted(by_col.items()):
@@ -849,6 +879,7 @@ def main():
         )
         pages.append((url, latest))
         hub_sections[cat].append((clean_col, slug, len(items), newest))
+        hub_cat_urls[cat].update(p["url"] for p in items)
 
     # Hub page
     total = len(products)
@@ -862,7 +893,7 @@ def main():
             f'<a class="col" href="/factions/{slug}/"><img src="{esc(nw["image_url"])}" alt="{esc(col)}" loading="lazy">'
             f'<div><b>{esc(col)}</b><span>{n} miniatures</span></div></a>'
             for col, slug, n, nw in sorted(cols, key=lambda c: -c[2]))
-        n_minis = sum(c[2] for c in cols)
+        n_minis = len(hub_cat_urls[cat])
         blocks.append(
             f'<details class="cat"><summary><span class="cat-name">{esc(noun)}</span>'
             f'<span class="cat-meta">{len(cols)} faction{"s" if len(cols) != 1 else ""} · {n_minis:,} miniatures</span>'
@@ -894,6 +925,7 @@ A new, usable army release lands every month.</p>
         SITE_URL,
         descriptions_by_url=csv_descriptions,
         faction_meta=faction_meta,
+        product_factions=product_factions,
     )
     newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
 

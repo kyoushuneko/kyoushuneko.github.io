@@ -64,6 +64,62 @@ def normalize_release_bundle(name, collection, category=""):
     return normalize_collection_name(collection), category or ""
 
 
+def parse_collections(value):
+    """Parse a JSON-encoded list, list/tuple, or single string of collection names."""
+    if not value:
+        return []
+    if isinstance(value, (list, tuple)):
+        raw_items = value
+    elif isinstance(value, str):
+        text = value.strip()
+        if not text:
+            return []
+        if text.startswith("["):
+            try:
+                parsed = json.loads(text)
+                raw_items = parsed if isinstance(parsed, list) else [text]
+            except ValueError:
+                raw_items = [text]
+        else:
+            raw_items = [text]
+    else:
+        return []
+    seen = set()
+    out = []
+    for item in raw_items:
+        norm = normalize_collection_name(item)
+        if norm and norm not in seen:
+            seen.add(norm)
+            out.append(norm)
+    return out
+
+
+def product_collections(product, display=False):
+    """Return ordered, deduplicated collection names for a product (primary first)."""
+    name = product.get("name")
+    primary, cat = normalize_release_bundle(name, product.get("collection"), product.get("category"))
+    # Monthly release bundles stay strictly in Bundles so they never pollute faction unit grids.
+    if cat == "Bundles" and RELEASE_NAME.search(str(name or "")):
+        raw = [primary] if primary else []
+    else:
+        raw = []
+        if primary:
+            raw.append(primary)
+        for col in parse_collections(product.get("collections")):
+            if col not in raw:
+                raw.append(col)
+    if not display:
+        return raw
+    seen = set()
+    out = []
+    for col in raw:
+        mapped = DISPLAY_NAME.get(col, col)
+        if mapped and mapped not in seen:
+            seen.add(mapped)
+            out.append(mapped)
+    return out
+
+
 def sanitize_tags(value):
     """Strip restricted terms from tag lists in generated output without altering source CSV."""
     if not value:

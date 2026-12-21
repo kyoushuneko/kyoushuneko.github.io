@@ -16,7 +16,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-from product_catalog import sync_sitemap_lastmods
+from product_catalog import product_collections, sync_sitemap_lastmods
 from site_header import HEADER_CSS, header_html, sync_header  # one shared header
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -252,8 +252,12 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 
 
 def faction_counts():
-    rows = list(csv.DictReader(open(ROOT / "kyoushuneko_products.csv", encoding="utf-8")))
-    return len(rows), Counter(r["collection"] for r in rows)
+    rows = list(csv.DictReader(open(ROOT / "kyoushuneko_products.csv", encoding="utf-8-sig")))
+    counts = Counter()
+    for r in rows:
+        for col in product_collections(r):
+            counts[col] += 1
+    return len(rows), counts
 
 
 def faction_list(names, counts):
@@ -305,7 +309,8 @@ def pick_hero(today=None):
     except OSError:
         return FALLBACK_HERO
     ok = [r for r in rows if r.get("image_url") and not HERO_SKIP.search(r["name"])
-          and not any(s in (r.get("collection") or "") for s in HERO_SKIP_COLLECTIONS)]
+          and not any(s in (r.get("collection") or "") for s in HERO_SKIP_COLLECTIONS)
+          and not any("Anime" in c for c in product_collections(r))]
     ww = [r for r in ok if HERO_WW.search(r["name"])]
     fan = [r for r in ok if r.get("category") == "Fantasy" and not HERO_WW.search(r["name"])]
     day = (today or datetime.date.today()).toordinal() // HERO_DAYS
@@ -361,7 +366,8 @@ def pick_showcase(today=None):
         return fallback
     ok = [r for r in rows if r.get("image_url") and r.get("collection") and not HERO_SKIP.search(r["name"])
           and "Bundle" not in r["collection"]
-          and not any(s in r["collection"] for s in HERO_SKIP_COLLECTIONS)]
+          and not any(s in r["collection"] for s in HERO_SKIP_COLLECTIONS)
+          and not any("Anime" in c for c in product_collections(r))]
     ww = [r for r in ok if HERO_WW.search(r["name"]) and (r["collection"] in WW2_FACTIONS or r["collection"] == "Scifi")]
     fan = [r for r in ok if r.get("category") == "Fantasy" and not HERO_WW.search(r["name"])]
     rng = random.Random((today or datetime.date.today()).toordinal() // HERO_DAYS)
