@@ -28,6 +28,7 @@ PATREON_JOIN = "https://www.patreon.com/c/Kyoushuneko_Miniatures/membership"
 PATREON_MERCHANT = "https://www.patreon.com/checkout/Kyoushuneko_Miniatures?rid=10095922"
 MMF = "https://www.myminifactory.com/users/kyoushuneko"
 MMF_TRIBES = "https://www.myminifactory.com/tribes/kyoushuneko"
+MMF_TRIBES_PAGE = "https://www.myminifactory.com/users/kyoushuneko?show=tribe"
 MMF_STORE = "https://www.myminifactory.com/users/kyoushuneko?show=store"
 CULTS = "https://cults3d.com/en/users/kyoushuneko_miniatures/3d-models"
 DISCORD = "https://discord.gg/TsUdkq4"
@@ -80,16 +81,21 @@ def load_sellers():
         r["email"] = ""
         r["official"] = "kyoushuneko" in r["name"].lower()
 
+    updated = ""
     try:
         req = urllib.request.Request(MERCHANTS_API, headers={"User-Agent": "kyoushuneko-site-build/1.0"})
         with urllib.request.urlopen(req, timeout=8) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
         live = payload.get("merchants") if isinstance(payload, dict) and payload.get("ok") else None
+        if isinstance(payload, dict):
+            raw_updated = str(payload.get("updated") or "").strip()[:10]
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw_updated):
+                updated = raw_updated
     except Exception:
         live = None
 
     if not live:
-        return csv_rows
+        return csv_rows, ""
 
     rows = []
     seen = set()
@@ -125,10 +131,10 @@ def load_sellers():
 
     region_order = {"Europe": 0, "North America": 1, "Oceania": 2, "Australia": 2, "Asia": 3, "South America": 4, "Other": 5}
     rows.sort(key=lambda r: (region_order.get(r["region"], 9), r["name"].lower()))
-    return rows
+    return rows, updated
 
 
-SELLERS = load_sellers()
+SELLERS, SELLERS_UPDATED = load_sellers()
 STOCKISTS = {}
 for _r in SELLERS:
     STOCKISTS.setdefault(_r["region"], []).append((_r["name"], _r["url"], _r["place"]))
@@ -174,9 +180,9 @@ def shell(path, title, desc, body, jsonld=None, image=None):
     canonical = SITE + path
     video_page = path in ("/", "/as-seen-on/")
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
-    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</", "<\\/")}</script>' for x in lds)
     og_image = image or FALLBACK_HERO[0][0]
-    site_css_v = 22 if path == "/where-to-buy/" else (20 if video_page else 19)
+    site_css_v = 23 if path == "/where-to-buy/" else (20 if video_page else 19)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -572,7 +578,7 @@ def merchants(counts):
     The licence covers physical prints only: the STL files themselves can never be sold or shared.</p>
     <div class="btns">
       <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Join the Merchant tier on Patreon</a>
-      <a class="btn btn-green" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+      <a class="btn btn-green" href="{MMF_TRIBES_PAGE}" rel="noopener">Join on MyMiniFactory Tribes</a>
     </div>
   </div>
 </section>
@@ -583,7 +589,7 @@ def merchants(counts):
     <div class="prose">
       <ul>
         <li><b>A commercial print licence</b> to sell physical 3D prints made from Kyoushuneko STL files.</li>
-        <li><b>A listing as a licensed merchant</b> on our <a href="/where-to-buy/">licensed merchants page</a>, where buyers who search for Kyoushuneko prints find your shop.</li>
+        <li><b>A listing as a licensed merchant</b> on our <a href="/where-to-buy/">official list of licensed Kyoushuneko Merchants</a>, where buyers who search for Kyoushuneko prints find your shop.</li>
         <li><b>Every monthly release,</b> Weird War / sci-fi and Fantasy, plus the welcome packs.</li>
         <li><b>Files for resin printing:</b> Lychee files, unsupported STLs, and pre-supported STLs when available.</li>
         <li><b>Listing material:</b> use our official renders or photos of your prints in your shop listings.</li>
@@ -832,21 +838,65 @@ def where_to_buy():
             "officialStores": official_rows,
             "apiUrl": MERCHANTS_API,
             "worldUrl": f"{ASSET_ROOT}assets/world-110m.json",
+            "updated": SELLERS_UPDATED,
         },
         ensure_ascii=False,
     ).replace("</", "<\\/")
     countries = len(country_counts) or len({r["country"] for r in SELLERS if r.get("country")})
+    verified_html = (
+        f'<p class="verified-date" id="merchant-verified">List last verified: '
+        f'<time id="merchant-verified-date" datetime="{esc(SELLERS_UPDATED)}">{esc(SELLERS_UPDATED)}</time></p>'
+        if SELLERS_UPDATED
+        else '<p class="verified-date" id="merchant-verified" hidden>List last verified: '
+             '<time id="merchant-verified-date"></time></p>'
+    )
+    wtb_title = "Official List of Licensed Kyoushuneko Merchants | Buy Prints"
+    wtb_desc = (
+        "Check the official list of licensed Kyoushuneko Merchants holding a current commercial licence "
+        "to sell physical 3D prints of our miniatures worldwide."
+    )
+    item_elements = []
+    for idx, r in enumerate(SELLERS, 1):
+        org = {"@type": "Organization", "name": r["name"]}
+        if r.get("url", "").startswith(("https://", "http://")):
+            org["url"] = r["url"]
+        addr = {}
+        if r.get("city") and r["city"] != "Online":
+            addr["addressLocality"] = r["city"]
+        if r.get("state"):
+            addr["addressRegion"] = r["state"]
+        if r.get("country"):
+            addr["addressCountry"] = r["country"]
+        if addr:
+            org["address"] = {"@type": "PostalAddress", **addr}
+        item_elements.append({"@type": "ListItem", "position": idx, "item": org})
+    wtb_ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Official list of licensed Kyoushuneko Merchants",
+        "description": wtb_desc,
+        "url": SITE + "/where-to-buy/",
+        "mainEntity": {
+            "@type": "ItemList",
+            "name": "Licensed Kyoushuneko Merchants",
+            "numberOfItems": len(item_elements),
+            "itemListElement": item_elements,
+        },
+    }
+    if SELLERS_UPDATED:
+        wtb_ld["dateModified"] = SELLERS_UPDATED
     body = f"""
 <section class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Physical prints</div>
-    <h1>Licensed Kyoushuneko merchants</h1>
-    <p class="lead">No 3D printer? These licensed merchants in <span id="merchant-country-count">{countries}</span> countries hold our
-    commercial licence and sell physical prints of our designs. Contact each shop directly for prices,
+    <h1>Official list of licensed Kyoushuneko Merchants</h1>
+    <p class="lead">These shops in <span id="merchant-country-count">{countries}</span> countries hold a current
+    commercial licence to sell physical prints of Kyoushuneko miniatures. Contact each shop directly for prices,
     materials and shipping.</p>
     <p class="muted" style="max-width:42em;margin-top:12px">Kyoushuneko Miniatures makes digital STL files only. Each merchant
     is an independent business that handles its own orders, payments, print quality and shipping, so please
     contact the merchant about any purchase.</p>
+    {verified_html}
   </div>
 </section>
 <section class="section-tight">
@@ -868,7 +918,6 @@ def where_to_buy():
         <button type="button" id="map-reset-zoom" class="map-reset-btn" hidden>Reset zoom</button>
         <div class="map-tooltip" id="map-tooltip" role="tooltip" hidden></div>
       </div>
-      <ul class="stockists finder-list" id="seller-list">{items}</ul>
       <div class="merchant-backdrop" id="merchant-backdrop" hidden></div>
       <aside class="merchant-card" id="merchant-card" role="dialog" aria-modal="false" aria-labelledby="mc-name" hidden>
         <div class="mc-handle" aria-hidden="true"></div>
@@ -878,14 +927,16 @@ def where_to_buy():
             <h3 id="mc-name"></h3>
             <p class="mc-place" id="mc-place"></p>
           </div>
-          <button type="button" class="mc-close" id="mc-close" aria-label="Close merchant details">&times;</button>
         </div>
         <div class="mc-actions">
           <a class="btn btn-red" id="mc-visit" href="#" rel="noopener noreferrer" target="_blank">Visit store</a>
           <a class="mc-email" id="mc-email" href="#" hidden></a>
         </div>
+        <button type="button" class="mc-close" id="mc-close" aria-label="Close merchant details">&times;</button>
       </aside>
+      <ul class="stockists finder-list" id="seller-list">{items}</ul>
     </div>
+    <p class="merchant-disclaimer">Sellers not shown on this list are not current licensed Kyoushuneko Merchants. Kyoushuneko cannot offer support for purchases made from sellers who are not on this list.</p>
     <p class="notice">Kyoushuneko Merchant but not on the list? Email <a href="mailto:{EMAIL}">{EMAIL}</a>
     with your shop name, location and link, and we'll add you once we've confirmed your Merchant subscription.</p>
   </div>
@@ -913,11 +964,9 @@ def where_to_buy():
 <script src="{ASSET_ROOT}assets/vendor/d3-array.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/d3-geo.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/topojson-client.min.js" defer></script>
-<script src="{ASSET_ROOT}assets/merchants.js?v=1" defer></script>
+<script src="{ASSET_ROOT}assets/merchants.js?v=2" defer></script>
 """
-    return shell("/where-to-buy/", "Licensed Kyoushuneko Merchants | Buy Printed Miniatures",
-                 "Find a licensed merchant selling printed Kyoushuneko Weird War, WW2 and Fantasy miniatures on our world "
-                 "map: licensed merchants in Europe, North America, Australia and Japan.", body)
+    return shell("/where-to-buy/", wtb_title, wtb_desc, body, wtb_ld)
 
 
 def welcome():

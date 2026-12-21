@@ -758,6 +758,7 @@
     cardEl.setAttribute('aria-modal', isMobile ? 'true' : 'false');
     cardEl.hidden = false;
     if (backdropEl) backdropEl.hidden = !isMobile;
+    if (!isMobile && cardEl.scrollIntoView) cardEl.scrollIntoView({ block: 'nearest' });
   }
 
   function closeCard(restoreFocus) {
@@ -980,9 +981,12 @@
     fetch(MERCHANTS_API)
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        if (d && d.ok && Array.isArray(d.merchants) && d.merchants.length) {
-          applyMerchants(d.merchants, true);
+        if (!d || !d.ok) return;
+        var u = String(d.updated || '').slice(0, 10), t = document.getElementById('merchant-verified-date');
+        if (/^\d{4}-\d{2}-\d{2}$/.test(u) && u > (cfg.updated || '') && t) {
+          cfg.updated = u; t.textContent = u; t.dateTime = u; t.parentNode.hidden = false;
         }
+        if (Array.isArray(d.merchants) && d.merchants.length) applyMerchants(d.merchants, true);
       })
       .catch(function () {});
   }
