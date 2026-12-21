@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from build_gallery import CATEGORY_MAP as GALLERY_CATEGORY_MAP
+from build_gallery import category_nav, catalog_categories, CATEGORY_MAP as GALLERY_CATEGORY_MAP
 from build_products import (
     UNIT_TYPE_ORDER,
     build_product_pages,
@@ -374,6 +374,9 @@ def load_products():
     h = (ROOT / "gallery" / "index.html").read_text(encoding="utf-8")
     m = re.search(r"allProducts = (\[.*?\]);\r?\n", h, re.S)
     products = json.loads(m.group(1))
+    nav = category_nav(products)
+    categories, _ = catalog_categories(products)
+    col_to_cat = {col: cat for cat, cols in categories.items() for col in cols}
     for p in products:  # same rule as the gallery: monthly release bundles live under Bundles
         col, cat = normalize_release_bundle(p.get("name"), p.get("collection"), p.get("category"))
         if col != (p.get("collection") or ""):
@@ -382,13 +385,14 @@ def load_products():
     for p in products:
         p["product_path"] = product_path(p)
     for p in products:
+        p["nav_categories"] = {col_to_cat.get(c) for c in product_collections(p)}
         cols = product_collections(p, display=True)
         p["collections"] = cols
         if cols:
             p["collection"] = cols[0]
         elif p.get("collection") in DISPLAY_NAME:
             p["collection"] = DISPLAY_NAME[p["collection"]]
-    return products
+    return products, nav, {DISPLAY_NAME.get(c, c): cat for c, cat in col_to_cat.items()}
 
 
 def load_csv_descriptions():
@@ -412,7 +416,7 @@ def price_label(p):
     return f"${float(p['price']):.2f}"
 
 
-def page(title, description, canonical, body, jsonld=None, disclaimer=None):
+def page(title, description, canonical, body, jsonld=None, disclaimer=None, navigation=""):
     ld = (f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False).replace("<", "\\u003c")}</script>'
           if jsonld else "")
     note = disclaimer or "Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games."
@@ -520,12 +524,16 @@ html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#9aa1aa}}
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/privacy.css?v=2">
 <script src="/assets/privacy.js" defer></script>
+<link rel="stylesheet" href="/assets/category-nav.css">
 </head>
 <body>
 {header_html("/factions/")}
+<div class="catalog-layout">
+{navigation}
 <main>
 {body}
 </main>
+</div>
 <footer>Kyoushuneko Miniatures: 3D-printable STL tabletop miniatures. Files available on
 <a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.<br>
 <small>{html.escape(str(note), quote=False)}</small>
@@ -705,7 +713,12 @@ def main():
     known_dates = load_page_dates(ROOT)
     seo_overrides = load_seo_overrides(ROOT)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    products = load_products()
+    products, nav, col_to_cat = load_products()
+
+    def product_nav(product):
+        return nav(product["nav_categories"])
+
+
     csv_descriptions = load_csv_descriptions()
     primary_by_col = defaultdict(list)
     by_col = defaultdict(list)
@@ -916,7 +929,7 @@ def main():
             else None
         )
         (d / "index.html").write_text(
-            page(title, desc, url, body, jsonld, disclaimer=dnd_note),
+            page(title, desc, url, body, jsonld, disclaimer=dnd_note, navigation=nav([col_to_cat.get(col)])),
             encoding="utf-8",
             newline="\n",
         )
@@ -960,12 +973,13 @@ A new, usable army release lands every month.</p>
                             "sameAs": [PATREON, MMF_PROFILE]}}
     (out_dir / "index.html").write_text(
         page("Kyoushuneko Miniatures: Weird War, WW2 & Fantasy Army STL Miniatures",
-             hub_desc, SITE_URL + "/factions/", hub_body, hub_ld), encoding="utf-8", newline="\n")
+             hub_desc, SITE_URL + "/factions/", hub_body, hub_ld, navigation=nav()), encoding="utf-8", newline="\n")
 
     product_pages = build_product_pages(
         products,
         ROOT,
         SITE_URL,
+        navigation=product_nav,
         descriptions_by_url=csv_descriptions,
         faction_meta=faction_meta,
         product_factions=product_factions,

@@ -838,6 +838,7 @@ def render_product(
     short_name="",
     id_suffix="",
     extra_factions=None,
+    navigation="",
     override=None,
 ):
     override = override if isinstance(override, dict) else {}
@@ -1061,9 +1062,12 @@ def render_product(
 <script src="/assets/privacy.js?v=2" defer></script>
 {gallery_script}
 <script type="application/ld+json">{jsonld}</script>
+<link rel="stylesheet" href="/assets/category-nav.css">
 </head>
 <body>
 {header_html(path)}
+<div class="catalog-layout">
+{navigation}
 <main class="wrap product-page">
   <nav class="product-crumbs" aria-label="Breadcrumb">{crumbs_html}</nav>
   <div{layout}>
@@ -1091,6 +1095,7 @@ def render_product(
   </section>
   {related_section}
 </main>
+</div>
 <footer class="site-footer product-footer">
   <nav class="legal-links" aria-label="Legal">
     <a href="/privacy-policy/">Privacy Policy</a>
@@ -1111,6 +1116,7 @@ def build_product_pages(
     descriptions_by_url=None,
     faction_meta=None,
     product_factions=None,
+    navigation=None,
     seo_overrides=None,
 ):
     manifest = media_manifest(root)
@@ -1177,6 +1183,7 @@ def build_product_pages(
             short_name=short_nm,
             id_suffix=id_suffix,
             extra_factions=extra_factions,
+            navigation=navigation(product) if navigation else "",
             override=seo_overrides.get(product_id(product)),
         )
         if not file.is_file() or file.read_text(encoding="utf-8") != page:

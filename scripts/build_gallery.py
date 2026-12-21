@@ -231,7 +231,7 @@ def normalized_collection(product):
     return col, cat
 
 
-def build_gallery_stats_and_sidebar(products):
+def catalog_categories(products):
     cat_map = {cat: list(cols) for cat, cols in CATEGORY_MAP.items()}
     col_to_cat = {col: cat for cat, cols in cat_map.items() for col in cols}
     present_cols = set()
@@ -244,6 +244,31 @@ def build_gallery_stats_and_sidebar(products):
                 cat_map.setdefault(target_cat, []).append(col)
                 col_to_cat[col] = target_cat
 
+    return cat_map, present_cols
+
+
+def category_nav(products):
+    cat_map, present = catalog_categories(products)
+
+    def render(active=()):
+        links = ['<a href="/gallery/">All Miniatures</a>']
+        for cat, cols in cat_map.items():
+            if present.isdisjoint(cols):
+                continue
+            key = esc(cat.lower().replace(" ", "-"))
+            current = ' class="active"' if cat in active else ""
+            links.append(f'<a href="/gallery/#cat={key}"{current}>{esc(cat)}</a>')
+        return (
+            '<nav class="category-nav" aria-label="Gallery categories">'
+            f'<div><b>{len(products):,}</b> miniatures · <b>{len(present)}</b> collections</div>'
+            + "".join(links) + "</nav>"
+        )
+
+    return render
+
+
+def build_gallery_stats_and_sidebar(products):
+    cat_map, present_cols = catalog_categories(products)
     stats_html = (
         f'    <div class="sidebar-stats"><b id="total-count">{len(products):,}</b> miniatures '
         f'· <b id="collection-count">{len(present_cols)}</b> collections</div>'
@@ -505,6 +530,10 @@ def main():
     updated = replace_block(updated, "gallery-intro", build_gallery_intro(new))
     updated = replace_block(updated, "gallery-grid", build_gallery_grid(new))
 
+    # The generated gallery doubles as the next build's input.
+    script = '<script defer src="/assets/category-nav.js"></script>'
+    if script not in updated:
+        updated = updated.replace("</head>", script + "\n</head>", 1)
     if updated == html:
         print(f"No changes. {len(new)} listings.")
         return
