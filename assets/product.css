@@ -71,6 +71,9 @@
 }
 .product-copy p { max-width: 44em; }
 .product-copy p + p { margin-top: .85rem; }
+.product-copy ul { max-width: 44em; margin: .75rem 0; padding-left: 1.25rem; }
+.product-copy li + li { margin-top: .35rem; }
+.product-copy ul + p { margin-top: .85rem; }
 .product-copy a { color: var(--accent); font-weight: 500; }
 
 .product-specs {

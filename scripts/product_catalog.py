@@ -40,7 +40,7 @@ RESTRICTED_TAG = re.compile(
     re.I,
 )
 CACHE_FILENAME = re.compile(r"[0-9a-f]{20}\.webp")
-MAX_PRODUCT_IMAGES = 6
+MAX_PRODUCT_IMAGES = 12
 OBJECT_PATH = re.compile(r"/object/[^/]+-([0-9]+)/?$")
 RELEASE_NAME = re.compile(r"release", re.I)
 SCIFI_NAME = re.compile(r"sci[\s_-]?fi", re.I)

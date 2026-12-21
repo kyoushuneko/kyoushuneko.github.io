@@ -1,9 +1,11 @@
 import requests
 import csv
+from html.parser import HTMLParser
 import sys
 import time
 import json
 import os
+import re
 from pathlib import Path
 
 from cache_product_images import cache_images, gallery_urls
@@ -200,6 +202,82 @@ def build_product_collection_map(collections):
     return mapping
 
 
+_BLOCK_TAGS = {
+    "p", "div", "h1", "h2", "h3", "h4", "h5", "h6",
+    "ul", "ol", "blockquote", "section", "article", "tr", "table", "dt", "dd",
+}
+_HTML_TAG_RE = re.compile(r"</?(?:p|br|li|ul|ol|div|h[1-6]|strong|em|b|i|a|hr)\b", re.I)
+
+
+class _DescriptionHTMLParser(HTMLParser):
+    """Convert MMF description_html to clean plain text preserving paragraphs and bullet lists."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.skip_depth = 0
+        self.li_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        if t in ("script", "style"):
+            self.skip_depth += 1
+        elif self.skip_depth:
+            return
+        elif t == "br":
+            self.parts.append("\n")
+        elif t == "hr":
+            self.parts.append("\n\n")
+        elif t == "li":
+            self.li_depth += 1
+            self.parts.append("\n- ")
+        elif t in _BLOCK_TAGS:
+            if not (self.li_depth and self.parts and self.parts[-1].endswith("- ")):
+                self.parts.append("\n\n")
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t in ("script", "style") and self.skip_depth:
+            self.skip_depth -= 1
+        elif self.skip_depth:
+            return
+        elif t == "li":
+            self.li_depth = max(0, self.li_depth - 1)
+            self.parts.append("\n")
+        elif t in ("td", "th"):
+            self.parts.append(" ")
+        elif t in _BLOCK_TAGS:
+            self.parts.append("\n" if self.li_depth else "\n\n")
+
+    def handle_data(self, data):
+        if not self.skip_depth:
+            self.parts.append(data)
+
+
+def extract_description(obj):
+    """Prefer MMF description_html so list items and paragraphs never glue together."""
+    raw_html = (obj.get("description_html") or "").strip()
+    raw_plain = (obj.get("description") or "").strip()
+    raw = raw_html or raw_plain
+    if not raw:
+        return ""
+    if raw_html or _HTML_TAG_RE.search(raw):
+        parser = _DescriptionHTMLParser()
+        parser.feed(raw)
+        parser.close()
+        text = "".join(parser.parts)
+    else:
+        text = raw
+    text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\xa0", " ")
+    lines = []
+    for line in text.split("\n"):
+        cleaned = re.sub(r"[ \t]+", " ", line).strip()
+        if cleaned == "-":
+            continue
+        lines.append(cleaned)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
 def extract_fields(obj, collection_map):
     obj_id   = obj.get("id", "")
     col_info = collection_map.get(obj_id, {})
@@ -230,7 +308,7 @@ def extract_fields(obj, collection_map):
         "category":      col_info.get("category", ""),
         "collection":    col_info.get("collection", ""),
         "collection_id": col_info.get("collection_id", ""),
-        "description":   (obj.get("description") or "").replace("\n", " ").strip(),
+        "description":   extract_description(obj),
         "price":         price,
         "currency":      currency,
         "published_at":  obj.get("published_at") or obj.get("created_at", ""),
