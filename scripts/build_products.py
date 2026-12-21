@@ -769,6 +769,7 @@ def render_product(
     release_bundle=None,
     short_name="",
     id_suffix="",
+    extra_factions=None,
 ):
     name = public_name(product["name"])
     collection = public_name(product.get("collection"))
@@ -893,6 +894,18 @@ def render_product(
         )
     elif faction_display:
         spec_rows.append(("Faction", escape(faction_display)))
+    also_links = []
+    for extra_col, extra_slug in (extra_factions or []):
+        extra_clean = clean_collection_label(extra_col)
+        if extra_slug == "free-stl":
+            extra_label = "Free STL samples"
+        elif extra_clean.casefold() == "dungeons and dragons":
+            extra_label = "Dungeons and Dragons-compatible fantasy"
+        else:
+            extra_label = extra_clean
+        also_links.append(f'<a href="/factions/{escape(extra_slug)}/">{escape(extra_label)}</a>')
+    if also_links:
+        spec_rows.append(("Also in", ", ".join(also_links)))
     if category:
         spec_rows.append(("Category", escape(category)))
     if unit_type:
@@ -997,10 +1010,12 @@ def build_product_pages(
     site_url,
     descriptions_by_url=None,
     faction_meta=None,
+    product_factions=None,
 ):
     manifest = media_manifest(root)
     descriptions_by_url = descriptions_by_url or {}
     faction_meta = faction_meta or {}
+    product_factions = product_factions or {}
     valid = [(p, p["product_path"]) for p in products]
     names = Counter(public_name(p["name"]).casefold() for p, route in valid if route)
 
@@ -1041,6 +1056,11 @@ def build_product_pages(
         short_nm = resolved_short[route]
         need_id = names[name] > 1 or final_keys[(short_nm.casefold(), col_key)] > 1
         id_suffix = f" ({product_id(product)})" if need_id else ""
+        extra_factions = [
+            (extra_col, faction_meta[extra_col]["slug"])
+            for extra_col in product_factions.get(product.get("url", ""), [])
+            if extra_col != col and extra_col in faction_meta
+        ]
         page = render_product(
             product,
             route,
@@ -1054,6 +1074,7 @@ def build_product_pages(
             release_bundle=fmeta.get("latest_bundle"),
             short_name=short_nm,
             id_suffix=id_suffix,
+            extra_factions=extra_factions,
         )
         if not file.is_file() or file.read_text(encoding="utf-8") != page:
             file.write_text(page, encoding="utf-8", newline="\n")

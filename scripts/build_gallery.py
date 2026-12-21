@@ -29,6 +29,8 @@ from product_catalog import (
     media_manifest,
     normalize_collection_name,
     normalize_release_bundle,
+    parse_collections,
+    product_collections,
     product_path,
     public_name,
     sanitize_tags,
@@ -179,17 +181,20 @@ def build_gallery_jsonld(products, title, desc):
 
 def build_gallery_intro(products):
     total = len(products)
+    col_to_cat = {col: cat for cat, cols in CATEGORY_MAP.items() for col in cols}
     cols = set()
     ww2_count = 0
     fantasy_count = 0
     for p in products:
-        col, _ = normalize_release_bundle(p.get("name"), p.get("collection"), p.get("category"))
-        if col:
-            cols.add(col)
+        p_cols = product_collections(p)
+        cols.update(p_cols)
         cat = p.get("category") or ""
-        if cat == "WW2":
+        p_cats = {col_to_cat.get(c, "") for c in p_cols}
+        if cat:
+            p_cats.add(cat)
+        if "WW2" in p_cats:
             ww2_count += 1
-        elif cat == "Fantasy":
+        elif "Fantasy" in p_cats:
             fantasy_count += 1
     return (
         '<section class="gallery-intro" aria-labelledby="gallery-heading">\n'
@@ -229,14 +234,13 @@ def build_gallery_stats_and_sidebar(products):
     col_to_cat = {col: cat for cat, cols in cat_map.items() for col in cols}
     present_cols = set()
     for p in products:
-        col, cat = normalized_collection(p)
-        if not col:
-            continue
-        present_cols.add(col)
-        if col not in col_to_cat:
-            target_cat = cat or "Other"
-            cat_map.setdefault(target_cat, []).append(col)
-            col_to_cat[col] = target_cat
+        primary_col, cat = normalized_collection(p)
+        for col in product_collections(p):
+            present_cols.add(col)
+            if col not in col_to_cat:
+                target_cat = (cat if col == primary_col else "") or "Other"
+                cat_map.setdefault(target_cat, []).append(col)
+                col_to_cat[col] = target_cat
 
     stats_html = (
         f'    <div class="sidebar-stats"><b id="total-count">{len(products):,}</b> miniatures '
@@ -391,7 +395,11 @@ def load_csv(path: Path):
             continue
         if (r.get("status") or "approved").strip().lower() != "approved":
             continue
-        out.append({k: (r.get(k) or "").strip() for k in FIELDS})
+        item = {k: (r.get(k) or "").strip() for k in FIELDS}
+        cols = parse_collections(r.get("collections"))
+        if cols:
+            item["collections"] = cols
+        out.append(item)
     return out
 
 
@@ -425,6 +433,15 @@ def main():
                     val = normalize_collection_name(old[k]) if k == "collection" else old[k]
                     p[k] = val
                     kept.append(f"{p['name']} ({k} kept: {val})")
+            if not p.get("collections") and old.get("collections"):
+                old_cols = parse_collections(old.get("collections"))
+                if old_cols:
+                    p["collections"] = old_cols
+        cols = product_collections(p)
+        if len(cols) > 1:
+            p["collections"] = cols
+        else:
+            p.pop("collections", None)
         if not p["is_free"]:
             p["is_free"] = "False"
     # New listing in a collection the scraper's category map doesn't know yet:
