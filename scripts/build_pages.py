@@ -76,6 +76,8 @@ def load_sellers():
         r["place"] = ", ".join(x for x in (r["city"], r["country"]) if x and x != "Online")
         if r["city"] == "Online":
             r["place"] = f"Online store, {r['country']}"
+        r["state"] = ""
+        r["email"] = ""
         r["official"] = "kyoushuneko" in r["name"].lower()
 
     try:
@@ -102,10 +104,13 @@ def load_sellers():
         place = str(m.get("location") or "").strip() or ", ".join(x for x in (city, state, country) if x)
         lat = m.get("lat")
         lng = m.get("lng")
+        email = str(m.get("customerEmail") or "").strip()
         rows.append({
             "name": name,
             "url": _merchant_href(m),
+            "email": email if "@" in email else "",
             "city": city,
+            "state": state,
             "country": country,
             "region": str(m.get("region") or "Other").strip() or "Other",
             "lat": "" if lat is None else str(lat),
@@ -171,7 +176,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     og_image = image or FALLBACK_HERO[0][0]
-    site_css_v = 21 if path == "/where-to-buy/" else (20 if video_page else 19)
+    site_css_v = 22 if path == "/where-to-buy/" else (20 if video_page else 19)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -754,12 +759,44 @@ def _store_initials(name):
     return (words[0][:2] if words else "").upper()
 
 
+def _normalize_country(country):
+    raw = str(country or "").strip()
+    if not raw:
+        return ""
+    aliases = {
+        "united kingdom": "UK",
+        "u.k.": "UK",
+        "great britain": "UK",
+        "gb": "UK",
+        "uk": "UK",
+        "united states": "USA",
+        "united states of america": "USA",
+        "u.s.a.": "USA",
+        "u.s.": "USA",
+        "us": "USA",
+        "usa": "USA",
+    }
+    return aliases.get(raw.lower(), raw)
+
+
 def where_to_buy():
     regions_used = list(STOCKISTS)
+    region_counts = {"World": len(SELLERS)}
+    for r in SELLERS:
+        region_counts[r["region"]] = region_counts.get(r["region"], 0) + 1
     buttons = "".join(
         f'<button type="button" class="region-btn" data-region="{esc(r)}"{" aria-pressed=\"true\"" if r == "World" else " aria-pressed=\"false\""}>'
-        f'{"All regions" if r == "World" else esc(r)}</button>'
+        f'{"All regions" if r == "World" else esc(r)} <span class="btn-count">({region_counts.get(r, 0)})</span></button>'
         for r in ["World"] + regions_used)
+    country_counts = {}
+    for r in SELLERS:
+        c = _normalize_country(r.get("country"))
+        if c:
+            country_counts[c] = country_counts.get(c, 0) + 1
+    chips = "".join(
+        f'<button type="button" class="country-chip" data-country="{esc(c)}" aria-pressed="false">'
+        f'{esc(c)} ({n})</button>'
+        for c, n in sorted(country_counts.items(), key=lambda kv: (-kv[1], kv[0].lower())))
     # Keep static HTML light (no ~175 KB of inline base64 logos); live JS swaps in merchant logos on load.
     items = "".join(
         f'<li data-i="{i}" data-region="{esc(r["region"])}"{" data-official=\"1\"" if r.get("official") else ""}>'
@@ -767,18 +804,38 @@ def where_to_buy():
            if r.get("official")
            else f'<span class="seller-logo seller-logo-fallback" aria-hidden="true">{esc(_store_initials(r["name"]))}</span>')
         + '<div class="seller-meta">'
-        + (f'<a href="{esc(r["url"])}" rel="noopener">{esc(r["name"])}</a>' if r["url"] else f'<strong>{esc(r["name"])}</strong>')
-        + f'<span>{esc(r["place"])}</span></div></li>'
+        + (f'<a href="{esc(r["url"])}" rel="noopener noreferrer">{esc(r["name"])}</a>' if r["url"] else f'<strong>{esc(r["name"])}</strong>')
+        + f'<span>{esc(r["place"])}</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li>'
         for i, r in enumerate(SELLERS))
-    pins = [{"i": i, "name": r["name"], "place": r["place"], "lat": float(r["lat"]), "lng": float(r["lng"])}
-            for i, r in enumerate(SELLERS) if r["lat"] and r["lng"]]
-    official_rows = [
-        {"store": r["name"], "logo": "/icons/icon-180.png", "url": r["url"], "location": r["place"],
-         "country": r["country"], "region": r["region"], "lat": float(r["lat"]) if r["lat"] else None,
-         "lng": float(r["lng"]) if r["lng"] else None, "official": True}
-        for r in SELLERS if r.get("official")
+    ssr_merchants = [
+        {
+            "store": r["name"],
+            "logo": "/icons/icon-180.png" if r.get("official") else "",
+            "url": r["url"],
+            "customerEmail": r.get("email", ""),
+            "city": r.get("city", ""),
+            "state": r.get("state", ""),
+            "country": r.get("country", ""),
+            "location": r["place"],
+            "region": r["region"],
+            "lat": float(r["lat"]) if r["lat"] else None,
+            "lng": float(r["lng"]) if r["lng"] else None,
+            "official": bool(r.get("official")),
+        }
+        for r in SELLERS
     ]
-    countries = len({r["country"] for r in SELLERS if r.get("country")})
+    official_rows = [m for m in ssr_merchants if m["official"]]
+    init_payload = json.dumps(
+        {
+            "merchants": ssr_merchants,
+            "views": REGION_VIEWS,
+            "officialStores": official_rows,
+            "apiUrl": MERCHANTS_API,
+            "worldUrl": f"{ASSET_ROOT}assets/world-110m.json",
+        },
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
+    countries = len(country_counts) or len({r["country"] for r in SELLERS if r.get("country")})
     body = f"""
 <section class="page-head">
   <div class="wrap">
@@ -794,10 +851,40 @@ def where_to_buy():
 </section>
 <section class="section-tight">
   <div class="wrap seller-finder">
+    <div class="finder-controls">
+      <div class="finder-search-wrap">
+        <label class="sr-only" for="merchant-search">Search licensed merchants</label>
+        <input type="search" id="merchant-search" class="finder-search" placeholder="Search shop, city, state or country (e.g. Spain, UK)..." autocomplete="off">
+        <button type="button" id="merchant-search-clear" class="finder-search-clear" aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <button type="button" id="merchant-nearest" class="nearest-btn" aria-pressed="false">Nearest to me</button>
+      <p class="finder-status" id="merchant-status" aria-live="polite">Showing {len(SELLERS)} of {len(SELLERS)} licensed merchants</p>
+    </div>
     <div class="region-btns" id="region-btns" role="group" aria-label="Show merchants in">{buttons}</div>
+    <div class="country-chips" id="country-chips" role="group" aria-label="Filter by country">{chips}</div>
     <div class="finder-grid">
-      <div class="map-box" id="map" role="img" aria-label="World map of licensed Kyoushuneko merchants"></div>
+      <div class="map-stage" id="map-stage">
+        <div class="map-box" id="map" role="region" aria-label="World map of licensed Kyoushuneko merchants"></div>
+        <button type="button" id="map-reset-zoom" class="map-reset-btn" hidden>Reset zoom</button>
+        <div class="map-tooltip" id="map-tooltip" role="tooltip" hidden></div>
+      </div>
       <ul class="stockists finder-list" id="seller-list">{items}</ul>
+      <div class="merchant-backdrop" id="merchant-backdrop" hidden></div>
+      <aside class="merchant-card" id="merchant-card" role="dialog" aria-modal="false" aria-labelledby="mc-name" hidden>
+        <div class="mc-handle" aria-hidden="true"></div>
+        <div class="mc-head">
+          <div class="mc-logo" id="mc-logo"></div>
+          <div class="mc-title-wrap">
+            <h3 id="mc-name"></h3>
+            <p class="mc-place" id="mc-place"></p>
+          </div>
+          <button type="button" class="mc-close" id="mc-close" aria-label="Close merchant details">&times;</button>
+        </div>
+        <div class="mc-actions">
+          <a class="btn btn-red" id="mc-visit" href="#" rel="noopener noreferrer" target="_blank">Visit store</a>
+          <a class="mc-email" id="mc-email" href="#" hidden></a>
+        </div>
+      </aside>
     </div>
     <p class="notice">Kyoushuneko Merchant but not on the list? Email <a href="mailto:{EMAIL}">{EMAIL}</a>
     with your shop name, location and link, and we'll add you once we've confirmed your Merchant subscription.</p>
@@ -822,214 +909,11 @@ def where_to_buy():
     <div class="btns"><a class="btn btn-red" href="/merchants/">Become a licensed merchant</a></div>
   </div>
 </section>
-<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script>
-{{
-let PINS = {json.dumps(pins)};
-const VIEWS = {json.dumps(REGION_VIEWS)};
-const OFFICIAL_STORES = {json.dumps(official_rows)};
-const MERCHANTS_API = {json.dumps(MERCHANTS_API)};
-const REGION_ORDER = ['Europe', 'North America', 'Oceania', 'Australia', 'Asia', 'South America', 'Other'];
-const box = document.getElementById('map'), list = document.getElementById('seller-list');
-const regionBar = document.getElementById('region-btns'), countryCountEl = document.getElementById('merchant-country-count');
-let land = null, region = 'World', active = null;
-function select(i) {{
-  active = i;
-  list.querySelectorAll('li').forEach(li => li.classList.toggle('on', +li.dataset.i === i));
-  draw();
-  const li = list.querySelector('li[data-i="' + i + '"]');
-  if (li) li.scrollIntoView({{block: 'nearest'}});
-}}
-function deoverlap(pins, minDist) {{
-  const out = pins.map(p => ({{...p}}));
-  for (let i = 0; i < out.length; i++) {{
-    let hits = 0;
-    for (let j = 0; j < i; j++) {{
-      const dx = out[i].x - out[j].x, dy = out[i].y - out[j].y;
-      if (Math.hypot(dx, dy) < minDist) hits++;
-    }}
-    if (hits > 0) {{
-      const ang = (hits * 2.39996);
-      out[i].x += Math.cos(ang) * minDist;
-      out[i].y += Math.sin(ang) * minDist;
-    }}
-  }}
-  return out;
-}}
-function draw() {{
-  if (!land || !window.d3) return;
-  const W = box.clientWidth, H = box.clientHeight, v = VIEWS[region] || VIEWS.World;
-  const proj = d3.geoNaturalEarth1().fitExtent([[16, 16], [W - 16, H - 16]],
-    {{type: 'MultiPoint', coordinates: [v[0], v[1], [v[0][0], v[1][1]], [v[1][0], v[0][1]]]}});
-  const path = d3.geoPath(proj);
-  const r = region === 'World' ? 6 : 8;
-  const rawPins = PINS.map(p => {{ const xy = proj([p.lng, p.lat]); return xy ? {{...p, x: xy[0], y: xy[1]}} : null; }})
-    .filter(p => p && p.x > -20 && p.x < W + 20 && p.y > -20 && p.y < H + 20);
-  const pins = deoverlap(rawPins, r * 1.9);
-  box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
-    '<path class="land" d="' + path(land) + '"/>' +
-    pins.map(p => '<circle class="pin' + (p.i === active ? ' on' : '') + '" tabindex="0" data-i="' + p.i +
-      '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '"><title></title></circle>').join('') +
-    '<text class="pin-label" id="pin-label"></text></svg>';
-  const sel = pins.find(p => p.i === active), lab = box.querySelector('#pin-label');
-  if (sel) {{ lab.textContent = sel.name; const right = sel.x < W - 180;
-    lab.setAttribute('x', right ? sel.x + 12 : sel.x - 12); lab.setAttribute('y', sel.y + 5);
-    lab.setAttribute('text-anchor', right ? 'start' : 'end'); }}
-  box.querySelectorAll('.pin').forEach(c => {{
-    const p = PINS.find(q => q.i === +c.dataset.i);
-    if (!p) return;
-    c.querySelector('title').textContent = p.name + (p.place ? ' (' + p.place + ')' : '');
-    c.addEventListener('click', () => select(p.i));
-    c.addEventListener('keydown', e => {{ if (e.key === 'Enter' || e.key === ' ') {{ e.preventDefault(); select(p.i); }} }});
-  }});
-}}
-function setRegion(nextRegion) {{
-  region = nextRegion;
-  regionBar.querySelectorAll('.region-btn').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.region === region)));
-  list.querySelectorAll('li').forEach(li => li.hidden = region !== 'World' && li.dataset.region !== region);
-  draw();
-}}
-regionBar.addEventListener('click', e => {{
-  const b = e.target.closest('.region-btn');
-  if (b) setRegion(b.dataset.region);
-}});
-list.addEventListener('mouseover', e => {{ const li = e.target.closest('li'); if (li) box.querySelectorAll('.pin').forEach(c => c.classList.toggle('hot', c.dataset.i === li.dataset.i)); }});
-list.addEventListener('mouseleave', () => box.querySelectorAll('.pin').forEach(c => c.classList.remove('hot')));
-function merchantHref(m) {{
-  for (const k of ['url', 'otherUrls', 'fb', 'ig', 'tiktok']) {{
-    const v = String(m[k] || '').trim();
-    if (/^https?:\\/\\//i.test(v)) return v;
-  }}
-  const em = String(m.customerEmail || '').trim();
-  return em && em.includes('@') ? 'mailto:' + em : '';
-}}
-function safeLogo(v) {{
-  const s = String(v || '').trim();
-  if (/^data:image\\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
-  if (/^(https?:\\/\\/|\\/icons\\/)/i.test(s)) return s;
-  return '';
-}}
-function storeInitials(name) {{
-  const w = String(name || '').match(/[A-Za-z0-9]+/g) || [];
-  return (w.length >= 2 ? w[0][0] + w[1][0] : (w[0] || '').slice(0, 2)).toUpperCase();
-}}
-function makeLogoFallback(name) {{
-  const el = document.createElement('span');
-  el.className = 'seller-logo seller-logo-fallback';
-  el.setAttribute('aria-hidden', 'true');
-  el.textContent = storeInitials(name);
-  return el;
-}}
-function applyLiveMerchants(merchants) {{
-  const seen = new Set();
-  const rows = [];
-  for (const m of merchants) {{
-    const name = String(m.store || '').trim();
-    if (!name) continue;
-    seen.add(name.toLowerCase().replace(/[^a-z0-9]/g, ''));
-    rows.push({{
-      name,
-      logo: safeLogo(m.logo),
-      href: merchantHref(m),
-      place: String(m.location || [m.city, m.state, m.country].filter(Boolean).join(', ')).trim(),
-      country: String(m.country || '').trim(),
-      region: String(m.region || 'Other').trim() || 'Other',
-      lat: typeof m.lat === 'number' && isFinite(m.lat) ? m.lat : null,
-      lng: typeof m.lng === 'number' && isFinite(m.lng) ? m.lng : null,
-    }});
-  }}
-  for (const off of OFFICIAL_STORES) {{
-    const key = String(off.store || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (!seen.has(key)) {{
-      rows.push({{
-        name: off.store,
-        logo: safeLogo(off.logo),
-        href: off.url || '',
-        place: off.location || '',
-        country: off.country || '',
-        region: off.region || 'Europe',
-        lat: typeof off.lat === 'number' ? off.lat : null,
-        lng: typeof off.lng === 'number' ? off.lng : null,
-      }});
-    }}
-  }}
-  rows.sort((a, b) => {{
-    const ra = REGION_ORDER.indexOf(a.region), rb = REGION_ORDER.indexOf(b.region);
-    return (ra < 0 ? 9 : ra) - (rb < 0 ? 9 : rb) || a.name.localeCompare(b.name);
-  }});
-  const regionsUsed = [...new Set(rows.map(r => r.region))];
-  if (region !== 'World' && !regionsUsed.includes(region)) region = 'World';
-  regionBar.innerHTML = '';
-  for (const r of ['World', ...regionsUsed]) {{
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'region-btn';
-    btn.dataset.region = r;
-    btn.setAttribute('aria-pressed', String(r === region));
-    btn.textContent = r === 'World' ? 'All regions' : r;
-    regionBar.appendChild(btn);
-  }}
-  list.innerHTML = '';
-  const nextPins = [];
-  rows.forEach((r, i) => {{
-    const li = document.createElement('li');
-    li.dataset.i = String(i);
-    li.dataset.region = r.region;
-    if (region !== 'World' && r.region !== region) li.hidden = true;
-    if (r.logo) {{
-      const wrap = document.createElement('span');
-      wrap.className = 'seller-logo';
-      const img = document.createElement('img');
-      img.src = r.logo;
-      img.alt = '';
-      img.width = 40;
-      img.height = 40;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.addEventListener('error', () => wrap.replaceWith(makeLogoFallback(r.name)));
-      wrap.appendChild(img);
-      li.appendChild(wrap);
-    }} else {{
-      li.appendChild(makeLogoFallback(r.name));
-    }}
-    const meta = document.createElement('div');
-    meta.className = 'seller-meta';
-    if (r.href) {{
-      const a = document.createElement('a');
-      a.href = r.href;
-      a.rel = 'noopener';
-      a.textContent = r.name;
-      meta.appendChild(a);
-    }} else {{
-      const strong = document.createElement('strong');
-      strong.textContent = r.name;
-      meta.appendChild(strong);
-    }}
-    const sp = document.createElement('span');
-    sp.textContent = r.place;
-    meta.appendChild(sp);
-    li.appendChild(meta);
-    list.appendChild(li);
-    if (r.lat !== null && r.lng !== null) {{
-      nextPins.push({{i, name: r.name, place: r.place, lat: r.lat, lng: r.lng}});
-    }}
-  }});
-  PINS = nextPins;
-  active = null;
-  const distinctCountries = new Set(rows.map(r => r.country).filter(Boolean)).size;
-  if (countryCountEl && distinctCountries > 0) countryCountEl.textContent = String(distinctCountries);
-  draw();
-}}
-fetch('{ASSET_ROOT}assets/world-110m.json').then(r => r.json()).then(w => {{
-  land = topojson.feature(w, w.objects.land); draw();
-  new ResizeObserver(draw).observe(box);
-}}).catch(() => box.hidden = true);
-fetch(MERCHANTS_API).then(r => r.ok ? r.json() : null).then(d => {{
-  if (d && d.ok && Array.isArray(d.merchants) && d.merchants.length) applyLiveMerchants(d.merchants);
-}}).catch(() => {{}});
-}}
-</script>
+<script id="merchant-init" type="application/json">{init_payload}</script>
+<script src="{ASSET_ROOT}assets/vendor/d3-array.min.js" defer></script>
+<script src="{ASSET_ROOT}assets/vendor/d3-geo.min.js" defer></script>
+<script src="{ASSET_ROOT}assets/vendor/topojson-client.min.js" defer></script>
+<script src="{ASSET_ROOT}assets/merchants.js?v=1" defer></script>
 """
     return shell("/where-to-buy/", "Licensed Kyoushuneko Merchants | Buy Printed Miniatures",
                  "Find a licensed merchant selling printed Kyoushuneko Weird War, WW2 and Fantasy miniatures on our world "
