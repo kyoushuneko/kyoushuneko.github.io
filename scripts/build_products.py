@@ -1055,14 +1055,14 @@ def render_product(
 <meta property="og:url" content="{escape(canonical)}">
 <meta property="og:image" content="{escape(social)}">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/assets/site.css?v=20">
+<link rel="stylesheet" href="/assets/site.css?v=26">
 {HEADER_CSS}
-<link rel="stylesheet" href="/assets/product.css?v=4">
-<link rel="stylesheet" href="/assets/privacy.css?v=3">
+<link rel="stylesheet" href="/assets/product.css?v=5">
+<link rel="stylesheet" href="/assets/privacy.css?v=4">
 <script src="/assets/privacy.js?v=2" defer></script>
 {gallery_script}
 <script type="application/ld+json">{jsonld}</script>
-<link rel="stylesheet" href="/assets/category-nav.css">
+<link rel="stylesheet" href="/assets/category-nav.css?v=2">
 </head>
 <body>
 {header_html(path)}

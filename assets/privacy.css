@@ -2,13 +2,13 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: .5rem 1.15rem;
+  gap: .25rem 1.25rem;
   padding: 1rem;
   color: inherit;
-  font: 500 .9rem/1.5 'Barlow', system-ui, sans-serif;
+  font: 500 15px/1.5 'Barlow', system-ui, sans-serif;
 }
 
-.legal-links a { color: inherit; text-decoration: underline; }
+.legal-links a { color: inherit; text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; padding: 4px 2px; }
 
 .legal-page {
   max-width: 860px;
@@ -36,7 +36,7 @@
   background: #fff;
   color: #141516;
   box-shadow: 0 6px 28px #0004;
-  font: 400 1rem/1.4 'Barlow', system-ui, sans-serif;
+  font: 400 17px/1.45 'Barlow', system-ui, sans-serif;
 }
 
 .cookie-banner[hidden] { display: none; }

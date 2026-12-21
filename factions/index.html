@@ -14,75 +14,77 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<link rel="stylesheet" href="/assets/header.css?v=8">
+<link rel="stylesheet" href="/assets/header.css?v=9">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Barlow,system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}
+body{font-family:Barlow,system-ui,sans-serif;font-size:18px;color:#141516;background:#fff;line-height:1.6}
 a{color:inherit}
 main{max-width:1200px;margin:0 auto;padding:28px 24px 60px}
-.crumbs{font-size:14px;color:#666;margin-bottom:10px} .crumbs a{color:#666}
-h1{font-family:Oswald,sans-serif;font-size:34px;line-height:1.15;text-transform:uppercase;letter-spacing:.01em}
-h2{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin:36px 0 12px;border-bottom:2px solid #e02020;display:inline-block}
-.lead{max-width:760px;margin:12px 0 14px;color:#333;font-size:17px}
-.faction-intro{max-width:780px;margin:12px 0 18px;color:#333;font-size:16px;line-height:1.6}
+.crumbs{font-size:15px;color:#4b5056;margin-bottom:10px} .crumbs a{color:#4b5056;display:inline-flex;align-items:center;min-height:44px}
+h1{font-family:Oswald,sans-serif;font-size:clamp(30px,4vw,40px);line-height:1.15;text-transform:uppercase;letter-spacing:.01em}
+h2{font-family:Oswald,sans-serif;font-size:24px;text-transform:uppercase;margin:36px 0 12px;border-bottom:2px solid #e02020;display:inline-block}
+.lead{max-width:760px;margin:12px 0 14px;color:#2c2f33;font-size:18px}
+.faction-intro{max-width:780px;margin:12px 0 18px;color:#2c2f33;font-size:18px;line-height:1.6}
 .faction-intro p+p{margin-top:10px}
-.faction-meta{font-size:14px;color:#5d6166;margin:6px 0 16px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
-.btn{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:9px 16px;border:2px solid #e02020;text-decoration:none;border-radius:3px}
+.faction-meta{font-size:15px;color:#4b5056;margin:6px 0 16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:16px;letter-spacing:.04em;padding:10px 18px;border:2px solid #e02020;text-decoration:none;border-radius:3px}
 .btn.red{background:#c9231d;color:#fff} .btn:hover{background:#aa1c17;color:#fff;border-color:#aa1c17}
 .btn.green{background:#15743b;border-color:#15743b;color:#fff} .btn.green:hover{background:#105e2f;border-color:#105e2f}
-.section-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:12px 14px;background:#f5f6f5;border:1px solid #e0e0e0;border-radius:4px;align-items:center}
-.section-nav-label{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#666;margin-right:4px}
-.section-nav a{font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:4px 10px;border:1px solid #d4d6d8;border-radius:3px;background:#fff}
+.section-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:12px 14px;background:#f5f6f5;border:1px solid #d8dada;border-radius:4px;align-items:center}
+.section-nav-label{font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#4b5056;margin-right:4px}
+.section-nav a{display:inline-flex;align-items:center;min-height:44px;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:6px 14px;border:1px solid #8a9096;border-radius:3px;background:#fff}
 .section-nav a:hover{border-color:#e02020;color:#c9231d}
 .unit-group{margin-top:10px}
-.unit-group h2 .group-count{font-size:15px;font-weight:400;color:#666;margin-left:6px}
-.release-band{margin-top:24px;padding:16px 18px;background:#f7f7f6;border:1px solid #e0e0e0;border-left:4px solid #c9231d;border-radius:4px}
-.release-band h2{margin:0 0 8px;font-size:19px}
-.release-band p{font-size:15px;color:#333;margin-bottom:10px}
+.unit-group h2 .group-count{font-size:16px;font-weight:400;color:#4b5056;margin-left:6px}
+.release-band{margin-top:24px;padding:16px 18px;background:#f7f7f6;border:1px solid #d8dada;border-left:4px solid #c9231d;border-radius:4px}
+.release-band h2{margin:0 0 8px;font-size:21px}
+.release-band p{font-size:17px;color:#2c2f33;margin-bottom:10px}
 .release-links{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
-.release-links a{display:inline-block;padding:6px 12px;border:1px solid #d0d2d4;border-radius:3px;background:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.release-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #8a9096;border-radius:3px;background:#fff;text-decoration:none;font-size:15px;font-weight:500}
 .release-links a:hover{border-color:#e02020;color:#c9231d}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin-top:14px}
-.card{background:#fff;border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;margin-top:14px}
+.card{background:#fff;border:1px solid #dcdcdc;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
 .card:hover{transform:translateY(-2px);border-color:#e02020;box-shadow:0 4px 20px rgba(224,32,32,0.12)}
 .card-img-wrap{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#efefef}
 .card-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .card:hover .card-img{transform:scale(1.05)}
-.card-body{padding:9px 11px 11px;border-top:1px solid #e0e0e0}
-.card-collection{font-size:9px;font-family:Oswald,sans-serif;letter-spacing:.1em;color:#e02020;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
-.card-name{font-size:13px;font-weight:500;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
-.card-date{font-size:11px;color:#676d75;margin-bottom:4px;letter-spacing:.03em}
-.card-footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.card-price{font-family:Oswald,sans-serif;font-size:14px;font-weight:700}
-.card-price.free{color:#e02020;font-size:11px}
-.mmf-btn{display:inline-block;padding:4px 12px;background:#c9231d;color:#fff;font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
+.card-body{padding:12px 14px 14px;border-top:1px solid #dcdcdc;display:flex;flex-direction:column;flex:1}
+.card-collection{font-size:14px;font-family:Oswald,sans-serif;letter-spacing:.05em;color:#b5201a;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.card-name{font-size:17px;font-weight:500;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+.card-date{font-size:14px;color:#4b5056;margin-bottom:6px;letter-spacing:.02em}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;flex-wrap:wrap}
+.card-price{font-family:Oswald,sans-serif;font-size:17px;font-weight:700}
+.card-price.free{color:#b5201a;font-size:16px}
+.mmf-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:#c9231d;color:#fff;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.05em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}
 .mmf-btn:hover{background:#aa1c17}
-@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
-.cats{margin-top:28px;display:flex;flex-direction:column;gap:10px}
-details.cat{border:1px solid #e0e0e0;border-radius:4px;background:#fff}
+@media(max-width:480px){.grid{grid-template-columns:1fr;gap:14px}}
+.cats{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+details.cat{border:1px solid #dcdcdc;border-radius:4px;background:#fff}
 details.cat[open]{border-color:#e02020}
-details.cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;user-select:none}
+details.cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:56px;padding:16px 18px;user-select:none}
 details.cat summary::-webkit-details-marker{display:none}
 details.cat summary:hover{background:#fafafa}
-.cat-name{font-family:Oswald,sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.01em}
-.cat-meta{color:#666;font-size:14px}
+.cat-name{font-family:Oswald,sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.01em}
+.cat-meta{color:#4b5056;font-size:15px}
 .chev{margin-left:auto;font-size:26px;line-height:1;color:#e02020;transition:transform .2s;transform:rotate(90deg)}
 details.cat[open] .chev{transform:rotate(-90deg)}
 details.cat .cols{padding:0 18px 18px}
 .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:6px}
-.col{display:flex;gap:12px;align-items:center;border:1px solid #e0e0e0;border-radius:4px;padding:8px;text-decoration:none}
+.col{display:flex;gap:12px;align-items:center;border:1px solid #dcdcdc;border-radius:4px;padding:10px 12px;min-height:76px;text-decoration:none}
 .col:hover{border-color:#e02020}
-.col img{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#f5f5f5}
-.col b{font-family:Oswald,sans-serif;font-weight:500;display:block;line-height:1.2} .col span{font-size:13px;color:#666}
-footer{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666;text-align:center}
+.col img{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#f5f5f5;flex-shrink:0}
+.col b{font-family:Oswald,sans-serif;font-size:18px;font-weight:500;display:block;line-height:1.25} .col span{font-size:15px;color:#4b5056}
+footer{border-top:1px solid #dcdcdc;padding:24px;font-size:15px;color:#4b5056;text-align:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+footer small{display:inline-block;font-size:14px;margin-top:4px}
 html[data-theme="dark"]{color-scheme:dark}
 html[data-theme="dark"] body{background:#121417;color:#eceef0}
-html[data-theme="dark"] .crumbs,html[data-theme="dark"] .crumbs a{color:#9aa1aa}
-html[data-theme="dark"] .lead,html[data-theme="dark"] .faction-intro,html[data-theme="dark"] .release-band p{color:#c6cbd1}
-html[data-theme="dark"] .faction-meta,html[data-theme="dark"] .unit-group h2 .group-count,html[data-theme="dark"] .section-nav-label{color:#9aa1aa}
+html[data-theme="dark"] .crumbs,html[data-theme="dark"] .crumbs a{color:#c2c7ce}
+html[data-theme="dark"] .lead,html[data-theme="dark"] .faction-intro,html[data-theme="dark"] .release-band p{color:#d6dae0}
+html[data-theme="dark"] .faction-meta,html[data-theme="dark"] .unit-group h2 .group-count,html[data-theme="dark"] .section-nav-label{color:#c2c7ce}
 html[data-theme="dark"] .section-nav,html[data-theme="dark"] .release-band{background:#1a1d21;border-color:#2a2e33}
-html[data-theme="dark"] .section-nav a,html[data-theme="dark"] .release-links a{background:#121417;border-color:#32373e;color:#eceef0}
+html[data-theme="dark"] .section-nav a,html[data-theme="dark"] .release-links a{background:#121417;border-color:#5a6068;color:#eceef0}
 html[data-theme="dark"] .section-nav a:hover,html[data-theme="dark"] .release-links a:hover{border-color:#e02020;color:#ff827a}
 html[data-theme="dark"] .btn:not(.red):not(.green){color:#eceef0;border-color:#e02020;background:transparent}
 html[data-theme="dark"] .btn:not(.red):not(.green):hover{background:#c9231d;color:#fff}
@@ -93,16 +95,15 @@ a:focus-visible,summary:focus-visible{outline:2px solid #b5201a;outline-offset:2
 .card-img-wrap:focus-visible,.card .mmf-btn:focus-visible{outline-offset:-2px}
 html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] summary:focus-visible{outline-color:#ff827a}
 html[data-theme="dark"] .card-collection,html[data-theme="dark"] .card-price.free,html[data-theme="dark"] .chev{color:#ff827a}
-html[data-theme="dark"] .card-date,html[data-theme="dark"] .cat-meta,html[data-theme="dark"] .col span{color:#9aa1aa}
+html[data-theme="dark"] .card-date,html[data-theme="dark"] .cat-meta,html[data-theme="dark"] .col span{color:#c2c7ce}
 html[data-theme="dark"] details.cat summary:hover{background:#22262c}
 html[data-theme="dark"] details.cat[open],html[data-theme="dark"] .col:hover,html[data-theme="dark"] .card:hover{border-color:#e02020}
-html[data-theme="dark"] footer{border-top-color:#2a2e33;color:#9aa1aa}
+html[data-theme="dark"] footer{border-top-color:#2a2e33;color:#c2c7ce}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Kyoushuneko Miniatures", "url": "https://www.kyoushuneko.com/", "publisher": {"@type": "Organization", "name": "Kyoushuneko Miniatures", "url": "https://www.kyoushuneko.com", "logo": "https://www.kyoushuneko.com/icons/icon-512.png", "sameAs": ["https://www.patreon.com/Kyoushuneko_Miniatures", "https://www.myminifactory.com/users/kyoushuneko"]}}</script>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/privacy.css?v=2">
+<link rel="stylesheet" href="/assets/privacy.css?v=4">
 <script src="/assets/privacy.js" defer></script>
-<link rel="stylesheet" href="/assets/category-nav.css">
 </head>
 <body>
 <!-- site-header -->
@@ -115,8 +116,6 @@ html[data-theme="dark"] footer{border-top-color:#2a2e33;color:#9aa1aa}
 </header>
 <script>(function(){function a(m){var d=m==='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');var b=document.getElementById('kyouThemeBtn');if(b){b.textContent=d?'\u2600':'\u263E';b.title=d?'Switch to Day mode':'Switch to Night mode';b.setAttribute('aria-label',b.title);}try{localStorage.setItem('kyou_theme',d?'dark':'light');}catch(e){}}window.__kyouToggleTheme=function(){a(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};var s='light';try{s=localStorage.getItem('kyou_theme')||'light';}catch(e){}a(s);})();</script>
 <!-- /site-header -->
-<div class="catalog-layout">
-<nav class="category-nav" aria-label="Gallery categories"><div><b>1,318</b> miniatures · <b>40</b> collections</div><a href="/gallery/">All Miniatures</a><a href="/gallery/#cat=free-stl">Free STL</a><a href="/gallery/#cat=ww2">WW2</a><a href="/gallery/#cat=fantasy">Fantasy</a><a href="/gallery/#cat=sci-fi">Sci-Fi</a><a href="/gallery/#cat=historical">Historical</a><a href="/gallery/#cat=modern-warfare">Modern Warfare</a><a href="/gallery/#cat=anime-fan-art">Anime Fan Art</a><a href="/gallery/#cat=bundles">Bundles</a></nav>
 <main>
 <h1>Kyoushuneko STL miniatures by faction</h1>
 <p class="lead">1,318 print-ready miniatures for tabletop wargaming: 28mm Weird War and historical WW2 forces
@@ -127,7 +126,6 @@ A new, usable army release lands every month.</p>
 <a class="btn" href="/gallery/">Search the full gallery</a></div>
 <div class="cats"><details class="cat"><summary><span class="cat-name">WW2 STL miniatures</span><span class="cat-meta">11 factions · 459 miniatures</span><span class="chev" aria-hidden="true">›</span></summary><div class="cols"><a class="col" href="/factions/ww2-finland/"><img src="/assets/products/760965/bdd06df86b51789a207a.webp" alt="WW2 Finland" loading="lazy"><div><b>WW2 Finland</b><span>78 miniatures</span></div></a><a class="col" href="/factions/ww2-imperial-japan/"><img src="/assets/products/873858/70ae08e41cd9efcdd877.webp" alt="WW2 Imperial Japan" loading="lazy"><div><b>WW2 Imperial Japan</b><span>78 miniatures</span></div></a><a class="col" href="/factions/ww2-british-commonwealth/"><img src="/assets/products/873838/22c6de896467e36ad2eb.webp" alt="WW2 British Commonwealth" loading="lazy"><div><b>WW2 British Commonwealth</b><span>75 miniatures</span></div></a><a class="col" href="/factions/ww2-great-britain/"><img src="/assets/products/873838/22c6de896467e36ad2eb.webp" alt="WW2 Great Britain" loading="lazy"><div><b>WW2 Great Britain</b><span>68 miniatures</span></div></a><a class="col" href="/factions/ww2-german-army/"><img src="/assets/products/876352/3ec848f87d7b8c82e4df.webp" alt="WW2 German Army" loading="lazy"><div><b>WW2 German Army</b><span>61 miniatures</span></div></a><a class="col" href="/factions/ww2-soviet/"><img src="/assets/products/899286/9e96e998612fdebfa11e.webp" alt="WW2 Soviet" loading="lazy"><div><b>WW2 Soviet</b><span>53 miniatures</span></div></a><a class="col" href="/factions/ww2-chinese-nra-nationalists/"><img src="/assets/products/416302/ae727d40de6e09c2f24e.webp" alt="WW2 Chinese NRA / Nationalists" loading="lazy"><div><b>WW2 Chinese NRA / Nationalists</b><span>41 miniatures</span></div></a><a class="col" href="/factions/ww2-australia/"><img src="/assets/products/463263/2422453249fb148971f1.webp" alt="WW2 Australia" loading="lazy"><div><b>WW2 Australia</b><span>38 miniatures</span></div></a><a class="col" href="/factions/ww2-usa/"><img src="/assets/products/710465/48fc2b0a52d76ada9f1a.webp" alt="WW2 USA" loading="lazy"><div><b>WW2 USA</b><span>22 miniatures</span></div></a><a class="col" href="/factions/ww2-india/"><img src="/assets/products/339578/8415c6804f7b5b66e8cd.webp" alt="WW2 India" loading="lazy"><div><b>WW2 India</b><span>13 miniatures</span></div></a><a class="col" href="/factions/ww2-papuan-new-guinea/"><img src="/assets/products/376451/37fae8da2a9a4ed8852a.webp" alt="WW2 Papuan New Guinea" loading="lazy"><div><b>WW2 Papuan New Guinea</b><span>6 miniatures</span></div></a></div></details><details class="cat"><summary><span class="cat-name">Fantasy STL miniatures</span><span class="cat-meta">17 factions · 573 miniatures</span><span class="chev" aria-hidden="true">›</span></summary><div class="cols"><a class="col" href="/factions/japanese-samurai-army-9th-age-wp/"><img src="/assets/products/873331/ac1a6194c46da9ce5ef4.webp" alt="Japanese Samurai" loading="lazy"><div><b>Japanese Samurai</b><span>169 miniatures</span></div></a><a class="col" href="/factions/araby-9th-age-wp/"><img src="/assets/products/413847/1ac7dcdcb07880c398bc.webp" alt="Araby" loading="lazy"><div><b>Araby</b><span>82 miniatures</span></div></a><a class="col" href="/factions/chinese-cathay-9th-age-wp/"><img src="/assets/products/773514/21ba1857a945ece2e09e.webp" alt="Chinese Cathay" loading="lazy"><div><b>Chinese Cathay</b><span>81 miniatures</span></div></a><a class="col" href="/factions/dwarf-army-9th-age-wp/"><img src="/assets/products/232195/94c21c212546645ceb59.webp" alt="Fantasy Dwarf" loading="lazy"><div><b>Fantasy Dwarf</b><span>71 miniatures</span></div></a><a class="col" href="/factions/amazon-9th-age-wp/"><img src="/assets/products/322367/a5871b1686b175c06d66.webp" alt="Amazon Fantasy" loading="lazy"><div><b>Amazon Fantasy</b><span>35 miniatures</span></div></a><a class="col" href="/factions/high-elves-army-9th-age-wp/"><img src="/assets/products/773512/19730282e7b84b970321.webp" alt="High Elf" loading="lazy"><div><b>High Elf</b><span>33 miniatures</span></div></a><a class="col" href="/factions/gaelic-wood-elf-army-9th-age-wp/"><img src="/assets/products/797122/8166b89854669bb4c804.webp" alt="Gaelic Wood Elf" loading="lazy"><div><b>Gaelic Wood Elf</b><span>26 miniatures</span></div></a><a class="col" href="/factions/green-skins-army/"><img src="/assets/products/306570/aab9b78699af580f5ee2.webp" alt="Green Skins Army" loading="lazy"><div><b>Green Skins Army</b><span>19 miniatures</span></div></a><a class="col" href="/factions/vampire-army-9th-age-wp/"><img src="/assets/products/313230/6d9e2130e0fdd84d229d.webp" alt="Vampire" loading="lazy"><div><b>Vampire</b><span>14 miniatures</span></div></a><a class="col" href="/factions/dungeons-and-dragons/"><img src="/assets/products/392607/1e3b57d47d22f7db643e.webp" alt="Dungeons and Dragons" loading="lazy"><div><b>Dungeons and Dragons</b><span>11 miniatures</span></div></a><a class="col" href="/factions/krishnev-army-9th-age-wp/"><img src="/assets/products/171869/d57be3e413f868728470.webp" alt="Krishnev" loading="lazy"><div><b>Krishnev</b><span>11 miniatures</span></div></a><a class="col" href="/factions/krizhnev-army/"><img src="/assets/products/171869/d57be3e413f868728470.webp" alt="Krizhnev Army" loading="lazy"><div><b>Krizhnev Army</b><span>11 miniatures</span></div></a><a class="col" href="/factions/ordo-luminis/"><img src="/assets/products/773513/f0fa6aa313f00b84efa2.webp" alt="Ordo Luminis" loading="lazy"><div><b>Ordo Luminis</b><span>11 miniatures</span></div></a><a class="col" href="/factions/sky-dwarves/"><img src="/assets/products/176101/3c3f3e6519d582ac2414.webp" alt="Sky Dwarves" loading="lazy"><div><b>Sky Dwarves</b><span>9 miniatures</span></div></a><a class="col" href="/factions/spanish-maid-at-arms/"><img src="/assets/products/887766/d6f2b992d8831657dfaa.webp" alt="Spanish Maid at Arms" loading="lazy"><div><b>Spanish Maid at Arms</b><span>7 miniatures</span></div></a><a class="col" href="/factions/japanese-dwarf-army/"><img src="/assets/products/500339/4b7e29e1ddb0fe47a372.webp" alt="Japanese Dwarf Army" loading="lazy"><div><b>Japanese Dwarf Army</b><span>6 miniatures</span></div></a><a class="col" href="/factions/vikings-historical/"><img src="/assets/products/681481/c804909f0881722375b4.webp" alt="Vikings Historical" loading="lazy"><div><b>Vikings Historical</b><span>4 miniatures</span></div></a></div></details><details class="cat"><summary><span class="cat-name">Sci-Fi STL miniatures</span><span class="cat-meta">5 factions · 144 miniatures</span><span class="chev" aria-hidden="true">›</span></summary><div class="cols"><a class="col" href="/factions/cyberpunk-dwarves-grimdark/"><img src="/assets/products/200772/43c4cb22520fa189bf0c.webp" alt="Cyberpunk Dwarves (Grimdark)" loading="lazy"><div><b>Cyberpunk Dwarves (Grimdark)</b><span>43 miniatures</span></div></a><a class="col" href="/factions/scifi/"><img src="/assets/products/876327/2c7f2b7354862257485f.webp" alt="Scifi" loading="lazy"><div><b>Scifi</b><span>36 miniatures</span></div></a><a class="col" href="/factions/sikh-desert-raiders-grimdark/"><img src="/assets/products/773517/2c3908076522d2afc31f.webp" alt="Sikh Desert Raiders (Grimdark)" loading="lazy"><div><b>Sikh Desert Raiders (Grimdark)</b><span>31 miniatures</span></div></a><a class="col" href="/factions/shi-gun-tai-grimdark/"><img src="/assets/products/295230/be6f13cb96659878fc68.webp" alt="Shi Gun-Tai (Grimdark)" loading="lazy"><div><b>Shi Gun-Tai (Grimdark)</b><span>29 miniatures</span></div></a><a class="col" href="/factions/cyberpunk-green-skins-grimdark/"><img src="/assets/products/306565/1ed1e4cb7aa89142801f.webp" alt="Cyberpunk Green Skins (Grimdark)" loading="lazy"><div><b>Cyberpunk Green Skins (Grimdark)</b><span>13 miniatures</span></div></a></div></details><details class="cat"><summary><span class="cat-name">Historical STL miniatures</span><span class="cat-meta">1 faction · 5 miniatures</span><span class="chev" aria-hidden="true">›</span></summary><div class="cols"><a class="col" href="/factions/mongol-horde/"><img src="/assets/products/208770/63cd1f77652bd2dc457a.webp" alt="Mongol Horde" loading="lazy"><div><b>Mongol Horde</b><span>5 miniatures</span></div></a></div></details><details class="cat"><summary><span class="cat-name">Modern Warfare STL miniatures</span><span class="cat-meta">1 faction · 4 miniatures</span><span class="chev" aria-hidden="true">›</span></summary><div class="cols"><a class="col" href="/factions/russian-modern-warfare/"><img src="/assets/products/681499/027b47eb6ac7f644e71c.webp" alt="Russian Modern Warfare" loading="lazy"><div><b>Russian Modern Warfare</b><span>4 miniatures</span></div></a></div></details><details class="cat"><summary><span class="cat-name">Monthly release bundles</span><span class="cat-meta">2 factions · 136 miniatures</span><span class="chev" aria-hidden="true">›</span></summary><div class="cols"><a class="col" href="/factions/sci-fi-bundle-set-collection/"><img src="/assets/products/885639/13278f144cf68855c025.webp" alt="SCI-FI Bundle Set Collection" loading="lazy"><div><b>SCI-FI Bundle Set Collection</b><span>69 miniatures</span></div></a><a class="col" href="/factions/fantasy-bundle-set-collection/"><img src="/assets/products/879779/893b436f9ef19aad7808.webp" alt="Fantasy Bundle Set Collection" loading="lazy"><div><b>Fantasy Bundle Set Collection</b><span>67 miniatures</span></div></a></div></details><details class="cat"><summary><span class="cat-name">Free &amp; other STL miniatures</span><span class="cat-meta">1 faction · 5 miniatures</span><span class="chev" aria-hidden="true">›</span></summary><div class="cols"><a class="col" href="/factions/free-stl/"><img src="/assets/products/873858/70ae08e41cd9efcdd877.webp" alt="FREE STL" loading="lazy"><div><b>FREE STL</b><span>5 miniatures</span></div></a></div></details></div>
 </main>
-</div>
 <footer>Kyoushuneko Miniatures: 3D-printable STL tabletop miniatures. Files available on
 <a href="https://www.patreon.com/Kyoushuneko_Miniatures" rel="noopener">Patreon</a> and <a href="https://www.myminifactory.com/users/kyoushuneko" rel="noopener">MyMiniFactory</a>.<br>
 <small>Bolt Action and Konflikt '47 are trademarks of Warlord Games. Kyoushuneko Miniatures is an independent studio, not affiliated with or endorsed by Warlord Games.</small>

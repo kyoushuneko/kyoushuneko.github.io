@@ -182,7 +182,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</", "<\\/")}</script>' for x in lds)
     og_image = image or FALLBACK_HERO[0][0]
-    site_css_v = 25 if path == "/where-to-buy/" else (20 if video_page else 19)
+    site_css_v = 26
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,10 +203,10 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
 <link rel="stylesheet" href="/assets/site.css?v={site_css_v}">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
 {HEADER_CSS}
 {ld}
-<link rel="stylesheet" href="/assets/privacy.css?v={3 if video_page else 2}">
+<link rel="stylesheet" href="/assets/privacy.css?v=4">
 <script src="/assets/privacy.js{'?v=2' if video_page else ''}" defer></script>
 </head>
 <body>
@@ -428,7 +428,7 @@ def showcase_html():
 
 def home(total, counts):
     rounded = f"{(total // 100) * 100:,}+"
-    countries = len({place.split(", ")[-1] for shops in STOCKISTS.values() for _, _, place in shops})
+    countries = _seller_country_count()
     seller_names = list(dict.fromkeys(n.replace(" (US store)", "") for shops in STOCKISTS.values() for n, _, _ in shops))
     sellers = "".join(f'<li>{esc(n)}</li>' for n in seller_names)
     ww2_links = " ".join(f'<a href="/factions/{slugify(n)}/">{esc(n.replace("WW2 ", ""))}</a>'
@@ -567,7 +567,7 @@ MERCHANT_FAQ = [
 def merchants(counts):
     faq_html = "".join(f'<details><summary>{esc(q)}</summary><div class="answer"><p>{esc(a)}</p></div></details>'
                        for q, a in MERCHANT_FAQ)
-    countries = len({place.split(", ")[-1] for shops in STOCKISTS.values() for _, _, place in shops})
+    countries = _seller_country_count()
     body = f"""
 <section class="page-head">
   <div class="wrap">
@@ -644,8 +644,7 @@ def merchants(counts):
   <div class="wrap price-block">
     <div class="big-price">$50<small> / month on Patreon</small></div>
     <div>
-      <p class="lead">Merchants in {countries} countries already sell Kyoushuneko prints, including
-      Forge of Generals in Poland, Frumious Fantastical Foundry in the USA and Hot Goblin in Japan.</p>
+      <p class="lead">Merchants in {countries} countries already sell Kyoushuneko prints.</p>
       <div class="btns">
         <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Join the Merchant tier</a>
         <a class="btn" href="/where-to-buy/">See our licensed merchants</a>
@@ -785,6 +784,10 @@ def _normalize_country(country):
     return aliases.get(raw.lower(), raw)
 
 
+def _seller_country_count():
+    return len({_normalize_country(r.get("country")) for r in SELLERS if _normalize_country(r.get("country"))})
+
+
 def where_to_buy():
     regions_used = list(STOCKISTS)
     region_counts = {"World": len(SELLERS)}
@@ -794,26 +797,28 @@ def where_to_buy():
         f'<button type="button" class="region-btn" data-region="{esc(r)}"{" aria-pressed=\"true\"" if r == "World" else " aria-pressed=\"false\""}>'
         f'{"All regions" if r == "World" else esc(r)} <span class="btn-count">({region_counts.get(r, 0)})</span></button>'
         for r in ["World"] + regions_used)
-    country_counts = {}
-    for r in SELLERS:
-        c = _normalize_country(r.get("country"))
-        if c:
-            country_counts[c] = country_counts.get(c, 0) + 1
     # Keep static HTML light (no ~175 KB of inline base64 logos); live JS swaps in merchant logos on load.
     item_parts = []
     for i, r in enumerate(SELLERS):
         logo_html = (
-            '<span class="seller-logo"><img src="/icons/icon-180.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span>'
+            '<span class="seller-logo"><img src="/icons/icon-180.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>'
             if r.get("official")
             else f'<span class="seller-logo seller-logo-fallback" aria-hidden="true">{esc(_store_initials(r["name"]))}</span>'
         )
-        inner = f'{logo_html}<div class="seller-meta"><strong>{esc(r["name"])}</strong><span>{esc(r["place"])}</span></div><span class="seller-open" aria-hidden="true">&#8250;</span>'
         href = r["url"] or (f'mailto:{r["email"]}' if r.get("email") else "")
         if href:
-            attrs = ' target="_blank" rel="noopener"' if href.startswith(("http://", "https://")) else ""
-            row_html = f'<a class="seller-row" href="{esc(href)}"{attrs}>{inner}</a>'
+            is_web = href.startswith(("http://", "https://"))
+            attrs = ' target="_blank" rel="noopener"' if is_web else ""
+            btn_label = "Visit shop" if is_web else "Email shop"
+            action_html = f'<a class="visit-shop-btn" href="{esc(href)}"{attrs} aria-label="{btn_label}: {esc(r["name"])}">{btn_label}</a>'
         else:
-            row_html = f'<div class="seller-row">{inner}</div>'
+            action_html = ""
+        row_html = (
+            f'<div class="seller-row">'
+            f'<div class="seller-head">{logo_html}<div class="seller-meta"><strong>{esc(r["name"])}</strong><span>{esc(r["place"])}</span></div></div>'
+            f'{action_html}'
+            f'</div>'
+        )
         item_parts.append(
             f'<li data-i="{i}" data-region="{esc(r["region"])}"{" data-official=\"1\"" if r.get("official") else ""}>{row_html}</li>'
         )
@@ -847,7 +852,7 @@ def where_to_buy():
         },
         ensure_ascii=False,
     ).replace("</", "<\\/")
-    countries = len(country_counts) or len({r["country"] for r in SELLERS if r.get("country")})
+    countries = _seller_country_count()
     verified_html = (
         f'<p class="verified-date" id="merchant-verified">List last verified: '
         f'<time id="merchant-verified-date" datetime="{esc(SELLERS_UPDATED)}">{esc(SELLERS_UPDATED)}</time></p>'
@@ -891,31 +896,18 @@ def where_to_buy():
     if SELLERS_UPDATED:
         wtb_ld["dateModified"] = SELLERS_UPDATED
     body = f"""
-<section class="page-head">
+<section class="page-head page-head-compact">
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Physical prints</div>
     <h1>Official list of licensed Kyoushuneko Merchants</h1>
-    <p class="lead">These shops in <span id="merchant-country-count">{countries}</span> countries hold a current
-    commercial licence to sell physical prints of Kyoushuneko miniatures. Contact each shop directly for prices,
-    materials and shipping.</p>
-    <p class="muted" style="max-width:42em;margin-top:12px">Kyoushuneko Miniatures makes digital STL files only. Each merchant
-    is an independent business that handles its own orders, payments, print quality and shipping, so please
-    contact the merchant about any purchase.</p>
+    <p class="lead">Licensed print shops in <span id="merchant-country-count">{countries}</span> countries selling physical Kyoushuneko miniatures. Contact each independent shop directly for prices, shipping and orders — we make digital STL files only.</p>
     {verified_html}
   </div>
 </section>
 <section class="section-tight">
   <div class="wrap seller-finder">
-    <div class="finder-controls">
-      <div class="finder-search-wrap">
-        <label class="sr-only" for="merchant-search">Search licensed merchants</label>
-        <input type="search" id="merchant-search" class="finder-search" placeholder="Search shop, city, state or country (e.g. Spain, UK)..." autocomplete="off">
-        <button type="button" id="merchant-search-clear" class="finder-search-clear" aria-label="Clear search" hidden>&times;</button>
-      </div>
-      <button type="button" id="merchant-nearest" class="nearest-btn" aria-pressed="false">Nearest to me</button>
-      <p class="finder-status" id="merchant-status" aria-live="polite">Showing {len(SELLERS)} of {len(SELLERS)} licensed merchants</p>
-    </div>
-    <div class="region-btns" id="region-btns" role="group" aria-label="Show merchants in">{buttons}</div>
+    <div class="region-btns" id="region-btns" role="group" aria-label="Browse licensed merchants by continent">{buttons}</div>
+    <p class="finder-status" id="merchant-status" aria-live="polite">Showing {len(SELLERS)} of {len(SELLERS)} licensed merchants</p>
     <div class="finder-grid">
       <div class="map-stage" id="map-stage">
         <div class="map-box" id="map" role="region" aria-label="World map of licensed Kyoushuneko merchants"></div>
@@ -951,7 +943,7 @@ def where_to_buy():
 <script src="{ASSET_ROOT}assets/vendor/d3-array.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/d3-geo.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/topojson-client.min.js" defer></script>
-<script src="{ASSET_ROOT}assets/merchants.js?v=4" defer></script>
+<script src="{ASSET_ROOT}assets/merchants.js?v=5" defer></script>
 """
     return shell("/where-to-buy/", wtb_title, wtb_desc, body, wtb_ld)
 

@@ -1,7 +1,7 @@
 /* Commissions page: price plate + brief builder. Uses the variables from site.css. */
 .rate{display:grid;gap:4px 28px;align-items:end;background:var(--steel);color:#fff;border-left:4px solid var(--red);border-radius:3px;padding:24px 28px;margin:8px 0 8px}
 @media (min-width:760px){.rate{grid-template-columns:auto 1fr}}
-.rate .rate-label{grid-column:1/-1;font:500 14px 'Oswald',sans-serif;letter-spacing:.06em;color:#9aa0a6}
+.rate .rate-label{grid-column:1/-1;font:500 15px 'Oswald',sans-serif;letter-spacing:.06em;color:#cfd4da}
 .rate .rate-price{font:700 clamp(2.6rem,6vw,3.6rem)/1 'Oswald',sans-serif}
 .rate .rate-price small{font:400 1rem 'Barlow',sans-serif;color:#c3c7cc;margin-left:6px}
 .rate p{color:var(--steel-ink);margin:0;max-width:34em}
@@ -14,19 +14,19 @@
 
 .brief{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:3px;padding:clamp(22px,3vw,34px);box-shadow:var(--shadow)}
 .brief h2{font-size:1.7rem;margin-bottom:.2em}
-.brief .hint{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.brief .hint{color:var(--muted);font-size:16px;margin-bottom:22px}
 .fields{display:grid;gap:18px 20px}
 @media (min-width:640px){.fields{grid-template-columns:1fr 1fr}.fields .full{grid-column:1/-1}}
-.field label{display:block;font:500 15px 'Oswald',sans-serif;letter-spacing:.02em;margin-bottom:6px}
-.field label .req{font:400 13px 'Barlow',sans-serif;color:var(--muted);margin-left:4px}
-.field input,.field select,.field textarea{width:100%;font:16px/1.4 'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--field-border);border-radius:2px;padding:11px 12px;min-height:46px}
+.field label{display:block;font:500 16px 'Oswald',sans-serif;letter-spacing:.02em;margin-bottom:6px}
+.field label .req{font:400 14px 'Barlow',sans-serif;color:var(--muted);margin-left:4px}
+.field input,.field select,.field textarea{width:100%;font:17px/1.4 'Barlow',system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--field-border);border-radius:2px;padding:11px 12px;min-height:46px}
 .field textarea{min-height:130px;resize:vertical}
 .field textarea.short{min-height:82px}
 .field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:1}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--focus);outline-offset:2px;background:var(--bg)}
-.field small{display:block;color:var(--muted);font-size:.88rem;margin-top:5px}
+.field small{display:block;color:var(--muted);font-size:15px;margin-top:5px}
 .field.bad input,.field.bad select,.field.bad textarea{border-color:var(--accent)}
-.field .err{display:none;color:var(--accent);font-size:.9rem;margin-top:5px}
+.field .err{display:none;color:var(--accent);font-size:15px;margin-top:5px}
 .field.bad .err{display:block}
 .brief .btns{margin-top:24px}
 button.btn{cursor:pointer;background:transparent}

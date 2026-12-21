@@ -96,24 +96,4 @@
     });
     show(0);
   });
-
-  /* 2. Fade sections in on scroll */
-  if (reduce || !('IntersectionObserver' in window)) return;
-  var targets = document.querySelectorAll(
-    'main > .section:not(.hero) h2, main > .section:not(.hero) .choice, main > .section:not(.hero) .seller-names li,' +
-    'main > .section:not(.hero) .seen-thumbs > a, main > .section:not(.hero) .faction-links a,' +
-    'main > .section:not(.hero) .prose > p, main > .section:not(.hero) .btns');
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-  var vh = window.innerHeight;
-  targets.forEach(function (el) {
-    if (el.getBoundingClientRect().top < vh) return; /* already on screen: leave it alone */
-    var siblings = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
-    el.style.setProperty('--d', Math.min(siblings, 8) * 0.04 + 's');
-    el.classList.add('reveal');
-    io.observe(el);
-  });
 })();

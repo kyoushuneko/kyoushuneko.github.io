@@ -439,72 +439,74 @@ def page(title, description, canonical, body, jsonld=None, disclaimer=None):
 {HEADER_CSS}
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{font-family:Barlow,system-ui,sans-serif;color:#1a1a1a;background:#fff;line-height:1.55}}
+body{{font-family:Barlow,system-ui,sans-serif;font-size:18px;color:#141516;background:#fff;line-height:1.6}}
 a{{color:inherit}}
 main{{max-width:1200px;margin:0 auto;padding:28px 24px 60px}}
-.crumbs{{font-size:14px;color:#666;margin-bottom:10px}} .crumbs a{{color:#666}}
-h1{{font-family:Oswald,sans-serif;font-size:34px;line-height:1.15;text-transform:uppercase;letter-spacing:.01em}}
-h2{{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase;margin:36px 0 12px;border-bottom:2px solid #e02020;display:inline-block}}
-.lead{{max-width:760px;margin:12px 0 14px;color:#333;font-size:17px}}
-.faction-intro{{max-width:780px;margin:12px 0 18px;color:#333;font-size:16px;line-height:1.6}}
+.crumbs{{font-size:15px;color:#4b5056;margin-bottom:10px}} .crumbs a{{color:#4b5056;display:inline-flex;align-items:center;min-height:44px}}
+h1{{font-family:Oswald,sans-serif;font-size:clamp(30px,4vw,40px);line-height:1.15;text-transform:uppercase;letter-spacing:.01em}}
+h2{{font-family:Oswald,sans-serif;font-size:24px;text-transform:uppercase;margin:36px 0 12px;border-bottom:2px solid #e02020;display:inline-block}}
+.lead{{max-width:760px;margin:12px 0 14px;color:#2c2f33;font-size:18px}}
+.faction-intro{{max-width:780px;margin:12px 0 18px;color:#2c2f33;font-size:18px;line-height:1.6}}
 .faction-intro p+p{{margin-top:10px}}
-.faction-meta{{font-size:14px;color:#5d6166;margin:6px 0 16px}}
-.cta{{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}}
-.btn{{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:9px 16px;border:2px solid #e02020;text-decoration:none;border-radius:3px}}
+.faction-meta{{font-size:15px;color:#4b5056;margin:6px 0 16px}}
+.cta{{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}}
+.btn{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:16px;letter-spacing:.04em;padding:10px 18px;border:2px solid #e02020;text-decoration:none;border-radius:3px}}
 .btn.red{{background:#c9231d;color:#fff}} .btn:hover{{background:#aa1c17;color:#fff;border-color:#aa1c17}}
 .btn.green{{background:#15743b;border-color:#15743b;color:#fff}} .btn.green:hover{{background:#105e2f;border-color:#105e2f}}
-.section-nav{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:12px 14px;background:#f5f6f5;border:1px solid #e0e0e0;border-radius:4px;align-items:center}}
-.section-nav-label{{font-family:Oswald,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#666;margin-right:4px}}
-.section-nav a{{font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:4px 10px;border:1px solid #d4d6d8;border-radius:3px;background:#fff}}
+.section-nav{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:12px 14px;background:#f5f6f5;border:1px solid #d8dada;border-radius:4px;align-items:center}}
+.section-nav-label{{font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#4b5056;margin-right:4px}}
+.section-nav a{{display:inline-flex;align-items:center;min-height:44px;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:6px 14px;border:1px solid #8a9096;border-radius:3px;background:#fff}}
 .section-nav a:hover{{border-color:#e02020;color:#c9231d}}
 .unit-group{{margin-top:10px}}
-.unit-group h2 .group-count{{font-size:15px;font-weight:400;color:#666;margin-left:6px}}
-.release-band{{margin-top:24px;padding:16px 18px;background:#f7f7f6;border:1px solid #e0e0e0;border-left:4px solid #c9231d;border-radius:4px}}
-.release-band h2{{margin:0 0 8px;font-size:19px}}
-.release-band p{{font-size:15px;color:#333;margin-bottom:10px}}
+.unit-group h2 .group-count{{font-size:16px;font-weight:400;color:#4b5056;margin-left:6px}}
+.release-band{{margin-top:24px;padding:16px 18px;background:#f7f7f6;border:1px solid #d8dada;border-left:4px solid #c9231d;border-radius:4px}}
+.release-band h2{{margin:0 0 8px;font-size:21px}}
+.release-band p{{font-size:17px;color:#2c2f33;margin-bottom:10px}}
 .release-links{{display:flex;flex-wrap:wrap;gap:8px;list-style:none}}
-.release-links a{{display:inline-block;padding:6px 12px;border:1px solid #d0d2d4;border-radius:3px;background:#fff;text-decoration:none;font-size:14px;font-weight:500}}
+.release-links a{{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #8a9096;border-radius:3px;background:#fff;text-decoration:none;font-size:15px;font-weight:500}}
 .release-links a:hover{{border-color:#e02020;color:#c9231d}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;margin-top:14px}}
-.card{{background:#fff;border:1px solid #e0e0e0;border-radius:4px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;margin-top:14px}}
+.card{{background:#fff;border:1px solid #dcdcdc;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}}
 .card:hover{{transform:translateY(-2px);border-color:#e02020;box-shadow:0 4px 20px rgba(224,32,32,0.12)}}
 .card-img-wrap{{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#efefef}}
 .card-img{{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}}
 .card:hover .card-img{{transform:scale(1.05)}}
-.card-body{{padding:9px 11px 11px;border-top:1px solid #e0e0e0}}
-.card-collection{{font-size:9px;font-family:Oswald,sans-serif;letter-spacing:.1em;color:#e02020;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}}
-.card-name{{font-size:13px;font-weight:500;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}}
-.card-date{{font-size:11px;color:#676d75;margin-bottom:4px;letter-spacing:.03em}}
-.card-footer{{display:flex;align-items:center;justify-content:space-between;gap:6px}}
-.card-price{{font-family:Oswald,sans-serif;font-size:14px;font-weight:700}}
-.card-price.free{{color:#e02020;font-size:11px}}
-.mmf-btn{{display:inline-block;padding:4px 12px;background:#c9231d;color:#fff;font-family:Oswald,sans-serif;font-size:10px;letter-spacing:.08em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}}
+.card-body{{padding:12px 14px 14px;border-top:1px solid #dcdcdc;display:flex;flex-direction:column;flex:1}}
+.card-collection{{font-size:14px;font-family:Oswald,sans-serif;letter-spacing:.05em;color:#b5201a;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}}
+.card-name{{font-size:17px;font-weight:500;line-height:1.3;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}}
+.card-date{{font-size:14px;color:#4b5056;margin-bottom:6px;letter-spacing:.02em}}
+.card-footer{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;flex-wrap:wrap}}
+.card-price{{font-family:Oswald,sans-serif;font-size:17px;font-weight:700}}
+.card-price.free{{color:#b5201a;font-size:16px}}
+.mmf-btn{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:#c9231d;color:#fff;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.05em;text-decoration:none;border-radius:2px;transition:background .15s;white-space:nowrap;text-transform:uppercase}}
 .mmf-btn:hover{{background:#aa1c17}}
-@media(max-width:600px){{.grid{{grid-template-columns:1fr 1fr;gap:10px}}}}
-.cats{{margin-top:28px;display:flex;flex-direction:column;gap:10px}}
-details.cat{{border:1px solid #e0e0e0;border-radius:4px;background:#fff}}
+@media(max-width:480px){{.grid{{grid-template-columns:1fr;gap:14px}}}}
+.cats{{margin-top:28px;display:flex;flex-direction:column;gap:12px}}
+details.cat{{border:1px solid #dcdcdc;border-radius:4px;background:#fff}}
 details.cat[open]{{border-color:#e02020}}
-details.cat summary{{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;user-select:none}}
+details.cat summary{{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:56px;padding:16px 18px;user-select:none}}
 details.cat summary::-webkit-details-marker{{display:none}}
 details.cat summary:hover{{background:#fafafa}}
-.cat-name{{font-family:Oswald,sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.01em}}
-.cat-meta{{color:#666;font-size:14px}}
+.cat-name{{font-family:Oswald,sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.01em}}
+.cat-meta{{color:#4b5056;font-size:15px}}
 .chev{{margin-left:auto;font-size:26px;line-height:1;color:#e02020;transition:transform .2s;transform:rotate(90deg)}}
 details.cat[open] .chev{{transform:rotate(-90deg)}}
 details.cat .cols{{padding:0 18px 18px}}
 .cols{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:6px}}
-.col{{display:flex;gap:12px;align-items:center;border:1px solid #e0e0e0;border-radius:4px;padding:8px;text-decoration:none}}
+.col{{display:flex;gap:12px;align-items:center;border:1px solid #dcdcdc;border-radius:4px;padding:10px 12px;min-height:76px;text-decoration:none}}
 .col:hover{{border-color:#e02020}}
-.col img{{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#f5f5f5}}
-.col b{{font-family:Oswald,sans-serif;font-weight:500;display:block;line-height:1.2}} .col span{{font-size:13px;color:#666}}
-footer{{border-top:1px solid #e0e0e0;padding:22px 24px;font-size:14px;color:#666;text-align:center}}
+.col img{{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#f5f5f5;flex-shrink:0}}
+.col b{{font-family:Oswald,sans-serif;font-size:18px;font-weight:500;display:block;line-height:1.25}} .col span{{font-size:15px;color:#4b5056}}
+footer{{border-top:1px solid #dcdcdc;padding:24px;font-size:15px;color:#4b5056;text-align:center}}
+footer a{{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}}
+footer small{{display:inline-block;font-size:14px;margin-top:4px}}
 html[data-theme="dark"]{{color-scheme:dark}}
 html[data-theme="dark"] body{{background:#121417;color:#eceef0}}
-html[data-theme="dark"] .crumbs,html[data-theme="dark"] .crumbs a{{color:#9aa1aa}}
-html[data-theme="dark"] .lead,html[data-theme="dark"] .faction-intro,html[data-theme="dark"] .release-band p{{color:#c6cbd1}}
-html[data-theme="dark"] .faction-meta,html[data-theme="dark"] .unit-group h2 .group-count,html[data-theme="dark"] .section-nav-label{{color:#9aa1aa}}
+html[data-theme="dark"] .crumbs,html[data-theme="dark"] .crumbs a{{color:#c2c7ce}}
+html[data-theme="dark"] .lead,html[data-theme="dark"] .faction-intro,html[data-theme="dark"] .release-band p{{color:#d6dae0}}
+html[data-theme="dark"] .faction-meta,html[data-theme="dark"] .unit-group h2 .group-count,html[data-theme="dark"] .section-nav-label{{color:#c2c7ce}}
 html[data-theme="dark"] .section-nav,html[data-theme="dark"] .release-band{{background:#1a1d21;border-color:#2a2e33}}
-html[data-theme="dark"] .section-nav a,html[data-theme="dark"] .release-links a{{background:#121417;border-color:#32373e;color:#eceef0}}
+html[data-theme="dark"] .section-nav a,html[data-theme="dark"] .release-links a{{background:#121417;border-color:#5a6068;color:#eceef0}}
 html[data-theme="dark"] .section-nav a:hover,html[data-theme="dark"] .release-links a:hover{{border-color:#e02020;color:#ff827a}}
 html[data-theme="dark"] .btn:not(.red):not(.green){{color:#eceef0;border-color:#e02020;background:transparent}}
 html[data-theme="dark"] .btn:not(.red):not(.green):hover{{background:#c9231d;color:#fff}}
@@ -515,14 +517,14 @@ a:focus-visible,summary:focus-visible{{outline:2px solid #b5201a;outline-offset:
 .card-img-wrap:focus-visible,.card .mmf-btn:focus-visible{{outline-offset:-2px}}
 html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] summary:focus-visible{{outline-color:#ff827a}}
 html[data-theme="dark"] .card-collection,html[data-theme="dark"] .card-price.free,html[data-theme="dark"] .chev{{color:#ff827a}}
-html[data-theme="dark"] .card-date,html[data-theme="dark"] .cat-meta,html[data-theme="dark"] .col span{{color:#9aa1aa}}
+html[data-theme="dark"] .card-date,html[data-theme="dark"] .cat-meta,html[data-theme="dark"] .col span{{color:#c2c7ce}}
 html[data-theme="dark"] details.cat summary:hover{{background:#22262c}}
 html[data-theme="dark"] details.cat[open],html[data-theme="dark"] .col:hover,html[data-theme="dark"] .card:hover{{border-color:#e02020}}
-html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#9aa1aa}}
+html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#c2c7ce}}
 </style>
 {ld}
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/privacy.css?v=2">
+<link rel="stylesheet" href="/assets/privacy.css?v=4">
 <script src="/assets/privacy.js" defer></script>
 </head>
 <body>
