@@ -31,9 +31,14 @@ from build_products import (
 from product_catalog import (
     DISPLAY_NAME,
     SEO_EXCLUDE,
+    load_page_dates,
     normalize_release_bundle,
+    page_file_for_route,
+    page_html_hash,
     product_path,
     public_name,
+    resolve_page_lastmod,
+    save_page_dates,
 )
 
 SITE_URL = os.environ.get("SITE_URL", "https://www.kyoushuneko.com").rstrip("/")
@@ -635,34 +640,26 @@ def render_release_band(col, slug, cat, bundles):
     )
 
 
-def static_lastmods():
-    """lastmod for the hand-written pages: the day each page's HTML last changed.
-    Hashes live in data/page_dates.json so the date only moves when the page really changes."""
-    import hashlib
-    store = ROOT / "data" / "page_dates.json"
-    try:
-        known = json.loads(store.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        known = {}
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    out = {}
-    for path in STATIC_PAGES:
-        f = ROOT / path.strip("/") / "index.html"
-        if not f.exists():
-            out[path] = ""
+def snapshot_existing_hashes():
+    """Capture current on-disk HTML hashes before regenerating factions/ and products/."""
+    hashes = {}
+    for base in ("factions", "products"):
+        folder = ROOT / base
+        if not folder.is_dir():
             continue
-        digest = hashlib.sha1(f.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-        entry = known.get(path)
-        if not entry or entry.get("hash") != digest:
-            entry = {"hash": digest, "date": today}
-        known[path] = entry
-        out[path] = entry["date"]
-    store.parent.mkdir(exist_ok=True)
-    store.write_text(json.dumps(known, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    return out
+        hub = folder / "index.html"
+        if hub.is_file():
+            hashes[f"/{base}/"] = page_html_hash(hub)
+        for index in folder.glob("*/index.html"):
+            route = "/" + index.parent.relative_to(ROOT).as_posix() + "/"
+            hashes[route] = page_html_hash(index)
+    return hashes
 
 
 def main():
+    prev_hashes = snapshot_existing_hashes()
+    known_dates = load_page_dates(ROOT)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     products = load_products()
     csv_descriptions = load_csv_descriptions()
     by_col = defaultdict(list)
@@ -899,8 +896,63 @@ A new, usable army release lands every month.</p>
         faction_meta=faction_meta,
     )
     newest_all = max((p.get("published_at", "")[:10] for p in products), default="")
-    urls = ([(SITE_URL + "/", newest_all), (SITE_URL + "/gallery/", newest_all), (SITE_URL + "/factions/", newest_all)]
-            + [(SITE_URL + path, lm) for path, lm in static_lastmods().items()] + pages + product_pages)
+
+    urls = []
+    active_routes = set()
+
+    for route, seed_today in (("/", False), ("/gallery/", True), ("/factions/", False)):
+        lm = resolve_page_lastmod(
+            known_dates,
+            route,
+            page_file_for_route(ROOT, route),
+            today,
+            min_date=newest_all,
+            prev_hash=prev_hashes.get(route, ""),
+            seed_today_if_new=seed_today,
+        )
+        urls.append((SITE_URL + route, lm))
+        active_routes.add(route)
+
+    for route in STATIC_PAGES:
+        file_path = page_file_for_route(ROOT, route)
+        lm = (
+            resolve_page_lastmod(known_dates, route, file_path, today)
+            if file_path.is_file()
+            else ""
+        )
+        urls.append((SITE_URL + route, lm))
+        active_routes.add(route)
+
+    for u, pub_date in pages:
+        route = u[len(SITE_URL):]
+        lm = resolve_page_lastmod(
+            known_dates,
+            route,
+            page_file_for_route(ROOT, route),
+            today,
+            min_date=pub_date,
+            prev_hash=prev_hashes.get(route, ""),
+        )
+        urls.append((u, lm))
+        active_routes.add(route)
+
+    for u, pub_date in product_pages:
+        route = u[len(SITE_URL):]
+        lm = resolve_page_lastmod(
+            known_dates,
+            route,
+            page_file_for_route(ROOT, route),
+            today,
+            min_date=pub_date,
+            prev_hash=prev_hashes.get(route, ""),
+        )
+        urls.append((u, lm))
+        active_routes.add(route)
+
+    for stale in [k for k in known_dates if k not in active_routes]:
+        del known_dates[stale]
+    save_page_dates(ROOT, known_dates)
+
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:

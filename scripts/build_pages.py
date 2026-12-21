@@ -16,6 +16,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+from product_catalog import sync_sitemap_lastmods
 from site_header import HEADER_CSS, header_html, sync_header  # one shared header
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1559,7 +1560,7 @@ def redirect(target):
 def write(rel, text):
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding="utf-8")
+    p.write_text(text, encoding="utf-8", newline="\n")
 
 
 def main():
@@ -1583,7 +1584,12 @@ def main():
         page = gallery.read_text(encoding="utf-8")
         synced = sync_header(page, "/gallery/")
         if synced != page:
-            gallery.write_text(synced, encoding="utf-8")
+            gallery.write_text(synced, encoding="utf-8", newline="\n")
+    sync_sitemap_lastmods(
+        ROOT,
+        SITE,
+        ["/", "/merchants/", "/where-to-buy/", "/gallery/"],
+    )
     print(f"Main site: 8 pages + {len(REDIRECTS)} redirects (gallery header synced)")
 
 

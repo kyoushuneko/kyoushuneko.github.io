@@ -27,6 +27,7 @@ from pathlib import Path
 from product_catalog import (
     local_images,
     media_manifest,
+    normalize_collection_name,
     normalize_release_bundle,
     product_path,
     public_name,
@@ -61,8 +62,8 @@ CATEGORY_MAP = {
         "Ordo Luminis", "Vikings Historical", "Sky Dwarves", "Spanish Maid at Arms",
     ],
     "Sci-Fi": [
-        "Scifi", "Cyberpunk Squat Dwarves (Grimdark)",
-        "Sikh Desert Raiders (Grimdark)", "Shi Gun-Tai Death Korps (Grimdark)",
+        "Scifi", "Cyberpunk Dwarves (Grimdark)",
+        "Sikh Desert Raiders (Grimdark)", "Shi Gun-Tai (Grimdark)",
         "Cyberpunk Green Skins (Grimdark)",
     ],
     "Historical": ["Mongol Horde"],
@@ -416,12 +417,14 @@ def main():
 
     kept = []
     for p in new:
+        p["collection"] = normalize_collection_name(p.get("collection"))
         old = old_by_url.get(p["url"])
         if old:
             for k in ("collection", "category"):
                 if not p[k] and old.get(k):
-                    p[k] = old[k]
-                    kept.append(f"{p['name']} ({k} kept: {old[k]})")
+                    val = normalize_collection_name(old[k]) if k == "collection" else old[k]
+                    p[k] = val
+                    kept.append(f"{p['name']} ({k} kept: {val})")
         if not p["is_free"]:
             p["is_free"] = "False"
     # New listing in a collection the scraper's category map doesn't know yet:
@@ -429,8 +432,9 @@ def main():
     col_cat = {}
     for src in (current, new):
         for q in src:
-            if q.get("collection") and q.get("category"):
-                col_cat.setdefault(q["collection"], q["category"])
+            q_col = normalize_collection_name(q.get("collection"))
+            if q_col and q.get("category"):
+                col_cat.setdefault(q_col, q["category"])
     for p in new:
         if not p["category"] and p["collection"] in col_cat:
             p["category"] = col_cat[p["collection"]]

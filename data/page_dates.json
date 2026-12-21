@@ -1,4 +1,8 @@
 {
+ "/": {
+  "date": "2026-12-20",
+  "hash": "77181787981fc60fadf7a42e777338548dc715e0"
+ },
  "/about/": {
   "date": "2026-12-10",
   "hash": "09cc814aa1bdfac119bf8f7d060feaf48e8cded4"
@@ -15,9 +19,153 @@
   "date": "2026-12-10",
   "hash": "1a76ce2f0f3a65e6cfe4fd2a3d19da5db6145c95"
  },
+ "/factions/": {
+  "date": "2026-12-17",
+  "hash": "0f8391f09d1630fab9f1212d633f235dc767f1d1"
+ },
+ "/factions/amazon-9th-age-wp/": {
+  "date": "2023-09-06",
+  "hash": "b8fa65bb4984cd12f305aecded039aecd7879ae9"
+ },
+ "/factions/araby-9th-age-wp/": {
+  "date": "2024-09-30",
+  "hash": "d0129fabcfca88e6efddbe6d7c548c9b9efcf65a"
+ },
+ "/factions/chinese-cathay-9th-age-wp/": {
+  "date": "2026-03-09",
+  "hash": "44b505c9bd00b62087efd31b5cb01e26801165a4"
+ },
+ "/factions/cyberpunk-dwarves-grimdark/": {
+  "date": "2021-12-20",
+  "hash": "6d6ee7c8c8352a51dc803aafc3191b84ce40ac38"
+ },
+ "/factions/cyberpunk-green-skins-grimdark/": {
+  "date": "2023-06-29",
+  "hash": "5117f6f12be91815c5ecc77d36c3895abaf4190a"
+ },
+ "/factions/dungeons-and-dragons/": {
+  "date": "2024-07-10",
+  "hash": "81998523510ef9bfa7d792b5384e185c202b3257"
+ },
+ "/factions/dwarf-army-9th-age-wp/": {
+  "date": "2022-07-04",
+  "hash": "61c378ef64553d9ccb2c1d86f90b847fabccfcd0"
+ },
+ "/factions/fantasy-bundle-set-collection/": {
+  "date": "2026-12-04",
+  "hash": "84be47298eb5c1dcfccb62b0861299330bc170dc"
+ },
+ "/factions/free-stl/": {
+  "date": "2026-11-06",
+  "hash": "143b295a4d6ce5f61f6dc03980a95a00468e1d72"
+ },
+ "/factions/gaelic-wood-elf-army-9th-age-wp/": {
+  "date": "2026-05-02",
+  "hash": "535e246f827bad2350fdf4b5396471e8855bf03a"
+ },
+ "/factions/green-skins-army/": {
+  "date": "2021-02-25",
+  "hash": "6cf207da05f166abd9ef3867dad68fb04fd975a5"
+ },
+ "/factions/high-elves-army-9th-age-wp/": {
+  "date": "2026-03-09",
+  "hash": "e36443c673945f14e2ee4cc5fb32cd1a5f9a30ec"
+ },
+ "/factions/japanese-samurai-army-9th-age-wp/": {
+  "date": "2026-11-05",
+  "hash": "26d484e0877670767cf452d9fa0b1cd718ab99a5"
+ },
+ "/factions/krishnev-army-9th-age-wp/": {
+  "date": "2021-06-01",
+  "hash": "cab3094416e175213a746504d7ee3c4542653019"
+ },
+ "/factions/mongol-horde/": {
+  "date": "2022-02-07",
+  "hash": "b9251201825cba7d1340879ed5eaf526deafdbf2"
+ },
+ "/factions/ordo-luminis/": {
+  "date": "2026-03-09",
+  "hash": "aa1b1c3778a190bd8b19cad746df43e3fc86ba63"
+ },
+ "/factions/russian-modern-warfare/": {
+  "date": "2025-10-06",
+  "hash": "030e531ad77639d0c32384ced284a63e22ff5f15"
+ },
+ "/factions/sci-fi-bundle-set-collection/": {
+  "date": "2026-12-01",
+  "hash": "9ab557fc26aa727b78604d7e9bfc50118f6532e5"
+ },
+ "/factions/scifi/": {
+  "date": "2026-11-11",
+  "hash": "6956bd9096902af6d36744c230caab203fc752d0"
+ },
+ "/factions/shi-gun-tai-grimdark/": {
+  "date": "2023-05-11",
+  "hash": "5ee6650369fc30741b9f5450cf95cc0654f928d7"
+ },
+ "/factions/sikh-desert-raiders-grimdark/": {
+  "date": "2026-03-09",
+  "hash": "89772937f6ba2c0f8aa72fe061517c557c51259b"
+ },
+ "/factions/spanish-maid-at-arms/": {
+  "date": "2026-12-04",
+  "hash": "8292f1e0f4cfd2c67e9011293ad821ad862d1f9b"
+ },
+ "/factions/vampire-army-9th-age-wp/": {
+  "date": "2023-07-28",
+  "hash": "6d6adfca04138e99e509d3852f8779d1883c0150"
+ },
+ "/factions/vikings-historical/": {
+  "date": "2025-10-06",
+  "hash": "2cacbfced15c5840503f2e45768b0d7cde27fb77"
+ },
+ "/factions/ww2-australia/": {
+  "date": "2025-02-06",
+  "hash": "e2aadd9e49b87be5da02a8a892c756b4d9053d5f"
+ },
+ "/factions/ww2-chinese-nra-nationalists/": {
+  "date": "2024-10-07",
+  "hash": "ce9fce5eda13254efc5a6688c94aae7e0367d8ab"
+ },
+ "/factions/ww2-finland/": {
+  "date": "2026-02-11",
+  "hash": "c4acd08882e423a22043716b5dc336efaed87d8f"
+ },
+ "/factions/ww2-german-army/": {
+  "date": "2026-11-11",
+  "hash": "6e053404a1f59941015cc15e30ce8440625637a9"
+ },
+ "/factions/ww2-great-britain/": {
+  "date": "2026-11-06",
+  "hash": "f4a4da33c19367e92b5aa4d65891a527354a95bf"
+ },
+ "/factions/ww2-imperial-japan/": {
+  "date": "2026-09-10",
+  "hash": "6e4c9fce4b8cebc2fd2f114eb3e50e5cf68b4f6c"
+ },
+ "/factions/ww2-india/": {
+  "date": "2023-11-22",
+  "hash": "778e3ebee2901a4e6b9984d52f6b46971633841e"
+ },
+ "/factions/ww2-papuan-new-guinea/": {
+  "date": "2024-04-29",
+  "hash": "51a757699dae1ab8360d87a667445b0ef1cd1c8e"
+ },
+ "/factions/ww2-soviet/": {
+  "date": "2026-12-17",
+  "hash": "6b19303fe193e686710f0e5e6aa67dff67d0ac12"
+ },
+ "/factions/ww2-usa/": {
+  "date": "2025-11-16",
+  "hash": "1c646a87efad4f2c11c6478a681f27bdbd561f48"
+ },
  "/faq/": {
   "date": "2026-12-20",
   "hash": "e881315a155b5b26b4d7f1632bbe6c95e5c84732"
+ },
+ "/gallery/": {
+  "date": "2026-12-21",
+  "hash": "73ea3471ae0669ae0b09230e5820e03e0c28a82b"
  },
  "/join/": {
   "date": "2026-12-10",
@@ -34,6 +182,5234 @@
  "/privacy-policy/": {
   "date": "2026-12-10",
   "hash": "29a55fc26bef32f3d877b3b08499b867776bac35"
+ },
+ "/products/105-h-33-howitzer-finnish-artillery-ww2-500347/": {
+  "date": "2025-04-07",
+  "hash": "fd68fbdbda5fd711891fd492edc687c65bc0155e"
+ },
+ "/products/20-itk-40-vkt-anti-aircraft-gun-finnish-artillery-ww2-541952/": {
+  "date": "2025-05-09",
+  "hash": "efca00e4b5aba7677e63a40019f27af36942bf44"
+ },
+ "/products/25-pounder-mark-i-howitzer-australian-pacific-army-ww2-366338/": {
+  "date": "2024-03-15",
+  "hash": "5b2eba5cf74cf5c77b244e6d28a0591b3f3992fd"
+ },
+ "/products/akeshi-sho-sumo-warrior-hero-279912/": {
+  "date": "2023-03-06",
+  "hash": "ece84add1d3af1ff06775235d867cfe57185cf2c"
+ },
+ "/products/akeshi-sho-sumo-warrior-hero-a-281715/": {
+  "date": "2023-03-14",
+  "hash": "604010cd618443b9a1f97ea9db251cbe0b547eb0"
+ },
+ "/products/akeshi-sho-sumo-warrior-hero-b-281718/": {
+  "date": "2023-03-14",
+  "hash": "dccbcdaa078be18c11cfa57a3b93992a909cab50"
+ },
+ "/products/akeshi-sho-sumo-warrior-hero-c-281720/": {
+  "date": "2023-03-14",
+  "hash": "331aad52624a3b891ebfdc31f4db5d11011d270f"
+ },
+ "/products/alchemist-chinese-cathay-681103/": {
+  "date": "2025-10-06",
+  "hash": "1d77a3a546228d9968fcdc8c15b4165247ba7aab"
+ },
+ "/products/alien-ambassador-orb-staff-alien-invader-luftwaffe-high-command-german-weird-war-876317/": {
+  "date": "2026-11-11",
+  "hash": "ddc167f9d033a7e26060efb8972c672d406e573b"
+ },
+ "/products/alien-diplomatic-translator-alien-invader-luftwaffe-high-command-german-weird-war-876321/": {
+  "date": "2026-11-11",
+  "hash": "b36112c8a1678a6a666b1183872c1c47a9b17aa9"
+ },
+ "/products/alien-escort-pistol-alien-invader-luftwaffe-high-command-german-weird-war-876325/": {
+  "date": "2026-11-11",
+  "hash": "099caed2d3f9eba33c2eef83ff0dbc2775bb77a7"
+ },
+ "/products/alien-sentry-rifle-alien-invader-luftwaffe-high-command-german-weird-war-876326/": {
+  "date": "2026-11-11",
+  "hash": "5c81cc099d1449203f6ed04f1397a800af1d0a29"
+ },
+ "/products/alien-ufo-fighter-alien-invader-luftwaffe-high-command-german-weird-war-876327/": {
+  "date": "2026-11-11",
+  "hash": "21617ab569fa6d7e9a42e4f6e0a8ac6030a15c08"
+ },
+ "/products/amazon-beast-tamer-macana-300152/": {
+  "date": "2023-06-02",
+  "hash": "2752aea133b8c795697e650cf8ba489b92b4de7a"
+ },
+ "/products/amazon-beast-tamer-prod-300148/": {
+  "date": "2023-06-02",
+  "hash": "d3a3b4a8b4080d5939373e56ce3f523b76282390"
+ },
+ "/products/amazon-beast-tamer-whip-300128/": {
+  "date": "2023-06-02",
+  "hash": "fed17fa909d6696a6b5adbfc193981e7341bb48f"
+ },
+ "/products/amazon-culchan-rider-command-group-313228/": {
+  "date": "2023-07-28",
+  "hash": "45c37e1b078f085c0195f7305aace3b44a196a85"
+ },
+ "/products/amazon-culchan-rider-spear-313223/": {
+  "date": "2023-07-28",
+  "hash": "0b947141b1c7e2a013dfefdd42b9d600b6cc2890"
+ },
+ "/products/amazon-culchan-riders-bow-312116/": {
+  "date": "2023-07-24",
+  "hash": "3bee9fada9870adcae95805fa5ff505445efc46f"
+ },
+ "/products/amazon-eagle-warrior-command-group-306558/": {
+  "date": "2023-06-29",
+  "hash": "1dffe01a481e961f67932c7369d2b795e4723ece"
+ },
+ "/products/amazon-eagle-warrior-macuahuitl-306555/": {
+  "date": "2023-06-29",
+  "hash": "9f9c17a991971cf75c1c29c51616761d0b69c243"
+ },
+ "/products/amazon-eagle-warrior-spear-306553/": {
+  "date": "2023-06-29",
+  "hash": "20c9da2519a1f7c7a08eb995c28a1f80ef142db1"
+ },
+ "/products/amazon-eagle-warrior-sun-staff-306548/": {
+  "date": "2023-06-29",
+  "hash": "492b81d41b4ef027b9693f42977414a7e7c2762b"
+ },
+ "/products/amazon-guardian-golem-322312/": {
+  "date": "2023-09-05",
+  "hash": "6901273691d352daa792aef6179f76ef4523e6e9"
+ },
+ "/products/amazon-huntress-bow-312117/": {
+  "date": "2023-07-24",
+  "hash": "1cb06c6e2b05effb111102e78063d4ad2569727f"
+ },
+ "/products/amazon-huntress-command-group-312118/": {
+  "date": "2023-07-24",
+  "hash": "1bb5d71e4858850158a2c8aa5a711d87398a73e8"
+ },
+ "/products/amazon-huntress-spear-312124/": {
+  "date": "2023-07-24",
+  "hash": "d12f857aedb54996527c669d4a6f9489c2c85918"
+ },
+ "/products/amazon-jaguar-beast-pack-300130/": {
+  "date": "2023-06-02",
+  "hash": "d3f19aa356038883fed1acbb0590ec9e1f7cf694"
+ },
+ "/products/amazon-jaguar-warrior-claw-300138/": {
+  "date": "2023-06-02",
+  "hash": "2edd0e63611eb0d913442d69c9eb1d0b363ca4aa"
+ },
+ "/products/amazon-priestess-sun-gauntlet-312126/": {
+  "date": "2023-07-24",
+  "hash": "7fb02491b1eef555d8a21a4dff223232c1356222"
+ },
+ "/products/amazon-priestess-sun-staff-312127/": {
+  "date": "2023-07-24",
+  "hash": "bc3ad664deeb369847f643a0f4c2d747d2dc28bd"
+ },
+ "/products/amazon-priestess-sun-wand-312128/": {
+  "date": "2023-07-24",
+  "hash": "b1219df2f525fa5c4e8cc63acd2088d1ab579191"
+ },
+ "/products/amazon-terradon-rider-a-322317/": {
+  "date": "2023-09-05",
+  "hash": "0506dc90a731ad54a0620af1f91b55d8b736cecf"
+ },
+ "/products/amazon-terradon-rider-b-322320/": {
+  "date": "2023-09-05",
+  "hash": "4d4783a772258bc01c2785d3c83c30522dcfe13d"
+ },
+ "/products/amazon-terradon-rider-c-322325/": {
+  "date": "2023-09-05",
+  "hash": "dd235256f654ef418d170c41d98c5b911804e6c5"
+ },
+ "/products/amazon-warriors-command-group-322329/": {
+  "date": "2023-09-05",
+  "hash": "cd4ef02de06de351db00349bf4b58889e1a05052"
+ },
+ "/products/ame-onna-yokai-shoshin-the-path-of-ascension-739729/": {
+  "date": "2026-02-01",
+  "hash": "4650f674ef7fdcdd7b29c1836248130d884550ee"
+ },
+ "/products/ame-onna-yokai-shoshin-the-path-of-ascension-739738/": {
+  "date": "2026-02-01",
+  "hash": "6f087b0a7c46d77f968c428bb9f1a112c71a5318"
+ },
+ "/products/amphibious-dwarf-steam-tank-163264/": {
+  "date": "2021-03-30",
+  "hash": "98ec0c0dbf6b77d983bd77aa7bf4b2ec7cb120d6"
+ },
+ "/products/anti-mech-specialist-kahru-42-commando-finnish-weird-war-ww2-555974/": {
+  "date": "2025-05-19",
+  "hash": "70512e3f198aa9b72a8be1d07f224b002121799b"
+ },
+ "/products/anti-tank-crew-australian-pacific-infantry-ww2-366243/": {
+  "date": "2024-03-14",
+  "hash": "0f5a5238738ba689066b5430ff5cbd41a07f7460"
+ },
+ "/products/anti-tank-grenade-launcher-armored-assault-unit-ijn-japanese-weird-war-845133/": {
+  "date": "2026-09-10",
+  "hash": "554416c4ea491398da0ae108658f55d3797fb1e5"
+ },
+ "/products/anti-tank-gun-type-1-47mm-ijn-naval-garrison-japanese-ww2-821027/": {
+  "date": "2026-07-05",
+  "hash": "98af1564fe9b0e88671d58f42fde35d220cd7442"
+ },
+ "/products/anti-tank-rifle-team-chindits-far-east-british-weird-war-873373/": {
+  "date": "2026-11-05",
+  "hash": "216938509347d47a493813a18b98d9ae18e1f74c"
+ },
+ "/products/anti-tank-rifle-team-finnish-infantry-ww2-444383/": {
+  "date": "2024-12-20",
+  "hash": "c4bb3a8ecb8cf83474f85baf74ab0ce8a7393ecc"
+ },
+ "/products/anti-tank-rifle-team-finnish-winter-infantry-ww2-542078/": {
+  "date": "2025-05-09",
+  "hash": "eefc5a29ec1a7ae9a531a6999e4ca477fa28bb19"
+ },
+ "/products/anti-tank-rifle-team-ijn-naval-garrison-infantry-ww2-797124/": {
+  "date": "2026-05-02",
+  "hash": "8d9e2acec8c7181ecc677c5d9f39712b9e3808fe"
+ },
+ "/products/anti-tank-team-australian-pacific-infantry-ww2-366242/": {
+  "date": "2024-03-14",
+  "hash": "58725f735f85bbae9f1b7a4e244892e7909f05ec"
+ },
+ "/products/anti-tank-team-chinese-nra-infantry-ww2-402005/": {
+  "date": "2024-08-12",
+  "hash": "46b056330c5c9326d383c2e2888e748ab549631d"
+ },
+ "/products/anti-tank-team-indian-sikh-infantry-ww2-331998/": {
+  "date": "2023-10-19",
+  "hash": "d745aa78ebcbc9b3db421a90857f6303045bd342"
+ },
+ "/products/april-2021-release-sky-dwarves-167909/": {
+  "date": "2021-05-02",
+  "hash": "ad6d6dbe6d3fcc52dab5b9fdad6a28664feb4d48"
+ },
+ "/products/april-2021-sci-fi-release-space-dwarves-167919/": {
+  "date": "2026-12-21",
+  "hash": "c187b96b7bf3d7e5addfc7147f7be9466ed7c69b"
+ },
+ "/products/april-2022-fantasy-release-dwarf-army-217757/": {
+  "date": "2022-04-04",
+  "hash": "200ecd0d379e04cee257b9a1f2abcd5becc75927"
+ },
+ "/products/april-2022-scifi-release-british-army-219654/": {
+  "date": "2022-04-18",
+  "hash": "862a522d37ba83aef709ff65659647cca8d85d6e"
+ },
+ "/products/april-2023-fantasy-release-287872/": {
+  "date": "2023-07-25",
+  "hash": "6d863ca08e4cf91f39266b3c36361d21e44c91f4"
+ },
+ "/products/april-2023-scifi-release-287875/": {
+  "date": "2023-07-25",
+  "hash": "75fd3c641853532ad8b925b464a68a67e9b4ce3a"
+ },
+ "/products/april-2025-fantasy-release-chinese-cathay-army-japanese-scorpion-clan-506654/": {
+  "date": "2025-05-29",
+  "hash": "b922c75b183fe4211b4ea188addd76927498ed2e"
+ },
+ "/products/april-2025-sci-fi-release-finnish-army-506684/": {
+  "date": "2025-05-29",
+  "hash": "658aa02f0d7001f3e7d6f04115652228c4191c64"
+ },
+ "/products/april-2026-fantasy-release-ashigaru-vol-1-796041/": {
+  "date": "2026-06-08",
+  "hash": "0adef408b2b7c1aa1d37803da5452ed29795f6d7"
+ },
+ "/products/april-2026-sci-fi-release-imperial-japanese-navy-787926/": {
+  "date": "2026-06-08",
+  "hash": "d905186b9bce9b75de7e1ba18f922e9bd3aca526"
+ },
+ "/products/april-fantasy-2024-release-araby-corsair-army-372720/": {
+  "date": "2024-04-29",
+  "hash": "539e0081bb5e5df92ec116585e2149ff1807b1ab"
+ },
+ "/products/april-sci-fi-2024-release-australian-papuan-army-372721/": {
+  "date": "2024-04-29",
+  "hash": "c079975f9ebe065cdd5d20f4721657bb36e3dac0"
+ },
+ "/products/araby-assassins-414037/": {
+  "date": "2024-09-30",
+  "hash": "2c14d6428e927cf306ae81626eadeacd03864a54"
+ },
+ "/products/araby-blade-dancers-335166/": {
+  "date": "2023-11-01",
+  "hash": "b7d9838cbc8ab2b0d31c62fe40ceca5d67503e91"
+ },
+ "/products/araby-blade-mistress-a-335168/": {
+  "date": "2023-11-01",
+  "hash": "0e34ceb8dc8f69953e1289df00879dac1b03259e"
+ },
+ "/products/araby-blade-mistress-b-335169/": {
+  "date": "2023-11-01",
+  "hash": "07d881e7614b95c1662b09bffd54c5c27c3bad5b"
+ },
+ "/products/araby-blade-mistress-c-335170/": {
+  "date": "2023-11-01",
+  "hash": "c47ab15172d8e162a2374e9c712b6ea694ef4335"
+ },
+ "/products/araby-bowmen-331987/": {
+  "date": "2023-10-19",
+  "hash": "70449dabcfd04ecbb3f7ac92353e4f9206405b2c"
+ },
+ "/products/araby-corsairs-arquebus-376452/": {
+  "date": "2024-04-29",
+  "hash": "ad55cab530fa7f207947e3b6e353a4c520ee152b"
+ },
+ "/products/araby-corsairs-cannon-artillery-376453/": {
+  "date": "2024-04-29",
+  "hash": "5ee83b920df507902be6fa32d060186078e55625"
+ },
+ "/products/araby-corsairs-command-group-376454/": {
+  "date": "2024-04-29",
+  "hash": "88d884a6f9f03e49498023ec8faffa4ca37772ef"
+ },
+ "/products/araby-corsairs-flintlock-pistols-376457/": {
+  "date": "2024-04-29",
+  "hash": "c14b5c4b9c8b042b99a3d5314c3e13b432edcf4e"
+ },
+ "/products/araby-corsairs-sinbad-a-385974/": {
+  "date": "2024-06-10",
+  "hash": "f9d1f284b8a6b958e972c74f043033932345eb7a"
+ },
+ "/products/araby-corsairs-sinbad-b-385983/": {
+  "date": "2024-06-10",
+  "hash": "0e73f529ff00f830ff168336f8e0a6919286724d"
+ },
+ "/products/araby-corsairs-sinbad-c-385985/": {
+  "date": "2024-06-10",
+  "hash": "82c0713648ca2783d975321dfadf98ebcf2c5f78"
+ },
+ "/products/araby-corsairs-sword-shield-376464/": {
+  "date": "2024-04-29",
+  "hash": "17618fb733d20cc1a429dba2fc1c2f24ac5aa529"
+ },
+ "/products/araby-corsairs-swordsmen-376459/": {
+  "date": "2024-04-29",
+  "hash": "9311d0dd3f82b2cd88cf912e81e4ba03cfb4aa4e"
+ },
+ "/products/araby-crossbowmen-331986/": {
+  "date": "2023-10-19",
+  "hash": "f65670822350c261e79a369fc04e4c802a66eb70"
+ },
+ "/products/araby-dervishes-366305/": {
+  "date": "2024-03-14",
+  "hash": "61c76881f7a4668778b8a0191e2fd812bbbcb574"
+ },
+ "/products/araby-desert-riders-handgun-402362/": {
+  "date": "2024-08-12",
+  "hash": "ef51bfd23d12df7fa16775330610a3deb4247850"
+ },
+ "/products/araby-earth-jinn-dao-401789/": {
+  "date": "2024-08-12",
+  "hash": "0bd6696fea8bd6bf851db0f42042321a455fea03"
+ },
+ "/products/araby-fire-jinn-ifrit-328541/": {
+  "date": "2023-10-05",
+  "hash": "e883aa7b62cc570a303e8aebb891e85fca94dc66"
+ },
+ "/products/araby-great-sultan-djinn-throne-bearers-414039/": {
+  "date": "2024-09-30",
+  "hash": "5d13274fec703e1c00ab6b52d156afc76aaaec13"
+ },
+ "/products/araby-great-sultan-seated-413847/": {
+  "date": "2024-09-30",
+  "hash": "10060d527c2a27ad5cf894e306b1bb86d4dce774"
+ },
+ "/products/araby-great-sultan-throne-sedan-405542/": {
+  "date": "2024-08-27",
+  "hash": "6c5cc781770e0cf4e1ebf07c6b1421ef64a53846"
+ },
+ "/products/araby-jannisary-archer-392460/": {
+  "date": "2024-07-09",
+  "hash": "fd573d00c70d319145388203c1d352a84daad593"
+ },
+ "/products/araby-jannisary-arquebus-392402/": {
+  "date": "2024-07-09",
+  "hash": "3ca3dffdb29d0954b4bf7441a5ff855c290be9b9"
+ },
+ "/products/araby-jannisary-command-group-385988/": {
+  "date": "2024-06-10",
+  "hash": "fbe37818edb9180558c275f0ca5a25de429d1259"
+ },
+ "/products/araby-jannisary-halberd-392372/": {
+  "date": "2024-07-09",
+  "hash": "1e973deaf711cb99912f17817ad42cc699e69b85"
+ },
+ "/products/araby-jannisary-handgun-392371/": {
+  "date": "2024-07-09",
+  "hash": "cf030d64a35c186b3cbe788ece59bef43eea9a87"
+ },
+ "/products/araby-jannisary-spearmen-385989/": {
+  "date": "2024-06-10",
+  "hash": "31529c4563d29e662f9ffd9679c76246ac9be6c9"
+ },
+ "/products/araby-jannisary-swordsmen-385991/": {
+  "date": "2024-06-10",
+  "hash": "1cc7df1f7596cb393c3348463465ca9f175b91df"
+ },
+ "/products/araby-mamaluke-cavalry-archers-402363/": {
+  "date": "2024-08-12",
+  "hash": "e7a07ce7b340c3619d9ae4ecf434ef68dcdfcc85"
+ },
+ "/products/araby-mamaluke-cavalry-command-group-402365/": {
+  "date": "2024-08-12",
+  "hash": "b146ebe62bbc8d3e403e4620f28ee04e63c17081"
+ },
+ "/products/araby-mamaluke-cavalry-mace-405536/": {
+  "date": "2024-08-27",
+  "hash": "9b6203e7ea8193debeba1aa968a1b2be78d41b34"
+ },
+ "/products/araby-mamaluke-cavalry-scimitar-405534/": {
+  "date": "2024-08-27",
+  "hash": "57270b051bcf0f10c706fa239569dfb092d7ea15"
+ },
+ "/products/araby-mamaluke-cavalry-spear-405540/": {
+  "date": "2024-08-27",
+  "hash": "33f5420eec6cc6f9c40f9273dd0ae269188f0dcb"
+ },
+ "/products/araby-mamaluke-cavalry-sword-405537/": {
+  "date": "2024-08-27",
+  "hash": "d15f9a6c54a6929a362782665628a26413a7c889"
+ },
+ "/products/araby-master-assassin-malik-414038/": {
+  "date": "2024-09-30",
+  "hash": "c659b1d465461ff4e508da575d3e8d1b25f937cd"
+ },
+ "/products/araby-palace-guard-command-group-414041/": {
+  "date": "2024-09-30",
+  "hash": "31f715e5e353c9728d5264f34e023a784aa952c7"
+ },
+ "/products/araby-palace-guard-great-axe-414040/": {
+  "date": "2024-09-30",
+  "hash": "daebe5ae117c5da5757d3683e210cad556012de7"
+ },
+ "/products/araby-pegasus-guards-command-group-372664/": {
+  "date": "2024-04-11",
+  "hash": "e0c31648a2cb37a158dc2481c0d68a468437c344"
+ },
+ "/products/araby-pegasus-guards-spearmen-372666/": {
+  "date": "2024-04-11",
+  "hash": "77f614c628e1b599a6ee62258ef4da4c505ce946"
+ },
+ "/products/araby-pegasus-guards-swordsmen-372668/": {
+  "date": "2024-04-11",
+  "hash": "70a90af2f60857f293d5c5472233abb8fe4db91f"
+ },
+ "/products/araby-prince-of-thieves-328543/": {
+  "date": "2023-10-05",
+  "hash": "8d199bef5c694f8a4674668c0467f66102b2ff20"
+ },
+ "/products/araby-princess-suraya-a-335171/": {
+  "date": "2023-11-01",
+  "hash": "935407242e8306a25b8d803c81f0e65172e41235"
+ },
+ "/products/araby-princess-suraya-b-335173/": {
+  "date": "2023-11-01",
+  "hash": "19da32e863149d12c647ba50d51866465f83701b"
+ },
+ "/products/araby-roc-bateleur-eagle-392686/": {
+  "date": "2024-07-10",
+  "hash": "0500233e5da79d486ac6d846ed34893a54ddd19d"
+ },
+ "/products/araby-skirmisher-command-group-392613/": {
+  "date": "2024-07-10",
+  "hash": "358f11c442f4702109346f254f96e3c5dc5aa977"
+ },
+ "/products/araby-skirmisher-javelin-392683/": {
+  "date": "2024-07-10",
+  "hash": "66e48ab05ea9d4764f9fc91282ca34cbdc71ebd9"
+ },
+ "/products/araby-skirmisher-sling-392611/": {
+  "date": "2024-07-10",
+  "hash": "023486e02378b42bd4e838699494f309e3dbaa34"
+ },
+ "/products/araby-the-golden-magus-414043/": {
+  "date": "2024-09-30",
+  "hash": "f0063c82aba077980cd2b7e4920962bb7f710c6a"
+ },
+ "/products/araby-war-elephant-392317/": {
+  "date": "2024-07-09",
+  "hash": "bbd1a30f123341f1abe0a87ad1c904a39ed7c0af"
+ },
+ "/products/araby-war-elephant-variant-heads-392321/": {
+  "date": "2024-07-09",
+  "hash": "2bb0f8eb115d0dd9dc7968f12fd74c9a422d02f9"
+ },
+ "/products/araby-water-djinn-marid-414044/": {
+  "date": "2024-09-30",
+  "hash": "316d1617f7145ba337c9e9214762e82b2e7ee730"
+ },
+ "/products/araby-wind-jinn-kharmel-335178/": {
+  "date": "2023-11-01",
+  "hash": "987dad30a6671f6b402995f015ae797fd2be0881"
+ },
+ "/products/archer-araby-carpet-rider-350652/": {
+  "date": "2024-01-05",
+  "hash": "92138132c588d14838549fe073ab36a954d81f96"
+ },
+ "/products/archers-jade-warriors-chinese-cathay-451127/": {
+  "date": "2025-01-09",
+  "hash": "e08c1a8586d74f04dfa74a532d7395bc1e9568ed"
+ },
+ "/products/armored-assault-bear-a-soviet-ww2-463270/": {
+  "date": "2025-02-06",
+  "hash": "0f062d6135137ec49bfcb197d9a564069f78d092"
+ },
+ "/products/armored-assault-bear-b-soviet-ww2-463271/": {
+  "date": "2025-02-06",
+  "hash": "ed82d61ee714828e73218056c93330ce94c947c8"
+ },
+ "/products/armored-assault-bear-c-soviet-ww2-463272/": {
+  "date": "2025-02-06",
+  "hash": "f7ad8e35fcf4cce8b699e8c203606700f34db709"
+ },
+ "/products/armored-dwarf-miner-truck-192422/": {
+  "date": "2026-12-21",
+  "hash": "2f940e916429402e2406bc751977a912fd73f241"
+ },
+ "/products/armored-polar-bear-mount-165015/": {
+  "date": "2021-04-08",
+  "hash": "805f2d41635ab5e06bdb1c1a0a468ece4d6a52a4"
+ },
+ "/products/armored-sumo-warriors-tetsubo-282967/": {
+  "date": "2023-03-20",
+  "hash": "639c1a4611f4ee00d1ed666d013cb0e9bc4edde3"
+ },
+ "/products/ashigaru-bare-heads-late-sengoku-feudal-japanese-821002/": {
+  "date": "2026-07-05",
+  "hash": "349dcf889a7a01186e72c3824eb2558d0dc03b57"
+ },
+ "/products/ashigaru-bowmen-183324/": {
+  "date": "2021-08-31",
+  "hash": "5c8a257a4f3faff1ee332f41bb111ceb3c9babdb"
+ },
+ "/products/ashigaru-cannon-artillery-208779/": {
+  "date": "2022-02-07",
+  "hash": "0a6d33e88124a75e129e09cef0c1509b4c81b79a"
+ },
+ "/products/ashigaru-command-group-183342/": {
+  "date": "2021-08-31",
+  "hash": "b2b28fa345e7f61a91134841b9b37f4cc3b33128"
+ },
+ "/products/ashigaru-command-group-a-late-sengoku-feudal-japanese-820961/": {
+  "date": "2026-07-05",
+  "hash": "2c740f33ffe2e6d90b4b546937e775f0d2be354c"
+ },
+ "/products/ashigaru-command-group-b-late-sengoku-feudal-japanese-820991/": {
+  "date": "2026-07-05",
+  "hash": "e3ea5ab3eac9b488f01456b37e92b2181e5a5f04"
+ },
+ "/products/ashigaru-command-group-c-late-sengoku-feudal-japanese-820992/": {
+  "date": "2026-07-05",
+  "hash": "9b664bc11a3d474571d222071f2be1dc229cdfaa"
+ },
+ "/products/ashigaru-command-group-d-late-sengoku-feudal-japanese-820994/": {
+  "date": "2026-07-05",
+  "hash": "653a105879897bc3ef907cb246941accc5c3e188"
+ },
+ "/products/ashigaru-hachimaki-heads-late-sengoku-feudal-japanese-821001/": {
+  "date": "2026-07-05",
+  "hash": "791d5a95a768b535201615b774136b19cb3aa34a"
+ },
+ "/products/ashigaru-happuri-heads-late-sengoku-feudal-japanese-834621/": {
+  "date": "2026-08-17",
+  "hash": "f05d58168b17a08a0fc7ec5538513f02f874c2c6"
+ },
+ "/products/ashigaru-jingasa-dynamic-heads-late-sengoku-feudal-japanese-820998/": {
+  "date": "2026-07-05",
+  "hash": "ab961ca32ea559fa0992b85972b70664aa926e4a"
+ },
+ "/products/ashigaru-jingasa-idle-heads-late-sengoku-feudal-japanese-820999/": {
+  "date": "2026-07-05",
+  "hash": "00f85b9e4834928a102f18ce96de2d6e7aeecf26"
+ },
+ "/products/ashigaru-loose-hair-dynamic-late-sengoku-feudal-japanese-834630/": {
+  "date": "2026-08-17",
+  "hash": "43a34764ea2a2a7ff4d3d6fa5bff7497d7988e32"
+ },
+ "/products/ashigaru-loose-hair-heads-late-sengoku-feudal-japanese-834626/": {
+  "date": "2026-08-17",
+  "hash": "d80bcdaa8ed1ad81c711180f11aa6d255f6eafe7"
+ },
+ "/products/ashigaru-musketmen-183338/": {
+  "date": "2021-08-31",
+  "hash": "0fc3e28b141ce5ae9a58600886934f313c265399"
+ },
+ "/products/ashigaru-ozutsu-units-224770/": {
+  "date": "2022-05-23",
+  "hash": "2f71138caefa27c04dbfdd3b22c327fede17a9bf"
+ },
+ "/products/ashigaru-spearmen-183329/": {
+  "date": "2021-08-31",
+  "hash": "34a9a5c1150e5b8d032c240d1bbcc1eed435c7e2"
+ },
+ "/products/ashigaru-teppo-matchlock-late-sengoku-feudal-japanese-821004/": {
+  "date": "2026-07-05",
+  "hash": "e9b244fc55b0f74398e51119635f6b132b05e010"
+ },
+ "/products/ashigaru-yari-spearmen-charging-late-sengoku-feudal-japanese-803124/": {
+  "date": "2026-05-17",
+  "hash": "0d7fa13f70458dcb67935666c9fc8321720585ee"
+ },
+ "/products/ashigaru-yari-spearmen-defending-late-sengoku-feudal-japanese-803121/": {
+  "date": "2026-05-17",
+  "hash": "ff1afae86cfa17595f3d87a373e8a282669c4b78"
+ },
+ "/products/ashigaru-yari-spearmen-idle-standing-late-sengoku-feudal-japanese-803115/": {
+  "date": "2026-05-17",
+  "hash": "ee726f220b170436d5d81dff9f495fd6f20a3b2d"
+ },
+ "/products/ashigaru-yumi-archers-late-sengoku-feudal-japanese-821005/": {
+  "date": "2026-07-05",
+  "hash": "d3e847cb8cff84f0ebe6240193ae7eb055cff1e8"
+ },
+ "/products/assault-miner-dwarves-195209/": {
+  "date": "2026-12-21",
+  "hash": "35268b7f81943d420d68d04aabf7d39f0ddbd253"
+ },
+ "/products/assault-rifle-rift-blood-commando-german-weird-war-711097/": {
+  "date": "2025-11-17",
+  "hash": "a35ccbb7ab7a1b8c3fe7c6b2adca6e5f2ab2b54f"
+ },
+ "/products/assault-rifle-team-siberian-phantom-soviet-weird-war-899214/": {
+  "date": "2026-12-17",
+  "hash": "d7f5736c663fd4022cf8a14dec40144a2c672413"
+ },
+ "/products/assault-shadow-ninja-unit-nco-japanese-weird-war-768369/": {
+  "date": "2026-02-25",
+  "hash": "972feda00ee8cea622566a1e4645b26bc9c91e8c"
+ },
+ "/products/assault-shadow-ninja-unit-riflemen-japanese-weird-war-768373/": {
+  "date": "2026-02-25",
+  "hash": "23d5c6a8f288bd10afc506f58486f324716a9fb2"
+ },
+ "/products/assault-shadow-ninja-unit-smg-japanese-weird-war-768374/": {
+  "date": "2026-02-25",
+  "hash": "73bd8effd65338bce617ae724d6fde9e0c1b9457"
+ },
+ "/products/assault-shadow-ninja-unit-strikers-japanese-weird-war-768368/": {
+  "date": "2026-02-25",
+  "hash": "63108fb88efe7eafd9bb44b41733a7cb7f2b30cf"
+ },
+ "/products/astromancer-xing-guan-chinese-cathay-618629/": {
+  "date": "2025-07-12",
+  "hash": "08ea52a3e6a5b471f0ed6eb059711ff6b48ccd00"
+ },
+ "/products/atako-cavalry-horse-mount-japanese-unicorn-house-853369/": {
+  "date": "2026-10-03",
+  "hash": "6bdcf17f1ba990d7f36b01f8f6c0a5f6fdda6f66"
+ },
+ "/products/atako-cavalry-mounted-war-maiden-command-group-japanese-unicorn-house-853375/": {
+  "date": "2026-10-03",
+  "hash": "e1d06398090b16af4700ad3563cd557f0e3a8c20"
+ },
+ "/products/atako-cavalry-war-maidens-japanese-unicorn-house-853367/": {
+  "date": "2026-10-03",
+  "hash": "0ea1870c36545d7acdd812fd2311d4ea4763953c"
+ },
+ "/products/atako-komoko-atako-daimyo-japanese-unicorn-house-853424/": {
+  "date": "2026-10-03",
+  "hash": "86161928314b004cf71eec82c9d315b298dc5159"
+ },
+ "/products/atlat-javelin-amazon-eagle-warrior-306561/": {
+  "date": "2023-06-29",
+  "hash": "0865a0a42e60231da7e557de3389613d532fed8c"
+ },
+ "/products/atlat-javelin-amazon-pirahna-warriors-322314/": {
+  "date": "2023-09-05",
+  "hash": "a123ea7f8e02d60e26feb2a928ea3ad19c2d7b6c"
+ },
+ "/products/august-2021-sci-fi-release-space-goblin-army-310239/": {
+  "date": "2026-12-21",
+  "hash": "77002dec610c347db3e3048571c2b4b116297c8f"
+ },
+ "/products/august-2022-fantasy-release-gaelic-wood-elf-nippon-army-239016/": {
+  "date": "2022-10-04",
+  "hash": "1276f3f9b4dc114fa0870fbd7e115e20b9a8b976"
+ },
+ "/products/august-2022-scifi-release-usmc-army-239017/": {
+  "date": "2022-10-04",
+  "hash": "7182818935d2e3c70ffedea1a9a30c7312f4a9e1"
+ },
+ "/products/august-2023-fantasy-release-318292/": {
+  "date": "2023-09-05",
+  "hash": "561d8cbc3f68de343473d5dc4d604213a1778e4d"
+ },
+ "/products/august-2023-scifi-release-318901/": {
+  "date": "2023-08-21",
+  "hash": "6c3c97911d03849ddbdc951074a5006a10084c30"
+ },
+ "/products/august-2024-fantasy-release-araby-army-402256/": {
+  "date": "2025-05-29",
+  "hash": "f8b17e6ee5b224eaf8e4ab46fa4f9f398cb8bb9b"
+ },
+ "/products/august-2024-sci-fi-release-chinese-nra-army-ww2-402351/": {
+  "date": "2025-05-29",
+  "hash": "70c662804925b7971ddae4d76d56fc73d8dafa13"
+ },
+ "/products/august-2025-fantasy-release-chinese-cathay-ordo-luminis-viking-warband-646125/": {
+  "date": "2025-11-16",
+  "hash": "e52fda384cde59a7aa34d7caca7db6c3b87466f3"
+ },
+ "/products/august-2025-sci-fi-release-japanese-weird-war-russian-gopnik-gangsters-654282/": {
+  "date": "2025-11-16",
+  "hash": "56acd2cfa9e3b436121d63d6eda9bf91bddfc985"
+ },
+ "/products/august-2026-fantasy-release-unicorn-house-vol-1-atako-cavalry-841335/": {
+  "date": "2026-10-03",
+  "hash": "cbe19bc5ced24686a0e5d1fc52c7da817d40cfaf"
+ },
+ "/products/august-2026-sci-fi-release-ijn-naval-garrison-vol-5-838143/": {
+  "date": "2026-09-10",
+  "hash": "b55ef38d6ef6323926f9e1f580548e5b282e57c1"
+ },
+ "/products/australian-heavy-quad-bush-walker-ww2-366337/": {
+  "date": "2024-03-15",
+  "hash": "bcecdff228338745697aa720563321714777e3ac"
+ },
+ "/products/australian-light-recon-bush-walker-a-ww2-376441/": {
+  "date": "2024-04-29",
+  "hash": "f8460bf4037326dcdec622847f29e8d8651ff311"
+ },
+ "/products/australian-light-recon-bush-walker-b-ww2-376442/": {
+  "date": "2024-04-29",
+  "hash": "de442133a184b63e3fe7d40ba3bb03c0e18e2524"
+ },
+ "/products/australian-light-recon-bush-walker-c-ww2-376443/": {
+  "date": "2024-04-29",
+  "hash": "8324244e67dce1639b6e650ee5ccaa45cfd84205"
+ },
+ "/products/automaton-hmg-british-weird-war-far-east-813343/": {
+  "date": "2026-06-11",
+  "hash": "806338a551345215c6d774aead26b5defffee14f"
+ },
+ "/products/automaton-mmg-british-weird-war-far-east-813345/": {
+  "date": "2026-06-11",
+  "hash": "bc21aca21f22ed19b616d24eeaedbdf11bcc7aac"
+ },
+ "/products/badger-medium-walker-british-weird-war-far-east-813352/": {
+  "date": "2026-06-11",
+  "hash": "679a2234e419c7dc5abc661fd8b298435971f638"
+ },
+ "/products/bazooka-team-chindits-far-east-british-weird-war-ww2-873389/": {
+  "date": "2026-11-05",
+  "hash": "ed7362312f7b0ac3cf0cd4ada693dee14725a605"
+ },
+ "/products/bazooka-team-jetpack-troopers-usa-weird-war-710465/": {
+  "date": "2025-11-16",
+  "hash": "7681930b07e9077bc1a9b92c9c963e5c505e01f9"
+ },
+ "/products/berserkers-japanese-crab-clan-500332/": {
+  "date": "2025-04-07",
+  "hash": "9df0d01aa8bbf239a8ac60ec605e175c346093de"
+ },
+ "/products/black-orc-command-group-154610/": {
+  "date": "2021-02-18",
+  "hash": "5105a7dd7174f93f2d5b45bace452311f801af9e"
+ },
+ "/products/black-orc-melee-units-154608/": {
+  "date": "2021-02-18",
+  "hash": "644495e3c1db409d666a8999aee8fe00bea7d805"
+ },
+ "/products/black-orc-rhino-mount-154605/": {
+  "date": "2021-02-18",
+  "hash": "78c87a98e53f1133682d62f5805d72f4f4bf6e3d"
+ },
+ "/products/black-orc-warboss-154602/": {
+  "date": "2021-02-18",
+  "hash": "d47bed80d95bbc4315c01d5a27a251d1b0545f23"
+ },
+ "/products/black-orc-warboss-rider-154601/": {
+  "date": "2021-02-18",
+  "hash": "66b5cf35cc82eb7202688884755584f725006942"
+ },
+ "/products/bofors-aa-battery-artillery-australian-pacific-army-ww2-366339/": {
+  "date": "2024-03-15",
+  "hash": "9506646043c852325ffb3fce7406620a8db7a387"
+ },
+ "/products/bolter-gun-sikh-desert-raider-322397/": {
+  "date": "2023-09-06",
+  "hash": "3cf327c70a47b343a6808a68bd203a70b01bbef2"
+ },
+ "/products/british-25-pounder-field-gun-artillery-team-ww2-232139/": {
+  "date": "2022-07-04",
+  "hash": "148c10ef0c62a2eeec95763527020006e88c7965"
+ },
+ "/products/british-anti-tank-units-ww2-224786/": {
+  "date": "2022-05-23",
+  "hash": "498faf2f3be3ecb8938f654e176e2e0687448358"
+ },
+ "/products/british-automaton-ww2-232142/": {
+  "date": "2022-07-04",
+  "hash": "a2cafd460c49933d059d8336acb005706cc0df6d"
+ },
+ "/products/british-captain-ww2-224787/": {
+  "date": "2022-05-23",
+  "hash": "7743ecdc9479d1b59501c3d4595dc74fbe51f30c"
+ },
+ "/products/british-churchill-tank-ww2-232159/": {
+  "date": "2022-07-04",
+  "hash": "c20da26a6e90eb5e3a5838cc82ad9e05b96f6435"
+ },
+ "/products/british-heavy-infantry-units-ww2-232148/": {
+  "date": "2022-07-04",
+  "hash": "bbd4c0ba53987e7adcbc024a7faf95fd1870c0a2"
+ },
+ "/products/british-light-mortar-team-ww2-232152/": {
+  "date": "2022-07-04",
+  "hash": "3addacf36d22b8b1316bfa6581d8fcf56ea5285c"
+ },
+ "/products/british-mk-heavy-mech-ww2-232161/": {
+  "date": "2022-07-04",
+  "hash": "b350cd31df50160080c39212a92d73d7bb82dc32"
+ },
+ "/products/british-mk-sentinel-mech-ww2-232123/": {
+  "date": "2022-07-04",
+  "hash": "066e2938e15c0a882307ffef5893545b30da00a0"
+ },
+ "/products/british-mk1-a9-tank-ww2-232126/": {
+  "date": "2022-07-04",
+  "hash": "6905a067d66719cced9062fd1f250f5a528bbb6e"
+ },
+ "/products/british-mmg-infantry-ww2-232165/": {
+  "date": "2022-07-04",
+  "hash": "9d6b2733804264315bfa2d14db0308f201784d9b"
+ },
+ "/products/british-mmg-team-ww2-232128/": {
+  "date": "2022-07-04",
+  "hash": "b02dc60b8ad274db6475bd5df8cd9d190a181ed2"
+ },
+ "/products/british-mortar-team-ww2-232131/": {
+  "date": "2022-07-04",
+  "hash": "d6b33e2a8524209bf632e13d7ea8e4d569e35af5"
+ },
+ "/products/british-riflemen-ww2-232137/": {
+  "date": "2022-07-04",
+  "hash": "922da2ec394479b5e4a0bc8932bd7c923bbd54b5"
+ },
+ "/products/british-smg-infantry-ww2-232154/": {
+  "date": "2022-07-04",
+  "hash": "507d335f797fedc81cbf905efe2607c99de9b752"
+ },
+ "/products/british-sniper-team-ww2-232157/": {
+  "date": "2022-07-04",
+  "hash": "edfb02cde4513b1f55eb2fb79876ee2ff65663d0"
+ },
+ "/products/brodie-helmet-heads-british-ww2-far-east-813353/": {
+  "date": "2026-06-11",
+  "hash": "c9308476f2e95858591c9d53aaf08d8d37c930bd"
+ },
+ "/products/bunny-ears-head-spanish-maid-at-arms-887463/": {
+  "date": "2026-12-04",
+  "hash": "3e71d5bc2527a292f8da9ba9153ba0f7e5b618ca"
+ },
+ "/products/carden-loyd-mk-vi-chinese-nra-tankette-ww2-402360/": {
+  "date": "2024-08-12",
+  "hash": "f3943ac3fd97fbcb57cdc58e8be66c87ff4b8dd4"
+ },
+ "/products/carmella-personal-maid-escort-spanish-maid-at-arms-887508/": {
+  "date": "2026-12-04",
+  "hash": "5c0c2221a2c743513b6b34d3c117e1f4e7127b9b"
+ },
+ "/products/carro-veloce-l33-chinese-nra-tankette-ww2-402361/": {
+  "date": "2024-08-12",
+  "hash": "e14352fb78af704782d6065acdeff7430cc07dbb"
+ },
+ "/products/cat-ears-head-spanish-maid-at-arms-887487/": {
+  "date": "2026-12-04",
+  "hash": "9ddcbf01bcd8012102d278aa0b2e574e5d69fed2"
+ },
+ "/products/catherine-leroy-photojournalist-vietnam-war-474595/": {
+  "date": "2025-03-03",
+  "hash": "2a7333b58839c1529121c9fbd4523b71f5c5c88d"
+ },
+ "/products/celestial-arcane-general-chinese-cathay-768358/": {
+  "date": "2026-02-25",
+  "hash": "745b0b4b392a5086f5a33574c7f03b0f6c55ab6c"
+ },
+ "/products/celestial-lion-chinese-cathay-710419/": {
+  "date": "2025-11-16",
+  "hash": "27f3606c67568f84af0990ae3da9e421bec0a72c"
+ },
+ "/products/celestial-sword-general-mao-yu-chinese-cathay-710425/": {
+  "date": "2025-11-16",
+  "hash": "de77127e6645b29d950ba96dccae17129deb5ed1"
+ },
+ "/products/champion-s-guards-japanese-crab-clan-474618/": {
+  "date": "2025-03-03",
+  "hash": "0d69d6d564fe70ae1f90aa803bc9a486e44ac7b0"
+ },
+ "/products/chaos-oni-samurai-208778/": {
+  "date": "2022-02-07",
+  "hash": "d07890f819101845cacc920e5f941e466d61a31f"
+ },
+ "/products/charging-riflemen-ijn-naval-garrison-infantry-japanese-ww2-797125/": {
+  "date": "2026-05-02",
+  "hash": "e1b91aaf8bf1d23b34f5d6e1b37078c5847c3e74"
+ },
+ "/products/chinese-cathay-heavy-war-chariot-711078/": {
+  "date": "2025-11-17",
+  "hash": "babbbaa6769cd46588558fddce6bc71cb82041d6"
+ },
+ "/products/chinese-cathay-imperial-guards-189442/": {
+  "date": "2021-10-11",
+  "hash": "592b9cf91e5e6fa84065ce4baf83dfcccf1483c6"
+ },
+ "/products/chinese-cathay-mounted-general-lu-bu-596178/": {
+  "date": "2025-06-08",
+  "hash": "f8569f68307a61d2ac4ac15eb835712ccca4cdb1"
+ },
+ "/products/chinese-cathay-war-chariot-711085/": {
+  "date": "2025-11-17",
+  "hash": "13fdf6e16ee36a2eb25459511016bc3187acfbee"
+ },
+ "/products/chinese-cathay-zhangu-war-drum-chariot-711093/": {
+  "date": "2025-11-17",
+  "hash": "5e80be3093154531c5f38211d5d893e2a6b660a4"
+ },
+ "/products/chinese-nra-pack-mule-team-a-ww2-414029/": {
+  "date": "2024-09-30",
+  "hash": "9ae8a3d85063dda224523e9a0c03faf6bacabfbd"
+ },
+ "/products/chinese-nra-pack-mule-team-b-ww2-414031/": {
+  "date": "2024-09-30",
+  "hash": "719dba4fbad3e9f8de0334b3016af03619b50313"
+ },
+ "/products/chinese-nra-pack-mule-team-c-ww2-414032/": {
+  "date": "2024-09-30",
+  "hash": "7c2b1c26836b36d3d03e8c71efc9e7573f94fe9d"
+ },
+ "/products/colonial-space-dwarf-infantry-units-185980/": {
+  "date": "2021-09-20",
+  "hash": "5957e600b3081abfe1285822f4c41652ce0a70cc"
+ },
+ "/products/colonial-space-dwarf-spaceship-185984/": {
+  "date": "2021-09-20",
+  "hash": "7aceed816e38d058dcbbbf6922b65d463ee265e8"
+ },
+ "/products/command-group-amazon-jaguar-warriors-295237/": {
+  "date": "2023-05-11",
+  "hash": "72be189d20db230889ea7796ca08d37166fef9c4"
+ },
+ "/products/command-group-araby-blade-dancers-339605/": {
+  "date": "2023-11-22",
+  "hash": "30fd4366f0b8c0a3c5d67c407d2a921b76a189e6"
+ },
+ "/products/command-group-araby-bowmen-339604/": {
+  "date": "2023-11-22",
+  "hash": "55fcabcaf9cbc5e6825a23149f03b96f011706ae"
+ },
+ "/products/command-group-araby-camel-riders-340056/": {
+  "date": "2023-11-27",
+  "hash": "1c7bedf0a917fc0ab89a2d29d41aa227e61b85d5"
+ },
+ "/products/command-group-araby-crossbowmen-339601/": {
+  "date": "2023-11-22",
+  "hash": "312bcdb03a4758e2109ee8212e79c632d1a2f2ed"
+ },
+ "/products/command-group-araby-dervishes-366303/": {
+  "date": "2024-03-14",
+  "hash": "80079cc813dea1221e941c597c5165cf114b178b"
+ },
+ "/products/command-group-araby-mounted-pegasus-guards-366307/": {
+  "date": "2024-03-14",
+  "hash": "7290f38222e68f6c425d73655ac0039f0c085b42"
+ },
+ "/products/command-group-araby-warriors-323853/": {
+  "date": "2023-09-13",
+  "hash": "d9edb9273131f12578b8d7d63910aa0c6caa2032"
+ },
+ "/products/command-group-dragon-blade-chinese-cathay-500325/": {
+  "date": "2025-04-07",
+  "hash": "592de65fea7a89a0f0a546e7564992eeb4f5319d"
+ },
+ "/products/command-group-jade-warrior-archers-chinese-451141/": {
+  "date": "2025-01-23",
+  "hash": "6ef6ee143fb957b39bf92f67eee3e5bf4de2b4fb"
+ },
+ "/products/command-group-jade-warrior-crossbowmen-chinese-cathay-457610/": {
+  "date": "2025-01-23",
+  "hash": "923eaed3bf1c921a9c1aa5649f06a9dfe1c2fda8"
+ },
+ "/products/command-group-jade-warrior-musket-chinese-cathay-463258/": {
+  "date": "2025-02-05",
+  "hash": "1c56b222a00c490a09f60a6df7e84f83ea651666"
+ },
+ "/products/command-group-jade-warriors-spearmen-chinese-cathay-444366/": {
+  "date": "2024-12-20",
+  "hash": "4ecbe760c5304bd521a7a35f583beca425733978"
+ },
+ "/products/command-group-monkey-warriors-chinese-cathay-444369/": {
+  "date": "2024-12-20",
+  "hash": "9bbf4fd70e2d0f93b561bcc02e744e64d8753758"
+ },
+ "/products/command-group-ordo-luminis-608780/": {
+  "date": "2025-06-28",
+  "hash": "cc6d40b4724a121c4e8be7e94a3320b2da3dbedc"
+ },
+ "/products/command-group-spanish-maid-at-arms-887448/": {
+  "date": "2026-12-04",
+  "hash": "6c7e7e145df7e6cb5d8f78b8f2f95fd2de56b768"
+ },
+ "/products/command-group-windrunners-japanese-unicorn-house-873308/": {
+  "date": "2026-11-05",
+  "hash": "90caa928d077634491a19c98629d18870f13762b"
+ },
+ "/products/compression-rifle-team-armored-assault-unit-ijn-japanese-weird-war-845153/": {
+  "date": "2026-09-10",
+  "hash": "0489e15e0d38912ac578716321bcf52293637dd8"
+ },
+ "/products/corgi-dog-handler-team-a-chindits-far-east-british-weird-war-834679/": {
+  "date": "2026-08-17",
+  "hash": "fee56ede77e27a862bcb2f241d1a98b9bd4dbfec"
+ },
+ "/products/corgi-dog-handler-team-b-chindits-far-east-british-weird-war-834750/": {
+  "date": "2026-08-17",
+  "hash": "2b768b7301d5890b9d83bdb4abefcb2c5f7add48"
+ },
+ "/products/count-morgenstern-313230/": {
+  "date": "2023-07-28",
+  "hash": "15d42d93dad70c942c3b3a62d67b2338f8663e3d"
+ },
+ "/products/crossbow-command-group-jade-cavalry-chinese-cathay-618639/": {
+  "date": "2025-07-13",
+  "hash": "0ac6e1d657407e1dbdf6befaf0267205d3318497"
+ },
+ "/products/crossbow-jade-cavalry-chinese-cathay-638830/": {
+  "date": "2025-08-06",
+  "hash": "1fa3ef6a3adf009b2ccf1f758a1e2cd15770e48e"
+ },
+ "/products/crossbow-maidens-ordo-luminis-768359/": {
+  "date": "2026-02-25",
+  "hash": "226db96595cbefe993892b55e8b30102ff81beff"
+ },
+ "/products/crossbowmen-jade-warriors-chinese-cathay-457613/": {
+  "date": "2025-01-23",
+  "hash": "be81db086fb02936b0878018c87937e78310cce1"
+ },
+ "/products/cruiser-mk-i-a9-tank-australian-pacific-army-ww2-366340/": {
+  "date": "2024-03-15",
+  "hash": "42daed7d45af1aa43b05e3bb3ec0c81a0b33824e"
+ },
+ "/products/dao-sword-chinese-nra-infantry-ww2-386081/": {
+  "date": "2024-06-10",
+  "hash": "d0c67c58abe56420f3ef9b0e4a109df8b2b1e13d"
+ },
+ "/products/december-2022-fantasy-release-high-elf-army-260592/": {
+  "date": "2023-07-25",
+  "hash": "13529409cd72eca8d274346816752af6a8e0b589"
+ },
+ "/products/december-2022-sci-fi-release-soviet-japanese-army-260593/": {
+  "date": "2023-03-08",
+  "hash": "93393d952abf2353b102317e5409e3be19af3109"
+ },
+ "/products/december-2024-fantasy-release-chinese-cathay-army-441587/": {
+  "date": "2025-05-29",
+  "hash": "da74734739f1ef57acac40ae18d11b6a21a1d0d2"
+ },
+ "/products/december-2024-scifi-release-finnish-army-448184/": {
+  "date": "2025-05-29",
+  "hash": "ccebaedfd0496ed4e268da0e234688e3a0fb17b2"
+ },
+ "/products/december-2025-fantasy-release-chinese-cathay-726467/": {
+  "date": "2026-02-24",
+  "hash": "5c7ad7645b79009ebd07c5ee34ba5a8a63656daf"
+ },
+ "/products/december-2025-sci-fi-release-czechoslovak-ww2-british-weird-war-726470/": {
+  "date": "2026-02-24",
+  "hash": "3ca32206a8690f6f8110023486647bbd950a92f6"
+ },
+ "/products/december-fantasy-2023-release-araby-army-iv-344520/": {
+  "date": "2024-01-03",
+  "hash": "b2c3e4f970797f64507399324c4a2ee53d844417"
+ },
+ "/products/december-sci-fi-2023-release-sdr-artillery-australian-pacific-infantry-343128/": {
+  "date": "2023-12-21",
+  "hash": "072f897e3733581c7db1c8549dc8320d81d693bf"
+ },
+ "/products/deer-sisters-on-foot-gaelic-wood-elf-797122/": {
+  "date": "2026-05-02",
+  "hash": "965ca7e690f1821e256c3f1b2f43be50ed8397c4"
+ },
+ "/products/demonic-shaolin-elder-wan-xie-a-chinese-cathay-596171/": {
+  "date": "2025-06-07",
+  "hash": "b9dd66b3ec0aeb130345317f5b3023092a695150"
+ },
+ "/products/demonic-shaolin-elder-wan-xie-b-chinese-cathay-596173/": {
+  "date": "2025-06-08",
+  "hash": "bd672ea4e8c434a384b1d7cb29d9a2da801dd7ef"
+ },
+ "/products/desert-mech-centipede-328526/": {
+  "date": "2023-10-05",
+  "hash": "d0852d115c77032375f1a4eeef6f9ce142b30c39"
+ },
+ "/products/desert-rider-archers-araby-366271/": {
+  "date": "2024-03-14",
+  "hash": "f650827fdd99c4c11ad0a2fe39491131c1307fb7"
+ },
+ "/products/desert-rider-command-group-araby-366277/": {
+  "date": "2024-03-14",
+  "hash": "b1b308e140484b37f074d0002f58bd6de9ff5163"
+ },
+ "/products/desert-rider-dual-blade-araby-366280/": {
+  "date": "2024-03-14",
+  "hash": "82959d1e8793e3e4ada7fde075006c31ed70781c"
+ },
+ "/products/desert-rider-spear-araby-366282/": {
+  "date": "2024-03-14",
+  "hash": "bb9c9b3c23fa87e899440192cd1c0fea19300e7e"
+ },
+ "/products/desert-rider-sword-shield-araby-366286/": {
+  "date": "2024-03-14",
+  "hash": "b3b5013949ccab3cd6a71634548f52b0817958bd"
+ },
+ "/products/desert-utility-droid-1-165031/": {
+  "date": "2021-04-08",
+  "hash": "5611956fca8e02bd115931574614fa7821f2ee7e"
+ },
+ "/products/desert-utility-droid-2-165033/": {
+  "date": "2021-04-08",
+  "hash": "67723ea415f89961f3539070aef16a073cb8c8aa"
+ },
+ "/products/desert-utility-droid-3-165040/": {
+  "date": "2021-04-08",
+  "hash": "7d185da70fe5cc4103848072596708451b73012e"
+ },
+ "/products/desert-utility-droid-4-165039/": {
+  "date": "2021-04-08",
+  "hash": "cfc4715f4f0c2a02edc6bda9e808754893d7f8ac"
+ },
+ "/products/desert-utility-droid-5-165042/": {
+  "date": "2021-04-08",
+  "hash": "24d0b1bb59c214516c142d56a4aae04ad9177bb2"
+ },
+ "/products/dog-handler-team-a-british-weird-war-ww2-813342/": {
+  "date": "2026-06-11",
+  "hash": "3a6d44ce9a53a71803a1c9ef556a28ef054d1a87"
+ },
+ "/products/dog-handler-team-b-british-weird-war-ww2-813339/": {
+  "date": "2026-06-11",
+  "hash": "88bbfcf9f8d250b1e47d35dd1e9a5661eed125f9"
+ },
+ "/products/dragon-blade-master-chinese-cathay-500327/": {
+  "date": "2025-04-07",
+  "hash": "eb639c86b0ef4bf0da34efc1d93409b061cf9d93"
+ },
+ "/products/dragon-blade-warriors-chinese-cathay-500328/": {
+  "date": "2025-04-07",
+  "hash": "70aac60080bfe19c3360897dd0162f1da44da827"
+ },
+ "/products/dus-drone-v1-165046/": {
+  "date": "2021-04-08",
+  "hash": "faed21d0f8df82fc76842eb50d4d6ba66cd4f343"
+ },
+ "/products/dwarf-airship-crew-176103/": {
+  "date": "2021-07-01",
+  "hash": "c209731c608c5f906525974b30225f3ecc018b34"
+ },
+ "/products/dwarf-airship-crew-not-included-176101/": {
+  "date": "2021-07-01",
+  "hash": "b1f6c0c6c3ac922567548f0fcce1833960ea702d"
+ },
+ "/products/dwarf-assault-captain-154476/": {
+  "date": "2026-12-21",
+  "hash": "aaad3a3a29dfcb2b541e9f1c30831a76e5a92e50"
+ },
+ "/products/dwarf-assault-crew-a-154499/": {
+  "date": "2026-12-21",
+  "hash": "f41aabbbe08488394d2b536b53deaa3f8fd6dc3a"
+ },
+ "/products/dwarf-assault-crew-b-154477/": {
+  "date": "2026-12-21",
+  "hash": "19698eafa568eb37cf74fe3cf7f992480d340c93"
+ },
+ "/products/dwarf-axe-and-shield-unit-124900/": {
+  "date": "2020-06-15",
+  "hash": "bae398cee47e476803fb673606c90596a5db4fa7"
+ },
+ "/products/dwarf-balgram-the-explorer-142159/": {
+  "date": "2020-11-17",
+  "hash": "3ff078bdce48261e4c5a2ed8784072632a09bc8d"
+ },
+ "/products/dwarf-ballista-artillery-163229/": {
+  "date": "2021-03-30",
+  "hash": "4575f3dc68d4b51480c14291337dedbe1ad69ed3"
+ },
+ "/products/dwarf-ballista-artillery-crew-163236/": {
+  "date": "2021-03-30",
+  "hash": "2423dc7ca69676217124ee3b308f09e0831c6259"
+ },
+ "/products/dwarf-bombard-cannon-163223/": {
+  "date": "2021-03-30",
+  "hash": "4fbf2bd2535fcc5a3c8c0a095b235aab8cb7679a"
+ },
+ "/products/dwarf-bombard-cannon-artillery-crew-163262/": {
+  "date": "2021-03-30",
+  "hash": "7cb536f2904ecf0a150e0b9d7378ef7359a986b6"
+ },
+ "/products/dwarf-brew-master-224766/": {
+  "date": "2022-05-23",
+  "hash": "d1132d487866dd5747aa0bdca63b5a7cc2de55cb"
+ },
+ "/products/dwarf-cannoneer-units-224767/": {
+  "date": "2022-05-23",
+  "hash": "aab315588b0cfee89019f5ade11244d992f59d19"
+ },
+ "/products/dwarf-catapult-artillery-163231/": {
+  "date": "2021-03-30",
+  "hash": "c1aa90a168f191f66b565aaac6f0261218b75770"
+ },
+ "/products/dwarf-catapult-artillery-crew-163244/": {
+  "date": "2021-03-30",
+  "hash": "f09f25795e80815149d7fdcb911c8b17af5ee5fe"
+ },
+ "/products/dwarf-command-group-213431/": {
+  "date": "2022-03-07",
+  "hash": "6291fc11a82fa6301d9830693ab0e58c71feb8e9"
+ },
+ "/products/dwarf-crossbowmen-213433/": {
+  "date": "2022-03-07",
+  "hash": "a45a08ae3cfb92161c17558fd8f631612663ebbc"
+ },
+ "/products/dwarf-desert-ranger-borik-desertwalker-392608/": {
+  "date": "2024-07-10",
+  "hash": "20670c2b595113682a0f9e7ad3db804488d31d64"
+ },
+ "/products/dwarf-double-axe-units-124899/": {
+  "date": "2020-06-15",
+  "hash": "8a786d58bd850d59068e95b70d3ff451dca93448"
+ },
+ "/products/dwarf-engineer-hero-212847/": {
+  "date": "2022-03-03",
+  "hash": "64a499fcb2692e8d9b8424ee2aee97595f6e3f7f"
+ },
+ "/products/dwarf-female-crossbow-rangers-159719/": {
+  "date": "2021-03-08",
+  "hash": "eb4366fe312df25eb980a59bcd14f169f0e9518d"
+ },
+ "/products/dwarf-female-long-braid-hero-159599/": {
+  "date": "2021-03-08",
+  "hash": "01f6dd0b5cfabec95b5359e832fde1ca3c027355"
+ },
+ "/products/dwarf-female-ranger-arquebus-159731/": {
+  "date": "2021-03-08",
+  "hash": "8190172d15aeb8e2edf15d6671c8b8109dac06c6"
+ },
+ "/products/dwarf-female-ranger-arquebus-and-shield-159725/": {
+  "date": "2021-03-08",
+  "hash": "49ac9ed74be887b080202bfc8cecdefbf5a57115"
+ },
+ "/products/dwarf-female-ranger-crossbow-and-shield-159723/": {
+  "date": "2021-03-08",
+  "hash": "773b19cd71e164b2fa6701632e74fa62e3e704f4"
+ },
+ "/products/dwarf-female-samurai-archers-134378/": {
+  "date": "2020-09-17",
+  "hash": "dd0133a2ca794bc0a81eb8d4d3041aa2231163e3"
+ },
+ "/products/dwarf-female-samurai-arquebus-134383/": {
+  "date": "2020-09-17",
+  "hash": "eaa428b42b98f6ad443be487ddeed8f98d71a718"
+ },
+ "/products/dwarf-female-samurai-command-group-134372/": {
+  "date": "2020-09-16",
+  "hash": "b7456bbfe46735fe29cf6ab6637b221a2576f50c"
+ },
+ "/products/dwarf-female-street-mercenary-154478/": {
+  "date": "2026-12-21",
+  "hash": "4771fa9ae7ab9e3e5ca7e62a0482725e1dcfb828"
+ },
+ "/products/dwarf-female-street-mercenary-b-154480/": {
+  "date": "2026-12-21",
+  "hash": "9d7ab46b8ffb0903a6bc4789f81c4eaf97d41913"
+ },
+ "/products/dwarf-fiesherfolk-3-142869/": {
+  "date": "2020-11-24",
+  "hash": "c8d392fb55cb72ffa6da7e16e50ba6abe2feeaef"
+ },
+ "/products/dwarf-fisherfolk-1-142163/": {
+  "date": "2020-11-17",
+  "hash": "2c3f27f128383dd59e1810561b9735c4a811b464"
+ },
+ "/products/dwarf-fisherfolk-2-142165/": {
+  "date": "2020-11-17",
+  "hash": "fb5e71a2a0b7787689bddefc289c9dbd4dd367c5"
+ },
+ "/products/dwarf-flame-cannon-163220/": {
+  "date": "2021-03-30",
+  "hash": "a537f4a039a2c9da6dc89ac22a972180ffb65098"
+ },
+ "/products/dwarf-flame-cannon-artillery-crew-163260/": {
+  "date": "2021-03-30",
+  "hash": "9dc9d153d70a26411bffd9222c742f2296442396"
+ },
+ "/products/dwarf-great-axe-units-124901/": {
+  "date": "2020-06-15",
+  "hash": "e0848402c31dcceea71ddcfd415c869130aa3c49"
+ },
+ "/products/dwarf-guard-throne-bearers-141681/": {
+  "date": "2020-11-16",
+  "hash": "573a625c30b3be1c987634fc7b8c38901a8c3140"
+ },
+ "/products/dwarf-hammermen-213438/": {
+  "date": "2022-03-07",
+  "hash": "03f1299dcd9b969da00f6249d71a94b8b10345ac"
+ },
+ "/products/dwarf-heavy-melee-units-224768/": {
+  "date": "2022-05-23",
+  "hash": "92940a84352453a6354572872240434e26e151f5"
+ },
+ "/products/dwarf-high-king-on-shield-141612/": {
+  "date": "2020-11-13",
+  "hash": "5207ecedfc3185ab4202378c6edd04705d35e5b6"
+ },
+ "/products/dwarf-long-beard-159693/": {
+  "date": "2021-03-08",
+  "hash": "370a33cdd46906d7ff0f6e3b366647b48824c46a"
+ },
+ "/products/dwarf-long-braids-159701/": {
+  "date": "2021-03-08",
+  "hash": "15b284d89c3db2ed45af8ef9663a25d365a804c9"
+ },
+ "/products/dwarf-magician-brundir-spellforge-392607/": {
+  "date": "2024-07-10",
+  "hash": "70505cfc29958da707ae8290e52746b65a3daaa3"
+ },
+ "/products/dwarf-male-street-mercenary-154481/": {
+  "date": "2021-02-17",
+  "hash": "8519911bddf126fe658f0fdd06d851ba28aad150"
+ },
+ "/products/dwarf-mech-a-176125/": {
+  "date": "2026-12-21",
+  "hash": "23537d0ce1bcb617dab9538005a0dc8fd4ebd20f"
+ },
+ "/products/dwarf-mech-b-176129/": {
+  "date": "2026-12-21",
+  "hash": "b327dea0b2e2d60a7de7b24cd17ef2011f4886f5"
+ },
+ "/products/dwarf-mech-c-176131/": {
+  "date": "2026-12-21",
+  "hash": "d6e7786ebf19f9a8b044546f63f22c64085a6d66"
+ },
+ "/products/dwarf-mech-d-176133/": {
+  "date": "2026-12-21",
+  "hash": "3d014a8fd24033b2f3c6fe3cc767edd0482a2a38"
+ },
+ "/products/dwarf-mech-e-176134/": {
+  "date": "2026-12-21",
+  "hash": "5dc29cb27e35e417decf4176998b10cf1148826b"
+ },
+ "/products/dwarf-miner-command-group-171570/": {
+  "date": "2021-05-28",
+  "hash": "4f67cb79509ee6713b14b06bbb47a2eab1faa2df"
+ },
+ "/products/dwarf-miner-drill-tank-171571/": {
+  "date": "2021-05-28",
+  "hash": "1abe2257a0c2a57bd9888085db3c256f9432086a"
+ },
+ "/products/dwarf-miner-expedition-captain-200772/": {
+  "date": "2026-12-21",
+  "hash": "df178f5803f6f76bca04ccee37a08597521ae926"
+ },
+ "/products/dwarf-miner-expedition-crusher-200775/": {
+  "date": "2026-12-21",
+  "hash": "db4aff1cff3b0fd1a71bcb8aaedea2335c117a16"
+ },
+ "/products/dwarf-miner-expedition-driller-200777/": {
+  "date": "2021-12-20",
+  "hash": "481f63b0392d4b1a4ab6f5f8f3d21de1330a128b"
+ },
+ "/products/dwarf-miner-expedition-pathfinder-truck-200782/": {
+  "date": "2021-12-20",
+  "hash": "1a585496dd113fbdc0dbb00215a70e4bcf476410"
+ },
+ "/products/dwarf-miner-expedition-scout-a-200783/": {
+  "date": "2026-12-21",
+  "hash": "5851c789e748f2b3a6d59766fd2d284c5fbfad7c"
+ },
+ "/products/dwarf-miner-expedition-scout-b-200785/": {
+  "date": "2026-12-21",
+  "hash": "df29c8423345c619f21ebc2d706498121578f0d8"
+ },
+ "/products/dwarf-miner-expedition-sentry-200788/": {
+  "date": "2021-12-20",
+  "hash": "753293defce05132e1ea94d7da99bdccc9ed2825"
+ },
+ "/products/dwarf-miner-hero-171572/": {
+  "date": "2021-05-28",
+  "hash": "8e5c268c9360dd008ad620fefe831eb11f058c6b"
+ },
+ "/products/dwarf-miner-props-171573/": {
+  "date": "2021-05-28",
+  "hash": "45870e4740d4a7cbfc33f54dcb9d92603c309052"
+ },
+ "/products/dwarf-miner-units-171574/": {
+  "date": "2021-05-28",
+  "hash": "4af8d9b32b44caadf229b1cf16455588fffd9d99"
+ },
+ "/products/dwarf-mounted-slayer-command-group-134389/": {
+  "date": "2020-09-17",
+  "hash": "cc64f9116ebde6a739126c17171441c584f7e448"
+ },
+ "/products/dwarf-mounted-slayer-double-axe-unit-134388/": {
+  "date": "2020-09-17",
+  "hash": "5547915c1e396f48ea9a8088a26985e90fbbddca"
+ },
+ "/products/dwarf-mounted-slayer-great-axe-134385/": {
+  "date": "2020-09-17",
+  "hash": "064c5a70c5ccff985f6bc0c9f5c42af5c00a7585"
+ },
+ "/products/dwarf-musketmen-213432/": {
+  "date": "2022-03-07",
+  "hash": "9887d945feabab01fe6352220b9bc471db6a9918"
+ },
+ "/products/dwarf-organ-cannon-163226/": {
+  "date": "2021-03-30",
+  "hash": "67d51c554b23d8a8c91a52099226fd317e2d7275"
+ },
+ "/products/dwarf-organ-cannon-artillery-crew-163258/": {
+  "date": "2021-03-30",
+  "hash": "d6f6c241d663fe90d1714a618c454b1fec431970"
+ },
+ "/products/dwarf-ranger-lord-141488/": {
+  "date": "2020-11-13",
+  "hash": "e5073c86ec93f9f0e86d3fad585eaa9fb131f2e1"
+ },
+ "/products/dwarf-rune-guardian-golem-a-212850/": {
+  "date": "2022-03-03",
+  "hash": "faa75d369199be241f601f472b991f33fd04abca"
+ },
+ "/products/dwarf-rune-guardian-golem-b-213307/": {
+  "date": "2022-03-07",
+  "hash": "d10f77af5f406ea1569503cb02bdadf01fe8aee3"
+ },
+ "/products/dwarf-rune-guardian-golem-c-213430/": {
+  "date": "2022-03-07",
+  "hash": "b2cfbf18c1a53babb4cab338e5369f316b2aebd0"
+ },
+ "/products/dwarf-rune-guardian-golem-d-213429/": {
+  "date": "2022-03-07",
+  "hash": "ae9709e75072305f874e73ba99f7e3ba53c56a39"
+ },
+ "/products/dwarf-rune-lord-anvil-of-doom-141662/": {
+  "date": "2020-11-16",
+  "hash": "47c28f3ed365ba740cd250e5e710f4baaa9bcdf0"
+ },
+ "/products/dwarf-slayer-command-group-127143/": {
+  "date": "2020-07-08",
+  "hash": "7bc21720a918e96018793d5d837f516c58999621"
+ },
+ "/products/dwarf-slayer-double-axe-units-127152/": {
+  "date": "2020-07-08",
+  "hash": "04e97a4f6ab68eda59ccef1b0e4398af7297fc1e"
+ },
+ "/products/dwarf-slayer-great-axe-units-127150/": {
+  "date": "2020-07-08",
+  "hash": "2dcc6c6ba73048947c4a01cd7c52b9625ef4de81"
+ },
+ "/products/dwarf-slayer-lord-127141/": {
+  "date": "2020-07-08",
+  "hash": "d67463a39af4ea8027e9287883ddeb5bbe018507"
+ },
+ "/products/dwarf-steam-armor-224769/": {
+  "date": "2022-05-23",
+  "hash": "458558ef02819072af7e000d7ca7982fec93bbea"
+ },
+ "/products/dwarf-steam-gyrocopter-232195/": {
+  "date": "2022-07-04",
+  "hash": "912ebb3757a519f2eacab9ddb06ee8b0cf2dbb6c"
+ },
+ "/products/dwarf-steam-tank-176104/": {
+  "date": "2021-07-01",
+  "hash": "d02f7ef7bbf9bf218012f4ffb1dcd4db30db3455"
+ },
+ "/products/dwarf-steam-tank-crew-163269/": {
+  "date": "2021-03-30",
+  "hash": "6c05c4bd372fca81fb3b1fb8c28722d8851dd27a"
+ },
+ "/products/dwarf-termite-assault-pod-195208/": {
+  "date": "2021-11-16",
+  "hash": "b7fcf267605f3192b6c7d7d420692ceb2472b676"
+ },
+ "/products/dwarf-thordrom-gunslinger-142157/": {
+  "date": "2020-11-17",
+  "hash": "0681fdf6f600c521e3792248aa25d88823c6467c"
+ },
+ "/products/dwarf-throne-of-power-141611/": {
+  "date": "2020-11-13",
+  "hash": "e141a428d2439a4cf7efc0072f4660347e56f514"
+ },
+ "/products/eastern-sea-dragon-chinese-cathay-642133/": {
+  "date": "2025-08-12",
+  "hash": "fa94a3c60fa9b5ade6fc5946e855cd7aa3a24c96"
+ },
+ "/products/elf-death-shooter-lucca-154482/": {
+  "date": "2021-02-17",
+  "hash": "5e58672d793a81dbe8cb3b4b47c9ae0a4d34a3ce"
+ },
+ "/products/elf-death-shooter-lucca-monobike-154484/": {
+  "date": "2021-02-17",
+  "hash": "a4032d92f21c11f096d895027e43f5bf5c6ec778"
+ },
+ "/products/engineers-japanese-crab-clan-500333/": {
+  "date": "2025-04-07",
+  "hash": "ce6c18108a57212acc7fc7289711a51c9e27f2cd"
+ },
+ "/products/erlang-shen-a-sacred-divinity-chinese-cathay-421778/": {
+  "date": "2024-10-28",
+  "hash": "954fe1772e81d388967f5411f2ce7426ab9aa31e"
+ },
+ "/products/erlang-shen-b-sacred-divinity-chinese-cathay-421779/": {
+  "date": "2024-10-28",
+  "hash": "b87766d09192437941acf0cc867c96eb6a3e779a"
+ },
+ "/products/february-2020-release-female-dwarf-rangers-159711/": {
+  "date": "2021-03-08",
+  "hash": "52387aa0c3db445d5ab4432abb036a16b3c95ba0"
+ },
+ "/products/february-2021-release-krizhnev-winter-guard-army-154082/": {
+  "date": "2021-02-15",
+  "hash": "ff9d81c2999f684872b6c673968edaa8af0414e0"
+ },
+ "/products/february-2021-sci-fi-release-154472/": {
+  "date": "2021-02-17",
+  "hash": "259e08631c2a70eaa0e89d4bb0527ec49f6c3d17"
+ },
+ "/products/february-2022-fantasy-release-nippon-mongol-army-208784/": {
+  "date": "2022-02-07",
+  "hash": "5f8ac10e9145d0335bf1b670770bbf49e3e1bc62"
+ },
+ "/products/february-2022-scifi-release-german-army-210391/": {
+  "date": "2022-02-17",
+  "hash": "08c29c999f730be599d771db1cc938edd1311020"
+ },
+ "/products/february-2023-fantasy-release-274304/": {
+  "date": "2023-07-25",
+  "hash": "cd24ef08668bafb5bfd3f603d6085feb685271f0"
+ },
+ "/products/february-2023-scifi-release-274303/": {
+  "date": "2023-07-25",
+  "hash": "a018804633ccdc70299a3ee5e681fe19ad054d27"
+ },
+ "/products/february-2025-fantasy-release-chinese-cathay-army-463955/": {
+  "date": "2025-05-29",
+  "hash": "d6abda71b65f88fe0e54539cad074695220e3213"
+ },
+ "/products/february-2025-sci-fi-release-finnish-army-ww2-462819/": {
+  "date": "2025-02-04",
+  "hash": "42474f31f71ec21a02ba93bd919463c54c7ba6a4"
+ },
+ "/products/february-2026-fantasy-release-ordo-luminis-high-elf-chinese-cathay-763111/": {
+  "date": "2026-06-08",
+  "hash": "f0bfcd0f520b12773629ec4dbd5f057159e4c9bd"
+ },
+ "/products/february-2026-sci-fi-release-imperial-japanese-navy-763113/": {
+  "date": "2026-06-08",
+  "hash": "2b88e2e7ac00651f9865333c85af82fa94f5df35"
+ },
+ "/products/february-fantasy-2024-release-araby-army-358184/": {
+  "date": "2025-05-29",
+  "hash": "9b565f91fc5e365816d31b66f11a4ffa928c8edc"
+ },
+ "/products/february-sci-fi-2024-release-australian-pacific-army-ww2-358186/": {
+  "date": "2025-05-29",
+  "hash": "598a0ab2ff9c13c053ae8aead973e5b2c0005ca0"
+ },
+ "/products/female-goblin-mulan-154599/": {
+  "date": "2021-02-18",
+  "hash": "d797e16aa7f3137c117d1fa59cea082db1331318"
+ },
+ "/products/female-naga-warrior-a-208776/": {
+  "date": "2022-02-07",
+  "hash": "acb4ec8369052c4087be80a13c155e0571cbe646"
+ },
+ "/products/female-naga-warrior-b-208775/": {
+  "date": "2022-02-07",
+  "hash": "9ce085d4f4fbe9dae38847b9ef14e29611e86c02"
+ },
+ "/products/feng-mo-a-lord-strategist-chinese-cathay-463260/": {
+  "date": "2025-02-05",
+  "hash": "37cbf14b4eb7a712ae00e1e5012057b117f07805"
+ },
+ "/products/feng-mo-b-lord-strategist-chinese-cathay-463261/": {
+  "date": "2025-02-05",
+  "hash": "32318d727d2e80bf34b8e1e72522f56ac9a6c904"
+ },
+ "/products/fire-rocket-artillery-chinese-cathay-681106/": {
+  "date": "2025-10-06",
+  "hash": "b8fc62f2aea194f1c9d1fdeaa9cc623b7b25001d"
+ },
+ "/products/flamethrower-chinese-nra-infantry-ww2-392595/": {
+  "date": "2024-07-10",
+  "hash": "c6ac81110d9b7436e978622702fdf4868c40f560"
+ },
+ "/products/flamethrower-finnish-infantry-ww2-444385/": {
+  "date": "2024-12-20",
+  "hash": "73f71c647f5498cc9b6cb486b06c5ec7d3c4d83d"
+ },
+ "/products/flamethrower-indian-sikh-infantry-ww2-339591/": {
+  "date": "2023-11-22",
+  "hash": "10e5de4edfbcb962f8cb558eeeaa9f0363f24adc"
+ },
+ "/products/flamethrower-sikh-desert-raider-315386/": {
+  "date": "2023-08-03",
+  "hash": "3757b4299dca12f6447a7025fad7e4e9413a56e1"
+ },
+ "/products/flamethrower-soviet-assault-engineer-ww2-315380/": {
+  "date": "2023-08-03",
+  "hash": "dd5936afb21143629506fa381e76e9e96b59eea8"
+ },
+ "/products/flamethrower-soviet-heavy-armored-infantry-ww2-322407/": {
+  "date": "2023-09-06",
+  "hash": "b66ace56bc0f4d8653a6c49c14857fe3b6507087"
+ },
+ "/products/flamethrower-team-australian-pacific-infantry-ww2-366244/": {
+  "date": "2024-03-14",
+  "hash": "aec9d78cee983dddf170bc449f0cf6e81d18c1d8"
+ },
+ "/products/flamethrower-team-finnish-winter-infantry-ww2-500360/": {
+  "date": "2025-04-07",
+  "hash": "e3f544ed204dba2415cc38a9ece3edf4dace4e15"
+ },
+ "/products/flamethrower-team-ijn-naval-garrison-infantry-japanese-ww2-797126/": {
+  "date": "2026-05-02",
+  "hash": "698fba6a1ce4ef13dda8a323928fdc956bd270a1"
+ },
+ "/products/flamethrower-team-jetpack-troopers-usa-weird-war-710463/": {
+  "date": "2025-11-16",
+  "hash": "3d12d0e3cbc4144e31334cf28db322e9b78b4e44"
+ },
+ "/products/floating-sky-dwarf-admiral-170332/": {
+  "date": "2021-05-19",
+  "hash": "82476a8195976e68a4a7fe0913060f9cd5157f62"
+ },
+ "/products/flood-dragon-jiao-long-chinese-cathay-451121/": {
+  "date": "2025-01-09",
+  "hash": "fcad0391e13811fca6f19665e7c528fe68a1d49f"
+ },
+ "/products/flying-sky-dwarf-unit-1-170338/": {
+  "date": "2021-05-19",
+  "hash": "984be8b3b58d81e05a2c81c00b8b0537e30db01c"
+ },
+ "/products/flying-sky-dwarf-unit-2-170335/": {
+  "date": "2021-05-19",
+  "hash": "cec5bd1f1ad4b62a48f2371bbbef5d8c183499af"
+ },
+ "/products/flying-sky-dwarf-unit-3-170334/": {
+  "date": "2021-05-19",
+  "hash": "ec1711eb141cd99cb632933dcf6554d6700718b3"
+ },
+ "/products/forward-observer-scout-chinese-nra-infantry-ww2-402007/": {
+  "date": "2024-08-12",
+  "hash": "b6b36b8fd78e575183e5ecbab587d88132f44213"
+ },
+ "/products/forward-observers-ijn-naval-garrison-japanese-ww2-821024/": {
+  "date": "2026-07-05",
+  "hash": "464df747fbd746d5fe9dae246817f1b4e08ec472"
+ },
+ "/products/forward-scout-australian-pacific-infantry-ww2-346901/": {
+  "date": "2023-12-22",
+  "hash": "aaceea3e85ebb670cdd5557b4aee0c67e7839b14"
+ },
+ "/products/forward-scout-indian-sikh-infantry-ww2-339589/": {
+  "date": "2023-11-22",
+  "hash": "8a678966a5551486094f94597515eddce8cc732f"
+ },
+ "/products/free-model-hallway-retainer-samurai-feudal-japanese-846153/": {
+  "date": "2026-09-14",
+  "hash": "435917938e502d3e5f9961f28ce7848d169e57e9"
+ },
+ "/products/frost-seer-a-finnish-weird-war-ww2-611381/": {
+  "date": "2025-07-02",
+  "hash": "f92add4932b557728f7ce5d2afb717e80f3e8c3b"
+ },
+ "/products/frost-seer-b-finnish-weird-war-ww2-611382/": {
+  "date": "2025-07-02",
+  "hash": "9e873575980557d7298aca4da9a9bc877f41e2c2"
+ },
+ "/products/frost-seer-c-finnish-weird-war-ww2-611384/": {
+  "date": "2025-07-02",
+  "hash": "9d013a2a20969a738867ceb7275f53b0203dbb20"
+ },
+ "/products/gaelic-wood-elf-command-group-232201/": {
+  "date": "2022-07-04",
+  "hash": "0ca847f36185e4b1665aa9ffe1c0640180b1d90e"
+ },
+ "/products/gaelic-wood-elf-deer-brothers-233847/": {
+  "date": "2022-07-13",
+  "hash": "849c474e30bf042d3da11d2255e4c3bbe5d55e7d"
+ },
+ "/products/gaelic-wood-elf-deer-sisters-232209/": {
+  "date": "2022-07-04",
+  "hash": "adf2a9863f9f471917cdde7139d48a1ee4773602"
+ },
+ "/products/gaelic-wood-elf-elder-druid-283109/": {
+  "date": "2023-03-21",
+  "hash": "cabd9dea9b23cb72f08b57e15a7e1e3d64bbff7d"
+ },
+ "/products/gaelic-wood-elf-eternal-guardians-232216/": {
+  "date": "2022-07-04",
+  "hash": "39d2583e002ed37f16f3efd49d08176413f6b113"
+ },
+ "/products/gaelic-wood-elf-forest-dragon-241908/": {
+  "date": "2022-08-30",
+  "hash": "b0d5ee61680ba673529690265b6ffa4a88e144bd"
+ },
+ "/products/gaelic-wood-elf-forest-guards-232217/": {
+  "date": "2022-07-04",
+  "hash": "83f8d1a733739751d59fcec5c5664e59b0e8a483"
+ },
+ "/products/gaelic-wood-elf-forest-queen-283107/": {
+  "date": "2023-03-21",
+  "hash": "f5fa4c52f7fef4c3e5548e829fc129675e94e76e"
+ },
+ "/products/gaelic-wood-elf-forest-riders-235692/": {
+  "date": "2022-07-25",
+  "hash": "c1104289f84335f2aa7a6454c9fc4d43dd44089a"
+ },
+ "/products/gaelic-wood-elf-forest-scouts-283108/": {
+  "date": "2023-03-21",
+  "hash": "ea86a3425743d09545b1707993fbf4c219290462"
+ },
+ "/products/gaelic-wood-elf-hawk-rider-a-232687/": {
+  "date": "2022-07-06",
+  "hash": "bfbe9e265efe52b17f1938558b03e9794c4a11af"
+ },
+ "/products/gaelic-wood-elf-hawk-rider-b-232691/": {
+  "date": "2022-07-06",
+  "hash": "febc6191679234aaeee86234295a45b338a60d3b"
+ },
+ "/products/gaelic-wood-elf-hawk-rider-c-232697/": {
+  "date": "2022-07-06",
+  "hash": "82bc3e82c7b200326ac6ef05df14a105760a8268"
+ },
+ "/products/gaelic-wood-elf-king-232219/": {
+  "date": "2022-07-04",
+  "hash": "d48e354e98e36c2230307b9c50dd04ee2d1fae88"
+ },
+ "/products/gaelic-wood-elf-prince-232702/": {
+  "date": "2022-07-06",
+  "hash": "0824d811c781bef00f56a62806ca4a4d9aaf3286"
+ },
+ "/products/gaelic-wood-elf-ranger-283096/": {
+  "date": "2023-03-21",
+  "hash": "b41fa041f15eacb11ec4d1614a42a79cb90d2060"
+ },
+ "/products/gaelic-wood-elf-tree-giant-250569/": {
+  "date": "2022-10-17",
+  "hash": "0b4ffb55178746e66fcca5389f35dc7ab9c76926"
+ },
+ "/products/gaelic-wood-elf-tree-revenant-elder-241909/": {
+  "date": "2022-08-30",
+  "hash": "2af245e6bd43312272fffa7398825a7a7ad16ef4"
+ },
+ "/products/gaelic-wood-elf-tree-revenants-241910/": {
+  "date": "2022-08-30",
+  "hash": "d62160eb1193313a44cac85c6f4135f33ff9c332"
+ },
+ "/products/gaelic-wood-elf-treemen-283111/": {
+  "date": "2023-03-21",
+  "hash": "85df217aa1cf684a7e31731184a83c3543c19e86"
+ },
+ "/products/gaelic-wood-elf-treemen-brute-236839/": {
+  "date": "2022-08-01",
+  "hash": "6266f7f917f0207f75089b63b6a975cb20acc678"
+ },
+ "/products/gaelic-wood-elf-treemen-hunters-232222/": {
+  "date": "2022-07-04",
+  "hash": "c87859d5c138f7797db3161a1884946003e747ef"
+ },
+ "/products/gaelic-wood-elf-war-dancers-240478/": {
+  "date": "2022-08-22",
+  "hash": "0516c38bdbcba7451ae41f4c7e3cd9d3db05a4a6"
+ },
+ "/products/gaelic-wood-elf-war-dancers-idle-280911/": {
+  "date": "2023-03-10",
+  "hash": "6f237e120f3c567478e89d9d46787efcf425f4aa"
+ },
+ "/products/gaelic-wood-elf-wild-watchers-232227/": {
+  "date": "2022-07-04",
+  "hash": "aabe51de5112c019b695e5114a06218b934ed170"
+ },
+ "/products/gashadokuro-yokai-shoshin-the-path-of-ascension-739730/": {
+  "date": "2026-02-01",
+  "hash": "14b55060d00c787720851b5200f6ed7b3d52dcfa"
+ },
+ "/products/gatling-gun-chinese-mutant-synths-nra-ww2-386110/": {
+  "date": "2024-06-10",
+  "hash": "f33edbf1aef35cc8a4b8a452c841c75a0bd6971e"
+ },
+ "/products/german-assistant-squad-leader-ww2-210389/": {
+  "date": "2022-02-17",
+  "hash": "6b9c3f61a9cfc4a68b0738a22272a28ef430582f"
+ },
+ "/products/german-flamethrower-unit-ww2-215832/": {
+  "date": "2022-03-24",
+  "hash": "10117f09fd5312085b023602160dc06dc391aab2"
+ },
+ "/products/german-grenade-throwing-units-ww2-224752/": {
+  "date": "2022-05-23",
+  "hash": "27f0bcf901d6532c9c3475fd89539ac5e503c919"
+ },
+ "/products/german-heavy-commando-units-ww2-224753/": {
+  "date": "2022-05-23",
+  "hash": "321e4b0cd826dd586a3497accc050e7234f55949"
+ },
+ "/products/german-kettenkrad-ww2-224754/": {
+  "date": "2022-05-23",
+  "hash": "6ce52b69d3efbf02a921f623c3d48e476652cc22"
+ },
+ "/products/german-machine-gun-team-ww2-210377/": {
+  "date": "2022-02-17",
+  "hash": "0e00e7c6440d409c00dbb20654970a9234b7163e"
+ },
+ "/products/german-mad-scientist-ww2-266186/": {
+  "date": "2023-01-03",
+  "hash": "38cebb0ddcf343e916308206eb09f1f9cb9f7fc3"
+ },
+ "/products/german-mortar-team-ww2-224757/": {
+  "date": "2022-05-23",
+  "hash": "495e4e4093267016d0a70241bf1d0fcde0cbc230"
+ },
+ "/products/german-officer-ww2-210387/": {
+  "date": "2022-02-17",
+  "hash": "a5c63b7bee6d1e5621acb5b4fa34b375704e242d"
+ },
+ "/products/german-panzer-iii-spider-tank-ww2-210367/": {
+  "date": "2022-02-17",
+  "hash": "cd3ea0ddcecffbdff4371a73dda2358eb2cd194b"
+ },
+ "/products/german-panzer-iii-tank-ww2-210370/": {
+  "date": "2022-02-17",
+  "hash": "9babb528e1128e5f675301ab604706cb3aca39da"
+ },
+ "/products/german-panzerfaust-unit-ww2-224755/": {
+  "date": "2022-05-23",
+  "hash": "83b120cbe65f7b43f18a0b4d3a53d8b009f6d38e"
+ },
+ "/products/german-riflemen-ww2-210385/": {
+  "date": "2022-02-17",
+  "hash": "f3922f978cd29e567fca196bf9bec946052203c2"
+ },
+ "/products/german-scientist-a-ww2-331989/": {
+  "date": "2023-10-19",
+  "hash": "4ef1c7950b1fcb681c6abe46dc698444e19f9fe1"
+ },
+ "/products/german-scientist-b-ww2-331990/": {
+  "date": "2023-10-19",
+  "hash": "f003e84fd709d71bcbdb996720e74b9a85f6e76a"
+ },
+ "/products/german-sniper-team-ww2-210374/": {
+  "date": "2022-02-17",
+  "hash": "828ef319d14bc75e1ec14c085da6d347b51d8351"
+ },
+ "/products/german-spg-auf-geschutzwagen-fcm36-f-ww2-266174/": {
+  "date": "2023-01-03",
+  "hash": "d70f01d148c5e2c551d58fadd468031bbb5b21a6"
+ },
+ "/products/german-squad-leader-ww2-210390/": {
+  "date": "2022-02-17",
+  "hash": "0297736cf637e9e0840a37d797db84a18bd1eddc"
+ },
+ "/products/german-tiger-tank-mech-ww2-224759/": {
+  "date": "2022-05-23",
+  "hash": "13b0e3ea64b5e3579e3f67a66f91a5c24eed0eac"
+ },
+ "/products/german-tiger-tank-ww2-224758/": {
+  "date": "2022-05-23",
+  "hash": "dc71750e27a5812309937dc868b30f3989070bca"
+ },
+ "/products/german-weird-war-falcon-infantry-a-ww2-638870/": {
+  "date": "2025-08-06",
+  "hash": "5ed30a8f292488d909b39950407faa79f6520fa3"
+ },
+ "/products/german-weird-war-falcon-infantry-b-ww2-638873/": {
+  "date": "2025-08-06",
+  "hash": "56700b6af7f9e2a0e10736aea73ffc02f1005381"
+ },
+ "/products/german-weird-war-heavy-exo-trooper-638874/": {
+  "date": "2025-08-06",
+  "hash": "4e781ac6521ba6f47094533c6d6a501d88cffd6a"
+ },
+ "/products/german-weird-war-spider-tank-ww2-638880/": {
+  "date": "2025-08-06",
+  "hash": "1ec1cedb56588b8f70fb008394e099d421be8b37"
+ },
+ "/products/german-werewolf-squad-ww2-266189/": {
+  "date": "2023-01-03",
+  "hash": "a6acf6e02a9d3f90a6a438d66a51204e15b33f03"
+ },
+ "/products/german-ww2-mmg-team-638888/": {
+  "date": "2025-08-06",
+  "hash": "c7fc33614eba18c58e53983a532b23d7555ce953"
+ },
+ "/products/german-ww2-nco-638893/": {
+  "date": "2025-08-06",
+  "hash": "2250e069cc7cc426c7507c6751b6bdcbbb609583"
+ },
+ "/products/german-ww2-riflemen-638896/": {
+  "date": "2025-08-06",
+  "hash": "149e2e3500134180d2551a09a167e36c8be1dd0c"
+ },
+ "/products/german-zombie-officer-ww2-266191/": {
+  "date": "2023-01-03",
+  "hash": "3d775210370ff67d0155d383b1af82d97063a051"
+ },
+ "/products/german-zombie-soldiers-ww2-266192/": {
+  "date": "2023-01-03",
+  "hash": "95b6540be6f4729eb4bdd76bf26852114f7254df"
+ },
+ "/products/german-zundap-motorcycle-units-ww2-224761/": {
+  "date": "2022-05-23",
+  "hash": "2ee40c5513c5c85487f3daad85c6b0a601c2cc5d"
+ },
+ "/products/german-zundapp-trike-ww2-224762/": {
+  "date": "2022-05-23",
+  "hash": "428f7fa9e3793772a0060819efad7a0a7698453e"
+ },
+ "/products/goblin-archers-141920/": {
+  "date": "2020-11-16",
+  "hash": "fda91d21b9fa8d8591017175c402b118202087d9"
+ },
+ "/products/goblin-biplane-192436/": {
+  "date": "2021-10-30",
+  "hash": "379d91d2a310e97c62ddc34d91f37b8d0e3c7fa7"
+ },
+ "/products/goblin-command-group-141922/": {
+  "date": "2020-11-16",
+  "hash": "614e5d90c71871b191cd5de6e30e6f300952dc75"
+ },
+ "/products/goblin-commander-183368/": {
+  "date": "2026-12-21",
+  "hash": "457cc36fbc39f89eccd810b14b5dcd71064f7532"
+ },
+ "/products/goblin-guard-183361/": {
+  "date": "2021-08-31",
+  "hash": "79e23b55c25483f82bbdab975e819adf625b2669"
+ },
+ "/products/goblin-gun-master-306564/": {
+  "date": "2026-12-21",
+  "hash": "c9c9c80bdb11d8942683117ab81fb0f8cddeaa15"
+ },
+ "/products/goblin-oiler-306565/": {
+  "date": "2026-12-21",
+  "hash": "2aeebb5969a17870ce8d2f028d1f611284c0e6c7"
+ },
+ "/products/goblin-riders-142325/": {
+  "date": "2020-11-18",
+  "hash": "5b57a219258ef3fa1871cb0a9d840628a59aad6b"
+ },
+ "/products/goblin-rigger-306567/": {
+  "date": "2026-12-21",
+  "hash": "35d79a3588fdcc37f52eb567cf0af77804db8c8f"
+ },
+ "/products/goblin-tank-183372/": {
+  "date": "2021-08-31",
+  "hash": "f9516b9d2cd6e54a76d43cc2c608b51880b4daa4"
+ },
+ "/products/goblin-walker-a-306570/": {
+  "date": "2026-12-21",
+  "hash": "0c68bb7cbc9017fe9f43491d6a59f07f607b8723"
+ },
+ "/products/goblin-walker-b-306573/": {
+  "date": "2026-12-21",
+  "hash": "e42d8a42beb10e08dcd96249871ea17f9f6bbd36"
+ },
+ "/products/goblin-walker-c-306574/": {
+  "date": "2026-12-21",
+  "hash": "c448a29d5ec7aafd1971cd8514479f6c45ab3bea"
+ },
+ "/products/goblin-warlord-142327/": {
+  "date": "2020-11-18",
+  "hash": "91671c51c2f2a64935c509c8f29be44b877d38b0"
+ },
+ "/products/goblin-warlord-mounted-142326/": {
+  "date": "2020-11-18",
+  "hash": "51070064c32c5e02bfc1d3ef51b7863efb3b67df"
+ },
+ "/products/goblin-warriors-142328/": {
+  "date": "2020-11-18",
+  "hash": "4b571a94aefd741af41f02edb4e959cca84380eb"
+ },
+ "/products/grand-admiral-lin-lin-chinese-cathay-638832/": {
+  "date": "2025-08-06",
+  "hash": "eb6a2228a627a5353f6ffcde9f4b3fc2b9354c22"
+ },
+ "/products/grand-bombard-araby-366296/": {
+  "date": "2024-03-14",
+  "hash": "2e15951e43c231b2f3d479af178a2e0a71da6455"
+ },
+ "/products/grand-cannon-artillery-a-chinese-cathay-638834/": {
+  "date": "2025-08-06",
+  "hash": "b161707e3f6da9ead68e3d746fc190fdce88ae24"
+ },
+ "/products/grand-cannon-artillery-b-chinese-cathay-638848/": {
+  "date": "2025-08-06",
+  "hash": "ba5c0a1a828bba26f5959bef69ec1a8e9e65423c"
+ },
+ "/products/grand-cannon-artillery-crew-chinese-cathay-638840/": {
+  "date": "2025-08-06",
+  "hash": "04492a0159848b775d22b1b03055b75c608ee01c"
+ },
+ "/products/grand-cannon-artillery-ogres-chinese-cathay-638855/": {
+  "date": "2025-08-06",
+  "hash": "6ec0522916dcdb71e94d83d59330174c52a8a031"
+ },
+ "/products/great-sword-team-morgan-class-british-weird-war-757522/": {
+  "date": "2026-02-03",
+  "hash": "72a8c4bda4bc682b028993bfbfef6eb2fa26d25a"
+ },
+ "/products/grenade-australian-pacific-infantry-ww2-366246/": {
+  "date": "2024-03-14",
+  "hash": "45b6185738611c0b45f7059ebd15e94114d296f1"
+ },
+ "/products/grenade-jetpack-troopers-usa-weird-war-710461/": {
+  "date": "2025-11-16",
+  "hash": "d1c7686d9e070bf258ca0a699f1f2bdeda1776ee"
+ },
+ "/products/grenade-launcher-sikh-desert-raider-315387/": {
+  "date": "2023-08-03",
+  "hash": "dd61ab6a6cec0bf1288c0a26c0d139e09926368a"
+ },
+ "/products/grenade-soviet-assault-engineer-ww2-315381/": {
+  "date": "2023-08-03",
+  "hash": "a49cf30391614d6d52cdeef01945d14604c19435"
+ },
+ "/products/grenade-throwing-chinese-nra-infantry-ww2-402008/": {
+  "date": "2024-08-12",
+  "hash": "79bd74c058369488f546ac0222477c8558511c2c"
+ },
+ "/products/gunner-soviet-heavy-armored-infantry-ww2-322410/": {
+  "date": "2023-09-06",
+  "hash": "647425fb72f5a019b127631d41817d3fd5574b1e"
+ },
+ "/products/guns-sikh-desert-raider-315395/": {
+  "date": "2023-08-03",
+  "hash": "fd918c9a731c596520957f188c110b9cfc0ab465"
+ },
+ "/products/hamelin-sewer-king-313232/": {
+  "date": "2023-07-28",
+  "hash": "6c39fb843558f0e49ebdf0d1e8f7d9b35ec4b582"
+ },
+ "/products/hammer-soviet-heavy-armored-infantry-ww2-322411/": {
+  "date": "2023-09-06",
+  "hash": "58c22a3986ad71a3f16f8189521043c2a3a9b7cb"
+ },
+ "/products/hatamono-daimyo-guard-bow-295213/": {
+  "date": "2023-05-11",
+  "hash": "4adcc23539c1abe01ec92d2b3227e41ea68afcb3"
+ },
+ "/products/hatamono-daimyo-guard-masakari-289691/": {
+  "date": "2023-04-18",
+  "hash": "8ce40d004393d0e151e97ce7dfc0b8692abe78eb"
+ },
+ "/products/hatamono-daimyo-guard-mounted-spear-289694/": {
+  "date": "2023-04-18",
+  "hash": "cf009c0af2aebad84488ed3636a05ac9b8c416c8"
+ },
+ "/products/hatamono-daimyo-guard-naginata-295214/": {
+  "date": "2023-05-11",
+  "hash": "ac454e9378fab7ea6b876637294df75b19254ed4"
+ },
+ "/products/hatamono-daimyo-guard-pistol-289696/": {
+  "date": "2023-04-18",
+  "hash": "380e889164755780a8aa251bf2b8e503da12fec2"
+ },
+ "/products/hdc-heavy-sentinel-154485/": {
+  "date": "2021-02-17",
+  "hash": "b76d6364906452e5a35e55f2b6ee95f327b69734"
+ },
+ "/products/hdc-light-sentinel-1-154489/": {
+  "date": "2021-02-17",
+  "hash": "66dc9721359244f47be3ff4f7226b0eaebeeaf46"
+ },
+ "/products/hdc-light-sentinel-2-154491/": {
+  "date": "2021-02-17",
+  "hash": "785b565fe30d55f0c8ca755d925fb17205aeec7a"
+ },
+ "/products/hdc-light-sentinel-3-154495/": {
+  "date": "2021-02-17",
+  "hash": "5d514b3b5e9b0daf793a1b0e5151f763dd3bde21"
+ },
+ "/products/hdc-light-sentinel-4-154497/": {
+  "date": "2021-02-17",
+  "hash": "0cb3d3c9b8f766f9a62496b56bcb043f7c215a7a"
+ },
+ "/products/hdc-recon-crawler-154498/": {
+  "date": "2021-02-17",
+  "hash": "a945090ae165755258808e45c2b159765117bb59"
+ },
+ "/products/head-assault-shadow-ninja-unit-ija-japanese-weird-war-873853/": {
+  "date": "2026-11-06",
+  "hash": "95bf1ff3ac2316ec7729b0afaae0855c8abec9a3"
+ },
+ "/products/head-medium-armored-infantry-japanese-weird-war-873858/": {
+  "date": "2026-11-06",
+  "hash": "fb47a392967b8e7e3db3a3580500276a4f900e4b"
+ },
+ "/products/head-slouch-hats-chindits-far-east-british-weird-war-834769/": {
+  "date": "2026-08-18",
+  "hash": "c2644913627adfa4041bab7d4436e3d0d7993a37"
+ },
+ "/products/heads-australian-heavy-armored-bush-rangers-ww2-449629/": {
+  "date": "2025-01-06",
+  "hash": "716f4dd168c42c5b88071d4b2b24f3d19b507c05"
+ },
+ "/products/heads-australian-infantry-with-goggles-ww2-449631/": {
+  "date": "2025-01-06",
+  "hash": "13c041c9f54095d250b32d9ff0fbf71809e9aa88"
+ },
+ "/products/heads-australian-pacific-commando-449633/": {
+  "date": "2025-01-06",
+  "hash": "4937099250a6abc86b8bebfe56cc60925cc2aac6"
+ },
+ "/products/heads-australian-pacific-infantry-449635/": {
+  "date": "2025-01-06",
+  "hash": "4a8a786ccabee0dc83915e525f7f562f783c8373"
+ },
+ "/products/heads-indian-sikh-infantry-ww2-337137/": {
+  "date": "2023-11-09",
+  "hash": "9c32c30903465d4f91e2108217a67b4cf47eac95"
+ },
+ "/products/heads-russian-infantry-officers-449637/": {
+  "date": "2025-01-06",
+  "hash": "ca4b88e6d13112f5f7041875e6384cc07a51f5cb"
+ },
+ "/products/heads-sikh-desert-raider-315392/": {
+  "date": "2023-08-03",
+  "hash": "d2dd8353635026902d967a1c52da3d38849631d3"
+ },
+ "/products/heads-windrunners-japanese-unicorn-house-873324/": {
+  "date": "2026-11-05",
+  "hash": "c099965f3b537b4746359b21de275c7a9746890f"
+ },
+ "/products/hearth-guardian-a-176108/": {
+  "date": "2026-12-21",
+  "hash": "46b28bd73e48a53d57eece44344c8e7d04eb442f"
+ },
+ "/products/hearth-guardian-b-176114/": {
+  "date": "2026-12-21",
+  "hash": "d9137a64a6131e4bd016edea2150dc713ce9f37c"
+ },
+ "/products/hearth-guardian-c-176118/": {
+  "date": "2026-12-21",
+  "hash": "5ed1fe89addf5b73e40d4467d6a14d85c7a31593"
+ },
+ "/products/hearth-guardian-d-176111/": {
+  "date": "2026-12-21",
+  "hash": "5cfdc193becf613a1bc99f5e27bfcdc9a0cdb3f5"
+ },
+ "/products/hearth-guardian-e-176120/": {
+  "date": "2026-12-21",
+  "hash": "0b68ead35c61be98a4f61acd48d4fc8d774e88c2"
+ },
+ "/products/heavy-armored-jade-warriors-sword-and-shield-chinese-cathay-541514/": {
+  "date": "2025-05-08",
+  "hash": "0405ff4cc33e47da14860987c719fdc047d455a7"
+ },
+ "/products/heavy-automaton-coordinator-chindits-far-east-british-weird-war-834753/": {
+  "date": "2026-08-18",
+  "hash": "a8b9d78973d74171d4187347d7965f69f9f50abf"
+ },
+ "/products/heavy-automaton-heavy-auto-cannon-chindits-far-east-british-weird-war-834754/": {
+  "date": "2026-08-18",
+  "hash": "1d51f1eb15608eae65f973b8902c89843ecfb250"
+ },
+ "/products/heavy-automaton-light-auto-cannon-chindits-far-east-british-weird-war-834755/": {
+  "date": "2026-08-18",
+  "hash": "0ba48e7f1c0c29f7cf66ffb1e7074f47d10c192c"
+ },
+ "/products/heavy-automaton-tesla-cannon-chindits-far-east-british-weird-war-834756/": {
+  "date": "2026-08-18",
+  "hash": "2828c1e773a113d793fb3ff17d66bcfb8e450f4d"
+ },
+ "/products/heavy-horse-mount-165014/": {
+  "date": "2021-04-08",
+  "hash": "f5cb29a459fe3ce947f718b93b4cddc3919f72ba"
+ },
+ "/products/heavy-mortar-type-94-90mm-ijn-naval-garrison-japanese-ww2-821031/": {
+  "date": "2026-07-05",
+  "hash": "5ae77d41bfea018c13f6465a295a5b5d6e6c8925"
+ },
+ "/products/heavy-tesla-rifle-morgan-class-british-weird-war-757524/": {
+  "date": "2026-02-03",
+  "hash": "4cb0c40265881dd5e9b97cf66c3cb4a96150d011"
+ },
+ "/products/heavy-tesla-rifle-team-chindits-british-weird-war-far-east-873589/": {
+  "date": "2026-11-05",
+  "hash": "48c7003842ee6e697e1a82f0e6f2c33ebf9807e6"
+ },
+ "/products/heavy-titan-mech-burdagol-165047/": {
+  "date": "2021-04-08",
+  "hash": "ad0129ade18d381b8089013ea8f0779295b62f36"
+ },
+ "/products/hell-bat-c-freebie-256927/": {
+  "date": "2022-11-17",
+  "hash": "d64b91453d186083b58a4ad114694cd22608a9b4"
+ },
+ "/products/hell-bats-313233/": {
+  "date": "2023-07-28",
+  "hash": "7a52d2622282083545d94cd2a7afc0728937623a"
+ },
+ "/products/high-elf-archers-244322/": {
+  "date": "2022-09-12",
+  "hash": "48eecfbacfda7a2d198053fe6d09ec638b76431f"
+ },
+ "/products/high-elf-ballista-artillery-257011/": {
+  "date": "2022-11-18",
+  "hash": "494a05b5e46fc49b167742106aafb686de42397f"
+ },
+ "/products/high-elf-bull-giant-247884/": {
+  "date": "2022-10-03",
+  "hash": "9ab94356c2d0ab0ba43a2912e5d349a0b0d4efea"
+ },
+ "/products/high-elf-coast-guard-archers-257013/": {
+  "date": "2022-11-18",
+  "hash": "1c3e167b6d66c9acd976385bf74a16f1ba46d389"
+ },
+ "/products/high-elf-coast-guard-spearmen-257016/": {
+  "date": "2022-11-18",
+  "hash": "d8b7bb5a574e8cf4cd5deda4829eeabf43608f65"
+ },
+ "/products/high-elf-command-group-244325/": {
+  "date": "2022-09-12",
+  "hash": "cb670bd13bcc8c979d4deae307145a1d4b9de758"
+ },
+ "/products/high-elf-dragon-cavalry-278671/": {
+  "date": "2023-03-01",
+  "hash": "5518415fc5a36a30ff544525359ffa12389a3695"
+ },
+ "/products/high-elf-dragon-cavalry-command-group-278681/": {
+  "date": "2023-03-01",
+  "hash": "107466af601df94251623cc468f9ee76e2c7a0af"
+ },
+ "/products/high-elf-eagle-chariot-266143/": {
+  "date": "2022-12-30",
+  "hash": "ffe55458a5f1c0295bf3f2248616fabac5743421"
+ },
+ "/products/high-elf-fire-phoenix-266705/": {
+  "date": "2023-01-03",
+  "hash": "a9d2050c0d7f2afa94b6bb34e18c8e4221c55a51"
+ },
+ "/products/high-elf-great-eagle-a-243512/": {
+  "date": "2022-09-06",
+  "hash": "104159dc5bba439725873f8226708e757ee6ac17"
+ },
+ "/products/high-elf-great-eagle-b-243587/": {
+  "date": "2022-09-06",
+  "hash": "a9b761f32722d3c68aa12e28b0d5bed54bec72f1"
+ },
+ "/products/high-elf-great-eagle-c-243588/": {
+  "date": "2022-09-06",
+  "hash": "6dae05b96a88e8eb15dd78d7051307b876b75fdf"
+ },
+ "/products/high-elf-ice-phoenix-266706/": {
+  "date": "2023-01-03",
+  "hash": "866a4ac65b0c552a316d9fca8596b410c241e4e0"
+ },
+ "/products/high-elf-lion-chariot-278673/": {
+  "date": "2023-03-01",
+  "hash": "e4a36fe2f3016f4f70fa4fd30b866a989884f0c0"
+ },
+ "/products/high-elf-lion-warrior-command-group-278683/": {
+  "date": "2023-03-01",
+  "hash": "cf7529098daf3f4e4cd68d6bd68cc97887cbc592"
+ },
+ "/products/high-elf-lion-warriors-278676/": {
+  "date": "2023-03-01",
+  "hash": "49c606df85839862b225609fefc4babacb671a43"
+ },
+ "/products/high-elf-noble-244324/": {
+  "date": "2022-09-12",
+  "hash": "faad2c036bc11892bf9aeebe1a4946bb2c17d593"
+ },
+ "/products/high-elf-phoenix-warriors-266248/": {
+  "date": "2023-01-03",
+  "hash": "6ac0c9935c45a8b49827fcc4d5ba0076aba5128f"
+ },
+ "/products/high-elf-prince-247893/": {
+  "date": "2022-10-03",
+  "hash": "785cffe6d5c1815f2612a855c0109c1e2b2795bd"
+ },
+ "/products/high-elf-reaver-cavalry-archers-266254/": {
+  "date": "2023-01-03",
+  "hash": "3c4321237165cc8f6dbe8b8c6669e7ae1ecaa9a8"
+ },
+ "/products/high-elf-reaver-cavalry-lancers-266703/": {
+  "date": "2023-01-03",
+  "hash": "18fe4335556daf73e10e32e2d4bfb91beec9ae01"
+ },
+ "/products/high-elf-shadow-bow-sisters-278669/": {
+  "date": "2023-03-01",
+  "hash": "04fb385a446605e5bf436d1111857791958cc081"
+ },
+ "/products/high-elf-shadow-brother-archers-266251/": {
+  "date": "2023-01-03",
+  "hash": "3c40195b45db3941ba098af7084d3d5f0ef5f83c"
+ },
+ "/products/high-elf-shadow-brother-swordmen-266253/": {
+  "date": "2023-01-03",
+  "hash": "74bb448db79864df0cb33aa60906223516da4839"
+ },
+ "/products/high-elf-shadow-sword-sisters-278679/": {
+  "date": "2023-03-01",
+  "hash": "c586a21f6bb8befa6856203edde40e6ca7caadf8"
+ },
+ "/products/high-elf-silver-cavalry-247896/": {
+  "date": "2022-10-03",
+  "hash": "a0e7d7bc16735a9b7661399e6c2276eaddd2d769"
+ },
+ "/products/high-elf-sword-mage-aranel-266161/": {
+  "date": "2023-01-02",
+  "hash": "52f3333cb21c3141ae5c6b39919c3a1be9640518"
+ },
+ "/products/high-elf-warriors-243511/": {
+  "date": "2022-09-06",
+  "hash": "9b45ecbc62be9a258973abd74038db7a5f1eda68"
+ },
+ "/products/high-elf-weapon-masters-266167/": {
+  "date": "2023-01-02",
+  "hash": "7a1e64f010b564579ecfae921e0c31d00fa105c3"
+ },
+ "/products/hmg-team-australian-pacific-infantry-ww2-366248/": {
+  "date": "2024-03-14",
+  "hash": "a8d001d6f4d621ff950fcd6039238ab93e6d174c"
+ },
+ "/products/hmg-team-chindits-far-east-british-weird-war-ww2-873341/": {
+  "date": "2026-11-05",
+  "hash": "031cbfe8ee39fbd76e3813764bb454ced826158c"
+ },
+ "/products/hmg-team-chinese-nra-infantry-ww2-392594/": {
+  "date": "2024-07-10",
+  "hash": "abfa9edd2fd639acf24d21afe4c984e00404d932"
+ },
+ "/products/hmg-team-finnish-winter-infantry-ww2-500410/": {
+  "date": "2025-04-07",
+  "hash": "45b35aafa6161b660d85134de08a767df0943313"
+ },
+ "/products/hmg-team-indian-sikh-infantry-ww2-331994/": {
+  "date": "2023-10-19",
+  "hash": "042253fc75aa2ac0bd3951b62a842c0217c25781"
+ },
+ "/products/horse-mount-araby-mamaluke-cavalry-413852/": {
+  "date": "2024-09-30",
+  "hash": "a563a97a658fa82bcb2122f6825436cdabd9da89"
+ },
+ "/products/horse-mount-chinese-nra-cavalry-414019/": {
+  "date": "2024-09-30",
+  "hash": "a816ef4660e090e2f14d032a7151330ac8e7c135"
+ },
+ "/products/horse-mount-heavy-armored-araby-mamaluke-cavalry-413849/": {
+  "date": "2024-09-30",
+  "hash": "05fce328e30cb695981f8fc5d918acff9d65cbcf"
+ },
+ "/products/horse-mount-medium-armored-araby-mamaluke-cavalry-413851/": {
+  "date": "2024-09-30",
+  "hash": "5aaaafbcc7d0d792502c151ab0baff005c92f4f5"
+ },
+ "/products/howitzer-type-91-105mm-ijn-naval-garrison-japanese-ww2-821030/": {
+  "date": "2026-07-05",
+  "hash": "5ae06d9a6a881573210538b3c8786f12177cbfd6"
+ },
+ "/products/ice-shock-trooper-a-finnish-weird-war-ww2-609107/": {
+  "date": "2025-06-29",
+  "hash": "f7dd64f2afad966dee2046d5284a361ccc030f8d"
+ },
+ "/products/ice-shock-trooper-b-finnish-weird-war-ww2-611370/": {
+  "date": "2025-07-02",
+  "hash": "2071f1fadd5535fdcdd0b5d362cc21c95b62cfd8"
+ },
+ "/products/ice-shock-trooper-c-finnish-weird-war-ww2-611371/": {
+  "date": "2025-07-02",
+  "hash": "27a423a516a5182eb8a5bb17c64c01719f1f5261"
+ },
+ "/products/ice-shock-trooper-d-finnish-weird-war-ww2-611372/": {
+  "date": "2025-07-02",
+  "hash": "4f86264c19ffb1c8123f978626aa9d192d9786f9"
+ },
+ "/products/ice-shock-trooper-e-finnish-weird-war-ww2-611373/": {
+  "date": "2025-07-02",
+  "hash": "584782e48fadab34c5395bae57036029879da833"
+ },
+ "/products/ice-shock-trooper-f-finnish-weird-war-ww2-611374/": {
+  "date": "2025-07-02",
+  "hash": "098d1eaef7939541a5bc0c072cecc0ec6420e119"
+ },
+ "/products/ice-troll-a-finnish-weird-war-ww2-611386/": {
+  "date": "2025-07-02",
+  "hash": "8fd8bb68f16e182f9a094426166099843305d40b"
+ },
+ "/products/ice-troll-b-finnish-weird-war-ww2-611388/": {
+  "date": "2025-07-02",
+  "hash": "5eff48324947890ea2f312bed004ce7aace1e01b"
+ },
+ "/products/ice-troll-c-finnish-weird-war-ww2-611389/": {
+  "date": "2025-07-02",
+  "hash": "552ec295e949ac98240dcf135c74cb491d41553b"
+ },
+ "/products/ice-witch-queen-155117/": {
+  "date": "2021-02-22",
+  "hash": "1d7c033218de3bc170f6a2c95f68157fc5a36849"
+ },
+ "/products/ice-witch-queen-on-dragon-165002/": {
+  "date": "2021-04-08",
+  "hash": "3f48c242fc51eb2046b6273344264d07e25666db"
+ },
+ "/products/ija-medium-armored-infantry-japanese-weird-war-681482/": {
+  "date": "2025-10-06",
+  "hash": "236bec93f537d28d4e18fea204cb836e5ea53a25"
+ },
+ "/products/ija-medium-armored-infantry-range-japanese-weird-war-681484/": {
+  "date": "2025-10-06",
+  "hash": "15ac396a61b00ccf240ac360471beaf96ff064a6"
+ },
+ "/products/ijn-naval-armored-line-infantry-riflemen-japanese-weird-war-773519/": {
+  "date": "2026-03-09",
+  "hash": "a4ac5c810c3df9d6aa50d49f382cd1128bc518e6"
+ },
+ "/products/ijn-naval-garrison-light-patrol-walker-a-japanese-weird-war-773523/": {
+  "date": "2026-03-09",
+  "hash": "130c148ad1fe99f3054e3347d2d842e853bffa3f"
+ },
+ "/products/ijn-naval-garrison-light-patrol-walker-b-japanese-weird-war-773541/": {
+  "date": "2026-03-09",
+  "hash": "71a5d884d74e4dd2af1952d87e51520c0f0d19d8"
+ },
+ "/products/indian-pattern-carrier-ww2-331996/": {
+  "date": "2023-10-19",
+  "hash": "8036f94b1cadd13da9609d24f1f129c1edcbcd87"
+ },
+ "/products/infantry-squad-leader-a-desert-sikh-raider-773516/": {
+  "date": "2026-03-09",
+  "hash": "5ecbf4030ac5f89c4f9bbe3233de54c41a19fdf3"
+ },
+ "/products/infantry-squad-leader-b-desert-sikh-raider-773517/": {
+  "date": "2026-03-09",
+  "hash": "4b82511d25a7d6186a88967d232ec0b0e23dc2b4"
+ },
+ "/products/isnael-undead-king-313236/": {
+  "date": "2023-07-28",
+  "hash": "32181dc65726164e584b18ce1737f63e1ba0593e"
+ },
+ "/products/itsumade-yokai-shoshin-the-path-of-ascension-739732/": {
+  "date": "2026-02-01",
+  "hash": "3ad958b866d7718acde2b1edcdb613dbfa07ebb0"
+ },
+ "/products/jade-cavalry-horsemen-command-group-chinese-cathay-596175/": {
+  "date": "2025-06-08",
+  "hash": "520313ee638f28c8b4c81fef7c3b0add3f1f98bb"
+ },
+ "/products/jade-cavalry-horsemen-spear-shield-chinese-cathay-596176/": {
+  "date": "2025-06-08",
+  "hash": "7d881e67f2874299829818ae6a715cdaca40e9c0"
+ },
+ "/products/jade-warriors-musket-chinese-cathay-463259/": {
+  "date": "2025-02-05",
+  "hash": "0fdc7a965198bcf91ab250ee0f4a544a88053cbe"
+ },
+ "/products/january-2020-release-dwarf-roman-ogres-150484/": {
+  "date": "2021-01-20",
+  "hash": "1b6c1a46bcfecd39a4f61699d2f2bb948751e2cc"
+ },
+ "/products/january-2021-release-long-beard-long-braid-army-149400/": {
+  "date": "2021-01-12",
+  "hash": "0f553e88deedffd10c15c5b874a5f2222fb4db92"
+ },
+ "/products/january-2021-sci-fi-release-149912/": {
+  "date": "2021-01-19",
+  "hash": "3580533b3009d8218a3f4c283e7b804b3b30b87f"
+ },
+ "/products/january-2022-fantasy-release-nippon-army-204225/": {
+  "date": "2022-01-11",
+  "hash": "30c241fccce0ed84985aa941cd2be1adcb6a4ac9"
+ },
+ "/products/january-2022-scifi-release-scifi-dwarf-army-204328/": {
+  "date": "2022-01-11",
+  "hash": "261f42cc5e0c4615cc8cb609e3023933d3cec81c"
+ },
+ "/products/january-2023-fantasy-release-268188/": {
+  "date": "2023-02-03",
+  "hash": "bcaee709d5d2ff62cae8fa338a3d0b72d620230b"
+ },
+ "/products/january-2025-fantasy-release-chinese-cathay-army-451049/": {
+  "date": "2025-05-29",
+  "hash": "a959b050a8a3c3cdb68dae4a94481d3bd1f07f21"
+ },
+ "/products/january-2025-sci-fi-release-finnish-army-ww2-455671/": {
+  "date": "2025-05-29",
+  "hash": "a13acd152f427d1700cbf280bf4fa7e4b62acbbf"
+ },
+ "/products/january-2026-fantasy-release-ordo-luminis-chinese-cathay-742831/": {
+  "date": "2026-02-24",
+  "hash": "28020f710217eab744ae00455f98d9c3b3d4fc4f"
+ },
+ "/products/january-2026-sci-fi-release-assault-shadow-ninja-unit-756030/": {
+  "date": "2026-02-24",
+  "hash": "0bb2ddd5b475a95819a710c28ac64ce5991622be"
+ },
+ "/products/january-fantasy-2024-release-araby-army-350217/": {
+  "date": "2024-01-31",
+  "hash": "6b52e07eba7962a01a142c5c41f63d6f26c3f243"
+ },
+ "/products/january-sci-fi-2024-release-australian-pacific-army-350212/": {
+  "date": "2024-01-31",
+  "hash": "6399ffbdead6a50df237c9aea626b8d0784e22b4"
+ },
+ "/products/japanese-bamboo-spear-units-ww2-266717/": {
+  "date": "2023-01-03",
+  "hash": "57b02826e77e9c1e38f663e22c13c5242ff15336"
+ },
+ "/products/japanese-bicycle-infantry-units-ww2-232734/": {
+  "date": "2022-07-07",
+  "hash": "74997eeb8fed57544d59e8646f37d71a4d1f2401"
+ },
+ "/products/japanese-chi-ha-tank-ww2-235705/": {
+  "date": "2022-07-25",
+  "hash": "b523af1ffea40f59ee06a6b6bccc851c2050b691"
+ },
+ "/products/japanese-daimyo-oda-nobuhide-a-288217/": {
+  "date": "2023-04-11",
+  "hash": "32ca016b0b43afce35a26aee629ec7fb184b77fd"
+ },
+ "/products/japanese-daimyo-oda-nobuhide-b-288218/": {
+  "date": "2023-04-11",
+  "hash": "75910d9c459e64000e674e290aba26ffaecc8988"
+ },
+ "/products/japanese-daimyo-oda-nobuhide-c-288220/": {
+  "date": "2023-04-11",
+  "hash": "dc1f5d24ba0190a9d78301893e3cfcfb52c94d85"
+ },
+ "/products/japanese-dwarf-rune-lord-154598/": {
+  "date": "2021-02-18",
+  "hash": "3ef2b45e2a806be085a30e21dbbc18bfbbcb642e"
+ },
+ "/products/japanese-elder-samurai-deathseeker-a-366298/": {
+  "date": "2024-03-14",
+  "hash": "1bbd86fb05c14871ca3c0942dd9fd03f57b9e375"
+ },
+ "/products/japanese-elder-samurai-deathseeker-b-366299/": {
+  "date": "2024-03-14",
+  "hash": "18c060a13acd78fdaa0ab41faca7497a862ec385"
+ },
+ "/products/japanese-elite-guard-kirin-riders-183358/": {
+  "date": "2021-08-31",
+  "hash": "2cd0616241dea5eabc4d84c0da7e2501f4942a2e"
+ },
+ "/products/japanese-elite-shadow-units-ww2-236852/": {
+  "date": "2022-08-01",
+  "hash": "e0c91fada270491c81b44627a742c7d0a37a3257"
+ },
+ "/products/japanese-empress-195190/": {
+  "date": "2021-11-16",
+  "hash": "9e849e97079575ba4cec3555be5070779cd9ee77"
+ },
+ "/products/japanese-feudal-peasants-213442/": {
+  "date": "2022-03-07",
+  "hash": "bc3a16ce65289fbc93ad37bc58c5262c60278c4f"
+ },
+ "/products/japanese-flamethrower-unit-ww2-236842/": {
+  "date": "2022-08-01",
+  "hash": "5cbbaa267c0e96fb0deae9f1c314a9115d75603f"
+ },
+ "/products/japanese-hatamono-daimyo-guard-standard-bearer-284442/": {
+  "date": "2023-03-28",
+  "hash": "8ead119e804689b6302efe5ee5fc6d93324afccc"
+ },
+ "/products/japanese-heavy-attack-mech-ww2-232721/": {
+  "date": "2022-07-07",
+  "hash": "c88eeaaae629a1ca7f5bac2d4fb7a05c25218c06"
+ },
+ "/products/japanese-heavy-exo-units-ww2-233845/": {
+  "date": "2022-07-13",
+  "hash": "250a34df2aea1654dfdbc7b6941bfe28c231d808"
+ },
+ "/products/japanese-hmg-team-ww2-232167/": {
+  "date": "2022-07-04",
+  "hash": "7e515e6ed06f8485074849f3ce79efa9e9c7f448"
+ },
+ "/products/japanese-kabuki-dolls-289697/": {
+  "date": "2023-04-18",
+  "hash": "d3858a905d00e00921cfd41509adf0b972a220bc"
+ },
+ "/products/japanese-kani-class-coast-walker-ww2-235696/": {
+  "date": "2022-07-25",
+  "hash": "dbfcfd3ea206d9f7cf7131c3d40378e23023cb0c"
+ },
+ "/products/japanese-light-mortar-team-ww2-232179/": {
+  "date": "2022-07-04",
+  "hash": "fb2cd446a9a2ad3d72119801bc2c7aa5fa5a780f"
+ },
+ "/products/japanese-lunge-mine-units-ww2-236846/": {
+  "date": "2022-08-01",
+  "hash": "9dab9c270df23e993f57d76d180a6d1c412f842b"
+ },
+ "/products/japanese-mikoshi-shrine-bearer-284445/": {
+  "date": "2023-03-28",
+  "hash": "50e86e2c4df98d754b999fc08df0326f54415e82"
+ },
+ "/products/japanese-mikoshi-shrine-chanter-284447/": {
+  "date": "2023-03-28",
+  "hash": "e5f3be9fd6ecad7f3cfd72a05fd9f560c72e2ec9"
+ },
+ "/products/japanese-mikoshi-shrine-with-bearers-and-chanters-284444/": {
+  "date": "2023-03-28",
+  "hash": "2ecb7e70f5f40f351336f3de0ed80bae055d594f"
+ },
+ "/products/japanese-mmg-team-ww2-232177/": {
+  "date": "2022-07-04",
+  "hash": "2ceaf222396c10f850013a89030b8b131f6df22c"
+ },
+ "/products/japanese-mounted-sohei-archers-366331/": {
+  "date": "2024-03-15",
+  "hash": "636e5f2898d5cb04324db67163fc3f76a65ec3bd"
+ },
+ "/products/japanese-mounted-sohei-arquebus-372670/": {
+  "date": "2024-04-11",
+  "hash": "781cd4f73f90674eaa977b3472c472162fc676c3"
+ },
+ "/products/japanese-mounted-sohei-command-group-366333/": {
+  "date": "2024-03-15",
+  "hash": "f127fae3c7ff5ae7d003044bf59c91a765c9548f"
+ },
+ "/products/japanese-mounted-sohei-spearmen-366335/": {
+  "date": "2024-03-15",
+  "hash": "367cc7a7286ae386b0c1dba05fe5ea46da5a91b7"
+ },
+ "/products/japanese-mounted-sohei-swordsmen-372690/": {
+  "date": "2024-04-11",
+  "hash": "bc458dc0f754fcb1fba41cb2c008e1c804d35acf"
+ },
+ "/products/japanese-noble-lady-sitting-372697/": {
+  "date": "2024-04-11",
+  "hash": "ba5093bb358a416a50e12a440b2e9e2d8c733bc4"
+ },
+ "/products/japanese-officer-ww2-232180/": {
+  "date": "2022-07-04",
+  "hash": "b46e67132cce3f98d7cf5eac8a5d3ba0a5c67f27"
+ },
+ "/products/japanese-palanquin-372696/": {
+  "date": "2024-04-11",
+  "hash": "840218baca83cb67f0565d9e8585f44ee4ff5b4f"
+ },
+ "/products/japanese-riflemen-ww2-232189/": {
+  "date": "2022-07-04",
+  "hash": "89e31be3c28177f2ba8e249b7c4ce540f948f5b6"
+ },
+ "/products/japanese-samurai-bow-riders-179530/": {
+  "date": "2021-08-02",
+  "hash": "66c8e7a31a3da615f5ed70052995b2329bbc5791"
+ },
+ "/products/japanese-samurai-bowmen-183844/": {
+  "date": "2021-09-02",
+  "hash": "7a83b902a34c9a9705e82a05632fe643fc17e263"
+ },
+ "/products/japanese-samurai-command-group-183843/": {
+  "date": "2021-09-02",
+  "hash": "585828e98939bba86d573c005efcc5f4e55fc915"
+ },
+ "/products/japanese-samurai-daimyo-183842/": {
+  "date": "2021-09-02",
+  "hash": "b0644149736034dd7331747f104789eeeb5f9c74"
+ },
+ "/products/japanese-samurai-daimyo-rider-179540/": {
+  "date": "2021-08-02",
+  "hash": "fad17ab731ed1476a576c167be7389b0e2d695d6"
+ },
+ "/products/japanese-samurai-deathseekers-366301/": {
+  "date": "2024-03-14",
+  "hash": "54c45d9587322ba59d811475090d9bd2a5269db0"
+ },
+ "/products/japanese-samurai-mounted-command-group-179536/": {
+  "date": "2021-08-02",
+  "hash": "ddf7a93647bd97678b47e07cb886524b0b1fa562"
+ },
+ "/products/japanese-samurai-musketmen-183845/": {
+  "date": "2021-09-02",
+  "hash": "9568b696385752a840f992b3b012ef72d273efbf"
+ },
+ "/products/japanese-samurai-polearm-riders-179524/": {
+  "date": "2021-08-02",
+  "hash": "da00e972628cc528c8ee5a45c1e525f787c7083a"
+ },
+ "/products/japanese-samurai-spearmen-183847/": {
+  "date": "2021-09-02",
+  "hash": "ffdd663d01800a08e2818c2e4ff1c148a7a13b96"
+ },
+ "/products/japanese-samurai-sword-riders-179519/": {
+  "date": "2021-08-02",
+  "hash": "25d29b0d88407083bab8c3d567d0c8eae48bb90c"
+ },
+ "/products/japanese-samurai-swordsmen-183846/": {
+  "date": "2021-09-02",
+  "hash": "7a7609be7eb01e835961de5fb87875a79caf1bbe"
+ },
+ "/products/japanese-scout-spotters-ww2-244330/": {
+  "date": "2022-09-12",
+  "hash": "df27726007be11db97d855727d8c6829228b06be"
+ },
+ "/products/japanese-shugenja-245159/": {
+  "date": "2022-09-15",
+  "hash": "ce08ea4c8ef2a17e98e74e1692231f91deb86606"
+ },
+ "/products/japanese-smg-infantry-ww2-232190/": {
+  "date": "2022-07-04",
+  "hash": "047585af0e25d6c7b0923b7843d1bcdc38d62856"
+ },
+ "/products/japanese-sniper-team-ww2-235712/": {
+  "date": "2022-07-25",
+  "hash": "bca671ab30a5f5e812b54099e95b266c6867b07e"
+ },
+ "/products/japanese-sohei-monk-arquebus-195192/": {
+  "date": "2021-11-16",
+  "hash": "190d91749c50f74a88459ec8cff718a18126f7de"
+ },
+ "/products/japanese-sohei-monk-command-group-195200/": {
+  "date": "2021-11-16",
+  "hash": "e5fa135540705654814bbd6c46ef883f7b7e3b35"
+ },
+ "/products/japanese-sohei-monk-oni-195204/": {
+  "date": "2021-11-16",
+  "hash": "f94ccc3c95c33be3de366068460411cb1b0f2ace"
+ },
+ "/products/japanese-sohei-monk-spearmen-195202/": {
+  "date": "2021-11-16",
+  "hash": "fb32e8d65102f943629a3c73c36f847a5402c649"
+ },
+ "/products/japanese-sumo-wrestlers-281723/": {
+  "date": "2023-03-14",
+  "hash": "f9f1be6520684c73b3c73895f979d0ec1c4fff77"
+ },
+ "/products/japanese-taiko-drummer-257020/": {
+  "date": "2022-11-18",
+  "hash": "95290ccc7664656d1185bcd975fad8e778891cc1"
+ },
+ "/products/japanese-type-4-kenu-light-tank-ww2-232171/": {
+  "date": "2022-07-04",
+  "hash": "c4de3df8813cd5bfa6ce0674a404e505e1dd68c8"
+ },
+ "/products/japanese-type-94-74mm-artillery-ww2-240473/": {
+  "date": "2022-08-22",
+  "hash": "552161c6968cd011c0a39cd55862863876451a6d"
+ },
+ "/products/japanese-yabusame-288221/": {
+  "date": "2023-04-11",
+  "hash": "a3f5ff497eaa9cdca4fd7eced15db2af3995cf80"
+ },
+ "/products/joseon-outrider-cavalry-chinese-cathay-710429/": {
+  "date": "2025-11-16",
+  "hash": "ee928921da441bad2511c92089996f0e66630da4"
+ },
+ "/products/joseon-pistolier-cavalry-chinese-cathay-710433/": {
+  "date": "2025-11-16",
+  "hash": "f5530f0c985ea22490e647a7babe438d3799f444"
+ },
+ "/products/jubboku-yokai-shoshin-the-path-of-ascension-739734/": {
+  "date": "2026-02-01",
+  "hash": "426ff64a1bd79d048fe5278c9031c752de4cdc0d"
+ },
+ "/products/july-2021-sci-fi-release-space-dwarf-army-310236/": {
+  "date": "2023-07-13",
+  "hash": "5a998fe94ec9b6adb126e979e568db64db422c34"
+ },
+ "/products/july-2022-fantasy-release-gaelic-wood-elf-army-iii-232420/": {
+  "date": "2022-07-31",
+  "hash": "51f7bb714180c0374792eeadd2437ef0b12f9a35"
+ },
+ "/products/july-2022-scifi-release-imperial-japanese-army-ii-232429/": {
+  "date": "2022-07-31",
+  "hash": "44041a86a3a327b3aaeee150a5c0d6de525a0fd7"
+ },
+ "/products/july-2023-fantasy-release-310135/": {
+  "date": "2023-07-25",
+  "hash": "3b13b6bda017d22099c8816de91b6cb39f4c5f47"
+ },
+ "/products/july-2024-fantasy-release-araby-army-391962/": {
+  "date": "2025-05-29",
+  "hash": "2711d159a26bfe56c454f79829ae1d5e9ac0cf7a"
+ },
+ "/products/july-2024-scifi-release-chinese-nra-army-393847/": {
+  "date": "2025-05-29",
+  "hash": "aaba71d61720fceb03f93d5666de1e1f63c7acbd"
+ },
+ "/products/july-2025-fantasy-release-chinese-cathay-614190/": {
+  "date": "2025-08-22",
+  "hash": "974e049d4503705f508d764db8c3e1ff1fbb7261"
+ },
+ "/products/july-2025-sci-fi-release-german-weird-war-post-apocalyptic-russia-622705/": {
+  "date": "2025-08-22",
+  "hash": "a76fc6b3576ee02d09bb9a630a79664145c4f587"
+ },
+ "/products/july-2026-fantasy-release-kozane-do-ashigaru-829033/": {
+  "date": "2026-08-17",
+  "hash": "835f3d43ed985b019be627af3c25e0e35ca9f91d"
+ },
+ "/products/july-2026-sci-fi-release-british-far-east-vol-2-chindits-steel-826228/": {
+  "date": "2026-08-17",
+  "hash": "f55008711f92b35e21a1b7ca4850731168ca39bc"
+ },
+ "/products/june-2021-sci-fi-release-space-dwarf-army-310235/": {
+  "date": "2023-07-13",
+  "hash": "3e1294bf3277281518431239a0d580cbce73111f"
+ },
+ "/products/june-2022-fantasy-release-gaelic-wood-elf-army-227113/": {
+  "date": "2022-07-14",
+  "hash": "d01cb155d14c968ad444a2d15bb4db8bae130967"
+ },
+ "/products/june-2023-fantasy-june-2023-release-301999/": {
+  "date": "2023-06-07",
+  "hash": "4b6c84afc9407a1c67018123d58a314bfbdc0aef"
+ },
+ "/products/june-2023-scifi-release-302000/": {
+  "date": "2023-06-07",
+  "hash": "69b7741ef119e68b8dd8f83532141e196f7038f7"
+ },
+ "/products/june-2024-fantasy-release-araby-jannisary-army-385641/": {
+  "date": "2025-05-29",
+  "hash": "11600e385ab7bf70e0e6e84caf582e60b9f4f6c4"
+ },
+ "/products/june-2024-sci-fi-release-chinese-nra-army-ww2-388640/": {
+  "date": "2025-05-29",
+  "hash": "cf308a0d1300eb13394be5c79144332ff630130c"
+ },
+ "/products/june-2025-fantasy-release-chinese-cathay-596497/": {
+  "date": "2025-07-17",
+  "hash": "7ceac29aefe75b6835304ce62e9edfb0febf05c8"
+ },
+ "/products/june-2025-sci-fi-release-weird-war-finnish-army-sikh-desert-raiders-593159/": {
+  "date": "2025-07-17",
+  "hash": "795ae9a91db795b9d8235138a5640c15a7bbfe14"
+ },
+ "/products/june-2026-fantasy-release-ashigaru-vol-3-819310/": {
+  "date": "2026-08-14",
+  "hash": "e639d092f67678b222a2c8502f440da102ac3d2e"
+ },
+ "/products/june-2026-sci-fi-release-ijn-naval-garrison-vol-4-816251/": {
+  "date": "2026-07-04",
+  "hash": "71f0e29d2f2a4804c7577c62b6d45da6f7e0c3d9"
+ },
+ "/products/june-scifi-2022-release-imperial-japanese-army-227117/": {
+  "date": "2022-07-14",
+  "hash": "7e83a4af3e3c6847dcd9f3bdddde974995cf6e34"
+ },
+ "/products/kahru-42-commando-anti-mech-squad-finnish-weird-war-555953/": {
+  "date": "2025-05-19",
+  "hash": "472df15ef8af90cba91ed422f39c3eb0f17f5c6b"
+ },
+ "/products/kappa-yokai-shoshin-the-path-of-ascension-739735/": {
+  "date": "2026-02-01",
+  "hash": "a858d12e8649ee5fb248dfcc5f22d3413a4aba49"
+ },
+ "/products/kelly-c-australian-heavy-armored-bush-ranger-nco-ww2-372702/": {
+  "date": "2024-04-11",
+  "hash": "bcb6fb6f199758471b3773a7d7de917746c2f7d9"
+ },
+ "/products/kensai-bow-master-279908/": {
+  "date": "2023-03-06",
+  "hash": "5c76fe8e84ab48b6f4d4935dd2ae2c1f4812119c"
+ },
+ "/products/kensai-naginata-master-279909/": {
+  "date": "2023-03-06",
+  "hash": "b6aadec33703b6b98c653294a23fc93c8c6bd9f6"
+ },
+ "/products/kensai-sword-master-279910/": {
+  "date": "2023-03-06",
+  "hash": "638b269ecfbb51971bdd73c53eaa76d65704141d"
+ },
+ "/products/kiruma-scouts-japanese-crab-clan-475748/": {
+  "date": "2025-03-05",
+  "hash": "3f64d8df471e5dbb915251c57c85e4248a8f3e2b"
+ },
+ "/products/kitsune-yokai-shoshin-the-path-of-ascension-739736/": {
+  "date": "2026-02-01",
+  "hash": "0deaa30a2cbe596943d182e040ddf1dcffb42f96"
+ },
+ "/products/knee-mortar-type-89-grenade-discharger-ijn-naval-garrison-japanese-ww2-821029/": {
+  "date": "2026-07-05",
+  "hash": "a375a25388839d2169a65651f71542f536d6afbb"
+ },
+ "/products/knight-cavalry-command-group-ordo-luminis-773513/": {
+  "date": "2026-03-09",
+  "hash": "4b181fe9ff396caab42d55f65f60afc09fcd08cd"
+ },
+ "/products/knight-cavalry-lancers-ordo-luminis-768362/": {
+  "date": "2026-02-25",
+  "hash": "e107a3331ad83016c36587d31cb855290b36b47f"
+ },
+ "/products/krepost-class-super-heavy-walker-soviet-weird-war-899193/": {
+  "date": "2026-12-17",
+  "hash": "4f3c604782d94931146a9b65c9b820c4c239a2f5"
+ },
+ "/products/krizhnev-arquebus-units-155121/": {
+  "date": "2021-02-22",
+  "hash": "8ca0d637ae2d107fd791db348bbf584fcec6d126"
+ },
+ "/products/krizhnev-command-group-155113/": {
+  "date": "2021-02-22",
+  "hash": "aecde9f91b23c8a6269129c20298649a68c66e24"
+ },
+ "/products/krizhnev-kuzhak-171869/": {
+  "date": "2021-06-01",
+  "hash": "f46bd820d2ecf633cd53121e82fc393ec5e2caee"
+ },
+ "/products/krizhnev-pole-arm-units-155119/": {
+  "date": "2021-02-22",
+  "hash": "d9424db1f4791f6f28239bcd6764eb04e0e373b4"
+ },
+ "/products/kriznhev-bear-rider-command-group-165010/": {
+  "date": "2021-04-08",
+  "hash": "760edd9c06b2fbf8ca896472cbaf16f012455686"
+ },
+ "/products/kriznhev-kuzhak-command-group-171872/": {
+  "date": "2021-06-01",
+  "hash": "f1c22099c42954e27f42abf9018d4d0476d1c2ee"
+ },
+ "/products/kriznhev-mounted-hussars-165018/": {
+  "date": "2021-04-08",
+  "hash": "7b51dfcdbae77609cfbba24b9c311b0aaf77ef53"
+ },
+ "/products/kusosawa-suzu-spear-heroine-onna-musha-feudal-japanese-208773/": {
+  "date": "2022-02-07",
+  "hash": "92d92449fcf973abc87ba9d7715b731da9160c2e"
+ },
+ "/products/lady-anastasia-vampire-queen-313239/": {
+  "date": "2023-07-28",
+  "hash": "7fc12b394df5b20556f301c1f899335cd61974a3"
+ },
+ "/products/lady-johna-a-knight-ordo-luminis-768365/": {
+  "date": "2026-02-25",
+  "hash": "4170f3ba963502d5837fc7b4323a26a3b0ec3ca8"
+ },
+ "/products/lady-johna-b-knight-ordo-luminis-768366/": {
+  "date": "2026-02-25",
+  "hash": "d8f9f112693c712f5c3d3d41458faff78f447fe3"
+ },
+ "/products/lady-lucia-heiress-spanish-maid-at-arms-887502/": {
+  "date": "2026-12-04",
+  "hash": "6c9aa4a42fda211d22cfdf5f6e762c781f6c5b97"
+ },
+ "/products/lady-meril-ordo-luminis-608776/": {
+  "date": "2025-06-28",
+  "hash": "f92f656343130b42b1fe12829cf6bd4a679affdf"
+ },
+ "/products/lady-snow-blood-japanese-heroine-500341/": {
+  "date": "2025-04-07",
+  "hash": "e68d7465a15915b64f39ca16e341a225f8ffaa42"
+ },
+ "/products/laser-gun-sikh-desert-raider-315388/": {
+  "date": "2023-08-03",
+  "hash": "fc0a60d6127de65809d8efd20233b7c2af180b88"
+ },
+ "/products/leader-a-type-4-kappa-amphibious-assault-raider-naval-garrison-japanese-weird-war-797152/": {
+  "date": "2026-05-02",
+  "hash": "41efbb82a187598ea118ff7075ba8b59dc0647bb"
+ },
+ "/products/leader-b-type-4-kappa-amphibious-assault-raider-naval-garrison-japanese-weird-war-797153/": {
+  "date": "2026-05-02",
+  "hash": "4ee135a7ec50297d928e144b0bbf588cde2682a4"
+ },
+ "/products/leader-c-type-4-kappa-amphibious-assault-raider-naval-garrison-japanese-weird-war-797154/": {
+  "date": "2026-05-02",
+  "hash": "fffb473ff16e49cb340621a6b2e512b5867b3022"
+ },
+ "/products/legendary-strategist-kong-ming-chinese-cathay-618631/": {
+  "date": "2025-07-12",
+  "hash": "05bd15257ee18bbc96c0c752683b6856f53cd626"
+ },
+ "/products/light-ambush-walker-susi-42-finnish-weird-war-mech-ww2-542036/": {
+  "date": "2025-05-09",
+  "hash": "0847e84b2ffcc33cf0267d6166f078ef0a7c9e36"
+ },
+ "/products/lightning-oni-179543/": {
+  "date": "2021-08-02",
+  "hash": "b787ccef93ce221cda5b27a43556328e04ad756a"
+ },
+ "/products/lmg-a-chinese-nra-german-88-division-ww2-402352/": {
+  "date": "2024-08-12",
+  "hash": "58ad22464389a30d0523ca16f7c574fa34c5d07b"
+ },
+ "/products/lmg-a-finnish-infantry-ww2-444386/": {
+  "date": "2024-12-20",
+  "hash": "283c1dab7b5ffab02273a0e683175536e9fa537b"
+ },
+ "/products/lmg-a-finnish-winter-infantry-ww2-500413/": {
+  "date": "2025-04-07",
+  "hash": "78fe0391a777eda034a32546641ad9513cac4f5d"
+ },
+ "/products/lmg-australian-pacific-commando-ww2-376444/": {
+  "date": "2024-04-29",
+  "hash": "c5d598f8e55b04dc9cd4b8e0f31cb1f5bee3554c"
+ },
+ "/products/lmg-b-chinese-nra-german-88-division-ww2-402354/": {
+  "date": "2024-08-12",
+  "hash": "7dc037b111387024d3456e0171ddc1ccb34ee338"
+ },
+ "/products/lmg-b-finnish-infantry-ww2-444387/": {
+  "date": "2024-12-20",
+  "hash": "d69489477ad96217f8c48f9306a96b05f736e4a0"
+ },
+ "/products/lmg-chinese-nra-heavy-armored-infantry-ww2-392602/": {
+  "date": "2024-07-10",
+  "hash": "2b578904a95fb7dda64b6a212eaf04a72f6d7172"
+ },
+ "/products/lmg-indian-sikh-infantry-ww2-323862/": {
+  "date": "2023-09-13",
+  "hash": "2c0c135bef089ae2d5a4619fe82ec00939b9a776"
+ },
+ "/products/lmg-soviet-assault-engineer-ww2-315382/": {
+  "date": "2023-08-03",
+  "hash": "1d34a2870930f18ec0ca96fb566bed8d0e8f7247"
+ },
+ "/products/lmg-soviet-paratrooper-ww2-306575/": {
+  "date": "2023-06-29",
+  "hash": "1820016ea5c091be3111417ba459abe6e2207f51"
+ },
+ "/products/lmg-team-a-ijn-naval-garrison-infantry-japanese-ww2-797133/": {
+  "date": "2026-05-02",
+  "hash": "4520eec4a669ac89d1b148d77e3add678bf45e59"
+ },
+ "/products/lmg-team-armored-assault-unit-ijn-japanese-weird-war-845134/": {
+  "date": "2026-09-10",
+  "hash": "86447f8c764a75e39bc58e3be3580f6887d551fb"
+ },
+ "/products/lmg-team-australian-pacific-infantry-ww2-366250/": {
+  "date": "2024-03-14",
+  "hash": "78dec34aea3d1d22d2b3e06db32cb19978b530bd"
+ },
+ "/products/lmg-team-b-ijn-naval-garrison-infantry-japanese-ww2-797134/": {
+  "date": "2026-05-02",
+  "hash": "18a2e041b2941ffe47c87d080321bdc8e10d3f30"
+ },
+ "/products/lmg-team-chindits-far-east-british-weird-war-834763/": {
+  "date": "2026-08-18",
+  "hash": "3f1c04b426ecc46c20d4f836195b61ab4ab2f53d"
+ },
+ "/products/lmg-team-finnish-winter-infantry-500419/": {
+  "date": "2025-04-07",
+  "hash": "f07bc8f0d6f19d94aeca10b3e050f43e9ebb1ea5"
+ },
+ "/products/lmg-team-morgan-class-british-weird-war-757525/": {
+  "date": "2026-02-03",
+  "hash": "f233c0a2e8aead771f1b7d0c72f0d1f6b0440daf"
+ },
+ "/products/lmg-team-nra-chinese-infantry-ww2-392592/": {
+  "date": "2024-07-10",
+  "hash": "a21dcfc6b3f4abe8588c9d271394d80d85b78826"
+ },
+ "/products/lone-cub-cart-b-japanese-samurai-392269/": {
+  "date": "2024-07-09",
+  "hash": "b31f863bf971c8392a8a004ff6bf28da8438e17c"
+ },
+ "/products/lone-wolf-cub-a-japanese-samurai-392264/": {
+  "date": "2024-07-09",
+  "hash": "2ab40b393ea125a28c3056d9164b0b669e9fce55"
+ },
+ "/products/lone-wolf-cub-b-japanese-samurai-392270/": {
+  "date": "2024-07-09",
+  "hash": "9a1537ffa57bcd24f411cc06267674f27afa6958"
+ },
+ "/products/lone-wolf-cub-c-japanese-samurai-392273/": {
+  "date": "2024-07-09",
+  "hash": "70a71ae1438f90826a39cd9254892c8bf69b3150"
+ },
+ "/products/long-braid-beard-command-group-159689/": {
+  "date": "2021-03-08",
+  "hash": "e5e485da2b9a5fabe024d3a57ad4dab59cc32378"
+ },
+ "/products/longma-rider-command-group-chinese-cathay-541529/": {
+  "date": "2025-05-08",
+  "hash": "0b562617ad28090b9fa92a567dd4cddd84900404"
+ },
+ "/products/longma-riders-chinese-cathay-541913/": {
+  "date": "2025-05-09",
+  "hash": "2e359d05a32c8697c906a92b011edb7e52cf2f64"
+ },
+ "/products/lt-general-arthur-percival-british-ww2-british-far-east-813359/": {
+  "date": "2026-06-11",
+  "hash": "ba3f4f3f4fc31870cb93ce9183bce686eed97f00"
+ },
+ "/products/lt-george-cairns-hq-chindits-far-east-british-weird-war-834751/": {
+  "date": "2026-08-17",
+  "hash": "44821ef82f33bd29778ecf4d408fd57f905728e4"
+ },
+ "/products/lu-bu-chinese-cathay-general-541502/": {
+  "date": "2025-05-08",
+  "hash": "3b371731ee934e467ef73654f52a21284da9f9b0"
+ },
+ "/products/luftwaffe-female-auxiliary-a-shoulder-bag-german-weird-war-luftwaffe-high-command-876330/": {
+  "date": "2026-11-11",
+  "hash": "d588e69846e53fd844e26a67d4e1455bf4e19d89"
+ },
+ "/products/luftwaffe-female-auxiliary-b-dossier-german-weird-war-luftwaffe-high-command-876332/": {
+  "date": "2026-11-11",
+  "hash": "b7f71a0c6e38de35c17c3074675fbfcf4d8feb58"
+ },
+ "/products/luftwaffe-female-auxiliary-c-pistol-german-weird-war-luftwaffe-high-command-876334/": {
+  "date": "2026-11-11",
+  "hash": "f82ac79811dbdd8507c057756df654b9d005134a"
+ },
+ "/products/luftwaffe-female-auxiliary-d-smg-german-weird-war-luftwaffe-high-command-876336/": {
+  "date": "2026-11-11",
+  "hash": "7dd0d9669f205600cd1151c5544dfedd80618aa3"
+ },
+ "/products/luftwaffe-flying-saucer-twin-cannon-german-weird-war-luftwaffe-876339/": {
+  "date": "2026-11-11",
+  "hash": "0f23438510da1c21d904cc91f947c52602b36fc5"
+ },
+ "/products/luftwaffe-general-german-weird-war-luftwaffe-high-command-876341/": {
+  "date": "2026-11-11",
+  "hash": "d3b7a9bba50cebaf7f52826874fa3c7b7452495e"
+ },
+ "/products/luftwaffe-officer-a-pistol-german-weird-war-luftwaffe-high-command-876343/": {
+  "date": "2026-11-11",
+  "hash": "3c6ad1b0c8f9106dff5e82af6832bbaf5d834927"
+ },
+ "/products/luftwaffe-officer-b-staff-officer-german-weird-war-luftwaffe-high-command-876344/": {
+  "date": "2026-11-11",
+  "hash": "f3ac2260b4e665f9acf046f4e8f5764fef60c240"
+ },
+ "/products/luftwaffe-officer-c-at-ease-german-weird-war-luftwaffe-high-command-876345/": {
+  "date": "2026-11-11",
+  "hash": "0911827ffcd4d168f5162fa75e03d084322d6df7"
+ },
+ "/products/lwaxana-the-cursed-witch-322372/": {
+  "date": "2023-09-06",
+  "hash": "7d6881a9ad55d2fac8f475d59c09419855ad3f74"
+ },
+ "/products/lyssie-the-mounted-avenger-312131/": {
+  "date": "2023-07-25",
+  "hash": "20698d579ae9a9ed00c7822f602e0b2b784bb0aa"
+ },
+ "/products/m116-howitzer-chinese-nra-field-artillery-ww2-416302/": {
+  "date": "2024-10-07",
+  "hash": "d83f4b28487a6e3c991bf47e91340d4100f095b8"
+ },
+ "/products/macana-amazon-warriors-322362/": {
+  "date": "2023-09-05",
+  "hash": "95563a98324a732f80ce5a4d68af1cfb329a2cc3"
+ },
+ "/products/mace-chinese-mutant-synths-nra-ww2-386125/": {
+  "date": "2024-06-10",
+  "hash": "869864a608a871ca9ff815391a4980dc56ec0b27"
+ },
+ "/products/machine-gun-soviet-heavy-armored-infantry-ww2-322413/": {
+  "date": "2023-09-06",
+  "hash": "6fffba34346fd2ef157c5c82b2dff3543bf835b1"
+ },
+ "/products/machine-gun-team-jetpack-troopers-usa-weird-war-710460/": {
+  "date": "2025-11-16",
+  "hash": "9b644d02df5c12d4aaf852ae9b4442c5058ecbdc"
+ },
+ "/products/macuahuitl-amazon-jaguar-warriors-295239/": {
+  "date": "2023-05-11",
+  "hash": "efc556d14a1ced3c23ce13ef3c7ee6da72ec5bfa"
+ },
+ "/products/magistrate-shi-bao-chinese-cathay-618630/": {
+  "date": "2025-07-12",
+  "hash": "a0302dbc7c325c7e2155fe7a29a42c5d839b0f0f"
+ },
+ "/products/maidens-of-war-assault-rifle-soviet-weird-war-ww2-731772/": {
+  "date": "2025-12-23",
+  "hash": "7f6bc52fea9e4bb816bbca210a3e00ac2dfa94b8"
+ },
+ "/products/maidens-of-war-commisar-soviet-weird-war-ww2-731770/": {
+  "date": "2025-12-23",
+  "hash": "ee73b92382c1fc3569f9b81f88e39f4aa81519a4"
+ },
+ "/products/maidens-of-war-nco-a-soviet-weird-war-ww2-731759/": {
+  "date": "2025-12-23",
+  "hash": "fe27c40d061754b763a78bf3ce3b80448418d270"
+ },
+ "/products/maidens-of-war-nco-b-soviet-weird-war-ww2-731768/": {
+  "date": "2025-12-23",
+  "hash": "0d3d57de82d0b397f4c5e6f8a2e3d46c986fd05b"
+ },
+ "/products/maidens-of-war-rifle-team-a-soviet-weird-war-ww2-731779/": {
+  "date": "2025-12-23",
+  "hash": "597c1d3df579eaa600dc5805afa23cd4420045d1"
+ },
+ "/products/maidens-of-war-rifle-team-b-soviet-weird-war-ww2-731792/": {
+  "date": "2025-12-23",
+  "hash": "03a90783ca2ea0edc3f50ecfb85b57b7af5dd82c"
+ },
+ "/products/maidens-of-war-smg-team-soviet-weird-war-ww2-731797/": {
+  "date": "2025-12-23",
+  "hash": "73e1fbe37333272fe492dffa306a74ee2de41460"
+ },
+ "/products/maidens-of-war-sound-cannon-team-soviet-weird-war-ww2-731799/": {
+  "date": "2025-12-23",
+  "hash": "267037b17c1173f2da3b5f5cb60036dc2910ae78"
+ },
+ "/products/major-general-orde-wingate-hq-chindits-far-east-british-weird-war-834761/": {
+  "date": "2026-08-18",
+  "hash": "004a791e19aef8976ca566a4fc7814a6facef0ae"
+ },
+ "/products/march-2021-release-mounted-krizhnev-winter-guard-army-163695/": {
+  "date": "2021-04-01",
+  "hash": "5789eebc9d0ad788816226c3eed888cad640227d"
+ },
+ "/products/march-2021-sci-fi-release-163703/": {
+  "date": "2021-04-01",
+  "hash": "ed15c25456f98173c7360c488922c193df79f144"
+ },
+ "/products/march-2022-fantasy-release-dwarf-army-212620/": {
+  "date": "2022-03-02",
+  "hash": "65abf03860150e16ce464398a0cecdcf4303622b"
+ },
+ "/products/march-2022-scifi-release-german-army-2-215107/": {
+  "date": "2022-03-18",
+  "hash": "04ef4a4a30275b87c1f10e484fdc71242d01bf62"
+ },
+ "/products/march-2023-fantasy-release-280497/": {
+  "date": "2023-07-25",
+  "hash": "3edb6ca948aaf5ce9a0c98b5f0d11d52bb501181"
+ },
+ "/products/march-2023-scifi-release-280498/": {
+  "date": "2023-07-25",
+  "hash": "9785993b97f620a3f7692b77875946179839ac65"
+ },
+ "/products/march-2025-fantasy-release-chinese-cathay-army-nippon-478196/": {
+  "date": "2025-05-29",
+  "hash": "ddc04287e05382394bc4d58754ffc66a3fbe89b4"
+ },
+ "/products/march-2025-sci-fi-release-finnish-army-478197/": {
+  "date": "2025-05-29",
+  "hash": "ed59b5b02d643fa5bdca3e2234a06da48f5f8290"
+ },
+ "/products/march-2026-fantasy-release-gaelic-wood-elves-777554/": {
+  "date": "2026-03-28",
+  "hash": "fb7f62d4ec187a24896ea2a9e3a1e9f36ebe665f"
+ },
+ "/products/march-2026-sci-fi-release-imperial-japanese-navy-777557/": {
+  "date": "2026-03-27",
+  "hash": "59c0f3e9c7510f8118371eb50243fc44bcc41d5c"
+ },
+ "/products/march-fantasy-2024-release-araby-nippon-army-366198/": {
+  "date": "2024-04-10",
+  "hash": "217560304d29f0d1af9351ec37989a36260d16ed"
+ },
+ "/products/march-sci-fi-2024-release-australian-army-ww2-366201/": {
+  "date": "2024-04-10",
+  "hash": "9847bbe9dd0516de2aa79385db98e231615e0e48"
+ },
+ "/products/marksman-kahru-42-commando-finnish-weird-war-ww2-555995/": {
+  "date": "2025-05-19",
+  "hash": "548c04ec7f5d86713e185edb328911f15d7a53f4"
+ },
+ "/products/marshal-admiral-yamamoto-hq-ijn-japanese-weird-war-845158/": {
+  "date": "2026-09-10",
+  "hash": "62aa12c0d152fc9da7ab46d4fca03b256a984477"
+ },
+ "/products/master-of-shadows-assassin-a-chinese-cathay-474598/": {
+  "date": "2025-03-03",
+  "hash": "9ba9be8a05bbcbbe2bfca0e9e37c5452842c7757"
+ },
+ "/products/master-of-shadows-assassin-b-chinese-cathay-474601/": {
+  "date": "2025-03-03",
+  "hash": "140d60ad8a6ed4f25b827f6a2f6629dd46552a1d"
+ },
+ "/products/matchlock-oni-245160/": {
+  "date": "2022-09-15",
+  "hash": "3642a016101701e21cbc56206f6bfc612569847b"
+ },
+ "/products/may-2022-fantasy-release-gaelic-wood-elves-222647/": {
+  "date": "2022-05-06",
+  "hash": "5a9e9bb1b0757c7c716b22d39865b93b52a8889d"
+ },
+ "/products/may-2022-scifi-release-british-2-224265/": {
+  "date": "2022-05-18",
+  "hash": "b3bcb188bd9e6ab6c0241b944582cb4562d706b0"
+ },
+ "/products/may-2023-fantasy-release-295074/": {
+  "date": "2023-07-25",
+  "hash": "3f788e0c4769f2071cba99a681a7079f8cc1163b"
+ },
+ "/products/may-2023-scifi-release-295077/": {
+  "date": "2023-07-25",
+  "hash": "a0bc80806c6831a13b54b5c05c4d624fa8dd852e"
+ },
+ "/products/may-2025-fantasy-release-chinese-cathay-army-ordo-luminis-539627/": {
+  "date": "2025-06-26",
+  "hash": "7b1b245b3cdaa37b18b985d1b5bfffd8727ff578"
+ },
+ "/products/may-2025-sci-fi-release-weird-war-finnish-army-539624/": {
+  "date": "2025-05-29",
+  "hash": "62dd19b5b629c7adde4488676d5823b674ed81bb"
+ },
+ "/products/may-2026-fantasy-release-ashigaru-vol-2-808900/": {
+  "date": "2026-06-22",
+  "hash": "8a7b2fd2812ac2155c71c5222897934f9ed8d1a3"
+ },
+ "/products/may-2026-sampler-bundle-release-803347/": {
+  "date": "2026-05-18",
+  "hash": "d6a5638385eff3cbf3b73ac68d6a85593e23949e"
+ },
+ "/products/may-2026-sci-fi-release-british-far-east-army-vol-1-802346/": {
+  "date": "2026-06-08",
+  "hash": "1ecc3aa6f343dfb3855c5338f17cfdf7efd469ff"
+ },
+ "/products/may-fantasy-2024-release-araby-jannisary-army-onna-musha-379625/": {
+  "date": "2026-06-08",
+  "hash": "d9ab774572eacb2264c5874c09de065d879bd8b3"
+ },
+ "/products/may-sci-fi-2024-release-chinese-nra-army-ww2-379626/": {
+  "date": "2025-05-29",
+  "hash": "2b927b2cab581a5b354946c670a51c8f099da767"
+ },
+ "/products/medic-a-finnish-infantry-421814/": {
+  "date": "2024-10-28",
+  "hash": "4eb8c0a1f4650d73a7fe8417702e9aef78c90e4b"
+ },
+ "/products/medic-kahru-42-commando-finnish-weird-war-ww2-555989/": {
+  "date": "2025-05-19",
+  "hash": "91aa4e62645263b5ff00527ac743a250b734c395"
+ },
+ "/products/medic-rift-blood-commando-german-weird-war-711100/": {
+  "date": "2025-11-17",
+  "hash": "41d0bd300f6f48fc26a1eb7a3d8165981f380529"
+ },
+ "/products/medic-sikh-desert-raider-322400/": {
+  "date": "2023-09-06",
+  "hash": "c569aadc4e2f96ba0942aab3889ef11e823ca430"
+ },
+ "/products/medic-team-australian-heavy-armored-bush-ranger-ww2-372699/": {
+  "date": "2024-04-11",
+  "hash": "ad9c03d33e293c6c397a840a4fc8a4d2053865aa"
+ },
+ "/products/medic-team-finnish-infantry-421813/": {
+  "date": "2024-10-28",
+  "hash": "49e35a8c411326405f4537170c3239ed1853d123"
+ },
+ "/products/medium-armored-walker-chinese-nra-ww2-386087/": {
+  "date": "2024-06-10",
+  "hash": "b893e117acbf7bf60a8a985c521162de38979daf"
+ },
+ "/products/medium-mortar-type-97-81mm-ijn-naval-garrison-japanese-ww2-821032/": {
+  "date": "2026-07-05",
+  "hash": "e2e9145edd88bc03ea4cd51e3837ec276a9ad610"
+ },
+ "/products/melter-gun-sikh-desert-raider-315390/": {
+  "date": "2023-08-03",
+  "hash": "d80a017f63f4b126f141cd1ca55484764c0f145c"
+ },
+ "/products/milandra-hawkeye-bow-312130/": {
+  "date": "2023-07-24",
+  "hash": "5e223b29ff4749312f4568b9b44d8c92765c77a0"
+ },
+ "/products/milandra-hawkeye-dagger-312129/": {
+  "date": "2023-07-24",
+  "hash": "aa63d33cd8bb822a3145749e5790ddac7a7a4bad"
+ },
+ "/products/mistress-anyanka-vampire-noble-313249/": {
+  "date": "2023-07-28",
+  "hash": "55799378801909f4d9355aed1bf871684329f92f"
+ },
+ "/products/mizuchi-water-dragon-202917/": {
+  "date": "2022-01-04",
+  "hash": "ff3756e9191bddde468dc0a6f34f3a44224b8f06"
+ },
+ "/products/mmg-team-chindits-british-weird-war-far-east-873838/": {
+  "date": "2026-11-06",
+  "hash": "af35e3fff4aa87c3a303cd9f8fbfd5b28bee61f7"
+ },
+ "/products/mmg-team-chinese-nra-infantry-ww2-402009/": {
+  "date": "2024-08-12",
+  "hash": "614227937df62daf045dd4943889fa338c986cc3"
+ },
+ "/products/mmg-team-finnish-infantry-ww2-444388/": {
+  "date": "2024-12-20",
+  "hash": "f00b0ab275297a10eecbf26117d5d076848f7f39"
+ },
+ "/products/mmg-team-finnish-winter-infantry-ww2-500420/": {
+  "date": "2025-04-07",
+  "hash": "df62918bfbbd57cc1894384fd3a879f9503a4d79"
+ },
+ "/products/mmg-team-ijn-naval-garrison-infantry-japanese-ww2-797135/": {
+  "date": "2026-05-02",
+  "hash": "6ffe85e35cbfc7fd41b47bb71d0334f48ced62ca"
+ },
+ "/products/mobile-anti-aircraft-automaton-british-weird-war-far-east-873626/": {
+  "date": "2026-11-05",
+  "hash": "b65da75fb0e303f6567f11d9d95e3cb229ccc9af"
+ },
+ "/products/mobile-anti-tank-automaton-british-weird-war-far-east-873640/": {
+  "date": "2026-11-05",
+  "hash": "1cbcbfb397e75f285cf3a3a911f9cb2c256b9046"
+ },
+ "/products/mobile-artillery-automaton-british-weird-war-far-east-873786/": {
+  "date": "2026-11-06",
+  "hash": "2289994aa639e422b4a5078e86eb233fe738ab3e"
+ },
+ "/products/mobile-skirmisher-automaton-british-weird-war-far-east-873794/": {
+  "date": "2026-11-06",
+  "hash": "1534b06c5e9639e579c77027ae06c70cbc1da5d8"
+ },
+ "/products/modular-dwarf-steam-gyrocopter-163267/": {
+  "date": "2021-03-30",
+  "hash": "9a11a8f8c04c6c3db47af3e37294f5d3d2493a7b"
+ },
+ "/products/modular-heads-armored-assault-unit-ijn-japanese-weird-war-845130/": {
+  "date": "2026-09-10",
+  "hash": "070c358089cf0dc56f54dcfe53fa9205b90e1afb"
+ },
+ "/products/molotov-finnish-infantry-ww2-444389/": {
+  "date": "2024-12-20",
+  "hash": "520480fe485506c8e2f9ed4cd950aa5b03ca476e"
+ },
+ "/products/mongol-archer-light-cavalry-208756/": {
+  "date": "2022-02-07",
+  "hash": "2167927c56dfc1964ab9fb440a87779e709e2d82"
+ },
+ "/products/mongol-command-group-light-cavalry-208744/": {
+  "date": "2022-02-07",
+  "hash": "168f50642deb16cf71e8df27ec6785b3b194af81"
+ },
+ "/products/mongol-general-mounted-208770/": {
+  "date": "2022-02-07",
+  "hash": "f76834d6ed7674618b6dd039eb21513da9a0cf68"
+ },
+ "/products/mongol-spearmen-light-cavalry-208747/": {
+  "date": "2022-02-07",
+  "hash": "7d7e91e4b35c98f25850db94d299e51f9fc5bea5"
+ },
+ "/products/mongol-swordmen-light-cavalry-208766/": {
+  "date": "2022-02-07",
+  "hash": "af7c10843a92c7d8ee6d1fab5bcda6b02ebb3abb"
+ },
+ "/products/mongoose-light-walker-chindits-far-east-british-weird-war-834757/": {
+  "date": "2026-08-18",
+  "hash": "e980c230faf4517991491e80ec6de430710ba7c3"
+ },
+ "/products/monk-mikoshi-shrine-bearers-295220/": {
+  "date": "2023-05-11",
+  "hash": "7a9cbc0e6dcaa028f96614c114308da0c6ea6675"
+ },
+ "/products/monk-mikoshi-shrine-bearers-295224/": {
+  "date": "2023-05-11",
+  "hash": "731fee0bdaeb375f49d097367f06dd4f3d73791a"
+ },
+ "/products/monkey-general-ba-chinese-cathay-421780/": {
+  "date": "2024-10-28",
+  "hash": "de0635c439232704761a8c067194215d87daa6df"
+ },
+ "/products/monkey-general-beng-chinese-cathay-421781/": {
+  "date": "2024-10-28",
+  "hash": "f4f70072fddc03429642593e69ce95fe44602850"
+ },
+ "/products/monkey-giant-chinese-cathay-421782/": {
+  "date": "2024-10-28",
+  "hash": "a3fc6741925f6504e3dbdd3209db4f3ed48ad37f"
+ },
+ "/products/monkey-king-sun-wukong-chinese-cathay-421783/": {
+  "date": "2024-10-28",
+  "hash": "c18b73191bf7faaea2b9750f6bff0b55a8437bf8"
+ },
+ "/products/monkey-warrior-quarter-staff-chinese-cathay-421786/": {
+  "date": "2024-10-28",
+  "hash": "c3a6debb6203a5f0943f8097d24b2c1a8c7da332"
+ },
+ "/products/monkey-warriors-blowgun-chinese-cathay-421784/": {
+  "date": "2024-10-28",
+  "hash": "b1139c679e322b11589146466e47e267d8ba6c0c"
+ },
+ "/products/morion-helmet-head-spanish-maid-at-arms-887490/": {
+  "date": "2026-12-04",
+  "hash": "365c4c250c52bfa5defd8b7656e54c9d1f3e2f91"
+ },
+ "/products/mortar-team-australian-pacific-infantry-366341/": {
+  "date": "2024-03-15",
+  "hash": "cd6e4a9314cd8f9cdd96660477961516ac595225"
+ },
+ "/products/mortar-team-chinese-nra-infantry-ww2-402011/": {
+  "date": "2024-08-12",
+  "hash": "0c5d144516bd217ffb6fe9f4e4adaa1f739e85b6"
+ },
+ "/products/mortar-team-finnish-infantry-ww2-463265/": {
+  "date": "2025-02-06",
+  "hash": "657424a6f933e438abf75527ae56b035a8542515"
+ },
+ "/products/mortar-team-finnish-winter-infantry-542093/": {
+  "date": "2025-05-09",
+  "hash": "154a174f0f5949e566a3c5d238b41b6bdb1627ac"
+ },
+ "/products/mortar-team-indian-sikh-infantry-ww2-331999/": {
+  "date": "2023-10-19",
+  "hash": "0685453a59308e5eec5f2c2872b1c07451c938f3"
+ },
+ "/products/mounted-bowmen-araby-camel-rider-340046/": {
+  "date": "2023-11-27",
+  "hash": "d83b5bbd0db6557453cad22e5c473dfe125e2774"
+ },
+ "/products/mounted-celestial-arcane-general-chinese-cathay-768357/": {
+  "date": "2026-02-25",
+  "hash": "846ab85c0f7d1cee8ed7d63548b7817f42b3cdbe"
+ },
+ "/products/mounted-celestial-general-mao-yu-710438/": {
+  "date": "2025-11-16",
+  "hash": "41202cbe5e8719e1919831c3148e60dbb342e541"
+ },
+ "/products/mounted-dadao-swords-chinese-nra-cavalry-ww2-414020/": {
+  "date": "2024-09-30",
+  "hash": "942c9fde369b8bbe647a8025c2bb84672645b6a1"
+ },
+ "/products/mounted-dwarf-slayer-lord-134384/": {
+  "date": "2020-09-17",
+  "hash": "9def64c310c9599030a21e0a36cf727c3b042017"
+ },
+ "/products/mounted-high-elf-command-group-257017/": {
+  "date": "2022-11-18",
+  "hash": "c84a9a9276e1a0431d1f3f7b8ad178a7a8e2b80c"
+ },
+ "/products/mounted-high-elf-prince-257018/": {
+  "date": "2022-11-18",
+  "hash": "5efa6066d05755f77163121a69993d5b28cfa008"
+ },
+ "/products/mounted-nco-chinese-nra-cavalry-ww2-414021/": {
+  "date": "2024-09-30",
+  "hash": "f342752c55db5b8349900bc9fb203045f93a86fd"
+ },
+ "/products/mounted-riflemen-chinese-nra-cavalry-ww2-414022/": {
+  "date": "2024-09-30",
+  "hash": "c4d47231c40688a3b7abda83c25d693ed9145003"
+ },
+ "/products/mounted-smg-chinese-nra-cavalry-ww2-414023/": {
+  "date": "2024-09-30",
+  "hash": "c3775714a0f566455016347e706c9a65301c9d78"
+ },
+ "/products/mounted-spearmen-araby-camel-riders-340047/": {
+  "date": "2023-11-27",
+  "hash": "3963ed0e72618dbd20b1bcf8112d826c6ca6795b"
+ },
+ "/products/mounted-swordmen-araby-camel-rider-340030/": {
+  "date": "2023-11-27",
+  "hash": "0e219590b46047009f9ff56d2b0388255352bc9d"
+ },
+ "/products/murim-warrior-swordsmen-chinese-cathay-618637/": {
+  "date": "2025-07-12",
+  "hash": "6d8a933aaecd79437fede0ca2a7f263011be8c7d"
+ },
+ "/products/naphta-bomb-araby-naffatun-350665/": {
+  "date": "2024-01-05",
+  "hash": "cb7dcdfaf25bd462449a0d5106cb1fe17712065f"
+ },
+ "/products/naphta-siphon-araby-naffatun-350666/": {
+  "date": "2024-01-05",
+  "hash": "b385d2497dbb5fe49d06057e06e4ab7ac186ece1"
+ },
+ "/products/nco-a-armored-assault-unit-ijn-japanese-weird-war-845137/": {
+  "date": "2026-09-10",
+  "hash": "541d5e4539521be076d0ce2e73718f4d4932114a"
+ },
+ "/products/nco-a-australian-pacific-commando-ww2-376445/": {
+  "date": "2024-04-29",
+  "hash": "735930b50cf7f2ea5e272d0f8c318a1b6afe56c9"
+ },
+ "/products/nco-a-chindits-far-east-british-weird-war-834764/": {
+  "date": "2026-08-18",
+  "hash": "b8eecb020433fee21ad358eaa18666f44fa922ec"
+ },
+ "/products/nco-a-chinese-nra-infantry-ww2-386083/": {
+  "date": "2024-06-10",
+  "hash": "2d0bca5399053c58cdde82a18d7f1bdbc954da11"
+ },
+ "/products/nco-a-morgan-class-british-weird-war-757515/": {
+  "date": "2026-02-03",
+  "hash": "2bc10bb2ff6845838b9a2052890b75621a8cd3d8"
+ },
+ "/products/nco-a-siberian-phantom-soviet-weird-war-899274/": {
+  "date": "2026-12-17",
+  "hash": "69b96f5f7f80bd8ff15a7da0f24b0176164b91e7"
+ },
+ "/products/nco-a-soviet-infantry-ww2-366261/": {
+  "date": "2024-03-14",
+  "hash": "a8855654b1e3c51d741ee243027023002fa28e43"
+ },
+ "/products/nco-a-sten-gun-british-weird-war-far-east-813361/": {
+  "date": "2026-06-11",
+  "hash": "4d335c51d4d2aabd5c1538aefda93e6cd1c98593"
+ },
+ "/products/nco-australian-pacific-infantry-ww2-346900/": {
+  "date": "2023-12-22",
+  "hash": "577e99ec351f43e3d5e29112620d3148ec4779d1"
+ },
+ "/products/nco-b-armored-assault-unit-ijn-japanese-weird-war-845142/": {
+  "date": "2026-09-10",
+  "hash": "5227d3c98a2c7b58023d0e5c3606712b7c7abb4a"
+ },
+ "/products/nco-b-australian-pacific-commando-ww2-376446/": {
+  "date": "2024-04-29",
+  "hash": "2217ee08e145075939ffd7ef98b115700c4c12b9"
+ },
+ "/products/nco-b-australian-pacific-infantry-ww2-366251/": {
+  "date": "2024-03-14",
+  "hash": "6e7cdd066aea5242930a6f1e6cbb77658aa5a891"
+ },
+ "/products/nco-b-chindits-far-east-british-weird-war-834766/": {
+  "date": "2026-08-18",
+  "hash": "cd1a0001bf154810b0f2671826fb925a4c27a90f"
+ },
+ "/products/nco-b-morgan-class-british-weird-war-757518/": {
+  "date": "2026-02-03",
+  "hash": "2e3de5d8ad73fcd8f8d7bd4bcde7e5bacece697c"
+ },
+ "/products/nco-b-siberian-phantom-soviet-weird-war-899262/": {
+  "date": "2026-12-17",
+  "hash": "9f7cf0d436aec845a4055e9e1a1cfc4f41825e9d"
+ },
+ "/products/nco-b-soviet-infantry-ww2-366263/": {
+  "date": "2024-03-14",
+  "hash": "afb3026754a0c2f27aff141cb12973b223b95e46"
+ },
+ "/products/nco-b-sten-gun-british-weird-war-far-east-813362/": {
+  "date": "2026-06-11",
+  "hash": "47e92407b7ca9d22f13d4ea83cb07d234a77df49"
+ },
+ "/products/nco-c-soviet-infantry-ww2-366266/": {
+  "date": "2024-03-14",
+  "hash": "0a50e05151c42ffcc9c94eba19de558b0f2f7544"
+ },
+ "/products/nco-chinese-nra-german-88-division-ww2-402355/": {
+  "date": "2024-08-12",
+  "hash": "fcb0096a02d293d3d587f14639a6f0e261a093d4"
+ },
+ "/products/nco-chinese-nra-heavy-armored-infantry-ww2-392601/": {
+  "date": "2024-07-10",
+  "hash": "cdd346b9c5b83a3eb9aa30aefca6bf33babf3d07"
+ },
+ "/products/nco-finnish-bicycle-infantry-ww2-457743/": {
+  "date": "2025-01-23",
+  "hash": "c933424588afa937a5754bdbb36f5b91651ee4d3"
+ },
+ "/products/nco-finnish-infantry-ww2-421811/": {
+  "date": "2024-10-28",
+  "hash": "7929bbc0fbb315619d477832e916108952e0fddd"
+ },
+ "/products/nco-finnish-ski-infantry-ww2-463268/": {
+  "date": "2025-02-06",
+  "hash": "0ce46266351c3bfe55bcbd2acf0996d091616a6b"
+ },
+ "/products/nco-finnish-winter-infantry-ww2-474585/": {
+  "date": "2025-03-03",
+  "hash": "9a20b9803614a5398d76b7574679fbb664d631cd"
+ },
+ "/products/nco-indian-sikh-infantry-ww2-323870/": {
+  "date": "2023-09-13",
+  "hash": "3edfa3525c786dd353fb818c8027b31dba7c59a5"
+ },
+ "/products/night-stalker-assault-rifle-team-german-weird-war-night-stalkers-876346/": {
+  "date": "2026-11-11",
+  "hash": "635899f396696bffad992fedba98597a8f92c4d2"
+ },
+ "/products/night-stalker-lmg-team-german-weird-war-night-stalkers-876348/": {
+  "date": "2026-11-11",
+  "hash": "7bf25888800d48bf17dfdbfbf085320afcc499fe"
+ },
+ "/products/night-stalker-nco-german-weird-war-night-stalkers-876350/": {
+  "date": "2026-11-11",
+  "hash": "a5ddd3d0d4e174d966dd1cdfdaf1544ba2441700"
+ },
+ "/products/night-stalker-panzerfaust-german-weird-war-night-stalkers-876351/": {
+  "date": "2026-11-11",
+  "hash": "6ff477a95368fa2805c2dc35b1689f7b19fb94ed"
+ },
+ "/products/night-stalker-smg-team-german-weird-war-night-stalkers-876352/": {
+  "date": "2026-11-11",
+  "hash": "cbfee5109985290344278c1b6ba96ec4cada3e67"
+ },
+ "/products/ninja-hanzo-202911/": {
+  "date": "2022-01-04",
+  "hash": "e689a59c7214d70b50a3c7937bbe28c736823cf5"
+ },
+ "/products/ninja-oni-202912/": {
+  "date": "2022-01-04",
+  "hash": "ce95d30e882a4a2bcc6684cf317ea7a1b7e461b0"
+ },
+ "/products/ninja-units-202910/": {
+  "date": "2022-01-04",
+  "hash": "088c98a05e213fe0977f766446feae862411d9a1"
+ },
+ "/products/ninja-units-japanese-scorpion-clan-541916/": {
+  "date": "2025-05-09",
+  "hash": "e1c6118541bfa07ff07e72f8157846454322e9de"
+ },
+ "/products/non-commission-officer-soviet-paratrooper-ww2-306579/": {
+  "date": "2023-06-29",
+  "hash": "6618e0b1119daac55fb0a52e20cfe9709ffacc02"
+ },
+ "/products/november-2020-dnd-release-frozen-tundra-156579/": {
+  "date": "2021-02-25",
+  "hash": "ba3ea9849d04e27cb746646b921182e15a92d503"
+ },
+ "/products/november-2021-sci-fi-release-space-dwarf-army-310249/": {
+  "date": "2023-07-13",
+  "hash": "815657d9a72d6890b92e669debbf649d938a239e"
+ },
+ "/products/november-2022-fantasy-release-high-elf-nippon-army-254554/": {
+  "date": "2023-07-25",
+  "hash": "759e89d97af8c2ef0a7e5e8148c126671c78ffc8"
+ },
+ "/products/november-2022-scifi-release-german-army-space-cats-254553/": {
+  "date": "2023-03-08",
+  "hash": "531657aa0c3873d3b311f2ffc1134b69c30d02e3"
+ },
+ "/products/november-2023-fantasy-release-araby-camel-riders-336893/": {
+  "date": "2023-11-25",
+  "hash": "4c2169af4cd535c6982217b734d69883494d8498"
+ },
+ "/products/november-2024-fantasy-release-chinese-cathay-army-427901/": {
+  "date": "2025-05-29",
+  "hash": "7c31502aea93a1074d1888d96c087ea2d59391be"
+ },
+ "/products/november-2024-scifi-release-finnish-army-ww2-425893/": {
+  "date": "2025-05-29",
+  "hash": "8d987b67febfb6e3ddaa95769278ac4f38d1404a"
+ },
+ "/products/november-2025-fantasy-release-chinese-cathay-707190/": {
+  "date": "2025-12-22",
+  "hash": "3eb4c900501d1fa3eecd150af27fa0252d57f241"
+ },
+ "/products/november-2025-sci-fi-release-soviet-weird-war-716331/": {
+  "date": "2025-12-22",
+  "hash": "2ac24fc7fa0c29cf3923e08eac613aecbd8852d2"
+ },
+ "/products/november-2026-sci-fi-release-soviet-army-885639/": {
+  "date": "2026-12-01",
+  "hash": "2fcd294a028fa580778b3a8b38eacce66fa75cc5"
+ },
+ "/products/november-sci-fi-2023-release-indian-sikh-infantry-soviet-assault-engineers-336894/": {
+  "date": "2023-11-22",
+  "hash": "186f4000c6cff654b6a4d62a4206e278872b45d1"
+ },
+ "/products/nuke-launcher-chinese-mutant-synths-nra-ww2-386127/": {
+  "date": "2024-06-10",
+  "hash": "fb3ebd2ba1a1a7a0f77bbd864cfa7902d830a713"
+ },
+ "/products/ocotber-2022-fantasy-release-high-elf-army-248113/": {
+  "date": "2023-07-25",
+  "hash": "1d522221c6fabaf52435907301b2d8ce8cbd9ce5"
+ },
+ "/products/october-2021-sci-fi-release-space-goblin-army-310244/": {
+  "date": "2023-07-13",
+  "hash": "8f1ea0e6d9299016cc355c43913e88a2e6b0f1a5"
+ },
+ "/products/october-2022-sci-fi-release-soviet-army-248111/": {
+  "date": "2023-03-08",
+  "hash": "3f1ff95e2bb6d97996285beb4f2a3208d882e74d"
+ },
+ "/products/october-2023-fantasy-release-329430/": {
+  "date": "2026-03-19",
+  "hash": "f060975bdb9572db5d8c82b0b05289defdfe784f"
+ },
+ "/products/october-2024-fantasy-release-chinese-cathay-army-416163/": {
+  "date": "2025-05-29",
+  "hash": "b7f23de6abbf25d5e78928d8971f5b646a166470"
+ },
+ "/products/october-2024-scifi-release-finnish-army-ww2-417010/": {
+  "date": "2025-05-29",
+  "hash": "57dc15678319f083a214e8c7ce5b640e3cbfea1a"
+ },
+ "/products/october-2025-fantasy-release-chinese-cathay-690319/": {
+  "date": "2025-11-18",
+  "hash": "804077f2b387d17bfca99bc8973bb5f990c4f3aa"
+ },
+ "/products/october-2025-sci-fi-release-german-weird-war-690324/": {
+  "date": "2025-11-18",
+  "hash": "6ec7dd61d31d60156f89ec973e3fbaa0008efa90"
+ },
+ "/products/october-2026-fantasy-release-spanish-maid-at-arms-879779/": {
+  "date": "2026-12-04",
+  "hash": "af9ce097e154279e9946507df8bc673642d9cee4"
+ },
+ "/products/october-2026-sci-fi-release-german-luftwaffe-command-alien-invaders-870586/": {
+  "date": "2026-11-10",
+  "hash": "950ef064d66d573a9fca8f0557f28545b49b0bbc"
+ },
+ "/products/october-sci-fi-2023-release-329432/": {
+  "date": "2025-05-29",
+  "hash": "20a8d3f2726402b0562e6d26ec7611d8c659c4b3"
+ },
+ "/products/officer-a-armored-assault-unit-ijn-japanese-weird-war-845143/": {
+  "date": "2026-09-10",
+  "hash": "786540c93f708ca3246c8316b88430b15e73f958"
+ },
+ "/products/officer-a-ijn-naval-garrison-infantry-japanese-ww2-773545/": {
+  "date": "2026-03-09",
+  "hash": "d47b278edb8ab83daadb7bcbccf18863f9cb3512"
+ },
+ "/products/officer-a-pistol-british-ww2-far-east-813365/": {
+  "date": "2026-06-11",
+  "hash": "4f54c68c6d2e4a5d87377abb1cb73974ac4f6bec"
+ },
+ "/products/officer-b-armored-assault-unit-ijn-japanese-weird-war-845151/": {
+  "date": "2026-09-10",
+  "hash": "38a2ae0d765b8c2034daf0082c8cdde9bd3cb946"
+ },
+ "/products/officer-b-ijn-naval-garrison-infantry-japanese-ww2-773547/": {
+  "date": "2026-03-09",
+  "hash": "47748b45d2c8945229985780341ccb4cd4226d6f"
+ },
+ "/products/officer-b-pistol-british-ww2-far-east-813367/": {
+  "date": "2026-06-11",
+  "hash": "dd2d33d936e2a0f875007a80efe24b2a9afd9375"
+ },
+ "/products/officer-sikh-desert-raider-322398/": {
+  "date": "2023-09-06",
+  "hash": "0c3900ec0af6f203d6944bf5940cfdc74598091f"
+ },
+ "/products/ogre-melee-desert-sikh-raiders-760958/": {
+  "date": "2026-02-11",
+  "hash": "8d1eca12b4f355cd1eb7f49d1ebd39f663dea456"
+ },
+ "/products/ohida-imichi-axe-japanese-crab-clan-500335/": {
+  "date": "2025-04-07",
+  "hash": "84302e16d0c48a44f8d543c2c4b779323df0c4e0"
+ },
+ "/products/ohida-imichi-kanabo-japanese-crab-clan-500338/": {
+  "date": "2025-04-07",
+  "hash": "3c5b17b560bd8907de40e9a48a254de22919f27a"
+ },
+ "/products/ohida-imichi-nodachi-japanese-crab-clan-500339/": {
+  "date": "2025-04-07",
+  "hash": "702aab48d853722f6304e65a35aa4c596f0d09e6"
+ },
+ "/products/ohida-kishida-champion-japanese-crab-clan-474607/": {
+  "date": "2025-03-03",
+  "hash": "a5a73ed7651e90de70a6360e11f9f55c5247d2f9"
+ },
+ "/products/oni-sohei-monk-elder-202238/": {
+  "date": "2021-12-31",
+  "hash": "90f2f1ca248e325bc0700e2331ef5121a850ad63"
+ },
+ "/products/oni-yokai-shoshin-the-path-of-ascension-739740/": {
+  "date": "2026-02-01",
+  "hash": "4e26fac8f3f9efe85a6238cfe5ddf4fa7e871b89"
+ },
+ "/products/onmyoji-kasumi-ijn-naval-occult-japanese-weird-war-821016/": {
+  "date": "2026-07-05",
+  "hash": "6e12d13d4d8f4ea00498a1004dfcc2dfde3a8144"
+ },
+ "/products/onna-musha-archers-samurai-feudal-japanese-266170/": {
+  "date": "2023-01-03",
+  "hash": "8b55e0ecd9b8d0ed2dfc1fe80168e333782ce0db"
+ },
+ "/products/onna-musha-bundle-feudal-japanese-830854/": {
+  "date": "2026-08-06",
+  "hash": "05befcea13f99a45c7d02002928fd2d86ff42227"
+ },
+ "/products/onna-musha-command-group-samurai-feudal-japanese-240476/": {
+  "date": "2022-08-22",
+  "hash": "913f2372a512a52d99d34b8b0eda99b7ab55b059"
+ },
+ "/products/onna-musha-katana-a-samurai-feudal-japanese-245162/": {
+  "date": "2022-09-15",
+  "hash": "fa6a2d95ee9bae1d972243cce941b2f851d7b498"
+ },
+ "/products/onna-musha-katana-b-samurai-feudal-japanese-245164/": {
+  "date": "2022-09-15",
+  "hash": "06b341501c8f7f08a52bdf6eda3d5b425e650edd"
+ },
+ "/products/onna-musha-naginata-samurai-feudal-japanese-239034/": {
+  "date": "2022-08-10",
+  "hash": "7b3a27e7169801f5c9f3fd38505346a276f7b481"
+ },
+ "/products/onna-musha-teppo-matchlock-samurai-feudal-japanese-266171/": {
+  "date": "2023-01-03",
+  "hash": "011ffb5c867c4b600fe5fe6fc4b1b3102d504ff9"
+ },
+ "/products/ordo-luminis-archers-681159/": {
+  "date": "2025-10-06",
+  "hash": "93865b850f2925c3809fb0dfda7c25d6c526d317"
+ },
+ "/products/ordo-luminis-spear-shield-608784/": {
+  "date": "2025-06-28",
+  "hash": "c89fbb5035a509315634599bc51a9082d7497782"
+ },
+ "/products/ordo-luminis-sword-shield-608787/": {
+  "date": "2025-06-28",
+  "hash": "944c1a1ef49daba146391e433a23ad41bb9d27f8"
+ },
+ "/products/oshuro-sadako-shinobi-japanese-scorpion-clan-541922/": {
+  "date": "2025-05-09",
+  "hash": "3cff40c7c1d1c4fd87ee264afb2423fc26e96f4f"
+ },
+ "/products/pak-36-anti-tank-artillery-team-chinese-nra-ww2-402255/": {
+  "date": "2024-08-12",
+  "hash": "1dd62b8631e84497ff4d63b7b3cbfcad3617068b"
+ },
+ "/products/panzer-1-chinese-nra-light-tank-ww2-414027/": {
+  "date": "2024-09-30",
+  "hash": "e3255184ca2ccbe3785269f9f7f85659e827ed94"
+ },
+ "/products/panzerfaust-soviet-assault-engineer-ww2-315383/": {
+  "date": "2023-08-03",
+  "hash": "34f2cb40e0a8fbb9d2eb1ec42728b8636a131087"
+ },
+ "/products/panzerfaust-team-finnish-winter-infantry-ww2-500430/": {
+  "date": "2025-04-07",
+  "hash": "aaa516a1e98ffa12695faf4e77d77722fc112751"
+ },
+ "/products/panzerschreck-a-finnish-winter-infantry-ww2-500449/": {
+  "date": "2025-04-07",
+  "hash": "3ab2785381a3210b596401ca57fdb698732def33"
+ },
+ "/products/panzerschreck-team-armored-assault-unit-ijn-japanese-weird-war-845152/": {
+  "date": "2026-09-10",
+  "hash": "8f18cbd706ddb269aca22ec6c87c33e68544164b"
+ },
+ "/products/panzerschreck-team-finnish-winter-infantry-ww2-500441/": {
+  "date": "2025-04-07",
+  "hash": "827809535dcbef34c14f98a7c446e126d57854ae"
+ },
+ "/products/panzershreck-a-finnish-infantry-ww2-457752/": {
+  "date": "2025-01-23",
+  "hash": "a7dcc71c64239be53b8c1a81d834d23e071c37a1"
+ },
+ "/products/panzershreck-b-finnish-infantry-ww2-457755/": {
+  "date": "2025-01-23",
+  "hash": "d7efd27d7d8f585b20cefc13eecd3534fe774dfb"
+ },
+ "/products/panzershreck-c-finnish-infantry-ww2-457757/": {
+  "date": "2025-01-23",
+  "hash": "3388bdb627245cb65067f3730995a9a5b77365f5"
+ },
+ "/products/panzershreck-finnish-bicycle-infantry-ww2-457744/": {
+  "date": "2025-01-23",
+  "hash": "1dab81ad14dfedfeed9c25a9631df0ca5cbd33f8"
+ },
+ "/products/papuan-infantry-medic-team-ww2-372706/": {
+  "date": "2024-04-11",
+  "hash": "a4d340bbbbafdcd953286605f6cdc741cf77afce"
+ },
+ "/products/papuan-infantry-mmg-team-ww2-376450/": {
+  "date": "2024-04-29",
+  "hash": "dabeb7650ef4fb1273b0fd7be62ceff8960ea2ef"
+ },
+ "/products/papuan-infantry-nco-a-ww2-372709/": {
+  "date": "2024-04-11",
+  "hash": "b88593c81dc68c7d7405efbad742b7ca1690cd8d"
+ },
+ "/products/papuan-infantry-nco-b-ww2-372710/": {
+  "date": "2024-04-11",
+  "hash": "73c0429242215c30e621823f6aa0d29fa6b2f0ec"
+ },
+ "/products/papuan-infantry-nco-c-ww2-372711/": {
+  "date": "2024-04-11",
+  "hash": "255cede62e96d6325a5db1dbad5b409b89fb4b1e"
+ },
+ "/products/papuan-infantry-riflemen-ww2-372712/": {
+  "date": "2024-04-11",
+  "hash": "48eb7bc7050e69dbd68f668333c2f5129fcbe8be"
+ },
+ "/products/papuan-infantry-smg-ww2-376451/": {
+  "date": "2024-04-29",
+  "hash": "300665976c5540364e3f4397b54fdd46620d9470"
+ },
+ "/products/peasan-militia-crossbow-chinese-cathay-757443/": {
+  "date": "2026-02-03",
+  "hash": "97fca37d51bb2007421d99f831025319156a3507"
+ },
+ "/products/peasant-militia-archers-chinese-cathay-757446/": {
+  "date": "2026-02-03",
+  "hash": "bf6f4b2a16f894a8b8bec75e7d38367138e08453"
+ },
+ "/products/peasant-militia-command-group-chinese-cathay-757365/": {
+  "date": "2026-02-03",
+  "hash": "8543e4d8489c91998b0baf8f6840e50c7e061991"
+ },
+ "/products/peasant-militia-farm-tools-chinese-cathay-757447/": {
+  "date": "2026-02-03",
+  "hash": "93bfa78ded1805778f7d248c9128f0a130539242"
+ },
+ "/products/peasant-militia-sword-shield-chinese-cathay-757448/": {
+  "date": "2026-02-03",
+  "hash": "8b19b913159714fa643726c4ba110c4c29dd503c"
+ },
+ "/products/piat-crew-australian-pacific-infantry-366343/": {
+  "date": "2024-03-15",
+  "hash": "aa3f1f493c92ad39e965ea03b01485c32786f298"
+ },
+ "/products/piat-indian-sikh-infantry-ww2-339578/": {
+  "date": "2023-11-22",
+  "hash": "e0d6c2d87b933264ec54964bdcbf930dd16d0418"
+ },
+ "/products/piat-team-australian-pacific-infantry-366344/": {
+  "date": "2024-03-15",
+  "hash": "19239a4d4fa1ea543113310c8ca517f4552e0cf2"
+ },
+ "/products/piat-team-chindits-far-east-british-weird-war-873398/": {
+  "date": "2026-11-05",
+  "hash": "4a8684188487f697e946a3ee776eedc7b13e21b4"
+ },
+ "/products/pike-maids-spanish-maid-at-arms-887766/": {
+  "date": "2026-12-04",
+  "hash": "07be6efb654e8e0d22606b050c44558c874cf920"
+ },
+ "/products/pith-helmet-heads-british-ww2-far-east-813358/": {
+  "date": "2026-06-11",
+  "hash": "4bdcfea41ecab272192043b14894c067ba18025b"
+ },
+ "/products/plasma-gun-sikh-desert-raiders-315391/": {
+  "date": "2023-08-03",
+  "hash": "4bde80bf24a04caf241f2d341e72f7dccf934dea"
+ },
+ "/products/po-nco-a-ijn-naval-garrison-infantry-japanese-ww2-773542/": {
+  "date": "2026-03-09",
+  "hash": "a629378dc3ebf584c14f4d386630b0faa74b7314"
+ },
+ "/products/po-nco-b-ijn-naval-garrison-infantry-japanese-ww2-773544/": {
+  "date": "2026-03-09",
+  "hash": "9f4c1acae246e8414d2adab423ff596a0e8af829"
+ },
+ "/products/polearm-jade-warriors-chinese-cathay-444367/": {
+  "date": "2024-12-20",
+  "hash": "a2cc300d094abc78397366603a56b7448d2d89da"
+ },
+ "/products/post-apocalyptic-russian-uaz-452-van-638907/": {
+  "date": "2025-08-06",
+  "hash": "39ea2ecc9ff97c856de6282b645d6a2685dc99f8"
+ },
+ "/products/praga-ltp-light-tank-czechoslovak-ww2-757758/": {
+  "date": "2026-02-03",
+  "hash": "3601d0514fb0924c5a3ef2becde297864a5a6c5d"
+ },
+ "/products/props-anvil-of-doom-stationary-and-oath-stones-141682/": {
+  "date": "2020-11-16",
+  "hash": "94edfe630a89fbbf003dc74515ec21059b6c0f39"
+ },
+ "/products/pstk-40-anti-tank-gun-finnish-artillery-ww2-500351/": {
+  "date": "2025-04-07",
+  "hash": "38559ad9308270d2667e465ffed851ad6818c4c6"
+ },
+ "/products/queen-of-amazon-bow-300132/": {
+  "date": "2023-06-02",
+  "hash": "815faa0121bfdaabe95647617d09475ad4f8b79d"
+ },
+ "/products/queen-of-amazon-macuahuitl-300134/": {
+  "date": "2023-06-02",
+  "hash": "0af46e2c5989b7856649c44c9514c55481cd4412"
+ },
+ "/products/radio-team-sikh-desert-raiders-322401/": {
+  "date": "2023-09-06",
+  "hash": "04c07655b3d2042e0d8f69b8e1f218a37fde1d9e"
+ },
+ "/products/radioman-kahru-42-commando-finnish-weird-war-ww2-555965/": {
+  "date": "2025-05-19",
+  "hash": "c161bfa7479b9c5bc270da9051e8e4c6f410276e"
+ },
+ "/products/red-goblin-leader-300113/": {
+  "date": "2026-12-21",
+  "hash": "2f779a8c36c9c1172875b1e0445868458b894aac"
+ },
+ "/products/rhino-class-medium-assault-walker-british-weird-war-far-east-873826/": {
+  "date": "2026-11-06",
+  "hash": "d66beb366047b2b4400de435bfc33a67fc981c46"
+ },
+ "/products/rifle-australian-pacific-infantry-ww2-346898/": {
+  "date": "2023-12-22",
+  "hash": "a97f3bb55125634bb150e126d5ff523c3a581d5e"
+ },
+ "/products/rifle-soviet-assault-engineer-ww2-339577/": {
+  "date": "2023-11-22",
+  "hash": "752497fdc91ef751612e83f50c191f1a45fa52b9"
+ },
+ "/products/rifle-soviet-paratrooper-ww2-306581/": {
+  "date": "2023-06-29",
+  "hash": "20cba53afca284b27cf8ff94e4b23cde7bf4312c"
+ },
+ "/products/rifle-team-bayonet-charging-chindits-far-east-british-weird-war-834768/": {
+  "date": "2026-08-18",
+  "hash": "f01cb9b9d114dc2dda94f4ba52585bc1994ae99f"
+ },
+ "/products/rifle-team-chindits-far-east-british-weird-war-834767/": {
+  "date": "2026-08-18",
+  "hash": "11289a026628236b707bdb7360c45c9e4758f246"
+ },
+ "/products/riflemen-a-em-2-bullpup-chindits-british-weird-war-far-east-873430/": {
+  "date": "2026-11-05",
+  "hash": "b5c21316e2fe1ee188f7e42c2fb1962bc28d67f8"
+ },
+ "/products/riflemen-a-finnish-bicycle-infantry-ww2-457745/": {
+  "date": "2025-01-23",
+  "hash": "55911241bb3a1348885e533536da9b1d7b5b1e88"
+ },
+ "/products/riflemen-a-finnish-ski-infantry-ww2-463266/": {
+  "date": "2025-02-06",
+  "hash": "6838768e19a1b2355722e6d38d273fdeb71275cb"
+ },
+ "/products/riflemen-a-finnish-winter-infantry-ww2-474587/": {
+  "date": "2025-03-03",
+  "hash": "ce3af7ed406f32b68ee1079ad457a2d3ac35ec10"
+ },
+ "/products/riflemen-a-ijn-naval-garrison-infantry-japanese-ww2-773880/": {
+  "date": "2026-03-09",
+  "hash": "6e7056b88c0b2a3c7bda48757d7f07a26b9df1bb"
+ },
+ "/products/riflemen-a-jetpack-troopers-usa-weird-war-710456/": {
+  "date": "2025-11-16",
+  "hash": "5b9b0252ca6dec232667553ca0bbdf3e16c71c4e"
+ },
+ "/products/riflemen-australian-heavy-armored-bush-ranger-ww2-372703/": {
+  "date": "2024-04-11",
+  "hash": "d1c15a397bb1a4798deb28cac92d2a329d5fc500"
+ },
+ "/products/riflemen-australian-pacific-commando-ww2-376447/": {
+  "date": "2024-04-29",
+  "hash": "5d7cf15c760f4245c58658217cff11e37759f452"
+ },
+ "/products/riflemen-b-em-2-bullpup-chindits-british-weird-war-far-east-873436/": {
+  "date": "2026-11-05",
+  "hash": "93b1232ce38096d86353faadf28e1f9e51fed591"
+ },
+ "/products/riflemen-b-finnish-bicycle-infantry-ww2-457747/": {
+  "date": "2025-01-23",
+  "hash": "561976fd7ac703dfb137cb603542ba2856344f18"
+ },
+ "/products/riflemen-b-finnish-ski-infantry-ww2-463267/": {
+  "date": "2025-02-06",
+  "hash": "6ea7829dfb97e0dc21d321c80ced040e914c13dd"
+ },
+ "/products/riflemen-b-finnish-winter-infantry-ww2-474589/": {
+  "date": "2025-03-03",
+  "hash": "73243f04b1d3dcaf70a922b5528dc295780c9496"
+ },
+ "/products/riflemen-b-ijn-naval-garrison-infantry-japanese-ww2-773884/": {
+  "date": "2026-03-09",
+  "hash": "637cab6c597fc2e1b854d8d36927847e1c97bfba"
+ },
+ "/products/riflemen-b-jetpack-troopers-usa-weird-war-710457/": {
+  "date": "2025-11-16",
+  "hash": "9a74c652fbf05de764898c410e18cf1927ea8267"
+ },
+ "/products/riflemen-chinese-nra-german-88-division-ww2-402357/": {
+  "date": "2024-08-12",
+  "hash": "6649f4e06171e8c3b9992a2e95ed525f790b657f"
+ },
+ "/products/riflemen-chinese-nra-heavy-armored-infantry-ww2-392600/": {
+  "date": "2024-07-10",
+  "hash": "a72b3b0c41716451944d2b62565fa6743a74f5e1"
+ },
+ "/products/riflemen-chinese-nra-infantry-ww2-386085/": {
+  "date": "2024-06-10",
+  "hash": "0c282808251fdd5b9c1c7a53fc26278c289d05e0"
+ },
+ "/products/riflemen-em-2-bullpup-british-weird-war-far-east-813354/": {
+  "date": "2026-06-11",
+  "hash": "8523304e8a7056154fbce15ecbc3ef3082ec4aa7"
+ },
+ "/products/riflemen-finnish-infantry-ww2-421806/": {
+  "date": "2024-10-28",
+  "hash": "734cc5aeca3c252e5629e1f58cb60c3fc0a8f8e5"
+ },
+ "/products/riflemen-indian-sikh-infantry-ww2-323869/": {
+  "date": "2023-09-13",
+  "hash": "d922f968addf0139810b9321981722c85fb32e3d"
+ },
+ "/products/riflemen-lee-enfield-british-ww2-far-east-813355/": {
+  "date": "2026-06-11",
+  "hash": "30b5de4b569a8d9db8dc93824bf9104f65fcd70e"
+ },
+ "/products/rift-blood-commando-officer-a-german-weird-war-711105/": {
+  "date": "2025-11-17",
+  "hash": "a175ac74f5d7d2d91c4759ef4b98b7f18c043fdd"
+ },
+ "/products/rift-blood-commando-officer-b-german-weird-war-711108/": {
+  "date": "2025-11-17",
+  "hash": "118d24e1158421344b4ee6b007169a82f930c589"
+ },
+ "/products/roman-ogre-halberd-units-124902/": {
+  "date": "2020-06-15",
+  "hash": "f57e49b09c35417f9015ac9fd47228bdeaabb31a"
+ },
+ "/products/roman-ogre-legionary-sword-and-shield-185166/": {
+  "date": "2021-09-13",
+  "hash": "abeeae5c4363a25d40614d55e401b3e0465b02fb"
+ },
+ "/products/ronin-archer-onna-musha-feudal-japan-372691/": {
+  "date": "2024-04-11",
+  "hash": "691c3780cc7900b1f3300cb02e625a4e9143a7b6"
+ },
+ "/products/ronin-female-dwarf-samurai-feudal-fantasy-modular-kit-134371/": {
+  "date": "2020-09-16",
+  "hash": "dd3d96535bae978bf9425a8f3459e85c3b4eb77d"
+ },
+ "/products/ronin-female-oni-feudal-japan-hero-189445/": {
+  "date": "2021-10-11",
+  "hash": "49d1e3e4640954ae97651db555f49044662ab571"
+ },
+ "/products/ronin-katana-feudal-japan-189478/": {
+  "date": "2021-10-11",
+  "hash": "63e759e2d2b9ce0565526d337ff656558d1b8866"
+ },
+ "/products/ronin-minatomo-kenshin-feudal-japan-hero-279911/": {
+  "date": "2023-03-06",
+  "hash": "32abffef7a5c8861bfba1fcd65d085345e8a4e2d"
+ },
+ "/products/ronin-naginata-feudal-japan-279906/": {
+  "date": "2023-03-06",
+  "hash": "ce18d988cd96bf919fb0d9837d2cc13bffea8777"
+ },
+ "/products/ronin-naginata-onna-musha-feudal-japanese-385992/": {
+  "date": "2024-06-10",
+  "hash": "07c6b4c47811de2c4342451a10b1cf8e43e35d22"
+ },
+ "/products/ronin-nodachi-onna-musha-feudal-japanese-346902/": {
+  "date": "2023-12-22",
+  "hash": "ef20ed5716edc3bb72996ef808c8050be8e743d8"
+ },
+ "/products/ronin-oni-masked-samurai-feudal-japan-hero-189479/": {
+  "date": "2021-10-11",
+  "hash": "9339b10b7b73fe4fc168b84dca0c9092a16e48df"
+ },
+ "/products/ronin-yumi-archer-feudal-japan-279904/": {
+  "date": "2023-03-06",
+  "hash": "d85fb864503712ff1ead81327f9ff73621ef1699"
+ },
+ "/products/rpg-team-armored-assault-unit-ijn-japanese-weird-war-845155/": {
+  "date": "2026-09-10",
+  "hash": "0ccfe131729b378cdb29e5eeca734d1fa8a195f2"
+ },
+ "/products/rpg-team-siberian-phantom-soviet-weird-war-899283/": {
+  "date": "2026-12-17",
+  "hash": "1a13eb601e02e2d923ea1c0096918a25b9812ccb"
+ },
+ "/products/russian-gopnik-gangsters-a-681494/": {
+  "date": "2025-10-06",
+  "hash": "a41aaf0ab8d16687af72767cfb4b96bc5283ca0d"
+ },
+ "/products/russian-gopnik-gangsters-b-681499/": {
+  "date": "2025-10-06",
+  "hash": "3111fcfe5709d1f546cba27e4aca71d1f3479874"
+ },
+ "/products/russian-mercenaries-post-apocalyptic-russia-638905/": {
+  "date": "2025-08-06",
+  "hash": "38c83c6a13261e12c6d9f6e16e7de9f78dec2a05"
+ },
+ "/products/saboteur-kahru-42-commando-finnish-weird-war-555986/": {
+  "date": "2025-05-19",
+  "hash": "cb21fc402b24a07a17ef67d6f3213e57d263a582"
+ },
+ "/products/samurai-tengu-202908/": {
+  "date": "2022-01-04",
+  "hash": "893b44b9e538e9c21e6814622d9aff3aadd3410c"
+ },
+ "/products/samurai-tomoe-gozen-mounted-archer-295212/": {
+  "date": "2023-05-11",
+  "hash": "557ed3006e1a55d48e4907c3a57c46d884cd1b28"
+ },
+ "/products/scarab-recon-mech-331993/": {
+  "date": "2023-10-19",
+  "hash": "49fab2471dad5074e73e052a1b5250a26dc58a61"
+ },
+ "/products/scientist-professor-vaananen-a-finnish-weird-war-ww2-611390/": {
+  "date": "2025-07-02",
+  "hash": "39049f7f783f3b3b0505c660e4a81814e2147809"
+ },
+ "/products/scientist-professor-vaananen-b-finnish-weird-war-ww2-611392/": {
+  "date": "2025-07-02",
+  "hash": "0bf0a237b38f814258f8da162916e6d326451790"
+ },
+ "/products/scifi-15mm-6mm-bunker-structures-179553/": {
+  "date": "2021-08-02",
+  "hash": "a2a8f2f5b83fd48a106ab54950bbf88a85c83172"
+ },
+ "/products/scifi-july-2023-release-311357/": {
+  "date": "2023-07-30",
+  "hash": "a0955dea849d1239d950d07aa86959da34eabb4d"
+ },
+ "/products/scifi-release-january-2023-268189/": {
+  "date": "2023-02-03",
+  "hash": "53ca00f9ce53c1427c0a13c8ec78a47b5ec51ef1"
+ },
+ "/products/scorpion-walker-japanese-weird-war-681487/": {
+  "date": "2025-10-06",
+  "hash": "48f0c1a0ded93e4cccc9b3fa7473dd9e413235df"
+ },
+ "/products/scout-a-finnish-bicycle-infantry-ww2-457748/": {
+  "date": "2025-01-23",
+  "hash": "9e7914a09eb3748bd37d1c79303a4a38c83b345b"
+ },
+ "/products/scout-b-finnish-bicycle-infantry-ww2-457750/": {
+  "date": "2025-01-23",
+  "hash": "c3db00f494450ba7807f702418c44fb3cbfaaa63"
+ },
+ "/products/scout-rider-nco-snow-monotrack-finnish-weird-war-760965/": {
+  "date": "2026-02-11",
+  "hash": "ec8fcb87e08930988bb244b8be6c90f758dee904"
+ },
+ "/products/scout-riders-snow-monotrack-finnish-weird-war-760966/": {
+  "date": "2026-02-11",
+  "hash": "eb1b513c369b240174d104b0b03763d424fd3b02"
+ },
+ "/products/scout-team-finnish-ski-infantry-ww2-463269/": {
+  "date": "2025-02-06",
+  "hash": "2985a612e7f07bdbd6c1a9dba62371154684fd88"
+ },
+ "/products/scout-team-finnish-winter-infantry-ww2-474590/": {
+  "date": "2025-03-03",
+  "hash": "c6e0dce1373e1b788931bb05199ea0e022a3aa61"
+ },
+ "/products/sdr-heavy-auto-cannon-artillery-team-346889/": {
+  "date": "2023-12-22",
+  "hash": "540567bc36c2acf5ffb8d198852d7eed16a1c19f"
+ },
+ "/products/sdr-heavy-bolt-cannon-artillery-team-346891/": {
+  "date": "2023-12-22",
+  "hash": "11a199c0548407cf8f0e72fae487ab6e3ef0ea2b"
+ },
+ "/products/sdr-heavy-laser-cannon-artillery-team-346887/": {
+  "date": "2023-12-22",
+  "hash": "c45da83fba614d559ef98069eb3a2f40adfe8fde"
+ },
+ "/products/sdr-heavy-mortar-artillery-team-346885/": {
+  "date": "2023-12-22",
+  "hash": "acd7111fe91e568bb700ff08016940e782bd3a8b"
+ },
+ "/products/sdr-heavy-stubber-cannon-artillery-team-346884/": {
+  "date": "2023-12-22",
+  "hash": "6d8ec8c62c234d4b30fa6267f0be1fc4e05a4a20"
+ },
+ "/products/sdr-indian-pattern-apc-339600/": {
+  "date": "2023-11-22",
+  "hash": "6d6e74e09eda4b790e2bffd1ddbe52469f3e7d89"
+ },
+ "/products/sdr-mecha-droid-autocannon-328528/": {
+  "date": "2023-10-05",
+  "hash": "c74e9c831ca6cd312e3c69d8d10274d0a1daf30e"
+ },
+ "/products/sdr-mecha-droid-power-sword-328527/": {
+  "date": "2023-10-05",
+  "hash": "37af43d499dd8b70bfdc08be379a4d857ba70802"
+ },
+ "/products/sdr-mecha-droid-rapid-heavy-flamer-328529/": {
+  "date": "2023-10-05",
+  "hash": "921288fb94e8d77b6081bb8e6ddcdea8b6522c68"
+ },
+ "/products/sdr-mecha-droid-rapid-heavy-machine-gun-328530/": {
+  "date": "2023-10-05",
+  "hash": "c2daddba8471ccbbc7810ee8fe4622abf1be9fd8"
+ },
+ "/products/sdr-mecha-droid-rapid-laser-cannon-328531/": {
+  "date": "2023-10-05",
+  "hash": "d2290fb7fc45846a36577bcbbea5957e207edede"
+ },
+ "/products/sdr-mecha-droid-rapid-laser-machine-gun-328532/": {
+  "date": "2023-10-05",
+  "hash": "262165c4e2db081cb6e6a1dea31f8e6a55b10c02"
+ },
+ "/products/sdr-mecha-droid-rapid-plasma-cannon-328533/": {
+  "date": "2023-10-05",
+  "hash": "04c0014f05d5e7ae021c2394a3fd4745e591790a"
+ },
+ "/products/sdr-mecha-droid-rocket-launcher-328534/": {
+  "date": "2023-10-05",
+  "hash": "40f55d6e332307582e8347f96acde80e2d7b0187"
+ },
+ "/products/sdr-ogre-shooters-328539/": {
+  "date": "2023-10-05",
+  "hash": "42daa502e6e5ae165695834372a947d4b0f57b7e"
+ },
+ "/products/september-2021-sci-fi-release-space-dwarf-army-310242/": {
+  "date": "2023-07-13",
+  "hash": "fb526f54711667dbe1f8b6b845ecd3c0c775a1c1"
+ },
+ "/products/september-2022-fantasy-release-high-elf-army-243590/": {
+  "date": "2022-10-04",
+  "hash": "da444fba0d753a38b69297d5a3a6281491603455"
+ },
+ "/products/september-2022-sci-fi-release-usmc-army-243591/": {
+  "date": "2022-10-04",
+  "hash": "d708f1ae565436d3623e9b9842692b30b669708c"
+ },
+ "/products/september-2023-fantasy-release-321985/": {
+  "date": "2023-10-18",
+  "hash": "7779cbfcb9c7b91da110dad54a4623105be38e31"
+ },
+ "/products/september-2023-sci-fi-release-321986/": {
+  "date": "2023-10-18",
+  "hash": "b8bc70f5159958d5ebe4811f731f94423adc9cb8"
+ },
+ "/products/september-2024-fantasy-release-araby-army-409556/": {
+  "date": "2026-03-19",
+  "hash": "e604ffa6b48fbe7d67346fec9c8fcafdc7c140fe"
+ },
+ "/products/september-2024-sci-fi-release-chinese-nra-army-ww2-409620/": {
+  "date": "2025-05-29",
+  "hash": "b0d0dcbc67e46535bbf7727e2546e7c5105e9b75"
+ },
+ "/products/september-2025-fantasy-release-chinese-cathay-664763/": {
+  "date": "2025-11-16",
+  "hash": "5cc847549800ccfffb4b48d8a4689399621561c3"
+ },
+ "/products/september-2025-sci-fi-release-usa-weird-war-jetpack-troopers-679658/": {
+  "date": "2025-11-16",
+  "hash": "1779528a14b4bf5d3b7e0a45d17c3bbc3c761b4d"
+ },
+ "/products/september-2026-fantasy-release-japanese-unicorn-house-windrunners-852506/": {
+  "date": "2026-10-24",
+  "hash": "38a98b9af7cf2efab88b6f279da3bb136d0c22bf"
+ },
+ "/products/september-2026-sci-fi-release-british-far-east-vol-3-chindits-steel-844330/": {
+  "date": "2026-10-24",
+  "hash": "2ed8120eb71cd3504cb2932310aa4510d803043c"
+ },
+ "/products/serpent-dragon-fei-lian-chinese-cathay-773514/": {
+  "date": "2026-03-09",
+  "hash": "f71b14849ba58bed78811100da1bd0c473d87eac"
+ },
+ "/products/sg-t-forward-observer-team-295230/": {
+  "date": "2023-05-11",
+  "hash": "85e11d6b70e8989d233bcb6bc6bb3c2ab310897f"
+ },
+ "/products/sg-t-type-93-armored-half-truck-289689/": {
+  "date": "2023-04-18",
+  "hash": "2b43cb99d23973f8e9bd0c3a3345e86488e2352a"
+ },
+ "/products/sgt-kelly-a-australian-heavy-armored-bush-ranger-nco-ww2-372700/": {
+  "date": "2024-04-11",
+  "hash": "f0fd1a7b5d3add9c0ba9e6e1a3b6774e70882d20"
+ },
+ "/products/sgt-kelly-b-australian-heavy-armored-bush-ranger-nco-ww2-372701/": {
+  "date": "2024-04-11",
+  "hash": "849e7317f8265a71fcae7cef6b4e814662d45297"
+ },
+ "/products/shadow-blade-assassins-chinese-cathay-474602/": {
+  "date": "2025-03-03",
+  "hash": "c8815beb02682d1efbe4ef10d11d9debea36fc17"
+ },
+ "/products/shi-gun-tai-bolt-gun-infantry-279919/": {
+  "date": "2023-03-06",
+  "hash": "f5839db3a9f5a49f70ff3592ff237b936c27c39e"
+ },
+ "/products/shi-gun-tai-cavalry-chainsword-278684/": {
+  "date": "2023-03-01",
+  "hash": "b1ca10d80f3be513684ab566c0056bdd3cc64956"
+ },
+ "/products/shi-gun-tai-cavalry-command-group-278692/": {
+  "date": "2023-03-01",
+  "hash": "3ab0a0e3b336f5211efb0b1835bbd7865f97b9f8"
+ },
+ "/products/shi-gun-tai-cavalry-grenade-279895/": {
+  "date": "2023-03-06",
+  "hash": "d57d30c12dec94041ce99a405a4b6cc8a71a6a2d"
+ },
+ "/products/shi-gun-tai-cavalry-lancers-279897/": {
+  "date": "2023-03-06",
+  "hash": "3f9ce5f7e05261982f5061c56d3d741a4baf33e7"
+ },
+ "/products/shi-gun-tai-cavalry-pistols-279898/": {
+  "date": "2023-03-06",
+  "hash": "bcd22c6a9112b3c6f81435bc8c461696de01b446"
+ },
+ "/products/shi-gun-tai-cavalry-power-sword-279901/": {
+  "date": "2023-03-06",
+  "hash": "bc81b2066c7b110bbfd05f20ecc1576d0f122919"
+ },
+ "/products/shi-gun-tai-command-group-281705/": {
+  "date": "2023-03-14",
+  "hash": "74acf4d9285ff5974349e7f8b437d2ebf2db4e6b"
+ },
+ "/products/shi-gun-tai-field-artillery-and-crew-279918/": {
+  "date": "2023-03-06",
+  "hash": "bad20aeb957da0a2e5f9496d86c0c4c49b53b9a3"
+ },
+ "/products/shi-gun-tai-flamethrower-team-281710/": {
+  "date": "2023-03-14",
+  "hash": "1a5344e223dd09c4fd6b66e5b63278afbdec483e"
+ },
+ "/products/shi-gun-tai-grenade-launcher-281712/": {
+  "date": "2023-03-14",
+  "hash": "700871dfcb7de3067c1e1f42aa720a921e470219"
+ },
+ "/products/shi-gun-tai-heavy-auto-cannon-team-288227/": {
+  "date": "2026-12-21",
+  "hash": "ae5109c16f1fb9bdccb1552517b6edbc90227f7e"
+ },
+ "/products/shi-gun-tai-heavy-bolt-cannon-team-288226/": {
+  "date": "2023-04-11",
+  "hash": "3b70418ae60558c023393aa25718a25f0f3b3e89"
+ },
+ "/products/shi-gun-tai-heavy-laser-cannon-team-288230/": {
+  "date": "2023-04-11",
+  "hash": "17304e8fe44ea3a30e1ddf1db04ab7e2f9903d24"
+ },
+ "/products/shi-gun-tai-heavy-mortar-team-288222/": {
+  "date": "2023-04-11",
+  "hash": "f22b29313d51351e42ef7bad9ea0b2c35c76996a"
+ },
+ "/products/shi-gun-tai-heavy-stubber-cannon-team-288229/": {
+  "date": "2023-04-11",
+  "hash": "1d2e1144ac3d247022dd3dab66177782bc52fe95"
+ },
+ "/products/shi-gun-tai-infantry-pistols-279916/": {
+  "date": "2023-03-06",
+  "hash": "e3839357bb48de77de4e3da6c902754c17cb1e82"
+ },
+ "/products/shi-gun-tai-laser-rifle-infantry-279915/": {
+  "date": "2023-03-06",
+  "hash": "c9a0b048b2a054d827960b99d992fdb8e283347d"
+ },
+ "/products/shi-gun-tai-medic-team-281708/": {
+  "date": "2023-03-14",
+  "hash": "e1e95cdba48d877f5571c536cee8a5f7e794e167"
+ },
+ "/products/shi-gun-tai-melt-rifle-infantry-279920/": {
+  "date": "2023-03-06",
+  "hash": "6af662aec0777d201f917ab57281ca9332243c8f"
+ },
+ "/products/shi-gun-tai-mushi-class-spaa-truck-284440/": {
+  "date": "2023-03-28",
+  "hash": "2317da701ea6863286880185ef037a4ee7e9593c"
+ },
+ "/products/shi-gun-tai-plasma-rifle-infantry-279921/": {
+  "date": "2023-03-06",
+  "hash": "e78d8743fedecdd2b14ce1ebc9b39dfd3244d9a9"
+ },
+ "/products/shi-gun-tai-shredder-team-282953/": {
+  "date": "2023-03-20",
+  "hash": "cb445ced765adfb24f1bbe0dad86c311db9f29e7"
+ },
+ "/products/shi-gun-tai-sniper-team-a-282954/": {
+  "date": "2023-03-20",
+  "hash": "3bc17fa3418ce5687c0c544c9f6eb6a0b2a77dd5"
+ },
+ "/products/shi-gun-tai-sniper-team-b-282957/": {
+  "date": "2023-03-20",
+  "hash": "510699e83dd39df4ae8bcab9ed541f92898101be"
+ },
+ "/products/shi-gun-tai-sniper-team-c-282960/": {
+  "date": "2023-03-20",
+  "hash": "f1f73dbf18880d14c0db9606cfefd81eb6a91839"
+ },
+ "/products/shi-gun-tai-tank-carrier-279917/": {
+  "date": "2023-03-06",
+  "hash": "e0d745dcfbe7a2155d7b19f50b9874c436eef564"
+ },
+ "/products/shoshin-the-path-of-ascension-free-ks-model-708801/": {
+  "date": "2025-11-14",
+  "hash": "e5b9a9275b46d0212ea6e2039a1c0ae4eea749b2"
+ },
+ "/products/shugenja-202239/": {
+  "date": "2021-12-31",
+  "hash": "57059545ad6901e539b0c89bb6665b82344c9274"
+ },
+ "/products/sisu-ice-golem-a-finnish-weird-war-ww2-611377/": {
+  "date": "2025-07-02",
+  "hash": "275589c29650dcb033973e488b7b30ecc6eacd2f"
+ },
+ "/products/sisu-ice-golem-b-finnish-weird-war-ww2-611378/": {
+  "date": "2025-07-02",
+  "hash": "53af470b69bb536534486b6b7b36e8590199b377"
+ },
+ "/products/sisu-ice-golem-c-finnish-weird-war-ww2-611380/": {
+  "date": "2025-07-02",
+  "hash": "39aefd41e808934fad2784bf4cf8a7a1b52a6f75"
+ },
+ "/products/sky-dwarf-admiral-170330/": {
+  "date": "2021-05-19",
+  "hash": "64b884d1ac00d9f21f3c2c9ee31fecd71d6629bb"
+ },
+ "/products/sky-dwarf-ground-unit-170339/": {
+  "date": "2021-05-19",
+  "hash": "70c0ce50acf11743181c1d560138b32c7b61ce9f"
+ },
+ "/products/sky-lantern-chinese-cathay-638859/": {
+  "date": "2025-08-06",
+  "hash": "57a6328d45fc70abab58a0ee3a9c8aa2b8acbed4"
+ },
+ "/products/sky-lantern-crew-chinese-cathay-638866/": {
+  "date": "2025-08-06",
+  "hash": "efb525a691c29b3c8b50f61994337f8cd833f1bc"
+ },
+ "/products/slouch-hats-head-no-beard-chindits-far-east-british-weird-war-873366/": {
+  "date": "2026-11-05",
+  "hash": "9d7c560c00c3c852a08b21aa41b29c5e8a9eff57"
+ },
+ "/products/smg-australian-pacific-command-ww2-376449/": {
+  "date": "2024-04-29",
+  "hash": "848ba1e3382834de10a8f0f64bb33913369c19b5"
+ },
+ "/products/smg-australian-pacific-infantry-ww2-346892/": {
+  "date": "2023-12-22",
+  "hash": "b761e0c4169898ce6ee245163bd84e07bb272bb9"
+ },
+ "/products/smg-chinese-nra-german-88-division-ww2-402359/": {
+  "date": "2024-08-12",
+  "hash": "831f6d2289a8892020c866110059f601cfc63fa3"
+ },
+ "/products/smg-chinese-nra-heavy-armored-infantry-ww2-392597/": {
+  "date": "2024-07-10",
+  "hash": "865d2f6db169d1b8a88b6dad59a8b86e32c72b29"
+ },
+ "/products/smg-chinese-nra-infantry-386086/": {
+  "date": "2024-06-10",
+  "hash": "b61072eb4e2290e31fb6ab791a1ff145b6e3d6b4"
+ },
+ "/products/smg-finnish-infantry-ww2-421808/": {
+  "date": "2024-10-28",
+  "hash": "3be94e7ecaa7005aa7db7fd98a41f4799e510fa7"
+ },
+ "/products/smg-finnish-winter-infantry-ww2-474591/": {
+  "date": "2025-03-03",
+  "hash": "9d93edd06f7cef936193b9e4ce1d5d26b134b54b"
+ },
+ "/products/smg-indian-sikh-infantry-ww2-323865/": {
+  "date": "2023-09-13",
+  "hash": "c7cf8359c692010b6cc0aa59bd81f99474e94f62"
+ },
+ "/products/smg-soviet-assault-engineer-ww2-315384/": {
+  "date": "2023-08-03",
+  "hash": "037a550b2bcdf2793ded95504f467fd7483fe731"
+ },
+ "/products/smg-soviet-paratrooper-ww2-306584/": {
+  "date": "2023-06-29",
+  "hash": "3ac56d13b3b5db458a6074f86a0ba97843343e4b"
+ },
+ "/products/smg-team-armored-assault-unit-ijn-japanese-weird-war-845156/": {
+  "date": "2026-09-10",
+  "hash": "0b5cb07a29855a9cbde2ae27fb7afe4c5d558fc7"
+ },
+ "/products/smg-team-ijn-naval-garrison-infantry-japanese-ww2-773888/": {
+  "date": "2026-03-09",
+  "hash": "dcb740d0e88f29433f7df27b63a8bea39cf7996d"
+ },
+ "/products/smg-team-jetpack-troopers-usa-weird-war-710458/": {
+  "date": "2025-11-16",
+  "hash": "22b29f18a046b591a3bc22dadc4e503815a190bf"
+ },
+ "/products/smg-team-morgan-class-british-weird-war-757693/": {
+  "date": "2026-02-03",
+  "hash": "3094ef1e71db5ee919ea69ea40f7b7e32fb93a82"
+ },
+ "/products/smg-team-rift-blood-commando-german-weird-war-711110/": {
+  "date": "2025-11-17",
+  "hash": "aef8fc99068a96b260d97bd944334cbe9195d9a2"
+ },
+ "/products/smg-team-siberian-phantom-soviet-weird-war-899286/": {
+  "date": "2026-12-17",
+  "hash": "70daebe85cf9e43c0605bef89797d11c159e8ff6"
+ },
+ "/products/sniper-rift-blood-commando-german-weird-war-711113/": {
+  "date": "2025-11-17",
+  "hash": "2ea17ca96d1e2e1f2a575426bafc3a6b7bef9918"
+ },
+ "/products/sniper-sikh-desert-raider-322404/": {
+  "date": "2023-09-06",
+  "hash": "e09f72ca5c9a4a1928ef1dc4191ad65b88041c9f"
+ },
+ "/products/sniper-team-a-finnish-infantry-ww2-444390/": {
+  "date": "2024-12-20",
+  "hash": "ac96f2e20fef638431a156cb3f7a038c204ef576"
+ },
+ "/products/sniper-team-a-ijn-naval-garrison-infantry-japanese-ww2-797136/": {
+  "date": "2026-05-02",
+  "hash": "3ad2d5f62e4d8fdd39b94f60aa3943a33885455e"
+ },
+ "/products/sniper-team-australian-pacific-infantry-ww2-366253/": {
+  "date": "2024-03-14",
+  "hash": "235cafec784e819647d476eabf24c11e3c117890"
+ },
+ "/products/sniper-team-b-finnish-infantry-444393/": {
+  "date": "2024-12-20",
+  "hash": "c9d8a89da028b2466eda7919752eae06ffc1fb04"
+ },
+ "/products/sniper-team-b-ijn-naval-garrison-infantry-japanese-ww2-797138/": {
+  "date": "2026-05-02",
+  "hash": "ef6f0b6d571d26edc6bab20d6c414b37af5fc049"
+ },
+ "/products/sniper-team-chinese-nra-infantry-402013/": {
+  "date": "2024-08-12",
+  "hash": "cbd65832006692c2f7f68f45c419c88d62f5f376"
+ },
+ "/products/sniper-team-finnish-winter-infantry-ww2-500453/": {
+  "date": "2025-04-07",
+  "hash": "4fc837da6bb02c4b9ab63e425f25ff754e4c3f99"
+ },
+ "/products/sniper-team-indian-sikh-infantry-ww2-332000/": {
+  "date": "2023-10-19",
+  "hash": "c874dc47cd2b2deafd291293c1c81d6ed39645e5"
+ },
+ "/products/sniper-team-infantry-chindits-far-east-british-weird-war-873418/": {
+  "date": "2026-11-05",
+  "hash": "4080dc879d8d5fc9c792d529e8539f3a9d4db02d"
+ },
+ "/products/snow-goblin-archer-156565/": {
+  "date": "2021-02-25",
+  "hash": "8995c417e750f9c51cd4ad2c94c4f6b35fd9606e"
+ },
+ "/products/snow-goblin-spearmen-156569/": {
+  "date": "2021-02-25",
+  "hash": "e069ea6b00983178954d96fb5f179175866fdc7b"
+ },
+ "/products/snow-goblin-warrior-156567/": {
+  "date": "2021-02-25",
+  "hash": "1de89c515bf0cfbc91c738a5923a8fda4a5bd385"
+ },
+ "/products/sohei-monk-archers-202243/": {
+  "date": "2021-12-31",
+  "hash": "b395e72b292a3630aa09dd4128a5e42a0323d6ee"
+ },
+ "/products/sohei-monk-daimyo-202914/": {
+  "date": "2022-01-04",
+  "hash": "9f95e3562dd63a0673df71bbc2024bfb68b828ec"
+ },
+ "/products/sohei-monk-ozutsu-202244/": {
+  "date": "2021-12-31",
+  "hash": "47fc439e7a2d110add5fb697255aeb2e2923e733"
+ },
+ "/products/sohei-monk-swordsmen-202246/": {
+  "date": "2021-12-31",
+  "hash": "1f3533a49262a89e73a8e72efbfb2c0b28365bbc"
+ },
+ "/products/soviet-152mm-howitzer-artillery-ww2-266715/": {
+  "date": "2023-01-03",
+  "hash": "5bf6d4ff1b2b8054434e4255da795fe9a6a49008"
+ },
+ "/products/soviet-aerosan-ww2-257184/": {
+  "date": "2022-11-21",
+  "hash": "c64417b5dca8f20761a2249c9472be621d039d91"
+ },
+ "/products/soviet-anti-tank-team-ww2-266707/": {
+  "date": "2023-01-03",
+  "hash": "9ce4b7e355bb413e18f0fc3188c317c90fa6aa63"
+ },
+ "/products/soviet-flamethrower-team-ww2-266712/": {
+  "date": "2023-01-03",
+  "hash": "715ee141b1dd510eb4a0a25aaf25e6c813731f8b"
+ },
+ "/products/soviet-hmg-team-ww2-266708/": {
+  "date": "2023-01-03",
+  "hash": "fdd41c911a1418c52a1387ca003e3e1a7ee14c41"
+ },
+ "/products/soviet-il-2-shturmovik-ww2-312115/": {
+  "date": "2023-07-24",
+  "hash": "925e7dfb34ea4ce620fdbd5ed936b15f7f8dccd4"
+ },
+ "/products/soviet-m1942-anti-tank-artillery-ww2-266710/": {
+  "date": "2023-01-03",
+  "hash": "5dd559d94cfd776a29ce4b8021e4bd0224564f9e"
+ },
+ "/products/soviet-medium-walker-ww2-266713/": {
+  "date": "2023-01-03",
+  "hash": "f3d68c0f62b13c44a7c599fecb5700848b8437c5"
+ },
+ "/products/soviet-mmg-team-ww2-247857/": {
+  "date": "2022-10-16",
+  "hash": "485e2218693bffebee54d9fdf385159664cf1ff6"
+ },
+ "/products/soviet-mortar-team-ww2-266709/": {
+  "date": "2023-01-03",
+  "hash": "1bcd3d186a4b762f8bf810ad572159f330e88110"
+ },
+ "/products/soviet-officer-ww2-247850/": {
+  "date": "2022-10-16",
+  "hash": "8ac490e1f008c57991d0e45466228ef78b773a80"
+ },
+ "/products/soviet-panzerfaust-team-ww2-266714/": {
+  "date": "2023-01-03",
+  "hash": "795444a6739b7985abd886803b345aa6f395cbc6"
+ },
+ "/products/soviet-riflemen-ww2-247849/": {
+  "date": "2022-10-04",
+  "hash": "9e51731614a3f16490f8a542f65699398f8715ec"
+ },
+ "/products/soviet-smg-team-ww2-257186/": {
+  "date": "2022-11-21",
+  "hash": "7bed1d6ff4e3279ce6285be04c16a04f3e4f5869"
+ },
+ "/products/soviet-sniper-team-ww2-257189/": {
+  "date": "2022-11-21",
+  "hash": "2e8cc46e84a968f08f4fb57eb446038e17553fe7"
+ },
+ "/products/soviet-t26-light-tank-ww2-257190/": {
+  "date": "2022-11-21",
+  "hash": "de899dd2c2b541ac978eb7650338718ef432c3e8"
+ },
+ "/products/soviet-t34-medium-tank-ww2-266716/": {
+  "date": "2023-01-03",
+  "hash": "084d00dd0260e4c932293f3382ac8f3e5e5017cf"
+ },
+ "/products/soviet-ursa-werebear-ww2-474593/": {
+  "date": "2025-03-03",
+  "hash": "175740f54665f8d0c77652159c61981db3154a29"
+ },
+ "/products/space-cat-delivery-266194/": {
+  "date": "2023-01-03",
+  "hash": "6639333fa7149ab5ce40ae01c8b257103b9ddf79"
+ },
+ "/products/space-dwarf-ancestor-171980/": {
+  "date": "2026-12-21",
+  "hash": "ba172dca5fdec17a49c3c7a2a3ecc929dc2ca5b1"
+ },
+ "/products/space-dwarf-bike-riders-171981/": {
+  "date": "2021-06-01",
+  "hash": "0eeb9c9bb91ade2084ae2ff70fcb11001685cae3"
+ },
+ "/products/space-dwarf-combat-squad-unit-a-170349/": {
+  "date": "2026-12-21",
+  "hash": "443dfd036cc000f8bd94ee574db477fbff279693"
+ },
+ "/products/space-dwarf-combat-squad-unit-b-170348/": {
+  "date": "2026-12-21",
+  "hash": "26b61b2300096ab1db76bc97515a1b459dfe5e61"
+ },
+ "/products/space-dwarf-combat-squad-unit-c-170347/": {
+  "date": "2026-12-21",
+  "hash": "666ff014b153595d127040d5fd83761cba7af116"
+ },
+ "/products/space-dwarf-combat-squad-unit-d-170346/": {
+  "date": "2026-12-21",
+  "hash": "dc1cd1f42da3826bf763bee4315f7498ac023002"
+ },
+ "/products/space-dwarf-combat-squad-unit-e-170344/": {
+  "date": "2026-12-21",
+  "hash": "fbe790b3bd82c07d783ff35818a985a9e1261891"
+ },
+ "/products/space-dwarf-combat-squad-unit-f-170343/": {
+  "date": "2026-12-21",
+  "hash": "850a0e93236c889123d3c321b35275b16873c49a"
+ },
+ "/products/space-dwarf-exo-units-171985/": {
+  "date": "2021-06-01",
+  "hash": "b89c343ee6659e0a97dee88c28a3ea8fb6818074"
+ },
+ "/products/space-dwarf-front-train-179560/": {
+  "date": "2021-08-02",
+  "hash": "ae98b25c7bff2e23736fb335c5bf9de0912fc9a0"
+ },
+ "/products/space-dwarf-motor-trike-unit-170342/": {
+  "date": "2026-12-21",
+  "hash": "87adc980fd26cc99817a79b635914980b91d5b83"
+ },
+ "/products/space-dwarf-train-cars-179558/": {
+  "date": "2026-12-21",
+  "hash": "86728dcdb0e4d4ea00690415d2d8c2834af16f7a"
+ },
+ "/products/space-dwarf-tricycle-with-ancestor-dwarf-171986/": {
+  "date": "2026-12-21",
+  "hash": "c42695d3d7972e87a602013130809a39272a176b"
+ },
+ "/products/space-dwarf-warlord-slayer-170341/": {
+  "date": "2021-05-19",
+  "hash": "300b4f2bd800957ec20432261017e6290e5250e9"
+ },
+ "/products/space-goblin-herd-pistols-295234/": {
+  "date": "2026-12-21",
+  "hash": "e7501d6b4bfa3b94e4c3f8f34c8994619b137b69"
+ },
+ "/products/space-goblin-scrap-tank-and-crew-300123/": {
+  "date": "2026-12-21",
+  "hash": "83aa36cc12b2df11fc9a7766b71e75fc63e1f189"
+ },
+ "/products/spear-amazon-warriors-322367/": {
+  "date": "2023-09-06",
+  "hash": "7470b70a1bb7507501b514c9b6455ec76646e954"
+ },
+ "/products/spear-araby-mounted-pegasus-guards-366329/": {
+  "date": "2024-03-15",
+  "hash": "d040b06b2c02cb5ab7f194b3c69106ab4c06b319"
+ },
+ "/products/spearmen-araby-warriors-328549/": {
+  "date": "2023-10-05",
+  "hash": "1a25e315b0ab4337fd45825ee9ab0f3a578f9280"
+ },
+ "/products/spearmen-windrunners-japanese-unicorn-house-873329/": {
+  "date": "2026-11-05",
+  "hash": "6456bc575c623abef7b060bd974a2d1194bbdaf2"
+ },
+ "/products/squeleton-archers-313248/": {
+  "date": "2023-07-28",
+  "hash": "88a816c48d8cf9f755b0a79f74bdaa8e7d3845d5"
+ },
+ "/products/squeleton-command-group-313251/": {
+  "date": "2023-07-28",
+  "hash": "bde7705de18522b62b0db50336138715552ad7db"
+ },
+ "/products/squeleton-spearmen-313247/": {
+  "date": "2023-07-28",
+  "hash": "e3bc4edffdbee0b761f38b020ccf2be249c7cc00"
+ },
+ "/products/squeleton-swordsmen-313245/": {
+  "date": "2023-07-28",
+  "hash": "db41d5bf1f77ca11fa67254d643450767e1c948c"
+ },
+ "/products/stubber-sikh-desert-raider-322406/": {
+  "date": "2023-09-06",
+  "hash": "4045a12367426bcd0bec494ff7e89e39e0ef521a"
+ },
+ "/products/sultan-jafar-323856/": {
+  "date": "2023-09-13",
+  "hash": "49e60e985302be719a7adb6e4b2a0a8395ba9955"
+ },
+ "/products/sumo-warriors-command-group-282964/": {
+  "date": "2023-03-20",
+  "hash": "28f2f6661467b3314a9c2cefa4b10fc38f1d22f7"
+ },
+ "/products/sumo-warriors-tetsubo-279913/": {
+  "date": "2023-03-06",
+  "hash": "6c701fed35743f3cf9903ae15ef5b7953ec2681b"
+ },
+ "/products/sword-shield-jade-warriors-chinese-cathay-474596/": {
+  "date": "2025-03-03",
+  "hash": "af1d1d8bba05201111ae26575ccc93a1b5cde2fe"
+ },
+ "/products/sword-shield-morgan-class-british-weird-war-757755/": {
+  "date": "2026-02-03",
+  "hash": "95839e5ae761d7bb4376271e89aa41be58a88eea"
+ },
+ "/products/swordsmen-araby-carpet-rider-350664/": {
+  "date": "2024-01-05",
+  "hash": "a7e5d066b591d4844d64c6825523d575626b7cb2"
+ },
+ "/products/swordsmen-araby-warriors-323859/": {
+  "date": "2023-09-13",
+  "hash": "9091d0f618c86a7a9c183b20809d585a088adefe"
+ },
+ "/products/swordsmen-chinese-nra-heavy-armored-infantry-ww2-392596/": {
+  "date": "2024-07-10",
+  "hash": "c2cfba0d3ea22f335dda1a304eaad962261ffdb1"
+ },
+ "/products/swordsmen-windrunner-873331/": {
+  "date": "2026-11-05",
+  "hash": "8388c6412d20feeb1c0065d279c358e72d9a05f2"
+ },
+ "/products/t-34-sotka-finnish-medium-tank-444394/": {
+  "date": "2024-12-20",
+  "hash": "48fb6ccb47ea2436c11f894778623a0acd5b8670"
+ },
+ "/products/tanuki-yokai-shoshin-the-path-of-ascension-739741/": {
+  "date": "2026-01-05",
+  "hash": "2b241c016ebdf77bc674664e48ab4eb684f8da4d"
+ },
+ "/products/team-lead-kahru-42-command-finnish-weird-war-ww2-556001/": {
+  "date": "2025-05-19",
+  "hash": "337616e68368302c9e248de6c89d3ce2641735cf"
+ },
+ "/products/temple-dogs-chinese-cathay-444373/": {
+  "date": "2024-12-20",
+  "hash": "e462d0d02853763fd521f167819d1ee4c8e7e0cc"
+ },
+ "/products/tengu-yokai-shoshin-the-path-of-ascension-739834/": {
+  "date": "2026-02-01",
+  "hash": "8ef71e4d24340c4be6c9f014c48ee07f82181546"
+ },
+ "/products/teppo-ashigaru-kozane-do-feudal-japanese-834606/": {
+  "date": "2026-08-17",
+  "hash": "56c797d303853c8e4ecef0b5f0ba23a0b540d672"
+ },
+ "/products/teppo-ashigaru-tatami-do-feudal-japanese-834558/": {
+  "date": "2026-08-17",
+  "hash": "a9a290e4d9eb1407a6ef7dddaa3056c49a1ec8a3"
+ },
+ "/products/terracotta-guardian-chinese-cathay-681119/": {
+  "date": "2025-10-06",
+  "hash": "95266e253bb0d0ecbaaed152205d05cb788233de"
+ },
+ "/products/terracotta-warrior-archer-chinese-cathay-731729/": {
+  "date": "2025-12-23",
+  "hash": "6d23ec3429ba53f042c11f1ab532dd625d9aa4bf"
+ },
+ "/products/terracotta-warrior-command-group-chinese-cathay-731744/": {
+  "date": "2025-12-23",
+  "hash": "223846c1f0f1e0fe0103af26e96fa57fb31ae146"
+ },
+ "/products/terracotta-warrior-crossbow-chinese-cathay-731742/": {
+  "date": "2025-12-23",
+  "hash": "6d05ebe50be2ad7f67b1b4ae9bd835bf54014ef0"
+ },
+ "/products/terracotta-warrior-polearm-chinese-cathay-731738/": {
+  "date": "2025-12-23",
+  "hash": "8a3bbc320d7deaa07288a5a45864f8e8c1ccd98c"
+ },
+ "/products/terracotta-warrior-sword-shield-chinese-cathay-731737/": {
+  "date": "2025-12-23",
+  "hash": "c69c19aceebab16bc5a6a88725e6cefa36b1b6b0"
+ },
+ "/products/thomas-blamey-australian-general-ww2-463263/": {
+  "date": "2025-02-06",
+  "hash": "6071d25164ca9113ee88df37de05b5eca62f01de"
+ },
+ "/products/tiger-vanguard-a-chinese-cathay-444374/": {
+  "date": "2024-12-20",
+  "hash": "f2c25814a4eaa5f5e3e1bf7a20785a36cabc4753"
+ },
+ "/products/tiger-vanguard-b-chinese-cathay-444378/": {
+  "date": "2024-12-20",
+  "hash": "b99caad45f6fd8c4e8d97bf9cd725f61af62828a"
+ },
+ "/products/tiger-vanguard-c-chinese-cathay-444380/": {
+  "date": "2024-12-20",
+  "hash": "fc44c5c9e09a5995ff41092640f0900413e1485f"
+ },
+ "/products/tomoe-gozen-archer-onna-musha-feudal-japanese-295204/": {
+  "date": "2023-05-11",
+  "hash": "67d197322d0375aa289b7b193ac06901e16df814"
+ },
+ "/products/tomoe-gozen-naginata-onna-musha-feudal-japanese-257019/": {
+  "date": "2022-11-18",
+  "hash": "220a162ffb51d2f9e9554e9f2faa9952e53251fd"
+ },
+ "/products/tsuchigumo-yokai-shoshin-the-path-of-ascension-739837/": {
+  "date": "2026-02-01",
+  "hash": "d86bc188f310c4a8995d07072f53541dd1c856da"
+ },
+ "/products/type-4-kappa-amphibious-assault-raiders-naval-garrison-japanese-weird-war-ww2-797150/": {
+  "date": "2026-05-02",
+  "hash": "16767dd4722ab67beaaa9d91fd94285a4a690374"
+ },
+ "/products/type-9-ika-naval-walker-ijn-naval-garrison-japanese-weird-war-845167/": {
+  "date": "2026-09-10",
+  "hash": "1e185630cc15e72767dfe71d9471bd345cab3e41"
+ },
+ "/products/type-93-armored-vehicle-crew-naval-garrison-japanese-weird-war-ww2-797148/": {
+  "date": "2026-05-02",
+  "hash": "6bc86bcbf8898decfef9ab74dd40325925718dec"
+ },
+ "/products/type-93-armored-vehicle-naval-garrison-japanese-weird-war-ww2-797143/": {
+  "date": "2026-05-02",
+  "hash": "3482352d65d8e342549dde04a98b89c052892ee4"
+ },
+ "/products/type-93-armored-vehicle-nco-naval-garrison-japanese-weird-war-ww2-797149/": {
+  "date": "2026-05-02",
+  "hash": "3d48e7f136a7ff6441510a4df59d8e99ec5b16a5"
+ },
+ "/products/type-93-hmg-team-ijn-naval-garrison-japanese-weird-war-845160/": {
+  "date": "2026-09-10",
+  "hash": "e4e66afa3c0a6adf9f5fedd31fc6bef1a4d975a2"
+ },
+ "/products/type-98-kurogane-medium-walker-naval-garrison-japanese-weird-war-ww2-797145/": {
+  "date": "2026-05-02",
+  "hash": "3e9fde59e2de47d1e6edb4965f92d4b061f693d8"
+ },
+ "/products/umikage-escort-katana-ijn-naval-occult-japanese-weird-war-821019/": {
+  "date": "2026-07-05",
+  "hash": "6f1e12b611e7c1a83172f8e2175e971a6fd91f43"
+ },
+ "/products/umikage-escort-naginata-ijn-naval-occult-japanese-weird-war-821021/": {
+  "date": "2026-07-05",
+  "hash": "4fe0255dad923841d68f078229e78cc26a6f2e67"
+ },
+ "/products/undead-wolves-ten-313242/": {
+  "date": "2023-07-28",
+  "hash": "d3458635d31177a4bd25afbbbfedf309cbc072db"
+ },
+ "/products/usmc-armored-shock-infantry-ww2-244329/": {
+  "date": "2022-09-12",
+  "hash": "27b932f6838504024778a81386c8d22c0bf05392"
+ },
+ "/products/usmc-bar-riflemen-ww2-278665/": {
+  "date": "2023-03-01",
+  "hash": "fd7447849ecac2ecd5984a3415be67cbb1a0d8d5"
+ },
+ "/products/usmc-bazooka-team-ww2-241912/": {
+  "date": "2022-08-30",
+  "hash": "c814a37ca76924fcecf57652992ce44f811d4dca"
+ },
+ "/products/usmc-combat-shotgun-team-ww2-244327/": {
+  "date": "2022-09-12",
+  "hash": "f1155677d3fddb0798d97e3cf320917f13bd929e"
+ },
+ "/products/usmc-flamethrower-ww2-245167/": {
+  "date": "2022-09-28",
+  "hash": "761bdbef1a3b87f338e23893508b6b9103ffd860"
+ },
+ "/products/usmc-heavy-assault-walker-ww2-243509/": {
+  "date": "2022-09-06",
+  "hash": "54e46b34946678931d20d25639b54e3c424fe782"
+ },
+ "/products/usmc-hmg-team-ww2-241913/": {
+  "date": "2022-08-30",
+  "hash": "360dd8bad6ec5b7fc49167924db5b25ad98d5682"
+ },
+ "/products/usmc-m3-105mm-howitzer-artillery-ww2-245165/": {
+  "date": "2022-09-15",
+  "hash": "6ced1daa4901ab3fc8e42b8616d6a33062a067d6"
+ },
+ "/products/usmc-military-jeep-ww2-245166/": {
+  "date": "2022-09-15",
+  "hash": "165dc43d8e7169842445b78c1fd102fd62f6a551"
+ },
+ "/products/usmc-mortar-team-ww2-241914/": {
+  "date": "2022-08-30",
+  "hash": "ab72fab96348b9d06b6681c44040a561fe8ae2a7"
+ },
+ "/products/usmc-officer-ww2-239039/": {
+  "date": "2022-08-10",
+  "hash": "54ba705643d08498ca450cedc319ec86acdd78ec"
+ },
+ "/products/usmc-riflemen-ww2-239038/": {
+  "date": "2022-08-10",
+  "hash": "11a789e430404bdd2c7714f8506e504a024a2e11"
+ },
+ "/products/usmc-sherman-tank-ww2-240471/": {
+  "date": "2022-08-22",
+  "hash": "daa8a600aa88ad0b21cc4b4304d1ab1fcf3e4122"
+ },
+ "/products/usmc-smg-units-ww2-243505/": {
+  "date": "2022-09-06",
+  "hash": "1d226a6cb3d97868cc695e3b9434ede34024e9ca"
+ },
+ "/products/utility-box-droid-a-308529/": {
+  "date": "2023-07-04",
+  "hash": "e965abee844805e20795186c1eaad9a8ae825c94"
+ },
+ "/products/utility-box-droid-b-308530/": {
+  "date": "2023-07-04",
+  "hash": "afe1c139e59c8dc24351832d93e510cbcd038bbe"
+ },
+ "/products/valentine-muskateer-213450/": {
+  "date": "2022-03-07",
+  "hash": "6c6c6cedf3c29b67c529a9e5862f0e4ff72cdbf1"
+ },
+ "/products/vampire-bats-313244/": {
+  "date": "2023-07-28",
+  "hash": "7f4c12be0559b9371e5c7998489af6d5839dfcf7"
+ },
+ "/products/vampiric-werebat-mutants-a-german-weird-war-711115/": {
+  "date": "2025-11-17",
+  "hash": "c123fc02cf088cc00b86aeadd36b0fa6da9baef0"
+ },
+ "/products/vampiric-werebat-mutants-b-german-weird-war-711131/": {
+  "date": "2025-11-17",
+  "hash": "39bd80bc6fca6cb7afba875dfed9133966297b1f"
+ },
+ "/products/verne-the-necromancer-313240/": {
+  "date": "2023-07-28",
+  "hash": "3f0a33e7cb21f426544e4ec48efdef5617dc9151"
+ },
+ "/products/vickers-6-ton-chinese-nra-light-tank-ww2-414024/": {
+  "date": "2024-09-30",
+  "hash": "814cf5b44f535f1e9cc5891a11c5d7209f178096"
+ },
+ "/products/vickers-6-ton-double-turret-finnish-light-tank-ww2-421828/": {
+  "date": "2024-10-28",
+  "hash": "6d63fbd6f345da24b7b21455ff0544bb6091b0a5"
+ },
+ "/products/vickers-6-ton-single-turret-finnish-light-tank-ww2-421841/": {
+  "date": "2024-10-28",
+  "hash": "554eeddfcb8685a38e69023eda7296758632d3fd"
+ },
+ "/products/vickers-medium-mk-ii-tank-australian-army-ww2-366255/": {
+  "date": "2024-03-14",
+  "hash": "ec6db72e5f7a06efabdc08522c6395e5e6753319"
+ },
+ "/products/viking-warriors-axe-shield-a-681163/": {
+  "date": "2025-10-06",
+  "hash": "4bef7371aa65145df77a83d7cf9212d37b6d38d5"
+ },
+ "/products/viking-warriors-axe-shield-b-681166/": {
+  "date": "2025-10-06",
+  "hash": "6d80f04bb28b8c70c032b047b90dfc94c0adf8bc"
+ },
+ "/products/viking-warriors-spear-shield-a-681477/": {
+  "date": "2025-10-06",
+  "hash": "c365621ffd0afc2e950d9dac6aa6d8c6d70ebc82"
+ },
+ "/products/viking-warriors-spear-shield-b-681481/": {
+  "date": "2025-10-06",
+  "hash": "5dda65cb9e47067df3247da0c25622e5ceb41286"
+ },
+ "/products/walker-type-6-kogani-ijn-naval-garrison-japanese-weird-war-821012/": {
+  "date": "2026-07-05",
+  "hash": "de30832c9c64c89cb4161f787d35e655f0290b18"
+ },
+ "/products/warboss-rhino-mount-154603/": {
+  "date": "2021-02-18",
+  "hash": "9eeda54c519025fb3dc566cc855f6847ddca69fa"
+ },
+ "/products/weapon-masters-command-group-high-elf-773512/": {
+  "date": "2026-03-09",
+  "hash": "d7b7a3619f0cb83043b7ca54e0396971d65214b8"
+ },
+ "/products/white-death-simo-hayha-a-finnish-ww2-hero-760973/": {
+  "date": "2026-02-11",
+  "hash": "955334ec4956c8577d237afece6e90a34b96e419"
+ },
+ "/products/white-death-simo-hayha-b-finnish-ww2-hero-760974/": {
+  "date": "2026-02-11",
+  "hash": "ee95937ec00c48eb789ec3f215b2d8536e90bfd4"
+ },
+ "/products/windrunner-archers-jappanese-unicorn-house-873089/": {
+  "date": "2026-11-05",
+  "hash": "c149906748eabfb96942c90ac0d0cbb3f6c8f879"
+ },
+ "/products/wizard-maiden-ordo-luminis-773511/": {
+  "date": "2026-03-09",
+  "hash": "f42f07c85384326ab46fa8418d1f8aa53c6b70b7"
+ },
+ "/products/yaksha-chinese-cathay-444382/": {
+  "date": "2024-12-20",
+  "hash": "4c6535741b701f08802c427d2f1e3f629ff0909d"
+ },
+ "/products/yaksha-v2-chinese-cathay-457614/": {
+  "date": "2025-01-23",
+  "hash": "903fdbec7e40befc0e482f4a6105c60753dfa7ed"
+ },
+ "/products/yamabushi-bow-master-281724/": {
+  "date": "2023-03-14",
+  "hash": "598924a85fe26baa20df4bef0f5f9d4a62c30d37"
+ },
+ "/products/yamabushi-nagimaki-master-281725/": {
+  "date": "2023-03-14",
+  "hash": "954182e1d40f7490a204bead1d47e22a676d67fe"
+ },
+ "/products/yamabushi-naginata-master-281727/": {
+  "date": "2023-03-14",
+  "hash": "f45bd5cdcd6e4c44f807e2fe50a7dcd6365ffecc"
+ },
+ "/products/yamabushi-staff-master-281728/": {
+  "date": "2023-03-14",
+  "hash": "86cfc359097111ab066801ce5e53a0a3643ae89d"
+ },
+ "/products/yari-ashigaru-charging-kozane-do-feudal-japanese-834609/": {
+  "date": "2026-08-17",
+  "hash": "51d46b313088152ebd97300fda9c66446c09d2dc"
+ },
+ "/products/yari-ashigaru-charging-tatami-do-feudal-japanese-834578/": {
+  "date": "2026-08-17",
+  "hash": "0fe08af3030932d34a4a63bda3210989f7e8009c"
+ },
+ "/products/yari-ashigaru-defending-kozane-do-feudal-japanese-834612/": {
+  "date": "2026-08-17",
+  "hash": "b1512c9c6b5aafd239933c6e95869130b9805f8e"
+ },
+ "/products/yari-ashigaru-defending-tatami-do-feudal-japanese-834586/": {
+  "date": "2026-08-17",
+  "hash": "18a0da774acae815fe6a0a562b3ccf4d4e621f29"
+ },
+ "/products/yari-ashigaru-idle-kozane-do-feudal-japanese-834619/": {
+  "date": "2026-08-17",
+  "hash": "4c2e12bb4f76798b3e753eab961c4a398b051361"
+ },
+ "/products/yari-ashigaru-idle-tatami-do-feudal-japanese-834590/": {
+  "date": "2026-08-17",
+  "hash": "5b7b9d3ae4d2ea4e36592b369db08be006eaffeb"
+ },
+ "/products/yumi-ashigaru-kozane-do-feudal-japanese-834602/": {
+  "date": "2026-08-17",
+  "hash": "d3f19dabb10a50a066cc0189bb15748852bff458"
+ },
+ "/products/yumi-ashigaru-tatami-do-feudal-japanese-834557/": {
+  "date": "2026-08-17",
+  "hash": "1cfe22316dbf5963f5bc5bf0dbe365bb23ae4c4b"
+ },
+ "/products/yurrei-yokai-shoshin-the-path-of-ascension-739842/": {
+  "date": "2026-02-01",
+  "hash": "5c42681993cef05b9af114cdb1b5108c13c01488"
+ },
+ "/products/zatoichi-a-japanese-samurai-392603/": {
+  "date": "2024-07-10",
+  "hash": "a28119573a070051ca0e1b4bd23815049b1394c3"
+ },
+ "/products/zatoichi-b-japanese-samurai-392605/": {
+  "date": "2024-07-10",
+  "hash": "bfaef0762917deacfea74044085d3c7e2887bcdb"
+ },
+ "/products/zatoichi-c-japanese-samurai-392606/": {
+  "date": "2024-07-10",
+  "hash": "8b9a4b854243cd7a383b9e301ada5f8aad025c84"
  },
  "/welcome/": {
   "date": "2026-12-10",
