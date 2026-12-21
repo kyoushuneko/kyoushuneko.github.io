@@ -157,6 +157,9 @@ body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-
   overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;
   animation:fadeUp .3s ease both;
 }
+.card.ssr-card{animation:none}
+.noscript-note{margin-top:1.5rem;padding:1rem 1.25rem;background:var(--bg2);border:1px solid var(--border);border-radius:4px;font-size:14px;color:var(--muted);text-align:center}
+.noscript-note a{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:2px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .card:hover{transform:translateY(-2px);border-color:var(--red);box-shadow:0 4px 20px rgba(224,32,32,0.12)}
 .card-img-wrap{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:var(--bg3)}
@@ -317,7 +320,9 @@ html[data-theme="dark"] .card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.45)}
 
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div class="sidebar-stats"><b id="total-count">—</b> miniatures · <b id="collection-count">—</b> collections</div>
+    <!-- gallery-stats -->
+    <div class="sidebar-stats"><b id="total-count">1,318</b> miniatures · <b id="collection-count">38</b> collections</div>
+<!-- /gallery-stats -->
     
 
     <!-- All -->
@@ -327,8 +332,66 @@ html[data-theme="dark"] .card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.45)}
       </button>
     </div>
 
-    <!-- Dynamic category sections injected by JS -->
-    <div id="sidebar-cats"></div>
+    <!-- Dynamic category sections injected by build_gallery.py / JS -->
+    <!-- gallery-sidebar -->
+    <div id="sidebar-cats"><div class="sidebar-section">
+      <button class="sidebar-cat" onclick="toggleCat(this,'Free STL')" data-cat="Free STL">
+        Free STL <span class="arrow">›</span>
+      </button>
+      <div class="sidebar-collections">
+        <button class="sidebar-col" onclick="setCollection('FREE STL',this)" data-col="FREE STL">FREE STL</button>
+      </div>
+    </div><div class="sidebar-section">
+      <button class="sidebar-cat" onclick="toggleCat(this,'WW2')" data-cat="WW2">
+        WW2 <span class="arrow">›</span>
+      </button>
+      <div class="sidebar-collections">
+        <button class="sidebar-col" onclick="setCollection('WW2 Finland',this)" data-col="WW2 Finland">WW2 Finland</button><button class="sidebar-col" onclick="setCollection('WW2 Soviet',this)" data-col="WW2 Soviet">WW2 Soviet</button><button class="sidebar-col" onclick="setCollection('WW2 German Army',this)" data-col="WW2 German Army">WW2 German Army</button><button class="sidebar-col" onclick="setCollection('WW2 Australia',this)" data-col="WW2 Australia">WW2 Australia</button><button class="sidebar-col" onclick="setCollection('WW2 Imperial Japan',this)" data-col="WW2 Imperial Japan">WW2 Imperial Japan</button><button class="sidebar-col" onclick="setCollection('WW2 Chinese NRA / Nationalists',this)" data-col="WW2 Chinese NRA / Nationalists">WW2 Chinese NRA / Nationalists</button><button class="sidebar-col" onclick="setCollection('WW2 Great Britain',this)" data-col="WW2 Great Britain">WW2 Great Britain</button><button class="sidebar-col" onclick="setCollection('WW2 USA',this)" data-col="WW2 USA">WW2 USA</button><button class="sidebar-col" onclick="setCollection('WW2 India',this)" data-col="WW2 India">WW2 India</button><button class="sidebar-col" onclick="setCollection('WW2 Papuan New Guinea',this)" data-col="WW2 Papuan New Guinea">WW2 Papuan New Guinea</button><button class="sidebar-col" onclick="setCollection('WW2 British Commonwealth',this)" data-col="WW2 British Commonwealth">WW2 British Commonwealth</button>
+      </div>
+    </div><div class="sidebar-section">
+      <button class="sidebar-cat" onclick="toggleCat(this,'Fantasy')" data-cat="Fantasy">
+        Fantasy <span class="arrow">›</span>
+      </button>
+      <div class="sidebar-collections">
+        <button class="sidebar-col" onclick="setCollection('Japanese Samurai Army (9th Age / WP)',this)" data-col="Japanese Samurai Army (9th Age / WP)">Japanese Samurai Army (9th Age / WP)</button><button class="sidebar-col" onclick="setCollection('Chinese Cathay (9th age/ WP)',this)" data-col="Chinese Cathay (9th age/ WP)">Chinese Cathay (9th age/ WP)</button><button class="sidebar-col" onclick="setCollection('Araby (9th age/ WP)',this)" data-col="Araby (9th age/ WP)">Araby (9th age/ WP)</button><button class="sidebar-col" onclick="setCollection('Dwarf Army (9th Age / WP)',this)" data-col="Dwarf Army (9th Age / WP)">Dwarf Army (9th Age / WP)</button><button class="sidebar-col" onclick="setCollection('High Elves Army (9th age / WP)',this)" data-col="High Elves Army (9th age / WP)">High Elves Army (9th age / WP)</button><button class="sidebar-col" onclick="setCollection('Gaelic Wood Elf Army (9th Age / WP)',this)" data-col="Gaelic Wood Elf Army (9th Age / WP)">Gaelic Wood Elf Army (9th Age / WP)</button><button class="sidebar-col" onclick="setCollection('Vampire Army (9th age / WP)',this)" data-col="Vampire Army (9th age / WP)">Vampire Army (9th age / WP)</button><button class="sidebar-col" onclick="setCollection('Amazon (9th age/ WP)',this)" data-col="Amazon (9th age/ WP)">Amazon (9th age/ WP)</button><button class="sidebar-col" onclick="setCollection('Krishnev Army (9th Age / WP)',this)" data-col="Krishnev Army (9th Age / WP)">Krishnev Army (9th Age / WP)</button><button class="sidebar-col" onclick="setCollection('Japanese Dwarf Army',this)" data-col="Japanese Dwarf Army">Japanese Dwarf Army</button><button class="sidebar-col" onclick="setCollection('Dungeons and Dragons',this)" data-col="Dungeons and Dragons">Dungeons and Dragons</button><button class="sidebar-col" onclick="setCollection('Roman Orc Legion',this)" data-col="Roman Orc Legion">Roman Orc Legion</button><button class="sidebar-col" onclick="setCollection('Green Skins Army',this)" data-col="Green Skins Army">Green Skins Army</button><button class="sidebar-col" onclick="setCollection('Ordo Luminis',this)" data-col="Ordo Luminis">Ordo Luminis</button><button class="sidebar-col" onclick="setCollection('Vikings Historical',this)" data-col="Vikings Historical">Vikings Historical</button><button class="sidebar-col" onclick="setCollection('Spanish Maid at Arms',this)" data-col="Spanish Maid at Arms">Spanish Maid at Arms</button>
+      </div>
+    </div><div class="sidebar-section">
+      <button class="sidebar-cat" onclick="toggleCat(this,'Sci-Fi')" data-cat="Sci-Fi">
+        Sci-Fi <span class="arrow">›</span>
+      </button>
+      <div class="sidebar-collections">
+        <button class="sidebar-col" onclick="setCollection('Scifi',this)" data-col="Scifi">Scifi</button><button class="sidebar-col" onclick="setCollection('Cyberpunk Squat Dwarves (Grimdark)',this)" data-col="Cyberpunk Squat Dwarves (Grimdark)">Cyberpunk Squat Dwarves (Grimdark)</button><button class="sidebar-col" onclick="setCollection('Sikh Desert Raiders (Grimdark)',this)" data-col="Sikh Desert Raiders (Grimdark)">Sikh Desert Raiders (Grimdark)</button><button class="sidebar-col" onclick="setCollection('Shi Gun-Tai Death Korps (Grimdark)',this)" data-col="Shi Gun-Tai Death Korps (Grimdark)">Shi Gun-Tai Death Korps (Grimdark)</button><button class="sidebar-col" onclick="setCollection('Cyberpunk Green Skins (Grimdark)',this)" data-col="Cyberpunk Green Skins (Grimdark)">Cyberpunk Green Skins (Grimdark)</button>
+      </div>
+    </div><div class="sidebar-section">
+      <button class="sidebar-cat" onclick="toggleCat(this,'Historical')" data-cat="Historical">
+        Historical <span class="arrow">›</span>
+      </button>
+      <div class="sidebar-collections">
+        <button class="sidebar-col" onclick="setCollection('Mongol Horde',this)" data-col="Mongol Horde">Mongol Horde</button>
+      </div>
+    </div><div class="sidebar-section">
+      <button class="sidebar-cat" onclick="toggleCat(this,'Modern Warfare')" data-cat="Modern Warfare">
+        Modern Warfare <span class="arrow">›</span>
+      </button>
+      <div class="sidebar-collections">
+        <button class="sidebar-col" onclick="setCollection('Russian Modern Warfare',this)" data-col="Russian Modern Warfare">Russian Modern Warfare</button>
+      </div>
+    </div><div class="sidebar-section">
+      <button class="sidebar-cat" onclick="toggleCat(this,'Anime Fan Art')" data-cat="Anime Fan Art">
+        Anime Fan Art <span class="arrow">›</span>
+      </button>
+      <div class="sidebar-collections">
+        <button class="sidebar-col" onclick="setCollection('Anime Fanart',this)" data-col="Anime Fanart">Anime Fanart</button>
+      </div>
+    </div><div class="sidebar-section">
+      <button class="sidebar-cat" onclick="toggleCat(this,'Bundles')" data-cat="Bundles">
+        Bundles <span class="arrow">›</span>
+      </button>
+      <div class="sidebar-collections">
+        <button class="sidebar-col" onclick="setCollection('SCI-FI Bundle Set Collection',this)" data-col="SCI-FI Bundle Set Collection">SCI-FI Bundle Set Collection</button><button class="sidebar-col" onclick="setCollection('Fantasy Bundle Set Collection',this)" data-col="Fantasy Bundle Set Collection">Fantasy Bundle Set Collection</button>
+      </div>
+    </div></div>
+<!-- /gallery-sidebar -->
   </aside>
 
   <!-- MAIN -->
@@ -349,7 +412,9 @@ html[data-theme="dark"] .card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.45)}
           <option value="price_desc">Sort: Price High–Low</option>
         </select>
       </div>
-      <div class="results-count" id="results-count">Loading…</div>
+      <!-- gallery-results-count -->
+      <div class="results-count" id="results-count">1,318 of 1,318 miniatures</div>
+<!-- /gallery-results-count -->
     </div>
 
     <div class="breadcrumb" id="breadcrumb">All Miniatures</div>
@@ -362,7 +427,301 @@ html[data-theme="dark"] .card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.45)}
 <!-- /gallery-intro -->
 
     <div class="grid-container">
-      <div class="grid" id="product-grid"><div class="loading">Loading miniatures</div></div>
+      <!-- gallery-grid -->
+      <div class="grid" id="product-grid" data-prerendered-cursor="38" data-prerendered-total="1318">
+<div class="date-group-header"><span class="date-group-label">December 2026</span><span class="date-group-count">15 miniatures</span></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/smg-team-siberian-phantom-soviet-weird-war-899286/" aria-label="SMG Team | Siberian Phantom | Soviet Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/899286/9e96e998612fdebfa11e.webp" width="720" height="720" alt="SMG Team | Siberian Phantom | Soviet Weird War" loading="eager" fetchpriority="high" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 Soviet</div>
+      <div class="card-name"><a href="/products/smg-team-siberian-phantom-soviet-weird-war-899286/">SMG Team | Siberian Phantom | Soviet Weird War</a></div>
+      <div class="card-date">Dec 17, 2026</div>
+      <div class="card-footer"><span class="card-price">$12.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-smg-team-siberian-phantom-soviet-weird-war-899286" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/rpg-team-siberian-phantom-soviet-weird-war-899283/" aria-label="RPG Team | Siberian Phantom | Soviet Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/899283/89ee40e103b6f56041aa.webp" width="720" height="720" alt="RPG Team | Siberian Phantom | Soviet Weird War" loading="eager" fetchpriority="high" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 Soviet</div>
+      <div class="card-name"><a href="/products/rpg-team-siberian-phantom-soviet-weird-war-899283/">RPG Team | Siberian Phantom | Soviet Weird War</a></div>
+      <div class="card-date">Dec 17, 2026</div>
+      <div class="card-footer"><span class="card-price">$6.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-rpg-team-siberian-phantom-soviet-weird-war-899283" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/nco-a-siberian-phantom-soviet-weird-war-899274/" aria-label="NCO - A | Siberian Phantom | Soviet Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/899274/eb6feb000c4036ebf0ca.webp" width="720" height="720" alt="NCO - A | Siberian Phantom | Soviet Weird War" loading="eager" fetchpriority="high" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 Soviet</div>
+      <div class="card-name"><a href="/products/nco-a-siberian-phantom-soviet-weird-war-899274/">NCO - A | Siberian Phantom | Soviet Weird War</a></div>
+      <div class="card-date">Dec 17, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-nco-a-siberian-phantom-soviet-weird-war-899274" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/nco-b-siberian-phantom-soviet-weird-war-899262/" aria-label="NCO - B | Siberian Phantom | Soviet Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/899262/3c5e186fe22e7fcdc1be.webp" width="720" height="720" alt="NCO - B | Siberian Phantom | Soviet Weird War" loading="eager" fetchpriority="high" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 Soviet</div>
+      <div class="card-name"><a href="/products/nco-b-siberian-phantom-soviet-weird-war-899262/">NCO - B | Siberian Phantom | Soviet Weird War</a></div>
+      <div class="card-date">Dec 17, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-nco-b-siberian-phantom-soviet-weird-war-899262" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/assault-rifle-team-siberian-phantom-soviet-weird-war-899214/" aria-label="Assault Rifle Team | Siberian Phantom | Soviet Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/899214/9b1962f5a4c8b7dd388e.webp" width="720" height="720" alt="Assault Rifle Team | Siberian Phantom | Soviet Weird War" loading="eager" fetchpriority="high" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 Soviet</div>
+      <div class="card-name"><a href="/products/assault-rifle-team-siberian-phantom-soviet-weird-war-899214/">Assault Rifle Team | Siberian Phantom | Soviet Weird War</a></div>
+      <div class="card-date">Dec 17, 2026</div>
+      <div class="card-footer"><span class="card-price">$12.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-assault-rifle-team-siberian-phantom-soviet-weird-war-899214" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/krepost-class-super-heavy-walker-soviet-weird-war-899193/" aria-label="Krepost Class - Super Heavy Walker | Soviet Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/899193/a7b4a1ac6c9b730607b8.webp" width="640" height="640" alt="Krepost Class - Super Heavy Walker | Soviet Weird War" loading="eager" fetchpriority="high" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 Soviet</div>
+      <div class="card-name"><a href="/products/krepost-class-super-heavy-walker-soviet-weird-war-899193/">Krepost Class - Super Heavy Walker | Soviet Weird War</a></div>
+      <div class="card-date">Dec 17, 2026</div>
+      <div class="card-footer"><span class="card-price">$20.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-krepost-class-super-heavy-walker-soviet-weird-war-899193" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/pike-maids-spanish-maid-at-arms-887766/" aria-label="Pike Maids | Spanish Maid at Arms details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/887766/d6f2b992d8831657dfaa.webp" width="720" height="720" alt="Pike Maids | Spanish Maid at Arms" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Spanish Maid at Arms</div>
+      <div class="card-name"><a href="/products/pike-maids-spanish-maid-at-arms-887766/">Pike Maids | Spanish Maid at Arms</a></div>
+      <div class="card-date">Dec 4, 2026</div>
+      <div class="card-footer"><span class="card-price">$20.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-pike-maids-spanish-maid-at-arms-887766" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/carmella-personal-maid-escort-spanish-maid-at-arms-887508/" aria-label="Carmella - Personal Maid Escort | Spanish Maid at Arms details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/887508/1a7cf526f3df038283f3.webp" width="720" height="720" alt="Carmella - Personal Maid Escort | Spanish Maid at Arms" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Spanish Maid at Arms</div>
+      <div class="card-name"><a href="/products/carmella-personal-maid-escort-spanish-maid-at-arms-887508/">Carmella - Personal Maid Escort | Spanish Maid at Arms</a></div>
+      <div class="card-date">Dec 4, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-carmella-personal-maid-escort-spanish-maid-at-arms-887508" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/lady-lucia-heiress-spanish-maid-at-arms-887502/" aria-label="Lady Lucia | Heiress | Spanish Maid at Arms details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/887502/261e74cc8f994d90bece.webp" width="720" height="720" alt="Lady Lucia | Heiress | Spanish Maid at Arms" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Spanish Maid at Arms</div>
+      <div class="card-name"><a href="/products/lady-lucia-heiress-spanish-maid-at-arms-887502/">Lady Lucia | Heiress | Spanish Maid at Arms</a></div>
+      <div class="card-date">Dec 4, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-lady-lucia-heiress-spanish-maid-at-arms-887502" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/morion-helmet-head-spanish-maid-at-arms-887490/" aria-label="Morion Helmet - Head | Spanish Maid at Arms details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/887490/f42d46e0a8e7dbec4a0c.webp" width="720" height="720" alt="Morion Helmet - Head | Spanish Maid at Arms" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Spanish Maid at Arms</div>
+      <div class="card-name"><a href="/products/morion-helmet-head-spanish-maid-at-arms-887490/">Morion Helmet - Head | Spanish Maid at Arms</a></div>
+      <div class="card-date">Dec 4, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-morion-helmet-head-spanish-maid-at-arms-887490" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/cat-ears-head-spanish-maid-at-arms-887487/" aria-label="Cat Ears - Head | Spanish Maid at Arms details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/887487/d5778f77f98a334b27ae.webp" width="720" height="720" alt="Cat Ears - Head | Spanish Maid at Arms" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Spanish Maid at Arms</div>
+      <div class="card-name"><a href="/products/cat-ears-head-spanish-maid-at-arms-887487/">Cat Ears - Head | Spanish Maid at Arms</a></div>
+      <div class="card-date">Dec 4, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-cat-ears-head-spanish-maid-at-arms-887487" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/bunny-ears-head-spanish-maid-at-arms-887463/" aria-label="Bunny Ears - Head | Spanish Maid at Arms details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/887463/bf14c5c11d6e4f37ffd4.webp" width="720" height="720" alt="Bunny Ears - Head | Spanish Maid at Arms" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Spanish Maid at Arms</div>
+      <div class="card-name"><a href="/products/bunny-ears-head-spanish-maid-at-arms-887463/">Bunny Ears - Head | Spanish Maid at Arms</a></div>
+      <div class="card-date">Dec 4, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-bunny-ears-head-spanish-maid-at-arms-887463" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/command-group-spanish-maid-at-arms-887448/" aria-label="Command Group | Spanish Maid at Arms details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/887448/bb5d735c73a84a6204ed.webp" width="720" height="720" alt="Command Group | Spanish Maid at Arms" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Spanish Maid at Arms</div>
+      <div class="card-name"><a href="/products/command-group-spanish-maid-at-arms-887448/">Command Group | Spanish Maid at Arms</a></div>
+      <div class="card-date">Dec 4, 2026</div>
+      <div class="card-footer"><span class="card-price">$9.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-command-group-spanish-maid-at-arms-887448" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/october-2026-fantasy-release-spanish-maid-at-arms-879779/" aria-label="October 2026 Fantasy Release - Spanish Maid at Arms details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/879779/893b436f9ef19aad7808.webp" width="720" height="720" alt="October 2026 Fantasy Release - Spanish Maid at Arms" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Fantasy Bundle Set Collection</div>
+      <div class="card-name"><a href="/products/october-2026-fantasy-release-spanish-maid-at-arms-879779/">October 2026 Fantasy Release - Spanish Maid at Arms</a></div>
+      <div class="card-date">Dec 4, 2026</div>
+      <div class="card-footer"><span class="card-price">$50.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-october-2026-fantasy-release-spanish-maid-at-arms-879779" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/november-2026-sci-fi-release-soviet-army-885639/" aria-label="November 2026 Sci-Fi Release - Soviet Army details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/885639/13278f144cf68855c025.webp" width="720" height="720" alt="November 2026 Sci-Fi Release - Soviet Army" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">SCI-FI Bundle Set Collection</div>
+      <div class="card-name"><a href="/products/november-2026-sci-fi-release-soviet-army-885639/">November 2026 Sci-Fi Release - Soviet Army</a></div>
+      <div class="card-date">Dec 1, 2026</div>
+      <div class="card-footer"><span class="card-price">$50.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-november-2026-sci-fi-release-soviet-army-885639" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="date-group-header"><span class="date-group-label">November 2026</span><span class="date-group-count">42 miniatures</span></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/night-stalker-smg-team-german-weird-war-night-stalkers-876352/" aria-label="Night Stalker - SMG Team | German Weird War | Night Stalkers details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876352/3ec848f87d7b8c82e4df.webp" width="720" height="720" alt="Night Stalker - SMG Team | German Weird War | Night Stalkers" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/night-stalker-smg-team-german-weird-war-night-stalkers-876352/">Night Stalker - SMG Team | German Weird War | Night Stalkers</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$9.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-night-stalker-smg-team-german-weird-war-night-stalkers-876352" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/night-stalker-panzerfaust-german-weird-war-night-stalkers-876351/" aria-label="Night Stalker - Panzerfaust | German Weird War | Night Stalkers details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876351/bb7e045b31efdca5e7c1.webp" width="720" height="720" alt="Night Stalker - Panzerfaust | German Weird War | Night Stalkers" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/night-stalker-panzerfaust-german-weird-war-night-stalkers-876351/">Night Stalker - Panzerfaust | German Weird War | Night Stalkers</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$3.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-night-stalker-panzerfaust-german-weird-war-night-stalkers-876351" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/night-stalker-nco-german-weird-war-night-stalkers-876350/" aria-label="Night Stalker - NCO | German Weird War | Night Stalkers details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876350/187363a4a98730a4e478.webp" width="720" height="720" alt="Night Stalker - NCO | German Weird War | Night Stalkers" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/night-stalker-nco-german-weird-war-night-stalkers-876350/">Night Stalker - NCO | German Weird War | Night Stalkers</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-night-stalker-nco-german-weird-war-night-stalkers-876350" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/night-stalker-lmg-team-german-weird-war-night-stalkers-876348/" aria-label="Night Stalker - LMG Team | German Weird War | Night Stalkers details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876348/3f913d40497648188e39.webp" width="720" height="720" alt="Night Stalker - LMG Team | German Weird War | Night Stalkers" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/night-stalker-lmg-team-german-weird-war-night-stalkers-876348/">Night Stalker - LMG Team | German Weird War | Night Stalkers</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$9.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-night-stalker-lmg-team-german-weird-war-night-stalkers-876348" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/night-stalker-assault-rifle-team-german-weird-war-night-stalkers-876346/" aria-label="Night Stalker - Assault Rifle Team | German Weird War | Night Stalkers details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876346/a435cdf2e49f4cfd78d9.webp" width="720" height="720" alt="Night Stalker - Assault Rifle Team | German Weird War | Night Stalkers" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/night-stalker-assault-rifle-team-german-weird-war-night-stalkers-876346/">Night Stalker - Assault Rifle Team | German Weird War | Night Stalkers</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$6.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-night-stalker-assault-rifle-team-german-weird-war-night-stalkers-876346" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/luftwaffe-officer-c-at-ease-german-weird-war-luftwaffe-high-command-876345/" aria-label="Luftwaffe Officer C - At Ease | German Weird War | Luftwaffe High Command details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876345/c79b869801dbc6f0593d.webp" width="720" height="720" alt="Luftwaffe Officer C - At Ease | German Weird War | Luftwaffe High Command" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/luftwaffe-officer-c-at-ease-german-weird-war-luftwaffe-high-command-876345/">Luftwaffe Officer C - At Ease | German Weird War | Luftwaffe High Command</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-luftwaffe-officer-c-at-ease-german-weird-war-luftwaffe-high-command-876345" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/luftwaffe-officer-b-staff-officer-german-weird-war-luftwaffe-high-command-876344/" aria-label="Luftwaffe Officer B - Staff Officer | German Weird War | Luftwaffe High Command details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876344/ec112c070532fbc6b73e.webp" width="720" height="720" alt="Luftwaffe Officer B - Staff Officer | German Weird War | Luftwaffe High Command" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/luftwaffe-officer-b-staff-officer-german-weird-war-luftwaffe-high-command-876344/">Luftwaffe Officer B - Staff Officer | German Weird War | Luftwaffe High Command</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-luftwaffe-officer-b-staff-officer-german-weird-war-luftwaffe-high-command-876344" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/luftwaffe-officer-a-pistol-german-weird-war-luftwaffe-high-command-876343/" aria-label="Luftwaffe Officer A - Pistol | German Weird War | Luftwaffe High Command details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876343/faed4d013a35c70ae2ce.webp" width="720" height="720" alt="Luftwaffe Officer A - Pistol | German Weird War | Luftwaffe High Command" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/luftwaffe-officer-a-pistol-german-weird-war-luftwaffe-high-command-876343/">Luftwaffe Officer A - Pistol | German Weird War | Luftwaffe High Command</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-luftwaffe-officer-a-pistol-german-weird-war-luftwaffe-high-command-876343" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/luftwaffe-general-german-weird-war-luftwaffe-high-command-876341/" aria-label="Luftwaffe General | German Weird War | Luftwaffe High Command details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876341/55d8f348ee85ebd049f0.webp" width="720" height="720" alt="Luftwaffe General | German Weird War | Luftwaffe High Command" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/luftwaffe-general-german-weird-war-luftwaffe-high-command-876341/">Luftwaffe General | German Weird War | Luftwaffe High Command</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-luftwaffe-general-german-weird-war-luftwaffe-high-command-876341" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/luftwaffe-flying-saucer-twin-cannon-german-weird-war-luftwaffe-876339/" aria-label="Luftwaffe Flying Saucer - Twin Cannon | German Weird War | Luftwaffe details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876339/7b9937ef37af3d0bd82f.webp" width="720" height="720" alt="Luftwaffe Flying Saucer - Twin Cannon | German Weird War | Luftwaffe" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/luftwaffe-flying-saucer-twin-cannon-german-weird-war-luftwaffe-876339/">Luftwaffe Flying Saucer - Twin Cannon | German Weird War | Luftwaffe</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$12.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-luftwaffe-flying-saucer-twin-cannon-german-weird-war-luftwaffe-876339" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/luftwaffe-female-auxiliary-d-smg-german-weird-war-luftwaffe-high-command-876336/" aria-label="Luftwaffe Female Auxiliary D - SMG | German Weird War | Luftwaffe High Command details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876336/8ee47dc5c9724f8a9b20.webp" width="720" height="720" alt="Luftwaffe Female Auxiliary D - SMG | German Weird War | Luftwaffe High Command" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/luftwaffe-female-auxiliary-d-smg-german-weird-war-luftwaffe-high-command-876336/">Luftwaffe Female Auxiliary D - SMG | German Weird War | Luftwaffe High Command</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-luftwaffe-female-auxiliary-d-smg-german-weird-war-luftwaffe-high-command-876336" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/luftwaffe-female-auxiliary-c-pistol-german-weird-war-luftwaffe-high-command-876334/" aria-label="Luftwaffe Female Auxiliary C - Pistol | German Weird War | Luftwaffe High Command details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876334/67691e676d90629f378d.webp" width="720" height="720" alt="Luftwaffe Female Auxiliary C - Pistol | German Weird War | Luftwaffe High Command" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/luftwaffe-female-auxiliary-c-pistol-german-weird-war-luftwaffe-high-command-876334/">Luftwaffe Female Auxiliary C - Pistol | German Weird War | Luftwaffe High Command</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-luftwaffe-female-auxiliary-c-pistol-german-weird-war-luftwaffe-high-command-876334" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/luftwaffe-female-auxiliary-b-dossier-german-weird-war-luftwaffe-high-command-876332/" aria-label="Luftwaffe Female Auxiliary B - Dossier | German Weird War | Luftwaffe High Command details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876332/52e41c69d218b49cfb9e.webp" width="720" height="720" alt="Luftwaffe Female Auxiliary B - Dossier | German Weird War | Luftwaffe High Command" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/luftwaffe-female-auxiliary-b-dossier-german-weird-war-luftwaffe-high-command-876332/">Luftwaffe Female Auxiliary B - Dossier | German Weird War | Luftwaffe High Command</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-luftwaffe-female-auxiliary-b-dossier-german-weird-war-luftwaffe-high-command-876332" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/luftwaffe-female-auxiliary-a-shoulder-bag-german-weird-war-luftwaffe-high-command-876330/" aria-label="Luftwaffe Female Auxiliary A - Shoulder Bag | German Weird War | Luftwaffe High Command details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876330/e99ab7af90542b0dbffe.webp" width="720" height="720" alt="Luftwaffe Female Auxiliary A - Shoulder Bag | German Weird War | Luftwaffe High Command" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">WW2 German Army</div>
+      <div class="card-name"><a href="/products/luftwaffe-female-auxiliary-a-shoulder-bag-german-weird-war-luftwaffe-high-command-876330/">Luftwaffe Female Auxiliary A - Shoulder Bag | German Weird War | Luftwaffe High Command</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-luftwaffe-female-auxiliary-a-shoulder-bag-german-weird-war-luftwaffe-high-command-876330" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/alien-ufo-fighter-alien-invader-luftwaffe-high-command-german-weird-war-876327/" aria-label="Alien UFO - Fighter | Alien Invader | Luftwaffe High Command | German Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876327/2c7f2b7354862257485f.webp" width="720" height="720" alt="Alien UFO - Fighter | Alien Invader | Luftwaffe High Command | German Weird War" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Scifi</div>
+      <div class="card-name"><a href="/products/alien-ufo-fighter-alien-invader-luftwaffe-high-command-german-weird-war-876327/">Alien UFO - Fighter | Alien Invader | Luftwaffe High Command | German Weird War</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$6.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-alien-ufo-fighter-alien-invader-luftwaffe-high-command-german-weird-war-876327" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/alien-sentry-rifle-alien-invader-luftwaffe-high-command-german-weird-war-876326/" aria-label="Alien Sentry - Rifle | Alien Invader | Luftwaffe High Command | German Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876326/2749f9bd0326cca59c0e.webp" width="720" height="720" alt="Alien Sentry - Rifle | Alien Invader | Luftwaffe High Command | German Weird War" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Scifi</div>
+      <div class="card-name"><a href="/products/alien-sentry-rifle-alien-invader-luftwaffe-high-command-german-weird-war-876326/">Alien Sentry - Rifle | Alien Invader | Luftwaffe High Command | German Weird War</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$8.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-alien-sentry-rifle-alien-invader-luftwaffe-high-command-german-weird-war-876326" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/alien-escort-pistol-alien-invader-luftwaffe-high-command-german-weird-war-876325/" aria-label="Alien Escort - Pistol | Alien Invader | Luftwaffe High Command | German Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876325/21852afa46a51c7897a8.webp" width="720" height="720" alt="Alien Escort - Pistol | Alien Invader | Luftwaffe High Command | German Weird War" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Scifi</div>
+      <div class="card-name"><a href="/products/alien-escort-pistol-alien-invader-luftwaffe-high-command-german-weird-war-876325/">Alien Escort - Pistol | Alien Invader | Luftwaffe High Command | German Weird War</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$6.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-alien-escort-pistol-alien-invader-luftwaffe-high-command-german-weird-war-876325" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/alien-diplomatic-translator-alien-invader-luftwaffe-high-command-german-weird-war-876321/" aria-label="Alien Diplomatic Translator | Alien Invader | Luftwaffe High Command | German Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876321/0c4cc829b03527d3ca42.webp" width="720" height="720" alt="Alien Diplomatic Translator | Alien Invader | Luftwaffe High Command | German Weird War" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Scifi</div>
+      <div class="card-name"><a href="/products/alien-diplomatic-translator-alien-invader-luftwaffe-high-command-german-weird-war-876321/">Alien Diplomatic Translator | Alien Invader | Luftwaffe High Command | German Weird War</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-alien-diplomatic-translator-alien-invader-luftwaffe-high-command-german-weird-war-876321" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/alien-ambassador-orb-staff-alien-invader-luftwaffe-high-command-german-weird-war-876317/" aria-label="Alien Ambassador - Orb Staff | Alien Invader | Luftwaffe High Command | German Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/876317/736c512abc6c66a772b0.webp" width="720" height="720" alt="Alien Ambassador - Orb Staff | Alien Invader | Luftwaffe High Command | German Weird War" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">Scifi</div>
+      <div class="card-name"><a href="/products/alien-ambassador-orb-staff-alien-invader-luftwaffe-high-command-german-weird-war-876317/">Alien Ambassador - Orb Staff | Alien Invader | Luftwaffe High Command | German Weird War</a></div>
+      <div class="card-date">Nov 11, 2026</div>
+      <div class="card-footer"><span class="card-price">$5.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-alien-ambassador-orb-staff-alien-invader-luftwaffe-high-command-german-weird-war-876317" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/october-2026-sci-fi-release-german-luftwaffe-command-alien-invaders-870586/" aria-label="October 2026 Sci-Fi Release - German Luftwaffe Command &amp; Alien Invaders details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/870586/f21365af14143eef4597.webp" width="720" height="720" alt="October 2026 Sci-Fi Release - German Luftwaffe Command &amp; Alien Invaders" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div></div></a>
+    <div class="card-body">
+      <div class="card-collection">SCI-FI Bundle Set Collection</div>
+      <div class="card-name"><a href="/products/october-2026-sci-fi-release-german-luftwaffe-command-alien-invaders-870586/">October 2026 Sci-Fi Release - German Luftwaffe Command &amp; Alien Invaders</a></div>
+      <div class="card-date">Nov 10, 2026</div>
+      <div class="card-footer"><span class="card-price">$94.00</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-october-2026-sci-fi-release-german-luftwaffe-command-alien-invaders-870586" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+<div class="card ssr-card">
+    <a class="card-media-link" href="/products/head-medium-armored-infantry-japanese-weird-war-873858/" aria-label="Head - Medium Armored Infantry | Japanese Weird War details"><div class="card-img-wrap"><img class="card-img" src="/assets/products/873858/70ae08e41cd9efcdd877.webp" width="720" height="720" alt="Head - Medium Armored Infantry | Japanese Weird War" loading="lazy" decoding="async"><div class="card-placeholder" style="display:none">⚔</div><span class="free-badge">Free</span></div></a>
+    <div class="card-body">
+      <div class="card-collection">FREE STL</div>
+      <div class="card-name"><a href="/products/head-medium-armored-infantry-japanese-weird-war-873858/">Head - Medium Armored Infantry | Japanese Weird War</a></div>
+      <div class="card-date">Nov 6, 2026</div>
+      <div class="card-footer"><span class="card-price free">FREE</span><a class="mmf-btn" href="https://www.myminifactory.com/object/3d-print-head-medium-armored-infantry-japanese-weird-war-873858" target="_blank" rel="noopener">Get STL</a></div>
+    </div></div>
+      </div>
+      <noscript><p class="noscript-note">Showing the 36 newest miniatures. Enable JavaScript to search and filter all 1,318 miniatures, or <a href="/factions/">browse all factions</a>.</p></noscript>
+<!-- /gallery-grid -->
     </div>
   </div>
 </div>
@@ -489,9 +848,29 @@ function init() {
   const cols = [...new Set(allProducts.map(p=>p.collection).filter(Boolean))].sort();
   document.getElementById("total-count").textContent = allProducts.length.toLocaleString();
   document.getElementById("collection-count").textContent = cols.length;
-  buildSidebar();
+  const sidebarCats = document.getElementById("sidebar-cats");
+  if (!sidebarCats || !sidebarCats.children.length) buildSidebar();
   renderTabs();
-  applyFilters();
+  if (!hydratePrerenderedGrid()) applyFilters();
+}
+
+function hydratePrerenderedGrid() {
+  const grid = document.getElementById("product-grid");
+  const searchEl = document.getElementById("search-input");
+  const sortEl = document.getElementById("sort-select");
+  if (!grid || activeCategory !== "All" || activeCollection !== "All") return false;
+  if ((searchEl && searchEl.value) || (sortEl && sortEl.value !== "newest")) return false;
+  const cursor = parseInt(grid.dataset.prerenderedCursor || "", 10);
+  const total = parseInt(grid.dataset.prerenderedTotal || "", 10);
+  if (!cursor || total !== allProducts.length) return false;
+  const results = allProducts.slice().sort((a, b) => new Date(b.published_at||0) - new Date(a.published_at||0));
+  const flatItems = buildGroupedFlatList(results);
+  if (cursor > flatItems.length) return false;
+  document.getElementById("results-count").textContent =
+    `${results.length.toLocaleString()} of ${allProducts.length.toLocaleString()} miniatures`;
+  renderState = { items: flatItems, cursor };
+  updateLoadMoreSentinel();
+  return true;
 }
 
 function buildSidebar() {
@@ -635,6 +1014,12 @@ const MID_CTA = `<div class="gallery-cta-banner">
     img.style.display = "none";
     if (img.nextElementSibling) img.nextElementSibling.style.display = "flex";
   }, true);
+  grid.querySelectorAll("img.card-img").forEach(function(img){
+    if (img.complete && img.naturalWidth === 0) {
+      img.style.display = "none";
+      if (img.nextElementSibling) img.nextElementSibling.style.display = "flex";
+    }
+  });
 })();
 
 // ---- Batched rendering: build/append the grid in chunks instead of one
@@ -706,8 +1091,8 @@ function buildGroupedFlatList(products) {
   const groupOrder = [];
   products.forEach(p => {
     const d = p.published_at ? new Date(p.published_at) : null;
-    const key = d ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}` : "Unknown";
-    const label = d ? d.toLocaleDateString('en-US',{year:'numeric',month:'long'}) : "Unknown Date";
+    const key = d && !isNaN(d) ? `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}` : "Unknown";
+    const label = d && !isNaN(d) ? d.toLocaleDateString('en-US',{year:'numeric',month:'long',timeZone:'UTC'}) : "Unknown Date";
     if (!groups[key]) { groups[key] = { label, items: [] }; groupOrder.push(key); }
     groups[key].items.push(p);
   });
@@ -737,7 +1122,7 @@ function buildCard(p, i) {
   const url = p.url || "https://www.myminifactory.com/stores/kyoushuneko";
   const detail = p.product_path || "";
   const media = `<div class="card-img-wrap">${imgEl}${ph}${badge}</div>`;
-  const dateStr = p.published_at ? new Date(p.published_at).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}) : "";
+  const dateStr = p.published_at ? new Date(p.published_at).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}) : "";
   const dateTag = dateStr ? `<div class="card-date">${dateStr}</div>` : "";
   return `<div class="card" style="animation-delay:${Math.min(i*.02,.5)}s">
     ${detail ? `<a class="card-media-link" href="${esc(detail)}" aria-label="${esc(p.name)} details">${media}</a>` : media}
