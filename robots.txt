@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /scripts/
+Disallow: /gallery/?q=
 Sitemap: https://www.kyoushuneko.com/sitemap.xml

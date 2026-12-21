@@ -978,7 +978,7 @@ def render_product(
     tags_html = ""
     if display_tags:
         tag_links = "".join(
-            f'<a class="product-tag" href="/gallery/?q={quote_plus(tag)}">{escape(tag)}</a>'
+            f'<a class="product-tag" href="/gallery/?q={quote_plus(tag)}" rel="nofollow">{escape(tag)}</a>'
             for tag in display_tags
         )
         tags_html = (

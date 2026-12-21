@@ -1036,7 +1036,7 @@ A new, usable army release lands every month.</p>
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(
-        f"User-agent: *\nDisallow: /scripts/\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
+        f"User-agent: *\nDisallow: /scripts/\nDisallow: /gallery/?q=\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8", newline="\n")
 
     print(f"SEO pages: hub + {len(pages)} collection pages + {len(product_pages)} product pages, sitemap with {len(urls)} URLs")
 
