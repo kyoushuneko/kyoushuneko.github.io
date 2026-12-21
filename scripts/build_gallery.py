@@ -16,6 +16,7 @@ Exit codes: 0 = updated or no change, 1 = safety stop / error.
 """
 import argparse
 import csv
+from datetime import datetime, timezone
 import html as html_lib
 import json
 import os
@@ -41,6 +42,34 @@ OG_IMAGE_ALT = (
     "feudal Japanese Fantasy, and Grimdark Sci-Fi miniatures"
 )
 ITEM_LIST_LIMIT = 36
+PRERENDER_CARDS = 36
+
+CATEGORY_MAP = {
+    "Free STL": ["FREE STL"],
+    "WW2": [
+        "WW2 Finland", "WW2 Soviet", "WW2 German Army", "WW2 Australia",
+        "WW2 Imperial Japan", "WW2 Chinese NRA / Nationalists", "WW2 Great Britain",
+        "WW2 USA", "WW2 India", "WW2 Papuan New Guinea", "WW2 British Commonwealth",
+    ],
+    "Fantasy": [
+        "Japanese Samurai Army (9th Age / WP)", "Chinese Cathay (9th age/ WP)",
+        "Araby (9th age/ WP)", "Dwarf Army (9th Age / WP)",
+        "High Elves Army (9th age / WP)", "Gaelic Wood Elf Army (9th Age / WP)",
+        "Vampire Army (9th age / WP)", "Amazon (9th age/ WP)",
+        "Krishnev Army (9th Age / WP)", "Krizhnev Army", "Japanese Dwarf Army",
+        "Dungeons and Dragons", "Roman Orc Legion", "Green Skins Army",
+        "Ordo Luminis", "Vikings Historical", "Sky Dwarves", "Spanish Maid at Arms",
+    ],
+    "Sci-Fi": [
+        "Scifi", "Cyberpunk Squat Dwarves (Grimdark)",
+        "Sikh Desert Raiders (Grimdark)", "Shi Gun-Tai Death Korps (Grimdark)",
+        "Cyberpunk Green Skins (Grimdark)",
+    ],
+    "Historical": ["Mongol Horde"],
+    "Modern Warfare": ["Rusian Modern Warfare", "Russian Modern Warfare"],
+    "Anime Fan Art": ["Anime Fanart", "Anime Fan Art", "anime-fanart"],
+    "Bundles": ["SCI-FI Bundle Set Collection", "Fantasy Bundle Set Collection"],
+}
 
 FIELDS = ["name", "url", "category", "price", "image_url",
           "is_free", "published_at", "tags", "collection", "currency"]
@@ -174,6 +203,177 @@ def build_gallery_intro(products):
     )
 
 
+def parse_published_at(value):
+    text = (value or "").strip()
+    if not text:
+        return None
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def normalized_collection(product):
+    col, cat = normalize_release_bundle(
+        product.get("name"), product.get("collection"), product.get("category")
+    )
+    return col, cat
+
+
+def build_gallery_stats_and_sidebar(products):
+    cat_map = {cat: list(cols) for cat, cols in CATEGORY_MAP.items()}
+    col_to_cat = {col: cat for cat, cols in cat_map.items() for col in cols}
+    present_cols = set()
+    for p in products:
+        col, cat = normalized_collection(p)
+        if not col:
+            continue
+        present_cols.add(col)
+        if col not in col_to_cat:
+            target_cat = cat or "Other"
+            cat_map.setdefault(target_cat, []).append(col)
+            col_to_cat[col] = target_cat
+
+    stats_html = (
+        f'    <div class="sidebar-stats"><b id="total-count">{len(products):,}</b> miniatures '
+        f'· <b id="collection-count">{len(present_cols)}</b> collections</div>'
+    )
+
+    sections = []
+    for cat, cols in cat_map.items():
+        cat_cols = [c for c in cols if c in present_cols]
+        if not cat_cols:
+            continue
+        cat_js = cat.replace("\\", "\\\\").replace("'", "\\'")
+        col_buttons = "".join(
+            f'<button class="sidebar-col" onclick="setCollection(\'{esc(c.replace(chr(92), chr(92)*2).replace(chr(39), chr(92)+chr(39)))}\',this)" '
+            f'data-col="{esc(c)}">{esc(c)}</button>'
+            for c in cat_cols
+        )
+        sections.append(
+            '<div class="sidebar-section">\n'
+            f'      <button class="sidebar-cat" onclick="toggleCat(this,\'{esc(cat_js)}\')" data-cat="{esc(cat)}">\n'
+            f'        {esc(cat)} <span class="arrow">›</span>\n'
+            '      </button>\n'
+            '      <div class="sidebar-collections">\n'
+            f'        {col_buttons}\n'
+            '      </div>\n'
+            '    </div>'
+        )
+    sidebar_html = f'    <div id="sidebar-cats">{"".join(sections)}</div>'
+    results_html = (
+        f'      <div class="results-count" id="results-count">'
+        f'{len(products):,} of {len(products):,} miniatures</div>'
+    )
+    return stats_html, sidebar_html, results_html
+
+
+def render_ssr_card(p, idx):
+    price_val = 0.0
+    try:
+        price_val = float(p.get("price") or 0)
+    except ValueError:
+        price_val = 0.0
+    is_free = str(p.get("is_free") or "").lower() == "true" or price_val == 0.0
+    price_html = (
+        '<span class="card-price free">FREE</span>'
+        if is_free
+        else f'<span class="card-price">${price_val:.2f}</span>'
+    )
+    w = p.get("w") or 720
+    h = p.get("h") or 720
+    load_attr = 'loading="eager" fetchpriority="high"' if idx < 6 else 'loading="lazy"'
+    display_name = public_name(p.get("name"))
+    img_url = p.get("image_url") or ""
+    img_el = (
+        f'<img class="card-img" src="{esc(img_url)}" width="{w}" height="{h}" '
+        f'alt="{esc(display_name)}" {load_attr} decoding="async">'
+        if img_url
+        else ""
+    )
+    ph = f'<div class="card-placeholder" style="{"display:none" if img_url else ""}">⚔</div>'
+    badge = '<span class="free-badge">Free</span>' if is_free else ""
+    url = p.get("url") or "https://www.myminifactory.com/stores/kyoushuneko"
+    detail = p.get("product_path") or ""
+    media = f'<div class="card-img-wrap">{img_el}{ph}{badge}</div>'
+    dt = parse_published_at(p.get("published_at"))
+    date_tag = f'<div class="card-date">{dt.strftime("%b")} {dt.day}, {dt.year}</div>' if dt else ""
+    col, _ = normalized_collection(p)
+    col_label = col or "Uncategorized"
+    media_html = (
+        f'<a class="card-media-link" href="{esc(detail)}" aria-label="{esc(display_name)} details">{media}</a>'
+        if detail
+        else media
+    )
+    name_html = f'<a href="{esc(detail)}">{esc(display_name)}</a>' if detail else esc(display_name)
+    return (
+        '<div class="card ssr-card">\n'
+        f'    {media_html}\n'
+        '    <div class="card-body">\n'
+        f'      <div class="card-collection">{esc(col_label)}</div>\n'
+        f'      <div class="card-name">{name_html}</div>\n'
+        f'      {date_tag}\n'
+        f'      <div class="card-footer">{price_html}<a class="mmf-btn" href="{esc(url)}" target="_blank" rel="noopener">Get STL</a></div>\n'
+        '    </div></div>'
+    )
+
+
+def build_gallery_grid(products, card_limit=PRERENDER_CARDS):
+    groups = {}
+    group_order = []
+    for p in products:
+        dt = parse_published_at(p.get("published_at"))
+        key = f"{dt.year}-{dt.month:02d}" if dt else "Unknown"
+        label = f"{dt.strftime('%B')} {dt.year}" if dt else "Unknown Date"
+        if key not in groups:
+            groups[key] = {"label": label, "items": []}
+            group_order.append(key)
+        groups[key]["items"].append(p)
+
+    flat = []
+    global_idx = 0
+    for key in group_order:
+        grp = groups[key]
+        flat.append(("header", grp["label"], len(grp["items"])))
+        for p in grp["items"]:
+            flat.append(("card", p, global_idx))
+            global_idx += 1
+
+    rendered = []
+    cards_emitted = 0
+    cursor = 0
+    for item in flat:
+        if cards_emitted >= card_limit:
+            break
+        if item[0] == "header":
+            _, label, count = item
+            suffix = "" if count == 1 else "s"
+            rendered.append(
+                f'<div class="date-group-header"><span class="date-group-label">{esc(label)}</span>'
+                f'<span class="date-group-count">{count} miniature{suffix}</span></div>'
+            )
+        else:
+            _, p, idx = item
+            rendered.append(render_ssr_card(p, idx))
+            cards_emitted += 1
+        cursor += 1
+
+    total = len(products)
+    grid_html = (
+        f'      <div class="grid" id="product-grid" '
+        f'data-prerendered-cursor="{cursor}" data-prerendered-total="{total}">\n'
+        + "\n".join(rendered)
+        + "\n      </div>\n"
+        f'      <noscript><p class="noscript-note">Showing the {cards_emitted} newest miniatures. '
+        f'Enable JavaScript to search and filter all {total:,} miniatures, or '
+        f'<a href="/factions/">browse all factions</a>.</p></noscript>'
+    )
+    return grid_html
+
+
 def load_current(html: str):
     m = PATTERN.search(html)
     if not m:
@@ -253,7 +453,15 @@ def main():
             if dims and dims != (720, 720):
                 p["w"], p["h"] = dims
             deduped.append(p)
-    new = sorted(deduped, key=lambda p: p["published_at"], reverse=True)
+    new = sorted(
+        deduped,
+        key=lambda p: (
+            parse_published_at(p["published_at"]).timestamp()
+            if parse_published_at(p["published_at"])
+            else 0.0
+        ),
+        reverse=True,
+    )
 
     added = [p["name"] for p in new if p["url"] not in old_by_url]
     new_urls = {p["url"] for p in new}
@@ -262,9 +470,14 @@ def main():
     data = json.dumps(new, ensure_ascii=False).replace("<", "\\u003c")
     updated = html[:m.start(2)] + data + html[m.end(2):]
     title, desc, meta_html = build_gallery_meta(new)
+    stats_html, sidebar_html, results_html = build_gallery_stats_and_sidebar(new)
     updated = replace_block(updated, "gallery-meta", meta_html)
     updated = replace_block(updated, "gallery-jsonld", build_gallery_jsonld(new, title, desc))
+    updated = replace_block(updated, "gallery-stats", stats_html)
+    updated = replace_block(updated, "gallery-sidebar", sidebar_html)
+    updated = replace_block(updated, "gallery-results-count", results_html)
     updated = replace_block(updated, "gallery-intro", build_gallery_intro(new))
+    updated = replace_block(updated, "gallery-grid", build_gallery_grid(new))
 
     if updated == html:
         print(f"No changes. {len(new)} listings.")
