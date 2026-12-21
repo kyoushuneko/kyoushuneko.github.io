@@ -23,7 +23,17 @@ LEADING_BRAND_PREFIX = re.compile(
     r"^\s*(?:(?:games\s+workshop|age\s+of\s+sigmar)\s*\|\s*)+",
     re.I,
 )
-RAW_URL_RE = re.compile(r"(?:https?://|www\.|patreon\.com/|lnk\.bio/|kyoushuneko\.com)\S*", re.I)
+RAW_URL_RE = re.compile(
+    r"(?:https?://|www\.|patreon\.com/|lnk\.bio/|kyoushuneko\.com|myminifactory\.com/)\S*",
+    re.I,
+)
+CAMEL_KEEP = {"MyMiniFactory", "MeshMixer", "YouTube", "PlayStation", "PowerPoint"}
+DIVIDER_BAR_RE = re.compile(r"[—–\-_=]{4,}")
+BULLET_LINE_RE = re.compile(r"^(?:[-*•▪●]|–)\s+(.+)$")
+SECTION_SPLIT_RE = re.compile(
+    r"\s+(?=(?:(?:INCLUDED|TABLETOP\s+USE|CONTENTS|PRINTING\s+NOTES|UNIT\s+LORE)\b|"
+    r"(?:What['’]s\s+[Ii]ncluded|Scale\s*&\s*[Ss]pecs|Scale|SCALE)\s*:))"
+)
 SCALE_RE = re.compile(r"\b(15mm|28mm|32mm|54mm|75mm|1/56)\b", re.I)
 MULTI_SCALE_RE = re.compile(
     r"\bavailable\s+in\s+((?:(?:15|28|32|54|75)mm(?:\s*,\s*|\s*,?\s*and\s+))+(?:15|28|32|54|75)mm)\b",
@@ -244,59 +254,132 @@ def clean_tags(tags_str, name="", collection=""):
     return out
 
 
+def deglue_text(text):
+    """Insert missing spaces where MMF tag-stripping joined adjacent lines or list items."""
+    text = re.sub(r"(\d\s*mm)(Scale\b)", r"\1 · \2", text)
+    text = re.sub(r"(Files)(Supported|Editable|Raw|Pre-?supported)", r"\1, \2", text)
+
+    def _split_camel(match):
+        word = match.group(0)
+        if word in CAMEL_KEEP or re.match(r"^(?:Mc|Mac)[A-Z]", word):
+            return word
+        return re.sub(r"([a-z]{2,})([A-Z])", r"\1 \2", word)
+
+    text = re.sub(r"\b[A-Za-z0-9-]*[a-z]{2,}[A-Z][A-Za-z0-9-]*\b", _split_camel, text)
+    text = re.sub(r"([A-Z]{2,})([A-Z][a-z]{2,})", r"\1 \2", text)
+    text = re.sub(r"([a-z])(\d+\s*×)", r"\1 \2", text)
+    text = re.sub(r"\)([A-Z])", r") \1", text)
+    return text
+
+
 def clean_csv_description(raw_desc):
-    """Clean an MMF CSV description into safe, readable paragraphs. Returns [] if boilerplate/unsafe."""
+    """Clean an MMF CSV description into safe paragraphs and bullet lists. Returns [] if boilerplate/unsafe."""
     if not raw_desc:
         return []
-    text = str(raw_desc).replace("\r\n", "\n").replace("\r", "\n").strip()
+    text = str(raw_desc).replace("\r\n", "\n").replace("\r", "\n").replace("\xa0", " ").strip()
     text = LEADING_BRAND_PREFIX.sub("", text)
-    # Remove MMF studio promo footers and raw URLs
+    # Remove MMF studio promo footers, cross-links, divider bars, and raw URLs
     text = re.sub(r"More\s+from\s+the\s+studio\s*:.*$", "", text, flags=re.I | re.S)
-    text = re.sub(r"Also\s+available\s+as\s+part\s+of\b.*?https?://\S+", "", text, flags=re.I | re.S)
+    text = re.sub(
+        r"Also\s+available\s+as\s+part\s+of\b[^\n]*?(?:https?://\S+|myminifactory\.com/\S+)",
+        "",
+        text,
+        flags=re.I,
+    )
+    text = re.sub(
+        r"Full\s+release\s+with\b[^\n]*?(?:https?://\S+|myminifactory\.com/\S+|:\s*(?=$|\n))",
+        "",
+        text,
+        flags=re.I,
+    )
     text = re.sub(r"Disclaimer\s*:\s*>\s*", "", text, flags=re.I)
     text = RAW_URL_RE.sub("", text)
-    text = re.sub(r"\s*\|\s*(?=\s*$)", "", text)
-    text = " ".join(text.split()).strip(" |-–—:")
+    text = re.sub(r"New\s+releases\s+every\s+month\s*[—–\-|:]?\s*(?=$|\n)", "", text, flags=re.I)
+    text = DIVIDER_BAR_RE.sub("\n\n", text)
 
-    if not text or len(text) < 45:
+    flat = " ".join(text.split()).strip(" |-–—:")
+    if not flat or len(flat) < 45:
         return []
-    if RESTRICTED_COPY.search(text):
+    if RESTRICTED_COPY.search(flat):
         return []
     # Reject pure scale-down boilerplate repeated across dozens of listings
-    without_scale_note = SCALE_DOWN_BOILERPLATE_RE.sub("", text).strip(" |-–—:.,")
+    without_scale_note = SCALE_DOWN_BOILERPLATE_RE.sub("", flat).strip(" |-–—:.,")
     if len(without_scale_note) < 40:
         return []
-    if re.fullmatch(r"(?:single\s+and\s+multipart\s+option\s+available\.?)", text, re.I):
+    if re.fullmatch(r"(?:single\s+and\s+multipart\s+option\s+available\.?)", flat, re.I):
         return []
 
-    # Break structured MMF sections (INCLUDED, TABLETOP USE, CONTENTS) into clean paragraphs
-    section_split = re.split(
-        r"\s+(?=(?:INCLUDED|TABLETOP\s+USE|CONTENTS|PRINTING\s+NOTES|UNIT\s+LORE|SCALE\s*:)\b)",
-        text,
-    )
-    paragraphs = []
-    for chunk in section_split:
-        chunk = chunk.strip()
-        if not chunk:
-            continue
-        if len(paragraphs) == 0:
-            chunk = re.sub(
+    blocks = []
+    current_list = []
+
+    def _flush_list():
+        nonlocal current_list
+        if current_list:
+            blocks.append(current_list)
+            current_list = []
+
+    def _clean_segment(seg, is_first):
+        seg = deglue_text(" ".join(seg.split()).strip(" |-–—:"))
+        if is_first:
+            seg = re.sub(
                 r"^[A-Z0-9' -]{4,70}\|\s*(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+20\d{2}\s*\|[^|]+\|\s*[^|]*?(?:STL\s+Miniatures|Miniatures|STL)\s+",
                 "",
-                chunk,
+                seg,
                 flags=re.I,
             ).strip()
-            chunk = re.sub(
+            seg = re.sub(
                 r"^[^|]{3,90}\|[^|]{3,60}\|\s*(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+20\d{2}\s+(?:Fantasy|Sci-?Fi)\s+Release\s+",
                 "",
-                chunk,
+                seg,
                 flags=re.I,
             ).strip()
-        chunk = re.sub(r"(\d\s*mm)(Scale\b)", r"\1 · \2", chunk)
-        chunk = re.sub(r"(Files)(Supported|Editable|Raw|Pre-?supported)", r"\1, \2", chunk)
-        if chunk and len(chunk) >= 20:
-            paragraphs.append(chunk)
-    return paragraphs[:4]
+        return seg.strip(" |-–—")
+
+    for raw_block in re.split(r"\n{2,}", text):
+        lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in raw_block.split("\n")]
+        lines = [ln for ln in lines if ln]
+        if not lines:
+            continue
+        para_lines = []
+        for ln in lines:
+            bullet = BULLET_LINE_RE.match(ln)
+            if bullet:
+                if para_lines:
+                    para_text = " ".join(para_lines)
+                    para_lines = []
+                    for chunk in SECTION_SPLIT_RE.split(para_text):
+                        cleaned = _clean_segment(chunk, is_first=(len(blocks) == 0 and not current_list))
+                        if cleaned and (len(cleaned) >= 20 or cleaned.endswith(":")):
+                            blocks.append(cleaned)
+                item = deglue_text(bullet.group(1).strip(" |-–—"))
+                if item:
+                    current_list.append(item)
+            else:
+                _flush_list()
+                para_lines.append(ln)
+        if para_lines:
+            para_text = " ".join(para_lines)
+            # Break structured MMF sections (INCLUDED, TABLETOP USE, What's included:) into clean paragraphs
+            for chunk in SECTION_SPLIT_RE.split(para_text):
+                cleaned = _clean_segment(chunk, is_first=(len(blocks) == 0))
+                if cleaned and (len(cleaned) >= 20 or cleaned.endswith(":")):
+                    blocks.append(cleaned)
+    _flush_list()
+    # Drop trailing heading-like labels (ending in ":") if nothing follows them
+    while blocks and isinstance(blocks[-1], str) and blocks[-1].endswith(":"):
+        blocks.pop()
+    return blocks[:16]
+
+
+def render_copy_html(blocks):
+    parts = []
+    for block in blocks:
+        if isinstance(block, list):
+            items = "".join(f"<li>{escape(item)}</li>" for item in block)
+            parts.append(f"<ul>{items}</ul>")
+        else:
+            parts.append(f"<p>{escape(block)}</p>")
+    return "".join(parts)
 
 
 def name_segments(name):
@@ -800,7 +883,7 @@ def render_product(
     heading = escape(name)
 
     about_heading = "About this bundle" if category == "Bundles" else "About this miniature"
-    copy_html = "".join(f"<p>{escape(p)}</p>" for p in body_paragraphs)
+    copy_html = render_copy_html(body_paragraphs)
 
     compat = DND_COMPAT if is_dnd else CATEGORY_COMPAT.get(category, CATEGORY_COMPAT["Other"])
     spec_rows = []
@@ -860,7 +943,7 @@ def render_product(
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/site.css?v=20">
 {HEADER_CSS}
-<link rel="stylesheet" href="/assets/product.css?v=2">
+<link rel="stylesheet" href="/assets/product.css?v=3">
 <link rel="stylesheet" href="/assets/privacy.css?v=3">
 <script src="/assets/privacy.js?v=2" defer></script>
 {gallery_script}
