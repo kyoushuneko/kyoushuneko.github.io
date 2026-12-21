@@ -182,7 +182,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False).replace("</", "<\\/")}</script>' for x in lds)
     og_image = image or FALLBACK_HERO[0][0]
-    site_css_v = 24 if path == "/where-to-buy/" else (20 if video_page else 19)
+    site_css_v = 25 if path == "/where-to-buy/" else (20 if video_page else 19)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -799,10 +799,6 @@ def where_to_buy():
         c = _normalize_country(r.get("country"))
         if c:
             country_counts[c] = country_counts.get(c, 0) + 1
-    chips = "".join(
-        f'<button type="button" class="country-chip" data-country="{esc(c)}" aria-pressed="false">'
-        f'{esc(c)} ({n})</button>'
-        for c, n in sorted(country_counts.items(), key=lambda kv: (-kv[1], kv[0].lower())))
     # Keep static HTML light (no ~175 KB of inline base64 logos); live JS swaps in merchant logos on load.
     item_parts = []
     for i, r in enumerate(SELLERS):
@@ -920,7 +916,6 @@ def where_to_buy():
       <p class="finder-status" id="merchant-status" aria-live="polite">Showing {len(SELLERS)} of {len(SELLERS)} licensed merchants</p>
     </div>
     <div class="region-btns" id="region-btns" role="group" aria-label="Show merchants in">{buttons}</div>
-    <div class="country-chips" id="country-chips" role="group" aria-label="Filter by country">{chips}</div>
     <div class="finder-grid">
       <div class="map-stage" id="map-stage">
         <div class="map-box" id="map" role="region" aria-label="World map of licensed Kyoushuneko merchants"></div>
@@ -956,7 +951,7 @@ def where_to_buy():
 <script src="{ASSET_ROOT}assets/vendor/d3-array.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/d3-geo.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/topojson-client.min.js" defer></script>
-<script src="{ASSET_ROOT}assets/merchants.js?v=3" defer></script>
+<script src="{ASSET_ROOT}assets/merchants.js?v=4" defer></script>
 """
     return shell("/where-to-buy/", wtb_title, wtb_desc, body, wtb_ld)
 

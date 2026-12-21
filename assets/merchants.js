@@ -6,7 +6,6 @@
   var stage = document.getElementById('map-stage');
   var list = document.getElementById('seller-list');
   var regionBar = document.getElementById('region-btns');
-  var countryBar = document.getElementById('country-chips');
   var searchInput = document.getElementById('merchant-search');
   var searchClear = document.getElementById('merchant-search-clear');
   var nearestBtn = document.getElementById('merchant-nearest');
@@ -51,7 +50,6 @@
 
   var state = {
     region: 'World',
-    country: '',
     query: '',
     nearest: null,
     activeId: null
@@ -192,7 +190,6 @@
     var terms = q ? q.split(/\s+/).filter(Boolean) : [];
     var out = merchants.filter(function (m) {
       if (state.region !== 'World' && m.region !== state.region) return false;
-      if (state.country && m.country !== state.country) return false;
       for (var i = 0; i < terms.length; i++) {
         if (m.searchHay.indexOf(terms[i]) === -1) return false;
       }
@@ -244,37 +241,6 @@
       badge.textContent = '(' + counts[reg] + ')';
       btn.appendChild(badge);
       regionBar.appendChild(btn);
-    }
-  }
-
-  function renderCountryChips() {
-    if (!countryBar) return;
-    var pool = state.region === 'World' ? merchants : merchants.filter(function (m) { return m.region === state.region; });
-    var counts = {};
-    for (var i = 0; i < pool.length; i++) {
-      var c = pool[i].country;
-      if (!c) continue;
-      counts[c] = (counts[c] || 0) + 1;
-    }
-    var countries = Object.keys(counts).sort(function (a, b) {
-      return counts[b] - counts[a] || a.localeCompare(b);
-    });
-    if (state.country && !counts[state.country]) state.country = '';
-    countryBar.innerHTML = '';
-    if (countries.length <= 1) {
-      countryBar.hidden = true;
-      return;
-    }
-    countryBar.hidden = false;
-    for (var j = 0; j < countries.length; j++) {
-      var cName = countries[j];
-      var chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'country-chip';
-      chip.dataset.country = cName;
-      chip.setAttribute('aria-pressed', String(state.country === cName));
-      chip.textContent = cName + ' (' + counts[cName] + ')';
-      countryBar.appendChild(chip);
     }
   }
 
@@ -396,24 +362,6 @@
     }
     if (!isFinite(minX)) return [0, 0, BASE_W, BASE_H];
     return boxToViewBox(minX, minY, maxX, maxY, 0.04);
-  }
-
-  function viewBoxForPoints(pts) {
-    if (!pts.length) return viewBoxForRegion(state.region);
-    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    for (var i = 0; i < pts.length; i++) {
-      var xy = projectLngLat(pts[i].lng, pts[i].lat);
-      if (!xy) continue;
-      if (xy[0] < minX) minX = xy[0];
-      if (xy[1] < minY) minY = xy[1];
-      if (xy[0] > maxX) maxX = xy[0];
-      if (xy[1] > maxY) maxY = xy[1];
-    }
-    if (!isFinite(minX)) return viewBoxForRegion(state.region);
-    if (maxX - minX < 18 && maxY - minY < 12) {
-      minX -= 10; maxX += 10; minY -= 7; maxY += 7;
-    }
-    return boxToViewBox(minX, minY, maxX, maxY, 0.2);
   }
 
   /* Deterministically nudge overlapping pins apart by a few pixels so every merchant stays clickable. */
@@ -642,14 +590,7 @@
     var filtered = getFiltered();
     renderList(filtered);
     updateStatus(filtered.length);
-    if (opts && opts.zoom) {
-      var target = state.country
-        ? viewBoxForPoints(filtered.filter(function (m) { return m.lat != null && m.lng != null; }))
-        : viewBoxForRegion(state.region);
-      drawMap(target);
-    } else {
-      drawMap(currentVb);
-    }
+    drawMap(opts && opts.zoom ? viewBoxForRegion(state.region) : currentVb);
   }
 
   /* ---- Event bindings ---- */
@@ -657,25 +598,11 @@
     var b = e.target.closest('.region-btn');
     if (!b) return;
     state.region = b.dataset.region;
-    state.country = '';
     regionBar.querySelectorAll('.region-btn').forEach(function (x) {
       x.setAttribute('aria-pressed', String(x.dataset.region === state.region));
     });
-    renderCountryChips();
     syncUI({ zoom: true });
   });
-
-  if (countryBar) {
-    countryBar.addEventListener('click', function (e) {
-      var c = e.target.closest('.country-chip');
-      if (!c) return;
-      state.country = state.country === c.dataset.country ? '' : c.dataset.country;
-      countryBar.querySelectorAll('.country-chip').forEach(function (x) {
-        x.setAttribute('aria-pressed', String(x.dataset.country === state.country));
-      });
-      syncUI({ zoom: true });
-    });
-  }
 
   if (searchInput) {
     searchInput.addEventListener('input', function () {
@@ -751,7 +678,6 @@
     merchants = buildMerchantList(rawList);
     updateCountryCount();
     renderRegionButtons();
-    renderCountryChips();
     var filtered = getFiltered();
     renderList(filtered);
     updateStatus(filtered.length);
@@ -772,9 +698,7 @@
         drawMap(currentVb);
         if (window.ResizeObserver) {
           new ResizeObserver(function () {
-            currentVb = state.country
-              ? viewBoxForPoints(getFiltered().filter(function (m) { return m.lat != null && m.lng != null; }))
-              : viewBoxForRegion(state.region);
+            currentVb = viewBoxForRegion(state.region);
             drawMap(currentVb);
           }).observe(box);
         }
