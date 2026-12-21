@@ -1,0 +1,772 @@
+{
+  "_README": {
+    "status": "DRAFT ONLY — NOT PUBLISHED. Nothing in the site build reads this file, and data/seo_overrides.json is untouched.",
+    "how_to_approve": [
+      "1. Review the 50 product entries under 'products' below and edit any wording you want.",
+      "2. Copy approved product ID blocks from 'products' into data/seo_overrides.json under its 'products' object.",
+      "3. Run the local build (python scripts/build_seo.py && python scripts/build_pages.py && python scripts/check_site_size.py) to publish approved overrides.",
+      "4. Delete data/seo_overrides_DRAFT.json once you have finished reviewing or promoting entries."
+    ],
+    "selection_summary": {
+      "total_products": 50,
+      "newest_weird_war_30": "30 newest WW2 / Weird War releases sorted by published_at descending (2026-11-06 to 2026-12-17).",
+      "best_sellers_likes_20": "Top 20 non-Anime listings sorted by likes_count descending (178 to 389 likes; 0 overlap with the 30 newest Weird War set).",
+      "excluded": "Anime Fan Art (skipped per SEO rules).",
+      "fact_source": "Every title, description, and lead uses only facts from that product's own row in kyoushuneko_products.csv and compatibility wording only."
+    }
+  },
+  "_selection": [
+    {
+      "id": "899286",
+      "group": "newest_weird_war_30",
+      "rank": 1,
+      "name": "SMG Team | Siberian Phantom | Soviet Weird War",
+      "collection": "WW2 Soviet",
+      "published_at": "2026-12-17",
+      "likes_count": 16,
+      "reason": "#1 newest Weird War release (published 2026-12-17, WW2 Soviet)"
+    },
+    {
+      "id": "899283",
+      "group": "newest_weird_war_30",
+      "rank": 2,
+      "name": "RPG Team | Siberian Phantom | Soviet Weird War",
+      "collection": "WW2 Soviet",
+      "published_at": "2026-12-17",
+      "likes_count": 8,
+      "reason": "#2 newest Weird War release (published 2026-12-17, WW2 Soviet)"
+    },
+    {
+      "id": "899274",
+      "group": "newest_weird_war_30",
+      "rank": 3,
+      "name": "NCO - A | Siberian Phantom | Soviet Weird War",
+      "collection": "WW2 Soviet",
+      "published_at": "2026-12-17",
+      "likes_count": 10,
+      "reason": "#3 newest Weird War release (published 2026-12-17, WW2 Soviet)"
+    },
+    {
+      "id": "899262",
+      "group": "newest_weird_war_30",
+      "rank": 4,
+      "name": "NCO - B | Siberian Phantom | Soviet Weird War",
+      "collection": "WW2 Soviet",
+      "published_at": "2026-12-17",
+      "likes_count": 8,
+      "reason": "#4 newest Weird War release (published 2026-12-17, WW2 Soviet)"
+    },
+    {
+      "id": "899214",
+      "group": "newest_weird_war_30",
+      "rank": 5,
+      "name": "Assault Rifle Team | Siberian Phantom | Soviet Weird War",
+      "collection": "WW2 Soviet",
+      "published_at": "2026-12-17",
+      "likes_count": 10,
+      "reason": "#5 newest Weird War release (published 2026-12-17, WW2 Soviet)"
+    },
+    {
+      "id": "899193",
+      "group": "newest_weird_war_30",
+      "rank": 6,
+      "name": "Krepost Class - Super Heavy Walker | Soviet Weird War",
+      "collection": "WW2 Soviet",
+      "published_at": "2026-12-17",
+      "likes_count": 12,
+      "reason": "#6 newest Weird War release (published 2026-12-17, WW2 Soviet)"
+    },
+    {
+      "id": "885639",
+      "group": "newest_weird_war_30",
+      "rank": 7,
+      "name": "November 2026 Sci-Fi Release - Soviet Army",
+      "collection": "WW2 Soviet",
+      "published_at": "2026-12-01",
+      "likes_count": 2,
+      "reason": "#7 newest Weird War release (published 2026-12-01, WW2 Soviet)"
+    },
+    {
+      "id": "876352",
+      "group": "newest_weird_war_30",
+      "rank": 8,
+      "name": "Night Stalker - SMG Team | German Weird War | Night Stalkers",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 13,
+      "reason": "#8 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876351",
+      "group": "newest_weird_war_30",
+      "rank": 9,
+      "name": "Night Stalker - Panzerfaust | German Weird War | Night Stalkers",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 11,
+      "reason": "#9 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876350",
+      "group": "newest_weird_war_30",
+      "rank": 10,
+      "name": "Night Stalker - NCO | German Weird War | Night Stalkers",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 8,
+      "reason": "#10 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876348",
+      "group": "newest_weird_war_30",
+      "rank": 11,
+      "name": "Night Stalker - LMG Team | German Weird War | Night Stalkers",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 11,
+      "reason": "#11 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876346",
+      "group": "newest_weird_war_30",
+      "rank": 12,
+      "name": "Night Stalker - Assault Rifle Team | German Weird War | Night Stalkers",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 9,
+      "reason": "#12 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876345",
+      "group": "newest_weird_war_30",
+      "rank": 13,
+      "name": "Luftwaffe Officer C - At Ease | German Weird War | Luftwaffe High Command",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 9,
+      "reason": "#13 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876344",
+      "group": "newest_weird_war_30",
+      "rank": 14,
+      "name": "Luftwaffe Officer B - Staff Officer | German Weird War | Luftwaffe High Command",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 5,
+      "reason": "#14 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876343",
+      "group": "newest_weird_war_30",
+      "rank": 15,
+      "name": "Luftwaffe Officer A - Pistol | German Weird War | Luftwaffe High Command",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 7,
+      "reason": "#15 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876341",
+      "group": "newest_weird_war_30",
+      "rank": 16,
+      "name": "Luftwaffe General | German Weird War | Luftwaffe High Command",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 5,
+      "reason": "#16 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876339",
+      "group": "newest_weird_war_30",
+      "rank": 17,
+      "name": "Luftwaffe Flying Saucer - Twin Cannon | German Weird War | Luftwaffe",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 10,
+      "reason": "#17 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876336",
+      "group": "newest_weird_war_30",
+      "rank": 18,
+      "name": "Luftwaffe Female Auxiliary D - SMG | German Weird War | Luftwaffe High Command",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 7,
+      "reason": "#18 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876334",
+      "group": "newest_weird_war_30",
+      "rank": 19,
+      "name": "Luftwaffe Female Auxiliary C - Pistol | German Weird War | Luftwaffe High Command",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 9,
+      "reason": "#19 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876332",
+      "group": "newest_weird_war_30",
+      "rank": 20,
+      "name": "Luftwaffe Female Auxiliary B - Dossier | German Weird War | Luftwaffe High Command",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 8,
+      "reason": "#20 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876330",
+      "group": "newest_weird_war_30",
+      "rank": 21,
+      "name": "Luftwaffe Female Auxiliary A - Shoulder Bag | German Weird War | Luftwaffe High Command",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 7,
+      "reason": "#21 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876327",
+      "group": "newest_weird_war_30",
+      "rank": 22,
+      "name": "Alien UFO - Fighter | Alien Invader | Luftwaffe High Command | German Weird War",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 10,
+      "reason": "#22 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876326",
+      "group": "newest_weird_war_30",
+      "rank": 23,
+      "name": "Alien Sentry - Rifle | Alien Invader | Luftwaffe High Command | German Weird War",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 19,
+      "reason": "#23 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876325",
+      "group": "newest_weird_war_30",
+      "rank": 24,
+      "name": "Alien Escort - Pistol | Alien Invader | Luftwaffe High Command | German Weird War",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 15,
+      "reason": "#24 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876321",
+      "group": "newest_weird_war_30",
+      "rank": 25,
+      "name": "Alien Diplomatic Translator | Alien Invader | Luftwaffe High Command | German Weird War",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 11,
+      "reason": "#25 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "876317",
+      "group": "newest_weird_war_30",
+      "rank": 26,
+      "name": "Alien Ambassador - Orb Staff | Alien Invader | Luftwaffe High Command | German Weird War",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-11",
+      "likes_count": 15,
+      "reason": "#26 newest Weird War release (published 2026-11-11, WW2 German Army)"
+    },
+    {
+      "id": "870586",
+      "group": "newest_weird_war_30",
+      "rank": 27,
+      "name": "October 2026 Sci-Fi Release - German Luftwaffe Command & Alien Invaders",
+      "collection": "WW2 German Army",
+      "published_at": "2026-11-10",
+      "likes_count": 19,
+      "reason": "#27 newest Weird War release (published 2026-11-10, WW2 German Army)"
+    },
+    {
+      "id": "873858",
+      "group": "newest_weird_war_30",
+      "rank": 28,
+      "name": "Head - Medium Armored Infantry | Japanese Weird War",
+      "collection": "WW2 Imperial Japan",
+      "published_at": "2026-11-06",
+      "likes_count": 3,
+      "reason": "#28 newest Weird War release (published 2026-11-06, WW2 Imperial Japan)"
+    },
+    {
+      "id": "873853",
+      "group": "newest_weird_war_30",
+      "rank": 29,
+      "name": "Head - Assault Shadow Ninja Unit | IJA | Japanese Weird War",
+      "collection": "WW2 Imperial Japan",
+      "published_at": "2026-11-06",
+      "likes_count": 6,
+      "reason": "#29 newest Weird War release (published 2026-11-06, WW2 Imperial Japan)"
+    },
+    {
+      "id": "873838",
+      "group": "newest_weird_war_30",
+      "rank": 30,
+      "name": "MMG Team | Chindits | British Weird War | Far East",
+      "collection": "WW2 Great Britain",
+      "published_at": "2026-11-06",
+      "likes_count": 7,
+      "reason": "#30 newest Weird War release (published 2026-11-06, WW2 Great Britain)"
+    },
+    {
+      "id": "256927",
+      "group": "best_sellers_likes_20",
+      "rank": 1,
+      "name": "Hell Bat C - Freebie",
+      "collection": "Vampire Army (9th age / WP)",
+      "published_at": "2022-11-17",
+      "likes_count": 389,
+      "reason": "#1 highest likes_count non-Anime listing (389 likes, Vampire Army (9th age / WP))"
+    },
+    {
+      "id": "189478",
+      "group": "best_sellers_likes_20",
+      "rank": 2,
+      "name": "Ronin | Katana | Feudal Japan",
+      "collection": "Japanese Samurai Army (9th Age / WP)",
+      "published_at": "2021-10-11",
+      "likes_count": 287,
+      "reason": "#2 highest likes_count non-Anime listing (287 likes, Japanese Samurai Army (9th Age / WP))"
+    },
+    {
+      "id": "245160",
+      "group": "best_sellers_likes_20",
+      "rank": 3,
+      "name": "Matchlock Oni",
+      "collection": "Japanese Samurai Army (9th Age / WP)",
+      "published_at": "2022-09-15",
+      "likes_count": 278,
+      "reason": "#3 highest likes_count non-Anime listing (278 likes, Japanese Samurai Army (9th Age / WP))"
+    },
+    {
+      "id": "179543",
+      "group": "best_sellers_likes_20",
+      "rank": 4,
+      "name": "Lightning Oni",
+      "collection": "Japanese Samurai Army (9th Age / WP)",
+      "published_at": "2021-08-02",
+      "likes_count": 272,
+      "reason": "#4 highest likes_count non-Anime listing (272 likes, Japanese Samurai Army (9th Age / WP))"
+    },
+    {
+      "id": "167909",
+      "group": "best_sellers_likes_20",
+      "rank": 5,
+      "name": "April 2021 Release - Sky Dwarves",
+      "collection": "Sky Dwarves",
+      "published_at": "2021-05-02",
+      "likes_count": 247,
+      "reason": "#5 highest likes_count non-Anime listing (247 likes, Sky Dwarves)"
+    },
+    {
+      "id": "176101",
+      "group": "best_sellers_likes_20",
+      "rank": 6,
+      "name": "Dwarf Airship (Crew not Included)",
+      "collection": "Dwarf Army (9th Age / WP)",
+      "published_at": "2021-07-01",
+      "likes_count": 240,
+      "reason": "#6 highest likes_count non-Anime listing (240 likes, Dwarf Army (9th Age / WP))"
+    },
+    {
+      "id": "202910",
+      "group": "best_sellers_likes_20",
+      "rank": 7,
+      "name": "Ninja Units",
+      "collection": "Japanese Samurai Army (9th Age / WP)",
+      "published_at": "2022-01-04",
+      "likes_count": 222,
+      "reason": "#7 highest likes_count non-Anime listing (222 likes, Japanese Samurai Army (9th Age / WP))"
+    },
+    {
+      "id": "142157",
+      "group": "best_sellers_likes_20",
+      "rank": 8,
+      "name": "Dwarf - Thordrom Gunslinger",
+      "collection": "Dungeons and Dragons",
+      "published_at": "2020-11-17",
+      "likes_count": 220,
+      "reason": "#8 highest likes_count non-Anime listing (220 likes, Dungeons and Dragons)"
+    },
+    {
+      "id": "163226",
+      "group": "best_sellers_likes_20",
+      "rank": 9,
+      "name": "Dwarf Organ Cannon",
+      "collection": "Dwarf Army (9th Age / WP)",
+      "published_at": "2021-03-30",
+      "likes_count": 209,
+      "reason": "#9 highest likes_count non-Anime listing (209 likes, Dwarf Army (9th Age / WP))"
+    },
+    {
+      "id": "183846",
+      "group": "best_sellers_likes_20",
+      "rank": 10,
+      "name": "Japanese Samurai Swordsmen",
+      "collection": "Japanese Samurai Army (9th Age / WP)",
+      "published_at": "2021-09-02",
+      "likes_count": 208,
+      "reason": "#10 highest likes_count non-Anime listing (208 likes, Japanese Samurai Army (9th Age / WP))"
+    },
+    {
+      "id": "208778",
+      "group": "best_sellers_likes_20",
+      "rank": 11,
+      "name": "Chaos Oni Samurai",
+      "collection": "Japanese Samurai Army (9th Age / WP)",
+      "published_at": "2022-02-07",
+      "likes_count": 207,
+      "reason": "#11 highest likes_count non-Anime listing (207 likes, Japanese Samurai Army (9th Age / WP))"
+    },
+    {
+      "id": "163220",
+      "group": "best_sellers_likes_20",
+      "rank": 12,
+      "name": "Dwarf Flame Cannon",
+      "collection": "Dwarf Army (9th Age / WP)",
+      "published_at": "2021-03-30",
+      "likes_count": 206,
+      "reason": "#12 highest likes_count non-Anime listing (206 likes, Dwarf Army (9th Age / WP))"
+    },
+    {
+      "id": "202917",
+      "group": "best_sellers_likes_20",
+      "rank": 13,
+      "name": "Mizuchi Water Dragon",
+      "collection": "Japanese Samurai Army (9th Age / WP)",
+      "published_at": "2022-01-04",
+      "likes_count": 197,
+      "reason": "#13 highest likes_count non-Anime listing (197 likes, Japanese Samurai Army (9th Age / WP))"
+    },
+    {
+      "id": "127141",
+      "group": "best_sellers_likes_20",
+      "rank": 14,
+      "name": "Dwarf Slayer Lord",
+      "collection": "Dwarf Army (9th Age / WP)",
+      "published_at": "2020-07-08",
+      "likes_count": 195,
+      "reason": "#14 highest likes_count non-Anime listing (195 likes, Dwarf Army (9th Age / WP))"
+    },
+    {
+      "id": "189445",
+      "group": "best_sellers_likes_20",
+      "rank": 15,
+      "name": "Ronin | Female Oni | Feudal Japan — Hero",
+      "collection": "Japanese Samurai Army (9th Age / WP)",
+      "published_at": "2021-10-11",
+      "likes_count": 190,
+      "reason": "#15 highest likes_count non-Anime listing (190 likes, Japanese Samurai Army (9th Age / WP))"
+    },
+    {
+      "id": "141488",
+      "group": "best_sellers_likes_20",
+      "rank": 16,
+      "name": "Dwarf Ranger Lord",
+      "collection": "Dwarf Army (9th Age / WP)",
+      "published_at": "2020-11-13",
+      "likes_count": 190,
+      "reason": "#16 highest likes_count non-Anime listing (190 likes, Dwarf Army (9th Age / WP))"
+    },
+    {
+      "id": "142159",
+      "group": "best_sellers_likes_20",
+      "rank": 17,
+      "name": "Dwarf - Balgram the Explorer",
+      "collection": "Dungeons and Dragons",
+      "published_at": "2020-11-17",
+      "likes_count": 189,
+      "reason": "#17 highest likes_count non-Anime listing (189 likes, Dungeons and Dragons)"
+    },
+    {
+      "id": "163229",
+      "group": "best_sellers_likes_20",
+      "rank": 18,
+      "name": "Dwarf Ballista Artillery",
+      "collection": "Dwarf Army (9th Age / WP)",
+      "published_at": "2021-03-30",
+      "likes_count": 183,
+      "reason": "#18 highest likes_count non-Anime listing (183 likes, Dwarf Army (9th Age / WP))"
+    },
+    {
+      "id": "141682",
+      "group": "best_sellers_likes_20",
+      "rank": 19,
+      "name": "Props -  Anvil of Doom stationary and Oath Stones",
+      "collection": "Dwarf Army (9th Age / WP)",
+      "published_at": "2020-11-16",
+      "likes_count": 180,
+      "reason": "#19 highest likes_count non-Anime listing (180 likes, Dwarf Army (9th Age / WP))"
+    },
+    {
+      "id": "163223",
+      "group": "best_sellers_likes_20",
+      "rank": 20,
+      "name": "Dwarf Bombard cannon",
+      "collection": "Dwarf Army (9th Age / WP)",
+      "published_at": "2021-03-30",
+      "likes_count": 178,
+      "reason": "#20 highest likes_count non-Anime listing (178 likes, Dwarf Army (9th Age / WP))"
+    }
+  ],
+  "products": {
+    "899286": {
+      "title": "Siberian Phantom SMG Team 28mm Soviet Weird War STL | KM",
+      "description": "28mm Siberian Phantom SMG Team STL miniatures for Soviet Weird War forces. Hooded close-range infantry compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Hooded, goggled Soviet Weird War infantry armed with submachine guns for snowbound close-quarters fighting. Sculpted in 28mm scale for Konflikt '47 and Bolt Action compatible tabletop armies."
+    },
+    "899283": {
+      "title": "Siberian Phantom RPG Team 28mm Soviet Weird War STL | KM",
+      "description": "28mm Siberian Phantom RPG Team STL miniatures for Soviet Weird War forces. Anti-tank rocket specialists compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Soviet Weird War anti-tank specialists wearing hoods and goggles while carrying spare rockets into combat. Scaled for 28mm Konflikt '47 and Bolt Action compatible games."
+    },
+    "899274": {
+      "title": "Siberian Phantom NCO A 28mm Soviet Weird War STL | Minis",
+      "description": "28mm Siberian Phantom NCO A STL miniature for Soviet Weird War infantry. Fur-capped SMG squad leader compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Command your Siberian Phantom troopers with NCO A, a fur-capped Soviet Weird War squad leader pointing the advance with an SMG. Sized in 28mm for Konflikt '47 and Bolt Action compatible tabletop forces."
+    },
+    "899262": {
+      "title": "Siberian Phantom NCO B 28mm Soviet Weird War STL | Minis",
+      "description": "28mm Siberian Phantom NCO B STL miniature for Soviet Weird War forces. Fur-capped assault rifle leader compatible with Konflikt '47 and Bolt Action.",
+      "lead": "An alternate Siberian Phantom squad leader sculpt armed with an assault rifle for Soviet Weird War infantry units. Designed in 28mm scale for Konflikt '47 and Bolt Action compatible armies."
+    },
+    "899214": {
+      "title": "Siberian Phantom Assault Rifle Team 28mm Soviet STL | KM",
+      "description": "28mm Siberian Phantom Assault Rifle Team STL miniatures for Soviet Weird War forces. Winter infantry compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Masked and wrapped in heavy scarves for taiga operations, the Siberian Phantom Assault Rifle Team forms the core of Soviet Weird War infantry. Built in 28mm for Konflikt '47 and Bolt Action compatible games."
+    },
+    "899193": {
+      "title": "Krepost Class Super Heavy Walker 28mm Soviet STL | Minis",
+      "description": "28mm Krepost Class Super Heavy Walker STL kit for Soviet Weird War armies. Four-legged armoured walker compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Supported by four heavy articulated legs, the Krepost Class Super Heavy Walker brings turrets, crew, and a banner to Soviet Weird War battlelines. Scaled in 28mm for Konflikt '47 and Bolt Action compatible tables."
+    },
+    "885639": {
+      "title": "November 2026 Soviet Weird War 28mm STL Release | Minis",
+      "description": "November 2026 Soviet Weird War 28mm STL bundle with 16 Siberian Phantoms and the Krepost-Class Super-Heavy Walker, Konflikt '47 and Bolt Action ready.",
+      "lead": "The complete November 2026 Soviet Weird War release pairs 16 Siberian Phantom miniatures with the massive Krepost-Class Super-Heavy Walker in one set. All models are 28mm scale and compatible with Konflikt '47 and Bolt Action."
+    },
+    "876352": {
+      "title": "Night Stalker SMG Team 28mm German Weird War STL | Minis",
+      "description": "28mm Night Stalker SMG Team STL miniatures for German Weird War forces. Close-assault mutant infantry compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Serum-enhanced German Weird War close-assault troopers charging forward with submachine guns for tight-quarters engagements. Scaled in 28mm for Konflikt '47 and Bolt Action compatible tabletop armies."
+    },
+    "876351": {
+      "title": "Night Stalker Panzerfaust 28mm German Weird War STL | KM",
+      "description": "28mm Night Stalker Panzerfaust STL miniature for German Weird War armies. Anti-tank mutant trooper compatible with Konflikt '47 and Bolt Action games.",
+      "lead": "Crouched with a panzerfaust hoisted over his shoulder and extra launchers strapped to his pack, this Night Stalker hunts enemy armour. Sculpted in 28mm for Konflikt '47 and Bolt Action compatible play."
+    },
+    "876350": {
+      "title": "Night Stalker NCO 28mm German Weird War STL | Kyoushuneko",
+      "description": "28mm Night Stalker NCO STL miniature for German Weird War squads. Serum-bearing squad leader compatible with Konflikt '47 and Bolt Action wargames.",
+      "lead": "Carrying a belt packed with serum vials to keep his mutant troopers steady in battle, the Night Stalker NCO anchors German Weird War squads. Sized in 28mm for Konflikt '47 and Bolt Action compatible forces."
+    },
+    "876348": {
+      "title": "Night Stalker LMG Team 28mm German Weird War STL | Minis",
+      "description": "28mm Night Stalker LMG Team STL miniatures for German Weird War forces. Hip-fired belt-fed fire support compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Two serum-altered Night Stalker gunners bracing belt-fed light machine guns low to lay down sustained fire support. Designed in 28mm scale for Konflikt '47 and Bolt Action compatible German forces."
+    },
+    "876346": {
+      "title": "Night Stalker Assault Rifle Team 28mm German STL | Minis",
+      "description": "28mm Night Stalker Assault Rifle Team STL miniatures for German Weird War armies. Elite mutant infantry compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Armed with assault rifles and deployed as a reserve strike force, these Night Stalkers bring German Weird War mutant infantry to the tabletop. Sculpted in 28mm for Konflikt '47 and Bolt Action compatible games."
+    },
+    "876345": {
+      "title": "Luftwaffe Officer C At Ease 28mm German Weird War | STL",
+      "description": "28mm Luftwaffe Officer C At Ease STL miniature for German Weird War HQ scenes. Narrative command figure compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Standing upright with hands clasped behind his back, Luftwaffe Officer C fits headquarters dioramas, narrative scenarios, and objective markers. Scaled in 28mm for Konflikt '47 and Bolt Action compatible games."
+    },
+    "876344": {
+      "title": "Luftwaffe Officer B Staff Officer 28mm Weird War STL | KM",
+      "description": "28mm Luftwaffe Officer B Staff Officer STL miniature for German Weird War command teams. Narrative VIP compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Posed mid-argument with one hand on his belt, this Luftwaffe High Command staff officer works as an HQ figure or narrative VIP objective. Sculpted in 28mm for Konflikt '47 and Bolt Action compatible scenarios."
+    },
+    "876343": {
+      "title": "Luftwaffe Officer A Pistol 28mm German Weird War STL | KM",
+      "description": "28mm Luftwaffe Officer A Pistol STL miniature for German Weird War HQ units. Peaked-cap commander compatible with Konflikt '47 and Bolt Action games.",
+      "lead": "Wearing a peaked cap and service tunic with pistol raised, Luftwaffe Officer A rallies headquarters guards when alarms sound. Built in 28mm scale for Konflikt '47 and Bolt Action compatible forces."
+    },
+    "876341": {
+      "title": "Luftwaffe General 28mm German Weird War STL | Kyoushuneko",
+      "description": "28mm Luftwaffe General STL miniature for German Weird War High Command. Senior officer with baton compatible with Konflikt '47 and Bolt Action games.",
+      "lead": "Depicted in a decorated service tunic and peaked cap with a ceremonial baton at his side, the Luftwaffe General leads narrative HQ missions. Sized in 28mm for Konflikt '47 and Bolt Action compatible play."
+    },
+    "876339": {
+      "title": "Luftwaffe Flying Saucer Twin Cannon 28mm Weird War | STL",
+      "description": "28mm Luftwaffe Flying Saucer Twin Cannon STL kit for German Weird War armies. Riveted armoured hull compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Featuring a riveted armoured hull, twin cannon mount, and raised observation cupola with top hatch, this experimental saucer anchors German Weird War tables. Scaled in 28mm for Konflikt '47 and Bolt Action compatible games."
+    },
+    "876336": {
+      "title": "Luftwaffe Female Auxiliary D SMG 28mm Weird War STL | KM",
+      "description": "28mm Luftwaffe Female Auxiliary D SMG STL miniature for German Weird War narrative play. Armed HQ staff compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Stepping forward with a submachine gun during a headquarters raid, Luftwaffe Female Auxiliary D adds an armed defender to narrative missions. Sculpted in 28mm for Konflikt '47 and Bolt Action compatible games."
+    },
+    "876334": {
+      "title": "Luftwaffe Female Auxiliary C Pistol 28mm Weird War | STL",
+      "description": "28mm Luftwaffe Female Auxiliary C Pistol STL miniature for German Weird War scenarios. Agent or HQ staff compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Drawn pistol in hand, Luftwaffe Female Auxiliary C plays cleanly as an undercover agent breaking cover or HQ staff defending headquarters. Scaled in 28mm for Konflikt '47 and Bolt Action compatible campaigns."
+    },
+    "876332": {
+      "title": "Luftwaffe Female Auxiliary B Dossier 28mm Weird War STL",
+      "description": "28mm Luftwaffe Female Auxiliary B Dossier STL miniature for German Weird War scenarios. VIP objective figure compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Holding classified project files close to her chest in a Luftwaffe service tunic and skirt, Auxiliary B serves as a ready-made scenario objective. Built in 28mm for Konflikt '47 and Bolt Action compatible games."
+    },
+    "876330": {
+      "title": "Luftwaffe Female Auxiliary A Bag 28mm Weird War STL | KM",
+      "description": "28mm Luftwaffe Female Auxiliary A Shoulder Bag STL miniature for German Weird War campaigns. Courier VIP compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Carrying a document bag over her shoulder in Luftwaffe service uniform, Auxiliary A fits courier, espionage, and HQ escort missions. Designed in 28mm for Konflikt '47 and Bolt Action compatible tabletop play."
+    },
+    "876327": {
+      "title": "Alien UFO Fighter 28mm Weird War & Retro Sci-Fi STL | KM",
+      "description": "28mm Alien UFO Fighter STL kit for Weird War and retro sci-fi tables. Single pilot, canopy dome, and ball turret, Konflikt '47 and Bolt Action ready.",
+      "lead": "A light alien escort saucer with a single pilot beneath a high canopy dome and an underslung ball turret on a riveted hull. Assemble it in flight or on landing gear for 28mm Konflikt '47 and Bolt Action compatible games."
+    },
+    "876326": {
+      "title": "Alien Sentry Rifle 28mm Weird War & Retro Sci-Fi STL | KM",
+      "description": "28mm Alien Sentry Rifle STL miniatures for Weird War and retro sci-fi games. Ray-rifle perimeter guards compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Holding the perimeter around the secret delegation with long ray rifles and coiled tendrils braced low, Alien Sentries add an opposing force to Weird War tables. Scaled in 28mm for Konflikt '47 and Bolt Action compatible play."
+    },
+    "876325": {
+      "title": "Alien Escort Pistol 28mm Weird War & Sci-Fi STL | Minis",
+      "description": "28mm Alien Escort Pistol STL miniatures for Weird War and retro sci-fi scenarios. Ray-pistol bodyguards compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Close-protection bodyguards armed with ray pistols in segmented, tube-wrapped arms for guarding the Alien Ambassador. Sized in 28mm for Konflikt '47 and Bolt Action compatible narrative scenarios."
+    },
+    "876321": {
+      "title": "Alien Diplomatic Translator 28mm Weird War Sci-Fi STL | KM",
+      "description": "28mm Alien Diplomatic Translator STL miniature for Weird War and sci-fi campaigns. VIP scenario figure compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Outfitted with an armoured chest plate, back-mounted tank, and segmented life-support tubing, the Alien Diplomatic Translator accompanies delegation missions. Sculpted in 28mm for Konflikt '47 and Bolt Action compatible games."
+    },
+    "876317": {
+      "title": "Alien Ambassador Orb Staff 28mm Weird War Sci-Fi STL | KM",
+      "description": "28mm Alien Ambassador Orb Staff multi-part STL miniature for Weird War and retro sci-fi scenarios. VIP lead compatible with Konflikt '47 and Bolt Action.",
+      "lead": "Cloaked and gripping an orb-tipped staff with coiled tendril limbs, this multi-part Alien Ambassador leads high-stakes Weird War negotiation scenarios. Scaled in 28mm for Konflikt '47 and Bolt Action compatible play."
+    },
+    "870586": {
+      "title": "October 2026 German Weird War & Alien 28mm STL Pack | KM",
+      "description": "October 2026 28mm Weird War STL bundle with 30+ models: Night Stalkers, Spider Tank Walker, Luftwaffe Command, Alien Invaders, and Flying Saucer.",
+      "lead": "Packing 30+ models into one monthly drop, this October 2026 German Weird War bundle includes Night Stalkers, a Spider Tank Walker with turret upgrades, Luftwaffe High Command, Alien Invaders, and a Flying Saucer. Scaled in 28mm for Konflikt '47 and Bolt Action compatible tables."
+    },
+    "873858": {
+      "title": "Japanese Medium Armored Infantry Head 28mm Free STL | KM",
+      "description": "Free 28mm Japanese Weird War Medium Armored Infantry head-swap STL bit with domed helmet and narrow vision slit, Konflikt '47 and Bolt Action ready.",
+      "lead": "A free 28mm domed armoured helmet with a narrow vision slit designed for Japanese Weird War heavy infantry head swaps and kitbashes. Pre-supported and compatible with Konflikt '47 and Bolt Action scale miniatures."
+    },
+    "873853": {
+      "title": "Japanese Assault Shadow Ninja Head 28mm Free STL | Minis",
+      "description": "Free 28mm Japanese Weird War Assault Shadow Ninja head-swap STL bit with hooded oni mask and triple-lens goggles, Konflikt '47 and Bolt Action ready.",
+      "lead": "A free 28mm hooded shadow-ninja head featuring a snarling oni mask and triple-lens goggles for Japanese Weird War infantry conversions. Built to swap cleanly onto 28mm Konflikt '47 and Bolt Action compatible forces."
+    },
+    "873838": {
+      "title": "Chindits MMG Team 28mm British Weird War Far East | STL",
+      "description": "28mm Chindits MMG Team STL miniatures for British Far East Weird War armies. Three bush-hat gunners with tripod MMG, Konflikt '47 and Bolt Action ready.",
+      "lead": "Three Chindit gunners in bush hats manning a tripod-mounted medium machine gun with ammo crates to dress the firing position. Sculpted in 28mm scale for Konflikt '47 and Bolt Action compatible Far East forces."
+    },
+    "256927": {
+      "title": "Hell Bat C Free 32mm Vampire STL Miniature | Kyoushuneko",
+      "description": "Free 32mm Hell Bat C STL miniature from the Creatures of the Night Vampire range, ready for fantasy tabletop wargames and Dungeons and Dragons RPGs.",
+      "lead": "A free 32mm Hell Bat C monster STL from the Creatures of the Night Vampire range. Print it for undead fantasy wargame units or Dungeons and Dragons compatible tabletop RPG encounters."
+    },
+    "189478": {
+      "title": "Feudal Japan Katana Ronin 15mm-32mm Samurai STL | Minis",
+      "description": "6 single-piece pre-supported Katana Ronin STL miniatures in 15mm, 28mm, and 32mm scales with Lychee files for Feudal Japan fantasy and skirmish games.",
+      "lead": "Six single-piece masterless swordsmen in guard, ready, and mid-draw katana stances, supplied in 15mm, 28mm, and 32mm scale variants. Includes pre-supported STLs, unsupported STLs, and editable Lychee files for tabletop wargaming."
+    },
+    "245160": {
+      "title": "Japanese Matchlock Oni 1:56 Samurai Fantasy STL | Minis",
+      "description": "Japanese Matchlock Oni STL miniature (48 x 50 x 51mm, 1:56 scale) with raw STL, supported STL, and Lychee files for feudal fantasy tabletop wargames.",
+      "lead": "A feudal Japanese Matchlock Oni yokai miniature measuring 48 x 50 x 51mm at 1:56 scale for Samurai fantasy armies. Supplied with raw STLs, supported STLs, and editable Lychee files."
+    },
+    "179543": {
+      "title": "Lightning Oni 32mm Japanese Samurai Fantasy STL | Minis",
+      "description": "32mm Lightning Oni STL miniature from the Japanese Samurai Army collection for feudal yokai forces in fantasy rank-and-file and skirmish wargames.",
+      "lead": "A 32mm Lightning Oni yokai STL miniature from the Kyoushuneko Japanese Samurai Army collection. Sized for feudal Japan fantasy mass-battle and skirmish tabletop wargames."
+    },
+    "167909": {
+      "title": "April 2021 Sky Dwarves 32mm Fantasy STL Release | Minis",
+      "description": "April 2021 Sky Dwarves 32mm STL release bundle from Kyoushuneko Miniatures, ready for dwarf fantasy rank-and-file and skirmish tabletop wargames.",
+      "lead": "The April 2021 Sky Dwarves monthly STL release bundle brings aerial-themed dwarf miniatures together in 32mm scale. Built for resin printing and fantasy tabletop wargaming."
+    },
+    "176101": {
+      "title": "Dwarf Airship Hull 32mm Sky Dwarves Fantasy STL | Minis",
+      "description": "32mm Dwarf Airship STL model (crew not included) from the Fantasy Dwarf and Sky Dwarves ranges for tabletop wargames and Dungeons and Dragons play.",
+      "lead": "A 32mm Fantasy Dwarf and Sky Dwarves airship STL centerpiece supplied as the vessel model without crew. Ready for resin printing in fantasy tabletop wargames or Dungeons and Dragons compatible campaigns."
+    },
+    "202910": {
+      "title": "Feudal Japan Ninja Units 32mm Samurai Fantasy STL | Minis",
+      "description": "32mm Ninja Units STL miniatures from the Japanese Samurai Army range for feudal stealth troops in fantasy mass-battle and skirmish tabletop wargames.",
+      "lead": "Feudal Japanese Ninja unit STL miniatures sculpted in 32mm scale for the Japanese Samurai Army collection. Well suited to fantasy rank-and-file skirmishers and tabletop wargaming."
+    },
+    "142157": {
+      "title": "Dwarf Thordrom Gunslinger 32mm Fantasy RPG STL Miniature",
+      "description": "32mm Dwarf Thordrom Gunslinger STL miniature for Dungeons and Dragons compatible tabletop RPG parties, ranger characters, and fantasy skirmish games.",
+      "lead": "Thordrom Gunslinger is a 32mm dwarf ranger and gunner character STL from Kyoushuneko's fantasy RPG range. Ideal for Dungeons and Dragons compatible campaigns and skirmish warbands."
+    },
+    "163226": {
+      "title": "Dwarf Organ Cannon 32mm Fantasy Dwarf Artillery STL | KM",
+      "description": "32mm Dwarf Organ Cannon STL miniature from the Fantasy Dwarf Army range for medieval fantasy rank-and-file artillery batteries and tabletop RPGs.",
+      "lead": "Add multi-barrel firepower to your Fantasy Dwarf line with this 32mm Dwarf Organ Cannon artillery STL. Designed for fantasy mass-battle tabletop wargames and Dungeons and Dragons compatible encounters."
+    },
+    "183846": {
+      "title": "Japanese Samurai Swordsmen 32mm Feudal Fantasy STL | KM",
+      "description": "32mm Japanese Samurai Swordsmen STL miniatures from the Japanese Samurai Army collection for feudal infantry blocks in fantasy tabletop wargames.",
+      "lead": "Core feudal Japanese Samurai Swordsmen STL miniatures sculpted in 32mm scale for the Japanese Samurai Army range. Ready to print for fantasy rank-and-file regiments and skirmish games."
+    },
+    "208778": {
+      "title": "Chaos Oni Samurai 32mm Japanese Fantasy STL | Kyoushuneko",
+      "description": "32mm Chaos Oni Samurai STL miniature from the Japanese Samurai Army range for yokai shock warriors in fantasy rank-and-file and skirmish wargames.",
+      "lead": "A 32mm Chaos Oni Samurai yokai miniature from Kyoushuneko's Japanese Samurai Army collection. Sculpted for feudal fantasy mass-battle regiments and skirmish tabletop wargames."
+    },
+    "163220": {
+      "title": "Dwarf Flame Cannon 32mm Fantasy Dwarf Artillery STL | KM",
+      "description": "32mm Dwarf Flame Cannon STL miniature from the Fantasy Dwarf Army collection for medieval fantasy artillery batteries and Dungeons and Dragons tables.",
+      "lead": "A 32mm Dwarf Flame Cannon artillery STL sculpted for the Kyoushuneko Fantasy Dwarf Army range. Built for fantasy rank-and-file tabletop wargames and Dungeons and Dragons compatible games."
+    },
+    "202917": {
+      "title": "Mizuchi Water Dragon 32mm Japanese Yokai STL | Kyoushuneko",
+      "description": "32mm Mizuchi Water Dragon STL miniature from the Japanese Samurai Army range for feudal yokai centerpieces in fantasy tabletop wargames and RPGs.",
+      "lead": "Sculpted in 32mm scale, the Mizuchi Water Dragon brings a classic Japanese yokai dragon centerpiece to the Japanese Samurai Army collection. Fits fantasy mass-battle armies and tabletop RPG encounters."
+    },
+    "127141": {
+      "title": "Dwarf Slayer Lord 32mm Fantasy Dwarf Character STL | KM",
+      "description": "32mm Dwarf Slayer Lord STL miniature from the Fantasy Dwarf Army range for fearless dwarf characters in fantasy rank-and-file and skirmish wargames.",
+      "lead": "A battle-hardened 32mm Dwarf Slayer Lord character STL from Kyoushuneko's Fantasy Dwarf Army collection. Ready to lead dwarf units in fantasy mass-battle and skirmish tabletop wargames."
+    },
+    "189445": {
+      "title": "Female Oni Ronin Hero 15mm-32mm Feudal Japan STL | Minis",
+      "description": "Pre-supported single-piece Female Oni Ronin Hero STL in 15mm, 28mm, and 32mm scales for Feudal Japan fantasy wargames and Dungeons and Dragons RPGs.",
+      "lead": "An oni-blooded ronin hero carrying a large blade, sculpted as a single-piece pre-supported figure in 15mm, 28mm, and 32mm scales. Fits Feudal Japan fantasy armies and Dungeons and Dragons compatible tabletop RPGs."
+    },
+    "141488": {
+      "title": "Dwarf Ranger Lord 32mm Fantasy Dwarf Character STL | KM",
+      "description": "32mm Dwarf Ranger Lord STL miniature from the Fantasy Dwarf Army collection for scout leaders in fantasy tabletop wargames and Dungeons and Dragons.",
+      "lead": "A 32mm Dwarf Ranger Lord character STL from Kyoushuneko's Fantasy Dwarf Army range. Print him as a scout commander for fantasy wargames or a Dungeons and Dragons compatible RPG hero."
+    },
+    "142159": {
+      "title": "Dwarf Balgram the Explorer 32mm Fantasy RPG STL | Minis",
+      "description": "32mm Dwarf Balgram the Explorer STL character miniature for Dungeons and Dragons compatible tabletop RPGs, ranger builds, and fantasy skirmish play.",
+      "lead": "Balgram the Explorer is a 32mm dwarf ranger and adventurer STL from Kyoushuneko's fantasy RPG collection. Designed for Dungeons and Dragons compatible campaigns and skirmish games."
+    },
+    "163229": {
+      "title": "Dwarf Ballista Artillery 32mm Fantasy War Machine | STL",
+      "description": "32mm Dwarf Ballista Artillery STL miniature from the Fantasy Dwarf Army collection for medieval fantasy war machine batteries and tabletop RPG play.",
+      "lead": "A 32mm Dwarf Ballista war machine STL from the Kyoushuneko Fantasy Dwarf Army range. Built for fantasy rank-and-file artillery batteries and Dungeons and Dragons compatible siege encounters."
+    },
+    "141682": {
+      "title": "Dwarf Anvil of Doom & Oath Stones 32mm Fantasy Props STL",
+      "description": "32mm Dwarf Anvil of Doom stationary artifact and Oath Stones STL props from the Fantasy Dwarf Army range for rune shrines, terrain, and objectives.",
+      "lead": "Stationary Dwarf Anvil of Doom and Oath Stones rune artifact props sculpted in 32mm scale for the Fantasy Dwarf Army range. Use them as scenic bases, terrain pieces, or tabletop objective markers."
+    },
+    "163223": {
+      "title": "Dwarf Bombard Cannon 32mm Fantasy Artillery STL | Minis",
+      "description": "32mm Dwarf Bombard Cannon STL miniature from the Fantasy Dwarf Army range for medieval siege artillery in fantasy tabletop wargames and RPG tables.",
+      "lead": "A 32mm Dwarf Bombard Cannon siege artillery STL from Kyoushuneko's Fantasy Dwarf Army collection. Ready for fantasy rank-and-file battlelines and Dungeons and Dragons compatible tabletop play."
+    }
+  }
+}
