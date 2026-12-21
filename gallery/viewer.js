@@ -31,8 +31,11 @@
           <output aria-live="polite"></output>
         </div>
       </div>
-      <div class="info"><a class="permalink">Open product page ↗</a></div>`;
-    const visual = find('.visual'), info = find('.info');
+      <div class="info">
+        <div class="info-head"><a class="permalink">Open product page ↗</a></div>
+        <div class="info-body"></div>
+      </div>`;
+    const visual = find('.visual'), head = find('.info-head'), body = find('.info-body');
     find('.permalink').href = path;
     for (const selector of ['.product-thumbs', '.product-tags']) {
       const node = get(selector);
@@ -40,13 +43,14 @@
     }
     const details = get('.product-details');
     const actions = details.querySelector('.btns');
-    info.append(details, actions, get('.product-about'));
+    head.append(details, actions);
+    body.append(get('.product-about'));
     const related = get('.product-related');
     if (related) {
       related.querySelector('h2').textContent = 'More From This Collection';
       const link = related.querySelector('.related-all');
       if (link) link.textContent = 'View All →';
-      info.append(related);
+      body.append(related);
       const note = related.querySelector('.product-release-note');
       // The underlying page supplies the latest faction bundle.
       if (note) note.replaceChildren('Monthly collection bundle — ', note.querySelector('a'));
@@ -55,6 +59,7 @@
     showImage(0);
     find('.dismiss').focus({preventScroll:true});
     viewer.scrollTop = 0;
+    body.scrollTop = 0;
   }
 
   async function open(path) {

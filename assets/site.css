@@ -215,7 +215,7 @@ p+p{margin-top:.9em}
 .faction-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:2px;padding:8px 14px;font:500 16px 'Oswald',sans-serif;transition:border-color .15s,color .15s}
 .faction-links a:hover{color:var(--accent);border-color:var(--red)}
 
-/* Licensed merchant finder: Option A continent buttons, desktop sticky map + full non-scrolling list */
+/* Licensed merchant finder: continent buttons, matched-height desktop map + scrollable list, clickable rows */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .region-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .region-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font:500 17px/1.2 'Oswald',sans-serif;letter-spacing:.02em;background:#fff;border:2px solid var(--field-border);border-radius:3px;padding:10px 20px;cursor:pointer;color:var(--ink);min-height:48px}
@@ -226,7 +226,7 @@ p+p{margin-top:.9em}
 .finder-grid{position:relative;display:grid;gap:20px;align-items:start}
 .map-stage{position:relative}
 @media (max-width:899px){.map-stage{display:none}}
-.map-box{background:#e9ecee;border-radius:3px;height:clamp(340px,42vw,500px);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.map-box{background:#e9ecee;border-radius:3px;height:500px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
 .map-box svg{display:block}
 /* Clean borderless landmasses per map style rule */
 .map-box .land{fill:#c9cec9;stroke:#fff;stroke-width:.6}
@@ -238,27 +238,28 @@ p+p{margin-top:.9em}
 .finder-list{position:relative;list-style:none;display:block;height:auto;max-height:none;overflow:visible;border:1px solid var(--line);border-radius:3px;background:var(--bg)}
 @media (min-width:900px){
   .wrap.seller-finder{max-width:1360px}
-  .finder-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
-  .map-stage{position:sticky;top:96px}
+  .finder-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
+  .finder-list{height:500px;max-height:500px;overflow-y:auto}
 }
 .seller-finder.no-map .finder-grid{grid-template-columns:1fr}
+.seller-finder.no-map .finder-list{height:auto;max-height:none;overflow:visible}
 .finder-list li{background:var(--bg);border-bottom:1px solid var(--line);padding:0;transition:background .12s}
 .finder-list li:last-child{border-bottom:0}
 .finder-list li[hidden]{display:none}
 .finder-list li:hover,.finder-list li.hot{background:var(--panel)}
 .finder-list li.on{background:#fdf0ef;box-shadow:inset 4px 0 0 var(--red)}
-.finder-list .seller-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:14px 16px;min-height:72px;width:100%;color:inherit}
-.finder-list .seller-head{display:flex;align-items:center;gap:12px;flex:1 1 200px;min-width:0}
+.finder-list .seller-row{display:flex;align-items:center;gap:14px;padding:13px 16px;min-height:68px;width:100%;font:inherit;color:inherit;text-decoration:none}
+.finder-list .seller-row:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 .finder-list .finder-empty{color:var(--muted);padding:20px 16px;font-size:17px;background:var(--bg)}
 .finder-list .seller-logo{flex:0 0 44px;width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:2px}
 .finder-list .seller-logo img{width:100%;height:100%;object-fit:contain;display:block}
 .finder-list .seller-logo-fallback{background:var(--panel);color:var(--muted);font:600 15px/1 'Oswald',sans-serif;letter-spacing:.04em;padding:0;user-select:none}
 .finder-list .seller-meta{flex:1;min-width:0}
 .finder-list .seller-meta strong{display:block;font:500 18px/1.25 'Oswald',sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.finder-list li:hover .seller-meta strong,.finder-list li.hot .seller-meta strong{color:var(--accent)}
 .finder-list .seller-meta span{display:block;color:var(--muted);font-size:15px;line-height:1.35;margin-top:2px}
-.finder-list .visit-shop-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;background:var(--red);border:2px solid var(--red);border-radius:2px;color:#fff;font:500 16px/1.2 'Oswald',sans-serif;letter-spacing:.03em;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:background .15s,border-color .15s}
-.finder-list .visit-shop-btn:hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
-@media (max-width:480px){.finder-list .visit-shop-btn{width:100%}}
+.finder-list .seller-open{flex:0 0 auto;color:var(--muted);font:500 24px/1 'Barlow',sans-serif;padding:0 4px;transition:transform .15s,color .15s}
+.finder-list li:hover .seller-open,.finder-list li.hot .seller-open{color:var(--accent);transform:translateX(2px)}
 .verified-date{margin-top:12px;font-size:15px;color:#dfe3e8}
 .verified-date time{color:#fff;font-weight:600}
 .merchant-disclaimer{margin-top:18px;font-size:15px;color:var(--muted);max-width:56em}

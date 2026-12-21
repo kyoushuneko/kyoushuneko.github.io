@@ -246,14 +246,18 @@ _BLOCK_TAGS = {
 _HTML_TAG_RE = re.compile(r"</?(?:p|br|li|ul|ol|div|h[1-6]|strong|em|b|i|a|hr)\b", re.I)
 
 
+_BOLD_TAGS = {"strong", "b", "h1", "h2", "h3", "h4", "h5", "h6"}
+
+
 class _DescriptionHTMLParser(HTMLParser):
-    """Convert MMF description_html to clean plain text preserving paragraphs and bullet lists."""
+    """Convert MMF description_html to clean text preserving paragraphs, bullet lists, and **bold** emphasis."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
         self.skip_depth = 0
         self.li_depth = 0
+        self.bold_depth = 0
 
     def handle_starttag(self, tag, attrs):
         t = tag.lower()
@@ -262,15 +266,23 @@ class _DescriptionHTMLParser(HTMLParser):
         elif self.skip_depth:
             return
         elif t == "br":
-            self.parts.append("\n")
+            if self.bold_depth:
+                self.parts.append("**\n**")
+            else:
+                self.parts.append("\n")
         elif t == "hr":
             self.parts.append("\n\n")
         elif t == "li":
             self.li_depth += 1
             self.parts.append("\n- ")
-        elif t in _BLOCK_TAGS:
-            if not (self.li_depth and self.parts and self.parts[-1].endswith("- ")):
-                self.parts.append("\n\n")
+        else:
+            if t in _BLOCK_TAGS:
+                if not (self.li_depth and self.parts and self.parts[-1].endswith("- ")):
+                    self.parts.append("\n\n")
+            if t in _BOLD_TAGS:
+                if self.bold_depth == 0:
+                    self.parts.append("**")
+                self.bold_depth += 1
 
     def handle_endtag(self, tag):
         t = tag.lower()
@@ -283,16 +295,33 @@ class _DescriptionHTMLParser(HTMLParser):
             self.parts.append("\n")
         elif t in ("td", "th"):
             self.parts.append(" ")
-        elif t in _BLOCK_TAGS:
-            self.parts.append("\n" if self.li_depth else "\n\n")
+        else:
+            if t in _BOLD_TAGS and self.bold_depth:
+                self.bold_depth -= 1
+                if self.bold_depth == 0:
+                    self.parts.append("**")
+            if t in _BLOCK_TAGS:
+                self.parts.append("\n" if self.li_depth else "\n\n")
 
     def handle_data(self, data):
         if not self.skip_depth:
             self.parts.append(data)
 
 
+def _clean_bold_line(line):
+    # Trim inner whitespace inside **...** spans while preserving outer spaces (e.g. "- **NCO** text").
+    def _trim_span(m):
+        raw = m.group(1)
+        lead = " " if raw[:1].isspace() else ""
+        trail = " " if raw[-1:].isspace() else ""
+        core = raw.strip()
+        return f"{lead}**{core}**{trail}" if core else " "
+    line = re.sub(r"\*\*([^\n]+?)\*\*", _trim_span, line)
+    return re.sub(r"[ \t]+", " ", line).strip()
+
+
 def extract_description(obj):
-    """Prefer MMF description_html so list items and paragraphs never glue together."""
+    """Prefer MMF description_html so list items, bold emphasis, and paragraphs stay intact."""
     raw_html = (obj.get("description_html") or "").strip()
     raw_plain = (obj.get("description") or "").strip()
     raw = raw_html or raw_plain
@@ -308,8 +337,8 @@ def extract_description(obj):
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\xa0", " ")
     lines = []
     for line in text.split("\n"):
-        cleaned = re.sub(r"[ \t]+", " ", line).strip()
-        if cleaned == "-":
+        cleaned = _clean_bold_line(line)
+        if cleaned in ("-", "**", "**-**"):
             continue
         lines.append(cleaned)
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()

@@ -453,10 +453,12 @@ h2{{font-family:Oswald,sans-serif;font-size:24px;text-transform:uppercase;margin
 .btn{{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:16px;letter-spacing:.04em;padding:10px 18px;border:2px solid #e02020;text-decoration:none;border-radius:3px}}
 .btn.red{{background:#c9231d;color:#fff}} .btn:hover{{background:#aa1c17;color:#fff;border-color:#aa1c17}}
 .btn.green{{background:#15743b;border-color:#15743b;color:#fff}} .btn.green:hover{{background:#105e2f;border-color:#105e2f}}
-.section-nav{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:12px 14px;background:#f5f6f5;border:1px solid #d8dada;border-radius:4px;align-items:center}}
+.section-nav{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;padding:0;align-items:center}}
 .section-nav-label{{font-family:Oswald,sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#4b5056;margin-right:4px}}
 .section-nav a{{display:inline-flex;align-items:center;min-height:44px;font-family:Oswald,sans-serif;font-size:15px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:6px 14px;border:1px solid #8a9096;border-radius:3px;background:#fff}}
 .section-nav a:hover{{border-color:#e02020;color:#c9231d}}
+.faction-about{{margin-top:36px;padding-top:24px;border-top:1px solid #dcdcdc}}
+.faction-about h2{{margin-top:0}}
 .unit-group{{margin-top:10px}}
 .unit-group h2 .group-count{{font-size:16px;font-weight:400;color:#4b5056;margin-left:6px}}
 .release-band{{margin-top:24px;padding:16px 18px;background:#f7f7f6;border:1px solid #d8dada;border-left:4px solid #c9231d;border-radius:4px}}
@@ -505,7 +507,8 @@ html[data-theme="dark"] body{{background:#121417;color:#eceef0}}
 html[data-theme="dark"] .crumbs,html[data-theme="dark"] .crumbs a{{color:#c2c7ce}}
 html[data-theme="dark"] .lead,html[data-theme="dark"] .faction-intro,html[data-theme="dark"] .release-band p{{color:#d6dae0}}
 html[data-theme="dark"] .faction-meta,html[data-theme="dark"] .unit-group h2 .group-count,html[data-theme="dark"] .section-nav-label{{color:#c2c7ce}}
-html[data-theme="dark"] .section-nav,html[data-theme="dark"] .release-band{{background:#1a1d21;border-color:#2a2e33}}
+html[data-theme="dark"] .release-band{{background:#1a1d21;border-color:#2a2e33}}
+html[data-theme="dark"] .faction-about{{border-top-color:#2a2e33}}
 html[data-theme="dark"] .section-nav a,html[data-theme="dark"] .release-links a{{background:#121417;border-color:#5a6068;color:#eceef0}}
 html[data-theme="dark"] .section-nav a:hover,html[data-theme="dark"] .release-links a:hover{{border-color:#e02020;color:#ff827a}}
 html[data-theme="dark"] .btn:not(.red):not(.green){{color:#eceef0;border-color:#e02020;background:transparent}}
@@ -830,18 +833,6 @@ def main():
         heading = _safe_faction_str(faction_ov, "heading", slug) or heading
         desc = _safe_faction_str(faction_ov, "description", slug) or desc
 
-        if long_intro:
-            intro_html = (
-                '<div class="faction-intro">'
-                + "".join(f"<p>{esc(para)}</p>" for para in long_intro)
-                + "</div>"
-            )
-        else:
-            intro_html = (
-                f'<p class="lead">{len(items)} 3D-printable {esc(clean_col)} miniatures: {esc(blurb)}.'
-                f'{f" {esc(short_intro)}" if short_intro else ""} Every file is print-ready for resin printing.</p>'
-            )
-
         newest_name = public_name(newest["name"])
         newest_link = (
             f'<a href="{esc(newest["product_path"])}"><b>{esc(newest_name)}</b></a>'
@@ -853,25 +844,62 @@ def main():
             f'Latest addition: {newest_link}{f" ({latest})" if latest else ""}.</p>'
         )
 
+        top_lead = (
+            f'<p class="lead">{len(items)} print-ready {esc(clean_col)} STL miniatures'
+            f'{f" — {esc(blurb)}" if blurb else ""}.</p>'
+        )
+        if free_samples:
+            top_lead = f'<p class="lead">{len(items)} free resin-printable STL samples to test print detail and quality.</p>'
+
+        if long_intro:
+            about_html = (
+                f'<section class="faction-about" aria-labelledby="about-faction">'
+                f'<h2 id="about-faction">About {esc(clean_col)}</h2>'
+                f'<div class="faction-intro">'
+                + "".join(f"<p>{esc(para)}</p>" for para in long_intro)
+                + f'</div>{meta_line}'
+                f'<div class="cta">'
+                f'<a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>'
+                f'<a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>'
+                f'<a class="btn" href="/where-to-buy/">Buy physical prints</a>'
+                f'</div></section>'
+            )
+        else:
+            extra_blurb = f" {esc(short_intro)}" if short_intro else ""
+            about_html = (
+                f'<section class="faction-about" aria-labelledby="about-faction">'
+                f'<h2 id="about-faction">About {esc(clean_col)}</h2>'
+                f'<p class="faction-intro">{len(items)} 3D-printable {esc(clean_col)} miniatures: {esc(blurb)}.'
+                f'{extra_blurb} Every file is print-ready for resin printing.</p>'
+                f'{meta_line}'
+                f'<div class="cta">'
+                f'<a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>'
+                f'<a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>'
+                f'<a class="btn" href="/where-to-buy/">Buy physical prints</a>'
+                f'</div></section>'
+            )
+
         groups = group_faction_items(col, items, cat, free_samples=free_samples)
         sections_html = render_faction_sections(groups, free_samples=free_samples)
         release_html = render_release_band(col, slug, cat, matched_bundles)
-        cta = f"""<div class="cta"><a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>
-<a class="btn green" href="{MMF_TRIBES}" rel="noopener">Join MMF Tribes</a>
-<a class="btn" href="/where-to-buy/">Buy physical prints</a>
-<a class="btn" href="/merchants/">Sell prints? Commercial licence</a></div>"""
+        top_cta = (
+            f'<div class="cta">'
+            f'<a class="btn red" href="{PATREON}" rel="noopener">Join Patreon</a>'
+            f'<a class="btn" href="/where-to-buy/">Buy physical prints</a>'
+            f'</div>'
+        )
 
         if free_samples:
             body = (
                 f'<div class="crumbs"><a href="/factions/">Factions</a> › {esc(cat)}</div>\n'
                 f'<h1>{esc(heading)}</h1>\n'
-                f'{intro_html}\n{meta_line}\n{sections_html}\n{cta}'
+                f'{top_lead}\n{sections_html}\n{about_html}'
             )
         else:
             body = (
                 f'<div class="crumbs"><a href="/factions/">Factions</a> › {esc(cat)}</div>\n'
                 f'<h1>{esc(heading)}</h1>\n'
-                f'{intro_html}\n{meta_line}\n{cta}\n{release_html}\n{sections_html}'
+                f'{top_lead}\n{top_cta}\n{sections_html}\n{release_html}\n{about_html}'
             )
 
         item_list_elements = [
