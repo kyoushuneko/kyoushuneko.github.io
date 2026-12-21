@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png?v=2">
 <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2">
-<link rel="stylesheet" href="/assets/site.css?v=21">
+<link rel="stylesheet" href="/assets/site.css?v=22">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/site.js?v=1" defer></script>
 <link rel="stylesheet" href="/assets/header.css?v=8">
@@ -41,7 +41,7 @@
   <div class="wrap">
     <div class="crumbs"><a href="/">Home</a> / Physical prints</div>
     <h1>Licensed Kyoushuneko merchants</h1>
-    <p class="lead">No 3D printer? These licensed merchants in <span id="merchant-country-count">10</span> countries hold our
+    <p class="lead">No 3D printer? These licensed merchants in <span id="merchant-country-count">8</span> countries hold our
     commercial licence and sell physical prints of our designs. Contact each shop directly for prices,
     materials and shipping.</p>
     <p class="muted" style="max-width:42em;margin-top:12px">Kyoushuneko Miniatures makes digital STL files only. Each merchant
@@ -51,10 +51,40 @@
 </section>
 <section class="section-tight">
   <div class="wrap seller-finder">
-    <div class="region-btns" id="region-btns" role="group" aria-label="Show merchants in"><button type="button" class="region-btn" data-region="World" aria-pressed="true">All regions</button><button type="button" class="region-btn" data-region="Europe" aria-pressed="false">Europe</button><button type="button" class="region-btn" data-region="North America" aria-pressed="false">North America</button><button type="button" class="region-btn" data-region="Oceania" aria-pressed="false">Oceania</button></div>
+    <div class="finder-controls">
+      <div class="finder-search-wrap">
+        <label class="sr-only" for="merchant-search">Search licensed merchants</label>
+        <input type="search" id="merchant-search" class="finder-search" placeholder="Search shop, city, state or country (e.g. Spain, UK)..." autocomplete="off">
+        <button type="button" id="merchant-search-clear" class="finder-search-clear" aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <button type="button" id="merchant-nearest" class="nearest-btn" aria-pressed="false">Nearest to me</button>
+      <p class="finder-status" id="merchant-status" aria-live="polite">Showing 22 of 22 licensed merchants</p>
+    </div>
+    <div class="region-btns" id="region-btns" role="group" aria-label="Show merchants in"><button type="button" class="region-btn" data-region="World" aria-pressed="true">All regions <span class="btn-count">(22)</span></button><button type="button" class="region-btn" data-region="Europe" aria-pressed="false">Europe <span class="btn-count">(12)</span></button><button type="button" class="region-btn" data-region="North America" aria-pressed="false">North America <span class="btn-count">(8)</span></button><button type="button" class="region-btn" data-region="Oceania" aria-pressed="false">Oceania <span class="btn-count">(2)</span></button></div>
+    <div class="country-chips" id="country-chips" role="group" aria-label="Filter by country"><button type="button" class="country-chip" data-country="USA" aria-pressed="false">USA (8)</button><button type="button" class="country-chip" data-country="UK" aria-pressed="false">UK (6)</button><button type="button" class="country-chip" data-country="Australia" aria-pressed="false">Australia (2)</button><button type="button" class="country-chip" data-country="Poland" aria-pressed="false">Poland (2)</button><button type="button" class="country-chip" data-country="Finland" aria-pressed="false">Finland (1)</button><button type="button" class="country-chip" data-country="France" aria-pressed="false">France (1)</button><button type="button" class="country-chip" data-country="Greece" aria-pressed="false">Greece (1)</button><button type="button" class="country-chip" data-country="Spain" aria-pressed="false">Spain (1)</button></div>
     <div class="finder-grid">
-      <div class="map-box" id="map" role="img" aria-label="World map of licensed Kyoushuneko merchants"></div>
-      <ul class="stockists finder-list" id="seller-list"><li data-i="0" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">3S</span><div class="seller-meta"><a href="https://3dscalemodeluniverse.com/" rel="noopener">3D Scale Model Universe</a><span>Helsinki, Finland</span></div></li><li data-i="1" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FF</span><div class="seller-meta"><a href="https://www.ebay.co.uk/str/feudalforgefoundryltd" rel="noopener">Feudal Forge Foundry LTD</a><span>Buckinghamshire, UK</span></div></li><li data-i="2" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FO</span><div class="seller-meta"><a href="http://www.forg3d.fr/" rel="noopener">Forg3d</a><span>France</span></div></li><li data-i="3" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FO</span><div class="seller-meta"><a href="https://forgeofgenerals.eu/en/" rel="noopener">Forge of Generals</a><span>Warsaw, Poland</span></div></li><li data-i="4" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FT</span><div class="seller-meta"><a href="https://www.facebook.com/forgedterrain" rel="noopener">Forged Terrain</a><span>Coulsdon, UK</span></div></li><li data-i="5" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FE</span><div class="seller-meta"><a href="http://www.forja3d.es/" rel="noopener">Forja3d.es</a><span>Granada, Spain</span></div></li><li data-i="6" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">GM</span><div class="seller-meta"><a href="http://www.garrisonminis.com/" rel="noopener">Garrison Miniatures (UK)</a><span>Manchester, UK</span></div></li><li data-i="7" data-region="Europe" data-official="1"><span class="seller-logo"><img src="/icons/icon-180.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span><div class="seller-meta"><a href="https://only-games.co/collections/kyoushuneko-miniatures" rel="noopener">Kyoushuneko Store at Only Games</a><span>Online store, UK</span></div></li><li data-i="8" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">MA</span><div class="seller-meta"><a href="https://marnadrukarnia.com/" rel="noopener">Marnadrukarnia</a><span>Poland</span></div></li><li data-i="9" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">MF</span><div class="seller-meta"><a href="https://mythforged.store/" rel="noopener">Myth Forged</a><span>Brighton, UK</span></div></li><li data-i="10" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">RS</span><div class="seller-meta"><a href="https://www.myminifactory.com/merchant-profile/Red-Shark-Minis#/" rel="noopener">Red Shark Minis</a><span>London, United Kingdom</span></div></li><li data-i="11" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">SH</span><div class="seller-meta"><a href="https://studiohistoria.com/" rel="noopener">Studio Historia</a><span>Athens, Greece</span></div></li><li data-i="12" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">3M</span><div class="seller-meta"><a href="https://www.etsy.com/shop/3939Miniatures" rel="noopener">3939 Miniatures</a><span>Pennsylvania, United States</span></div></li><li data-i="13" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">AF</span><div class="seller-meta"><a href="https://www.etsy.com/shop/Affinity4Printing" rel="noopener">Affinity4Printing</a><span>Illinois, USA</span></div></li><li data-i="14" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">BB</span><div class="seller-meta"><a href="https://www.basementbattlegrounds.com/" rel="noopener">Basement Battlegrounds</a><span>USA</span></div></li><li data-i="15" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">CF</span><div class="seller-meta"><a href="https://covetedforge.com/" rel="noopener">Coveted Forge</a><span>St. Louis, MO, USA</span></div></li><li data-i="16" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">DM</span><div class="seller-meta"><a href="https://www.etsy.com/market/draconian_miniatures" rel="noopener">Draconian Miniatures</a><span>USA</span></div></li><li data-i="17" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FF</span><div class="seller-meta"><a href="https://www.frumiousfantasticalfoundry.com/" rel="noopener">Frumious Fantastical Foundry</a><span>California, USA</span></div></li><li data-i="18" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">PH</span><div class="seller-meta"><a href="https://shoshingame.com/shop" rel="noopener">Pelican House Games</a><span>New Orleans, LA, USA</span></div></li><li data-i="19" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">TW</span><div class="seller-meta"><a href="https://theworkshopofmany.com/" rel="noopener">The Workshop of Many</a><span>South Paris, Maine, USA</span></div></li><li data-i="20" data-region="Oceania"><span class="seller-logo seller-logo-fallback" aria-hidden="true">LI</span><div class="seller-meta"><a href="https://www.layeredindustries.com.au/" rel="noopener">LAYERED INDUSTRIES</a><span>New South Wales, Australia</span></div></li><li data-i="21" data-region="Oceania"><span class="seller-logo seller-logo-fallback" aria-hidden="true">ZA</span><div class="seller-meta"><a href="https://zacsarmoury.com.au/" rel="noopener">ZacsArmoury</a><span>Australia</span></div></li></ul>
+      <div class="map-stage" id="map-stage">
+        <div class="map-box" id="map" role="region" aria-label="World map of licensed Kyoushuneko merchants"></div>
+        <button type="button" id="map-reset-zoom" class="map-reset-btn" hidden>Reset zoom</button>
+        <div class="map-tooltip" id="map-tooltip" role="tooltip" hidden></div>
+      </div>
+      <ul class="stockists finder-list" id="seller-list"><li data-i="0" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">3S</span><div class="seller-meta"><a href="https://3dscalemodeluniverse.com/" rel="noopener noreferrer">3D Scale Model Universe</a><span>Helsinki, Finland</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="1" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FF</span><div class="seller-meta"><a href="https://www.ebay.co.uk/str/feudalforgefoundryltd" rel="noopener noreferrer">Feudal Forge Foundry LTD</a><span>Buckinghamshire, UK</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="2" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FO</span><div class="seller-meta"><a href="http://www.forg3d.fr/" rel="noopener noreferrer">Forg3d</a><span>France</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="3" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FO</span><div class="seller-meta"><a href="https://forgeofgenerals.eu/en/" rel="noopener noreferrer">Forge of Generals</a><span>Warsaw, Poland</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="4" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FT</span><div class="seller-meta"><a href="https://www.facebook.com/forgedterrain" rel="noopener noreferrer">Forged Terrain</a><span>Coulsdon, UK</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="5" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FE</span><div class="seller-meta"><a href="http://www.forja3d.es/" rel="noopener noreferrer">Forja3d.es</a><span>Granada, Spain</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="6" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">GM</span><div class="seller-meta"><a href="http://www.garrisonminis.com/" rel="noopener noreferrer">Garrison Miniatures (UK)</a><span>Manchester, UK</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="7" data-region="Europe" data-official="1"><span class="seller-logo"><img src="/icons/icon-180.png" alt="" width="40" height="40" loading="lazy" decoding="async"></span><div class="seller-meta"><a href="https://only-games.co/collections/kyoushuneko-miniatures" rel="noopener noreferrer">Kyoushuneko Store at Only Games</a><span>Online store, UK</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="8" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">MA</span><div class="seller-meta"><a href="https://marnadrukarnia.com/" rel="noopener noreferrer">Marnadrukarnia</a><span>Poland</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="9" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">MF</span><div class="seller-meta"><a href="https://mythforged.store/" rel="noopener noreferrer">Myth Forged</a><span>Brighton, UK</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="10" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">RS</span><div class="seller-meta"><a href="https://www.myminifactory.com/merchant-profile/Red-Shark-Minis#/" rel="noopener noreferrer">Red Shark Minis</a><span>London, United Kingdom</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="11" data-region="Europe"><span class="seller-logo seller-logo-fallback" aria-hidden="true">SH</span><div class="seller-meta"><a href="https://studiohistoria.com/" rel="noopener noreferrer">Studio Historia</a><span>Athens, Greece</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="12" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">3M</span><div class="seller-meta"><a href="https://www.etsy.com/shop/3939Miniatures" rel="noopener noreferrer">3939 Miniatures</a><span>Pennsylvania, United States</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="13" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">AF</span><div class="seller-meta"><a href="https://www.etsy.com/shop/Affinity4Printing" rel="noopener noreferrer">Affinity4Printing</a><span>Illinois, USA</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="14" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">BB</span><div class="seller-meta"><a href="https://www.basementbattlegrounds.com/" rel="noopener noreferrer">Basement Battlegrounds</a><span>USA</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="15" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">CF</span><div class="seller-meta"><a href="https://covetedforge.com/" rel="noopener noreferrer">Coveted Forge</a><span>St. Louis, MO, USA</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="16" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">DM</span><div class="seller-meta"><a href="https://www.etsy.com/market/draconian_miniatures" rel="noopener noreferrer">Draconian Miniatures</a><span>USA</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="17" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">FF</span><div class="seller-meta"><a href="https://www.frumiousfantasticalfoundry.com/" rel="noopener noreferrer">Frumious Fantastical Foundry</a><span>California, USA</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="18" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">PH</span><div class="seller-meta"><a href="https://shoshingame.com/shop" rel="noopener noreferrer">Pelican House Games</a><span>New Orleans, LA, USA</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="19" data-region="North America"><span class="seller-logo seller-logo-fallback" aria-hidden="true">TW</span><div class="seller-meta"><a href="https://theworkshopofmany.com/" rel="noopener noreferrer">The Workshop of Many</a><span>South Paris, Maine, USA</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="20" data-region="Oceania"><span class="seller-logo seller-logo-fallback" aria-hidden="true">LI</span><div class="seller-meta"><a href="https://www.layeredindustries.com.au/" rel="noopener noreferrer">LAYERED INDUSTRIES</a><span>New South Wales, Australia</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li><li data-i="21" data-region="Oceania"><span class="seller-logo seller-logo-fallback" aria-hidden="true">ZA</span><div class="seller-meta"><a href="https://zacsarmoury.com.au/" rel="noopener noreferrer">ZacsArmoury</a><span>Australia</span></div><span class="seller-open" aria-hidden="true">&#8250;</span></li></ul>
+      <div class="merchant-backdrop" id="merchant-backdrop" hidden></div>
+      <aside class="merchant-card" id="merchant-card" role="dialog" aria-modal="false" aria-labelledby="mc-name" hidden>
+        <div class="mc-handle" aria-hidden="true"></div>
+        <div class="mc-head">
+          <div class="mc-logo" id="mc-logo"></div>
+          <div class="mc-title-wrap">
+            <h3 id="mc-name"></h3>
+            <p class="mc-place" id="mc-place"></p>
+          </div>
+          <button type="button" class="mc-close" id="mc-close" aria-label="Close merchant details">&times;</button>
+        </div>
+        <div class="mc-actions">
+          <a class="btn btn-red" id="mc-visit" href="#" rel="noopener noreferrer" target="_blank">Visit store</a>
+          <a class="mc-email" id="mc-email" href="#" hidden></a>
+        </div>
+      </aside>
     </div>
     <p class="notice">Kyoushuneko Merchant but not on the list? Email <a href="mailto:kyoushuneko.miniatures@gmail.com">kyoushuneko.miniatures@gmail.com</a>
     with your shop name, location and link, and we'll add you once we've confirmed your Merchant subscription.</p>
@@ -79,214 +109,11 @@
     <div class="btns"><a class="btn btn-red" href="/merchants/">Become a licensed merchant</a></div>
   </div>
 </section>
-<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script>
-{
-let PINS = [{"i": 0, "name": "3D Scale Model Universe", "place": "Helsinki, Finland", "lat": 61.9, "lng": 25.7}, {"i": 1, "name": "Feudal Forge Foundry LTD", "place": "Buckinghamshire, UK", "lat": 54.0, "lng": -2.0}, {"i": 2, "name": "Forg3d", "place": "France", "lat": 46.6, "lng": 2.4}, {"i": 3, "name": "Forge of Generals", "place": "Warsaw, Poland", "lat": 52.2297, "lng": 21.0122}, {"i": 4, "name": "Forged Terrain", "place": "Coulsdon, UK", "lat": 51.3196, "lng": -0.1385}, {"i": 5, "name": "Forja3d.es", "place": "Granada, Spain", "lat": 37.1773, "lng": -3.5986}, {"i": 6, "name": "Garrison Miniatures (UK)", "place": "Manchester, UK", "lat": 53.4808, "lng": -2.2426}, {"i": 8, "name": "Marnadrukarnia", "place": "Poland", "lat": 52.1, "lng": 19.4}, {"i": 9, "name": "Myth Forged", "place": "Brighton, UK", "lat": 54.0, "lng": -2.0}, {"i": 10, "name": "Red Shark Minis", "place": "London, United Kingdom", "lat": 54.0, "lng": -2.0}, {"i": 11, "name": "Studio Historia", "place": "Athens, Greece", "lat": 37.9838, "lng": 23.7275}, {"i": 12, "name": "3939 Miniatures", "place": "Pennsylvania, United States", "lat": 41.0, "lng": -77.6}, {"i": 13, "name": "Affinity4Printing", "place": "Illinois, USA", "lat": 40.0, "lng": -89.2}, {"i": 14, "name": "Basement Battlegrounds", "place": "USA", "lat": 39.8, "lng": -98.6}, {"i": 15, "name": "Coveted Forge", "place": "St. Louis, MO, USA", "lat": 38.627, "lng": -90.1994}, {"i": 16, "name": "Draconian Miniatures", "place": "USA", "lat": 39.8, "lng": -98.6}, {"i": 17, "name": "Frumious Fantastical Foundry", "place": "California, USA", "lat": 36.78, "lng": -119.42}, {"i": 18, "name": "Pelican House Games", "place": "New Orleans, LA, USA", "lat": 29.9511, "lng": -90.0715}, {"i": 19, "name": "The Workshop of Many", "place": "South Paris, Maine, USA", "lat": 44.2237, "lng": -70.5134}, {"i": 20, "name": "LAYERED INDUSTRIES", "place": "New South Wales, Australia", "lat": -32.16, "lng": 147.02}, {"i": 21, "name": "ZacsArmoury", "place": "Australia", "lat": -25.3, "lng": 133.8}];
-const VIEWS = {"World": [[-165, -50], [178, 72]], "Europe": [[-11, 35], [30, 59]], "North America": [[-126, 25], [-66, 50]], "Oceania": [[112, -44], [179, -10]], "Australia": [[112, -44], [155, -10]], "Asia": [[95, 15], [148, 46]], "South America": [[-82, -55], [-34, 13]], "Other": [[-165, -50], [178, 72]]};
-const OFFICIAL_STORES = [{"store": "Kyoushuneko Store at Only Games", "logo": "/icons/icon-180.png", "url": "https://only-games.co/collections/kyoushuneko-miniatures", "location": "Online store, UK", "country": "UK", "region": "Europe", "lat": null, "lng": null, "official": true}];
-const MERCHANTS_API = "https://kyoushuneko-admin.kyoushuneko.workers.dev/public/merchants.json";
-const REGION_ORDER = ['Europe', 'North America', 'Oceania', 'Australia', 'Asia', 'South America', 'Other'];
-const box = document.getElementById('map'), list = document.getElementById('seller-list');
-const regionBar = document.getElementById('region-btns'), countryCountEl = document.getElementById('merchant-country-count');
-let land = null, region = 'World', active = null;
-function select(i) {
-  active = i;
-  list.querySelectorAll('li').forEach(li => li.classList.toggle('on', +li.dataset.i === i));
-  draw();
-  const li = list.querySelector('li[data-i="' + i + '"]');
-  if (li) li.scrollIntoView({block: 'nearest'});
-}
-function deoverlap(pins, minDist) {
-  const out = pins.map(p => ({...p}));
-  for (let i = 0; i < out.length; i++) {
-    let hits = 0;
-    for (let j = 0; j < i; j++) {
-      const dx = out[i].x - out[j].x, dy = out[i].y - out[j].y;
-      if (Math.hypot(dx, dy) < minDist) hits++;
-    }
-    if (hits > 0) {
-      const ang = (hits * 2.39996);
-      out[i].x += Math.cos(ang) * minDist;
-      out[i].y += Math.sin(ang) * minDist;
-    }
-  }
-  return out;
-}
-function draw() {
-  if (!land || !window.d3) return;
-  const W = box.clientWidth, H = box.clientHeight, v = VIEWS[region] || VIEWS.World;
-  const proj = d3.geoNaturalEarth1().fitExtent([[16, 16], [W - 16, H - 16]],
-    {type: 'MultiPoint', coordinates: [v[0], v[1], [v[0][0], v[1][1]], [v[1][0], v[0][1]]]});
-  const path = d3.geoPath(proj);
-  const r = region === 'World' ? 6 : 8;
-  const rawPins = PINS.map(p => { const xy = proj([p.lng, p.lat]); return xy ? {...p, x: xy[0], y: xy[1]} : null; })
-    .filter(p => p && p.x > -20 && p.x < W + 20 && p.y > -20 && p.y < H + 20);
-  const pins = deoverlap(rawPins, r * 1.9);
-  box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
-    '<path class="land" d="' + path(land) + '"/>' +
-    pins.map(p => '<circle class="pin' + (p.i === active ? ' on' : '') + '" tabindex="0" data-i="' + p.i +
-      '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + r + '"><title></title></circle>').join('') +
-    '<text class="pin-label" id="pin-label"></text></svg>';
-  const sel = pins.find(p => p.i === active), lab = box.querySelector('#pin-label');
-  if (sel) { lab.textContent = sel.name; const right = sel.x < W - 180;
-    lab.setAttribute('x', right ? sel.x + 12 : sel.x - 12); lab.setAttribute('y', sel.y + 5);
-    lab.setAttribute('text-anchor', right ? 'start' : 'end'); }
-  box.querySelectorAll('.pin').forEach(c => {
-    const p = PINS.find(q => q.i === +c.dataset.i);
-    if (!p) return;
-    c.querySelector('title').textContent = p.name + (p.place ? ' (' + p.place + ')' : '');
-    c.addEventListener('click', () => select(p.i));
-    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.i); } });
-  });
-}
-function setRegion(nextRegion) {
-  region = nextRegion;
-  regionBar.querySelectorAll('.region-btn').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.region === region)));
-  list.querySelectorAll('li').forEach(li => li.hidden = region !== 'World' && li.dataset.region !== region);
-  draw();
-}
-regionBar.addEventListener('click', e => {
-  const b = e.target.closest('.region-btn');
-  if (b) setRegion(b.dataset.region);
-});
-list.addEventListener('mouseover', e => { const li = e.target.closest('li'); if (li) box.querySelectorAll('.pin').forEach(c => c.classList.toggle('hot', c.dataset.i === li.dataset.i)); });
-list.addEventListener('mouseleave', () => box.querySelectorAll('.pin').forEach(c => c.classList.remove('hot')));
-function merchantHref(m) {
-  for (const k of ['url', 'otherUrls', 'fb', 'ig', 'tiktok']) {
-    const v = String(m[k] || '').trim();
-    if (/^https?:\/\//i.test(v)) return v;
-  }
-  const em = String(m.customerEmail || '').trim();
-  return em && em.includes('@') ? 'mailto:' + em : '';
-}
-function safeLogo(v) {
-  const s = String(v || '').trim();
-  if (/^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
-  if (/^(https?:\/\/|\/icons\/)/i.test(s)) return s;
-  return '';
-}
-function storeInitials(name) {
-  const w = String(name || '').match(/[A-Za-z0-9]+/g) || [];
-  return (w.length >= 2 ? w[0][0] + w[1][0] : (w[0] || '').slice(0, 2)).toUpperCase();
-}
-function makeLogoFallback(name) {
-  const el = document.createElement('span');
-  el.className = 'seller-logo seller-logo-fallback';
-  el.setAttribute('aria-hidden', 'true');
-  el.textContent = storeInitials(name);
-  return el;
-}
-function applyLiveMerchants(merchants) {
-  const seen = new Set();
-  const rows = [];
-  for (const m of merchants) {
-    const name = String(m.store || '').trim();
-    if (!name) continue;
-    seen.add(name.toLowerCase().replace(/[^a-z0-9]/g, ''));
-    rows.push({
-      name,
-      logo: safeLogo(m.logo),
-      href: merchantHref(m),
-      place: String(m.location || [m.city, m.state, m.country].filter(Boolean).join(', ')).trim(),
-      country: String(m.country || '').trim(),
-      region: String(m.region || 'Other').trim() || 'Other',
-      lat: typeof m.lat === 'number' && isFinite(m.lat) ? m.lat : null,
-      lng: typeof m.lng === 'number' && isFinite(m.lng) ? m.lng : null,
-    });
-  }
-  for (const off of OFFICIAL_STORES) {
-    const key = String(off.store || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (!seen.has(key)) {
-      rows.push({
-        name: off.store,
-        logo: safeLogo(off.logo),
-        href: off.url || '',
-        place: off.location || '',
-        country: off.country || '',
-        region: off.region || 'Europe',
-        lat: typeof off.lat === 'number' ? off.lat : null,
-        lng: typeof off.lng === 'number' ? off.lng : null,
-      });
-    }
-  }
-  rows.sort((a, b) => {
-    const ra = REGION_ORDER.indexOf(a.region), rb = REGION_ORDER.indexOf(b.region);
-    return (ra < 0 ? 9 : ra) - (rb < 0 ? 9 : rb) || a.name.localeCompare(b.name);
-  });
-  const regionsUsed = [...new Set(rows.map(r => r.region))];
-  if (region !== 'World' && !regionsUsed.includes(region)) region = 'World';
-  regionBar.innerHTML = '';
-  for (const r of ['World', ...regionsUsed]) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'region-btn';
-    btn.dataset.region = r;
-    btn.setAttribute('aria-pressed', String(r === region));
-    btn.textContent = r === 'World' ? 'All regions' : r;
-    regionBar.appendChild(btn);
-  }
-  list.innerHTML = '';
-  const nextPins = [];
-  rows.forEach((r, i) => {
-    const li = document.createElement('li');
-    li.dataset.i = String(i);
-    li.dataset.region = r.region;
-    if (region !== 'World' && r.region !== region) li.hidden = true;
-    if (r.logo) {
-      const wrap = document.createElement('span');
-      wrap.className = 'seller-logo';
-      const img = document.createElement('img');
-      img.src = r.logo;
-      img.alt = '';
-      img.width = 40;
-      img.height = 40;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.addEventListener('error', () => wrap.replaceWith(makeLogoFallback(r.name)));
-      wrap.appendChild(img);
-      li.appendChild(wrap);
-    } else {
-      li.appendChild(makeLogoFallback(r.name));
-    }
-    const meta = document.createElement('div');
-    meta.className = 'seller-meta';
-    if (r.href) {
-      const a = document.createElement('a');
-      a.href = r.href;
-      a.rel = 'noopener';
-      a.textContent = r.name;
-      meta.appendChild(a);
-    } else {
-      const strong = document.createElement('strong');
-      strong.textContent = r.name;
-      meta.appendChild(strong);
-    }
-    const sp = document.createElement('span');
-    sp.textContent = r.place;
-    meta.appendChild(sp);
-    li.appendChild(meta);
-    list.appendChild(li);
-    if (r.lat !== null && r.lng !== null) {
-      nextPins.push({i, name: r.name, place: r.place, lat: r.lat, lng: r.lng});
-    }
-  });
-  PINS = nextPins;
-  active = null;
-  const distinctCountries = new Set(rows.map(r => r.country).filter(Boolean)).size;
-  if (countryCountEl && distinctCountries > 0) countryCountEl.textContent = String(distinctCountries);
-  draw();
-}
-fetch('/assets/world-110m.json').then(r => r.json()).then(w => {
-  land = topojson.feature(w, w.objects.land); draw();
-  new ResizeObserver(draw).observe(box);
-}).catch(() => box.hidden = true);
-fetch(MERCHANTS_API).then(r => r.ok ? r.json() : null).then(d => {
-  if (d && d.ok && Array.isArray(d.merchants) && d.merchants.length) applyLiveMerchants(d.merchants);
-}).catch(() => {});
-}
-</script>
+<script id="merchant-init" type="application/json">{"merchants": [{"store": "3D Scale Model Universe", "logo": "", "url": "https://3dscalemodeluniverse.com/", "customerEmail": "", "city": "Helsinki", "state": "", "country": "Finland", "location": "Helsinki, Finland", "region": "Europe", "lat": 61.9, "lng": 25.7, "official": false}, {"store": "Feudal Forge Foundry LTD", "logo": "", "url": "https://www.ebay.co.uk/str/feudalforgefoundryltd", "customerEmail": "", "city": "Buckinghamshire", "state": "", "country": "UK", "location": "Buckinghamshire, UK", "region": "Europe", "lat": 54.0, "lng": -2.0, "official": false}, {"store": "Forg3d", "logo": "", "url": "http://www.forg3d.fr/", "customerEmail": "", "city": "", "state": "", "country": "France", "location": "France", "region": "Europe", "lat": 46.6, "lng": 2.4, "official": false}, {"store": "Forge of Generals", "logo": "", "url": "https://forgeofgenerals.eu/en/", "customerEmail": "", "city": "Warsaw", "state": "", "country": "Poland", "location": "Warsaw, Poland", "region": "Europe", "lat": 52.2297, "lng": 21.0122, "official": false}, {"store": "Forged Terrain", "logo": "", "url": "https://www.facebook.com/forgedterrain", "customerEmail": "", "city": "Coulsdon", "state": "", "country": "UK", "location": "Coulsdon, UK", "region": "Europe", "lat": 51.3196, "lng": -0.1385, "official": false}, {"store": "Forja3d.es", "logo": "", "url": "http://www.forja3d.es/", "customerEmail": "", "city": "Granada", "state": "", "country": "Spain", "location": "Granada, Spain", "region": "Europe", "lat": 37.1773, "lng": -3.5986, "official": false}, {"store": "Garrison Miniatures (UK)", "logo": "", "url": "http://www.garrisonminis.com/", "customerEmail": "", "city": "Manchester", "state": "", "country": "UK", "location": "Manchester, UK", "region": "Europe", "lat": 53.4808, "lng": -2.2426, "official": false}, {"store": "Kyoushuneko Store at Only Games", "logo": "/icons/icon-180.png", "url": "https://only-games.co/collections/kyoushuneko-miniatures", "customerEmail": "", "city": "Online", "state": "", "country": "UK", "location": "Online store, UK", "region": "Europe", "lat": null, "lng": null, "official": true}, {"store": "Marnadrukarnia", "logo": "", "url": "https://marnadrukarnia.com/", "customerEmail": "", "city": "", "state": "", "country": "Poland", "location": "Poland", "region": "Europe", "lat": 52.1, "lng": 19.4, "official": false}, {"store": "Myth Forged", "logo": "", "url": "https://mythforged.store/", "customerEmail": "", "city": "Brighton", "state": "", "country": "UK", "location": "Brighton, UK", "region": "Europe", "lat": 54.0, "lng": -2.0, "official": false}, {"store": "Red Shark Minis", "logo": "", "url": "https://www.myminifactory.com/merchant-profile/Red-Shark-Minis#/", "customerEmail": "", "city": "London", "state": "", "country": "United Kingdom", "location": "London, United Kingdom", "region": "Europe", "lat": 54.0, "lng": -2.0, "official": false}, {"store": "Studio Historia", "logo": "", "url": "https://studiohistoria.com/", "customerEmail": "", "city": "Athens", "state": "", "country": "Greece", "location": "Athens, Greece", "region": "Europe", "lat": 37.9838, "lng": 23.7275, "official": false}, {"store": "3939 Miniatures", "logo": "", "url": "https://www.etsy.com/shop/3939Miniatures", "customerEmail": "", "city": "", "state": "Pennsylvania", "country": "United States", "location": "Pennsylvania, United States", "region": "North America", "lat": 41.0, "lng": -77.6, "official": false}, {"store": "Affinity4Printing", "logo": "", "url": "https://www.etsy.com/shop/Affinity4Printing", "customerEmail": "", "city": "", "state": "Illinois", "country": "USA", "location": "Illinois, USA", "region": "North America", "lat": 40.0, "lng": -89.2, "official": false}, {"store": "Basement Battlegrounds", "logo": "", "url": "https://www.basementbattlegrounds.com/", "customerEmail": "", "city": "", "state": "", "country": "USA", "location": "USA", "region": "North America", "lat": 39.8, "lng": -98.6, "official": false}, {"store": "Coveted Forge", "logo": "", "url": "https://covetedforge.com/", "customerEmail": "", "city": "St. Louis", "state": "MO", "country": "USA", "location": "St. Louis, MO, USA", "region": "North America", "lat": 38.627, "lng": -90.1994, "official": false}, {"store": "Draconian Miniatures", "logo": "", "url": "https://www.etsy.com/market/draconian_miniatures", "customerEmail": "", "city": "", "state": "", "country": "USA", "location": "USA", "region": "North America", "lat": 39.8, "lng": -98.6, "official": false}, {"store": "Frumious Fantastical Foundry", "logo": "", "url": "https://www.frumiousfantasticalfoundry.com/", "customerEmail": "", "city": "", "state": "California", "country": "USA", "location": "California, USA", "region": "North America", "lat": 36.78, "lng": -119.42, "official": false}, {"store": "Pelican House Games", "logo": "", "url": "https://shoshingame.com/shop", "customerEmail": "", "city": "New Orleans", "state": "LA", "country": "USA", "location": "New Orleans, LA, USA", "region": "North America", "lat": 29.9511, "lng": -90.0715, "official": false}, {"store": "The Workshop of Many", "logo": "", "url": "https://theworkshopofmany.com/", "customerEmail": "", "city": "South Paris", "state": "Maine", "country": "USA", "location": "South Paris, Maine, USA", "region": "North America", "lat": 44.2237, "lng": -70.5134, "official": false}, {"store": "LAYERED INDUSTRIES", "logo": "", "url": "https://www.layeredindustries.com.au/", "customerEmail": "", "city": "", "state": "New South Wales", "country": "Australia", "location": "New South Wales, Australia", "region": "Oceania", "lat": -32.16, "lng": 147.02, "official": false}, {"store": "ZacsArmoury", "logo": "", "url": "https://zacsarmoury.com.au/", "customerEmail": "", "city": "", "state": "", "country": "Australia", "location": "Australia", "region": "Oceania", "lat": -25.3, "lng": 133.8, "official": false}], "views": {"World": [[-165, -50], [178, 72]], "Europe": [[-11, 35], [30, 59]], "North America": [[-126, 25], [-66, 50]], "Oceania": [[112, -44], [179, -10]], "Australia": [[112, -44], [155, -10]], "Asia": [[95, 15], [148, 46]], "South America": [[-82, -55], [-34, 13]], "Other": [[-165, -50], [178, 72]]}, "officialStores": [{"store": "Kyoushuneko Store at Only Games", "logo": "/icons/icon-180.png", "url": "https://only-games.co/collections/kyoushuneko-miniatures", "customerEmail": "", "city": "Online", "state": "", "country": "UK", "location": "Online store, UK", "region": "Europe", "lat": null, "lng": null, "official": true}], "apiUrl": "https://kyoushuneko-admin.kyoushuneko.workers.dev/public/merchants.json", "worldUrl": "/assets/world-110m.json"}</script>
+<script src="/assets/vendor/d3-array.min.js" defer></script>
+<script src="/assets/vendor/d3-geo.min.js" defer></script>
+<script src="/assets/vendor/topojson-client.min.js" defer></script>
+<script src="/assets/merchants.js?v=1" defer></script>
 
 </main>
 <footer class="site-footer">
