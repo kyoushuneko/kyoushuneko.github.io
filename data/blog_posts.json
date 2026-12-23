@@ -5,5 +5,25 @@
     "Studio news",
     "Community"
   ],
-  "posts": []
+  "posts": [
+    {
+      "type": "post",
+      "status": "published",
+      "slug": "winter-sale-50-off-storewide",
+      "title": "WINTER SALE - 50% OFF STOREWIDE",
+      "category": "Studio news",
+      "published_at": "2026-12-18",
+      "updated_at": "2026-12-23",
+      "summary": "Kyoushuneko Miniatures is joining the MyMiniFactory Winter Sale, live now through January 11 , 2027. Use code WINTER26 at checkout for 50% off the entire MMF Store. Weird War,…",
+      "cover_image": "",
+      "cover_alt": "WINTER SALE - 50% OFF STOREWIDE",
+      "body_markdown": "Kyoushuneko Miniatures is joining the MyMiniFactory Winter Sale, live now through January 11 , 2027.\n\nUse code **WINTER26** at checkout for 50% off the entire MMF Store. Weird War, Fantasy, and everything in between.\n\n**Sale Period:** Now to January 11, 2027\n\n**Discount Code:** WINTER26\n\n**Browse the full catalog:** [https://www.kyoushuneko.com/gallery/](https://www.kyoushuneko.com/gallery/)\n\nThis is our way of saying thank you for a great year. The 50% applies across our full catalog, Weird War factions and Fantasy releases alike, not just what's new. If there are older sets you've been considering, this is the best window to grab them.\n\nThank you for your continued support of Kyoushuneko Miniatures.",
+      "has_affiliate_links": false,
+      "noindex": false,
+      "related_factions": [],
+      "related_products": [],
+      "source": "patreon",
+      "source_url": "https://www.patreon.com/Kyoushuneko_Miniatures/posts/winter-sale-50-178660730"
+    }
+  ]
 }
