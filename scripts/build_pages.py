@@ -28,7 +28,6 @@ PATREON_JOIN = "https://www.patreon.com/c/Kyoushuneko_Miniatures/membership"
 PATREON_MERCHANT = "https://www.patreon.com/checkout/Kyoushuneko_Miniatures?rid=10095922"
 MMF = "https://www.myminifactory.com/users/kyoushuneko"
 MMF_TRIBES = "https://www.myminifactory.com/tribes/kyoushuneko"
-MMF_TRIBES_PAGE = "https://www.myminifactory.com/users/kyoushuneko?show=tribe"
 MMF_STORE = "https://www.myminifactory.com/users/kyoushuneko?show=store"
 CULTS = "https://cults3d.com/en/users/kyoushuneko_miniatures/3d-models"
 DISCORD = "https://discord.gg/TsUdkq4"
@@ -95,7 +94,7 @@ def load_sellers():
         live = None
 
     if not live:
-        return csv_rows, ""
+        return csv_rows, "", False
 
     rows = []
     seen = set()
@@ -131,10 +130,50 @@ def load_sellers():
 
     region_order = {"Europe": 0, "North America": 1, "Oceania": 2, "Australia": 2, "Asia": 3, "South America": 4, "Other": 5}
     rows.sort(key=lambda r: (region_order.get(r["region"], 9), r["name"].lower()))
-    return rows, updated
+    return rows, updated, True
 
 
-SELLERS, SELLERS_UPDATED = load_sellers()
+def _normalize_country_label(country):
+    raw = str(country or "").strip()
+    aliases = {
+        "united kingdom": "UK",
+        "u.k.": "UK",
+        "great britain": "UK",
+        "gb": "UK",
+        "uk": "UK",
+        "united states": "USA",
+        "united states of america": "USA",
+        "u.s.a.": "USA",
+        "u.s.": "USA",
+        "us": "USA",
+        "usa": "USA",
+    }
+    return aliases.get(raw.lower(), raw)
+
+
+def sync_sellers_csv(rows):
+    """Keep data/sellers.csv in sync with the live published merchant list."""
+    csv_path = ROOT / "data" / "sellers.csv"
+    fieldnames = ["name", "url", "city", "country", "region", "lat", "lng"]
+    with csv_path.open("w", encoding="utf-8", newline="\n") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        for r in rows:
+            city = ", ".join(x for x in (r.get("city", ""), r.get("state", "")) if x)
+            if not city and r.get("official"):
+                city = "Online"
+            writer.writerow({
+                "name": r.get("name", ""),
+                "url": r.get("url", ""),
+                "city": city,
+                "country": _normalize_country_label(r.get("country", "")),
+                "region": r.get("region", ""),
+                "lat": r.get("lat", ""),
+                "lng": r.get("lng", ""),
+            })
+
+
+SELLERS, SELLERS_UPDATED, SELLERS_LIVE = load_sellers()
 STOCKISTS = {}
 for _r in SELLERS:
     STOCKISTS.setdefault(_r["region"], []).append((_r["name"], _r["url"], _r["place"]))
@@ -578,7 +617,7 @@ def merchants(counts):
     The licence covers physical prints only: the STL files themselves can never be sold or shared.</p>
     <div class="btns">
       <a class="btn btn-red" href="{PATREON_MERCHANT}" rel="noopener">Join the Merchant tier on Patreon</a>
-      <a class="btn btn-green" href="{MMF_TRIBES_PAGE}" rel="noopener">Join on MyMiniFactory Tribes</a>
+      <a class="btn btn-green" href="{MMF_TRIBES}" rel="noopener">Join on MyMiniFactory Tribes</a>
     </div>
   </div>
 </section>
@@ -712,7 +751,7 @@ def join():
     </table>
     <div class="btns">
       <a class="btn btn-red" href="{PATREON_JOIN}" rel="noopener">Join on Patreon</a>
-      <a class="btn btn-green" href="{MMF}" rel="noopener">Join on MyMiniFactory Tribes</a>
+      <a class="btn btn-green" href="{MMF_TRIBES}" rel="noopener">Join on MyMiniFactory Tribes</a>
     </div>
   </div>
 </section>
@@ -987,7 +1026,7 @@ def welcome():
           <li>When each month's release is posted, it's shared to your MyMiniFactory Library
           automatically.</li>
         </ol>
-        <div class="btns"><a class="btn btn-green" href="{MMF}" rel="noopener">Open our Tribe</a></div>
+        <div class="btns"><a class="btn btn-green" href="{MMF_TRIBES}" rel="noopener">Open our Tribe</a></div>
       </div>
     </div>
   </div>
@@ -1059,7 +1098,7 @@ FAQ = [
      '<p>Yes. Our <a href="/where-to-buy/">licensed merchants</a> sell physical prints worldwide.</p>'),
     ("get-files", "How do I get the STL files?",
      f'<p>Subscribe on <a href="{PATREON_JOIN}" rel="noopener">Patreon</a> or '
-     f'<a href="{MMF}" rel="noopener">MyMiniFactory Tribes</a> from $9 a month, or buy single models in our '
+     f'<a href="{MMF_TRIBES}" rel="noopener">MyMiniFactory Tribes</a> from $9 a month, or buy single models in our '
      f'<a href="/where-to-buy/#digital">digital stores</a>. See <a href="/join/">the tiers</a>.</p>'),
     ("previous", "Can I see your previous releases?",
      '<p>Yes. Browse every army and model we\'ve released in the <a href="/gallery/">gallery</a>.</p>'),
@@ -1478,6 +1517,8 @@ def write(rel, text):
 
 
 def main():
+    if SELLERS_LIVE:
+        sync_sellers_csv(SELLERS)
     total, counts = faction_counts()
     write("index.html", home(total, counts))
     write("merchants/index.html", merchants(counts))

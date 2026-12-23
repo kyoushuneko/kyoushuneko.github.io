@@ -51,7 +51,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MAIN_SITE = SITE_URL
 PATREON = "https://www.patreon.com/Kyoushuneko_Miniatures"
 MMF_PROFILE = "https://www.myminifactory.com/users/kyoushuneko"
-MMF_TRIBES = "https://www.myminifactory.com/users/kyoushuneko"
+MMF_TRIBES = "https://www.myminifactory.com/tribes/kyoushuneko"
 
 # Hand-written main-site pages (paths), added to the sitemap every run.
 STATIC_PAGES = ["/merchants/", "/join/", "/where-to-buy/", "/faq/", "/welcome/", "/commissions/", "/as-seen-on/", "/about/", "/privacy-policy/", "/cookie-policy/", "/legal-notice/"]
