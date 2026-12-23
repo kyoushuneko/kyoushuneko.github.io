@@ -16,6 +16,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
+from build_blog import FALLBACK_IMAGE, format_date_human, load_blog_data, normalize_posts
 from product_catalog import product_collections, sync_sitemap_lastmods
 from site_header import HEADER_CSS, header_html, sync_header  # one shared header
 
@@ -548,6 +549,7 @@ def home(total, counts):
   </div>
 </section>
 
+{latest_blog_strip()}
 {seen_strip()}
 <section class="section rule-top">
   <div class="wrap prose">
@@ -1347,6 +1349,44 @@ def youtube_link_attrs(video_id, title):
     url = f"https://www.youtube.com/watch?v={video_id}{start}"
     return (f'href="{esc(url)}" target="_blank" rel="noopener noreferrer" '
             f'aria-label="{esc(title)} (opens on YouTube in a new tab)"')
+
+
+def latest_blog_strip():
+    raw = load_blog_data(ROOT)
+    posts, releases = normalize_posts(raw)
+    featured = (posts + releases)[:3]
+    if not featured:
+        return ""
+    cards = []
+    for item in featured:
+        img = item.get("cover_image") or FALLBACK_IMAGE
+        alt = item.get("cover_alt") or item["title"]
+        cat = item.get("category") or "Studio news"
+        date_str = format_date_human(item.get("published_at") or "")
+        summary = (item.get("summary") or "").strip()
+        if len(summary) > 150:
+            summary = summary[:147].rsplit(" ", 1)[0] + "…"
+        cards.append(
+            f'<a class="home-blog-card" href="{esc(item["route"])}">'
+            f'<span class="hb-img"><img src="{esc(img)}" alt="{esc(alt)}" loading="lazy" decoding="async"></span>'
+            f'<div class="hb-body">'
+            f'<div class="hb-meta">{esc(cat)}<span>{esc(date_str)}</span></div>'
+            f'<h3>{esc(item["title"])}</h3>'
+            + (f'<p>{esc(summary)}</p>' if summary else "")
+            + '</div></a>'
+        )
+    return f"""
+<section class="section rule-top">
+  <div class="wrap">
+    <h2>Latest from the blog</h2>
+    <p class="muted">Release previews, studio updates, and 3D-printing hobby guides.</p>
+    <div class="home-blog-grid">{"".join(cards)}</div>
+    <div class="btns">
+      <a class="btn btn-red" href="/blog/">Read all posts</a>
+      <a class="btn" href="/releases/">Monthly releases archive</a>
+    </div>
+  </div>
+</section>"""
 
 
 def seen_strip():
