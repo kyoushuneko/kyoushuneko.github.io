@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from build_blog import get_blog_sitemap_routes
 from build_gallery import catalog_categories, CATEGORY_MAP as GALLERY_CATEGORY_MAP
 from build_products import (
     UNIT_TYPE_ORDER,
@@ -537,7 +538,8 @@ html[data-theme="dark"] footer{{border-top-color:#2a2e33;color:#c2c7ce}}
 {body}
 </main>
 <footer>Kyoushuneko Miniatures: 3D-printable STL tabletop miniatures. Files available on
-<a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.<br>
+<a href="{PATREON}" rel="noopener">Patreon</a> and <a href="{MMF_PROFILE}" rel="noopener">MyMiniFactory</a>.
+Browse our <a href="/blog/">Blog &amp; archive</a> and <a href="/releases/">Monthly releases</a>.<br>
 <small>{html.escape(str(note), quote=False)}</small>
 <nav class="legal-links" aria-label="Legal">
   <a href="/privacy-policy/">Privacy Policy</a>
@@ -1032,6 +1034,18 @@ A new, usable army release lands every month.</p>
             resolve_page_lastmod(known_dates, route, file_path, today)
             if file_path.is_file()
             else ""
+        )
+        urls.append((SITE_URL + route, lm))
+        active_routes.add(route)
+
+    for route, blog_lastmod in get_blog_sitemap_routes(ROOT):
+        if route in active_routes:
+            continue
+        file_path = page_file_for_route(ROOT, route)
+        lm = (
+            resolve_page_lastmod(known_dates, route, file_path, today, min_date=blog_lastmod)
+            if file_path.is_file()
+            else blog_lastmod
         )
         urls.append((SITE_URL + route, lm))
         active_routes.add(route)

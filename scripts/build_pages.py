@@ -230,6 +230,7 @@ def shell(path, title, desc, body, jsonld=None, image=None):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
+<link rel="alternate" type="application/rss+xml" title="Kyoushuneko Miniatures Blog" href="{SITE}/blog/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kyoushuneko Miniatures">
 <meta property="og:title" content="{esc(title)}">
@@ -264,6 +265,8 @@ def shell(path, title, desc, body, jsonld=None, image=None):
       <ul>
         <li><a href="/gallery/">Gallery</a></li>
         <li><a href="/factions/">Factions</a></li>
+        <li><a href="/blog/">Blog &amp; archive</a></li>
+        <li><a href="/releases/">Monthly releases</a></li>
         <li><a href="/join/">Join Patreon or Tribes</a></li>
         <li><a href="/welcome/">New members: start here</a></li>
         <li><a href="/merchants/">Merchants</a></li>
