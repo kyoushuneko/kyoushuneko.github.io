@@ -11,8 +11,8 @@ Styling lives in /assets/header.css, which every page loads.
 import html
 import re
 
-NAV = [("/", "Home"), ("/gallery/", "Gallery"), ("/factions/", "Factions"), ("/merchants/", "Merchants"),
-       ("/where-to-buy/", "Physical prints"), ("/faq/", "FAQ")]
+NAV = [("/", "Home"), ("/gallery/", "Gallery"), ("/factions/", "Factions"), ("/blog/", "Blog"),
+       ("/merchants/", "Merchants"), ("/where-to-buy/", "Physical prints"), ("/faq/", "FAQ")]
 JOIN = "/join/"
 
 HEADER_CSS = '<link rel="stylesheet" href="/assets/header.css?v=9">'
