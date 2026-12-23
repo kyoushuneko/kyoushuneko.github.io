@@ -1,0 +1,62 @@
+name: Build blog and releases
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/blog_posts.json"
+      - "assets/blog/**"
+      - "scripts/build_blog.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-blog
+  cancel-in-progress: false
+
+jobs:
+  build-blog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: |
+          if [ -f scripts/requirements.txt ]; then pip install -r scripts/requirements.txt; fi
+      - name: Rebuild blog, monthly releases, and RSS
+        run: python scripts/build_blog.py
+      - name: Rebuild sitemap and SEO metadata
+        run: python scripts/build_seo.py
+      - name: Check generated site size
+        run: python scripts/check_site_size.py
+      - name: Commit generated blog pages if changed
+        run: |
+          git config user.name "blog-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A blog releases sitemap.xml data/page_dates.json
+          if git diff --cached --quiet; then
+            echo "No generated blog changes to commit."
+          else
+            git commit -m "Build blog, monthly releases, and sitemap"
+            git push
+          fi
+      - name: Request a Pages build for the updated main branch
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          builds="repos/$GITHUB_REPOSITORY/pages/builds"
+          head="$(git rev-parse HEAD)"
+          latest="$(gh api "$builds/latest" --jq '[.commit, .status] | join(" ")' 2>/dev/null || true)"
+          case "$latest" in
+            "$head built"|"$head building"|"$head queued") ;;
+            *) gh api --method POST "$builds" >/dev/null ;;
+          esac
