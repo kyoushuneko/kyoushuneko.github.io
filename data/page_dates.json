@@ -4,20 +4,24 @@
   "hash": "2fa7e4ee222367bfa5e43b97a42e9a2a6831c828"
  },
  "/about/": {
-  "date": "2026-12-22",
-  "hash": "e43daf710308c57fe883970da383fada8ec05f53"
+  "date": "2026-12-23",
+  "hash": "8fc2d49a9f2b1423006d82a0b3b4e6c7c45fb2b4"
  },
  "/as-seen-on/": {
-  "date": "2026-12-22",
-  "hash": "f1475311748c085fed23d2a0255c13a6f7f23872"
+  "date": "2026-12-23",
+  "hash": "3157df1a39cc54ecc22d02c3a24a900500ab369d"
  },
  "/blog/": {
   "date": "2026-12-23",
-  "hash": "2f98888ac21393fb095dd22fc41520edce8b7cf2"
+  "hash": "c684e2f4c604f917aa4cdbabbb1aeaf7fd11f1eb"
+ },
+ "/blog/winter-sale-50-off-storewide/": {
+  "date": "2026-12-23",
+  "hash": "fc61f4efae9922d7461127e82dccea91c049b62e"
  },
  "/commissions/": {
-  "date": "2026-12-22",
-  "hash": "611744ebd024c6a1da4924fb8a80e3cf0b5d73ab"
+  "date": "2026-12-23",
+  "hash": "86f9ea09838d8d08483fad38c0a9adbfbd780d86"
  },
  "/cookie-policy/": {
   "date": "2026-12-10",
@@ -181,7 +185,7 @@
  },
  "/faq/": {
   "date": "2026-12-23",
-  "hash": "e2cf1a581e6aac7b6461d637c05940e779d90b16"
+  "hash": "770c3c1d8df48860191351ea961455e7af6e8892"
  },
  "/gallery/": {
   "date": "2026-12-22",
@@ -189,7 +193,7 @@
  },
  "/join/": {
   "date": "2026-12-23",
-  "hash": "f1266d13e0662ae843cc6f5f75e66015c8920710"
+  "hash": "5f9fd63cc7a4deb6ed2e620019426d216378bc7f"
  },
  "/legal-notice/": {
   "date": "2026-12-10",
@@ -5437,7 +5441,7 @@
  },
  "/welcome/": {
   "date": "2026-12-23",
-  "hash": "58306480881a855756650706b56fcf336c23b0c2"
+  "hash": "0f6d1cc56e38560d8ebe66f9feadac975519b927"
  },
  "/where-to-buy/": {
   "date": "2026-12-23",
