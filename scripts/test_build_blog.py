@@ -83,6 +83,7 @@ def run_tests():
         p1 = (tmp / "blog" / "index.html").read_text(encoding="utf-8")
         p2 = (tmp / "blog" / "page" / "2" / "index.html").read_text(encoding="utf-8")
         assert "/blog/page/2/" in p1
+        assert "/assets/privacy.css" in p1
         assert "Sample Weird War Guide 12" in p1
         assert "Sample Weird War Guide 2" in p2
         assert "Secret Draft" not in p1 and "Hidden Post" not in p1
