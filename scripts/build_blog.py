@@ -466,6 +466,7 @@ def shell(path, title, desc, body, jsonld=None, image=None, og_type="website", n
 <link rel="stylesheet" href="/assets/site.css?v=27">
 <link rel="stylesheet" href="/assets/blog.css?v=1">
 {ld}
+<link rel="stylesheet" href="/assets/privacy.css?v=4">
 <script src="/assets/privacy.js" defer></script>
 </head>
 <body>
