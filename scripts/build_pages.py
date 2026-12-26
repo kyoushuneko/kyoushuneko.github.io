@@ -175,6 +175,7 @@ def sync_sellers_csv(rows):
 
 
 SELLERS, SELLERS_UPDATED, SELLERS_LIVE = load_sellers()
+SELLERS = [row for row in SELLERS if row["name"] != "Kyoushuneko Store at Only Games"]
 STOCKISTS = {}
 for _r in SELLERS:
     STOCKISTS.setdefault(_r["region"], []).append((_r["name"], _r["url"], _r["place"]))
@@ -983,7 +984,7 @@ def where_to_buy():
 <script src="{ASSET_ROOT}assets/vendor/d3-array.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/d3-geo.min.js" defer></script>
 <script src="{ASSET_ROOT}assets/vendor/topojson-client.min.js" defer></script>
-<script src="{ASSET_ROOT}assets/merchants.js?v=6" defer></script>
+<script src="{ASSET_ROOT}assets/merchants.js?v=7" defer></script>
 """
     return shell("/where-to-buy/", wtb_title, wtb_desc, body, wtb_ld)
 

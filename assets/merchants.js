@@ -102,7 +102,7 @@
 
   function normalizeRow(m, id) {
     var name = String(m.store || m.name || '').trim();
-    if (!name) return null;
+    if (!name || name === 'Kyoushuneko Store at Only Games') return null;
     var countryRaw = String(m.country || '').trim();
     var country = normalizeCountry(countryRaw);
     var city = String(m.city || '').trim();
