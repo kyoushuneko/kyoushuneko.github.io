@@ -1043,7 +1043,7 @@ def welcome():
     <h2>Find and download your files</h2>
     <ol>
       <li>Sign in to <a href="https://www.myminifactory.com/" rel="noopener">MyMiniFactory</a>.</li>
-      <li>Open the menu and go to <b>Library</b>.</li>
+      <li>Open the menu and go to <a href="https://www.myminifactory.com/library" rel="noopener">Library</a>.</li>
       <li>Choose <b>Objects shared with me</b>, then the <b>Kyoushuneko Miniatures</b> tab.</li>
       <li>Open a model and download it. Each one comes with a Lychee file, pre-supported STLs and
       unsupported STLs.</li>
@@ -1110,7 +1110,7 @@ FAQ = [
      '<p>Yes. Browse every army and model we\'ve released in the <a href="/gallery/">gallery</a>.</p>'),
     ("download", "How do I download the monthly files?",
      "<ol><li>Create a free account at <a href=\"https://www.myminifactory.com/\" rel=\"noopener\">MyMiniFactory</a>.</li>"
-     "<li>Open the menu and go to <b>Library</b>.</li>"
+     "<li>Open the menu and go to <a href=\"https://www.myminifactory.com/library\" rel=\"noopener\">Library</a>.</li>"
      "<li>Choose <b>Objects shared with me</b>, then the <b>Kyoushuneko Miniatures</b> tab.</li>"
      "<li>Open the object you want and download it.</li></ol>"
      "<p>Patreon members get a MyMiniFactory redeem link by email when each release is posted. Check the email address on your Patreon account, and make sure your MyMiniFactory account uses the same email, or the files won't show up.</p>"
