@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2027-01-01",
-  "hash": "e425a399c6fc0815c727dafc6b7f98158092e037"
+  "hash": "fdac92f2623407725e46d59fd356dffafaa7bf82"
  },
  "/about/": {
   "date": "2026-12-23",
@@ -16,8 +16,8 @@
   "hash": "528a0e01679007432f3088795eee7b0a1d4203d2"
  },
  "/blog/winter-sale-50-off-storewide/": {
-  "date": "2026-12-23",
-  "hash": "8348ddeb5a371390ed52658f533a4022b6eb4d72"
+  "date": "2027-01-01",
+  "hash": "fa5c9b678e9762cb946676f3363ae7ba76654f5a"
  },
  "/commissions/": {
   "date": "2026-12-23",
@@ -28,180 +28,180 @@
   "hash": "1a76ce2f0f3a65e6cfe4fd2a3d19da5db6145c95"
  },
  "/factions/": {
-  "date": "2026-12-24",
-  "hash": "6c33ba74c7022563f04d7a37ceaefe7f65005201"
+  "date": "2027-01-01",
+  "hash": "c6da2ce286fcb5fc207d20ccb9a178a172ffeb6b"
  },
  "/factions/amazon-9th-age-wp/": {
-  "date": "2026-12-23",
-  "hash": "5661c5d033caa4bc279b51f48c60d746976d694e"
+  "date": "2027-01-01",
+  "hash": "21cfaa5546d94539c7e32f25ecf90428d7dba233"
  },
  "/factions/araby-9th-age-wp/": {
-  "date": "2026-12-23",
-  "hash": "62cfb75b562c82a3bb106fcb6dcfbe312113edc5"
+  "date": "2027-01-01",
+  "hash": "1f713cb17fdf05e86b5e950fd40903f1706c0e39"
  },
  "/factions/chinese-cathay-9th-age-wp/": {
-  "date": "2026-12-24",
-  "hash": "4f586ceaf0b291dbbb8155aa44ee098344e5ccef"
+  "date": "2027-01-01",
+  "hash": "88535c5dfd9117347e6e0eed1e027ff8f5aac7c0"
  },
  "/factions/cyberpunk-dwarves-grimdark/": {
-  "date": "2026-12-23",
-  "hash": "83948f40e05b211a3aae09783ebd477a5dcd5849"
+  "date": "2027-01-01",
+  "hash": "ae5c7833e005bcaa42369e66a8c26cde0228e4dd"
  },
  "/factions/cyberpunk-green-skins-grimdark/": {
-  "date": "2026-12-23",
-  "hash": "8a891d20d4718c899f0c0d7836a8f8d13751f2bb"
+  "date": "2027-01-01",
+  "hash": "9128c91e297f2d142eb81d03aa6dd382c8ef3fb1"
  },
  "/factions/dungeons-and-dragons/": {
-  "date": "2026-12-23",
-  "hash": "65eda83c0bb156929ad0ea8c20122586cbc13a5d"
+  "date": "2027-01-01",
+  "hash": "9a6f842b354a1d637cca8f5af6ba727b02d9ba82"
  },
  "/factions/dwarf-army-9th-age-wp/": {
-  "date": "2026-12-23",
-  "hash": "c41bff06d73bee72bf54fafc127d2cf7a2252297"
+  "date": "2027-01-01",
+  "hash": "e4abe1fdddd0b63284d32b29cfd513836b0d6241"
  },
  "/factions/fantasy-bundle-set-collection/": {
-  "date": "2026-12-23",
-  "hash": "4805cdd38d501e727d4f113ebde750f651529736"
+  "date": "2027-01-01",
+  "hash": "3087a1290fe8f4ef1c3154d66ce9e3938fbb4613"
  },
  "/factions/free-stl/": {
-  "date": "2026-12-23",
-  "hash": "e1ebb334d0d496c12f5448a31d87c7c767e63388"
+  "date": "2027-01-01",
+  "hash": "27b0e1c1334f50e8a05c4c2b421a7e3897980d4f"
  },
  "/factions/gaelic-wood-elf-army-9th-age-wp/": {
-  "date": "2026-12-23",
-  "hash": "5223387a7f645bf7e3bb1d38241350cd39359dd3"
+  "date": "2027-01-01",
+  "hash": "7c0ca029dc4994a3ace63663c73a7af938b39798"
  },
  "/factions/green-skins-army/": {
-  "date": "2026-12-23",
-  "hash": "9bae7d63560f269cbb169445518d3768dd59468d"
+  "date": "2027-01-01",
+  "hash": "3ea240eb9f49c7b99c60a4b79eb20ee9ac99f969"
  },
  "/factions/high-elves-army-9th-age-wp/": {
-  "date": "2026-12-23",
-  "hash": "70f769f4c96344b1854d07f6f9f3f980eb420246"
+  "date": "2027-01-01",
+  "hash": "d4ca4f43f3c655fa8f27bb2ccb4fbd82bb19816a"
  },
  "/factions/japanese-dwarf-army/": {
-  "date": "2026-12-23",
-  "hash": "a0597fdfa3258be804899ed7a61c9f207ad6b55e"
+  "date": "2027-01-01",
+  "hash": "88ed031f38554d482eb4b6c8b8ef396821f82749"
  },
  "/factions/japanese-samurai-army-9th-age-wp/": {
-  "date": "2026-12-24",
-  "hash": "c610e713b2fcbbe04513075bcb23cb608b60cc4d"
+  "date": "2027-01-01",
+  "hash": "7114aaf807d834cb8b9186034483e11e857a0605"
  },
  "/factions/krishnev-army-9th-age-wp/": {
-  "date": "2026-12-23",
-  "hash": "7ecd772204ee7f52710fb3f8676d55a09c367e97"
+  "date": "2027-01-01",
+  "hash": "08f7ab4196da1107caeb6d658857cf1fdb37b950"
  },
  "/factions/krizhnev-army/": {
-  "date": "2026-12-23",
-  "hash": "cbc5e0c98d6e28c2eba6a557c1f1a32262614615"
+  "date": "2027-01-01",
+  "hash": "157c1fed3f20087f07769196d82e5c92739e8671"
  },
  "/factions/mongol-horde/": {
-  "date": "2026-12-23",
-  "hash": "273f8b2ae21e96ac3c3a498ae40f78072876e7f0"
+  "date": "2027-01-01",
+  "hash": "1ffc80e344f273e01d377216fdfa92cef3d7cd76"
  },
  "/factions/ordo-luminis/": {
-  "date": "2026-12-23",
-  "hash": "550fbd138046d3e6cb45bf751c66189a0883f527"
+  "date": "2027-01-01",
+  "hash": "2b6a4edb003968f28395695a1c84f60c37635087"
  },
  "/factions/russian-modern-warfare/": {
-  "date": "2026-12-23",
-  "hash": "9a0e1b43f136f8b9940b92303ea6d68cafcca788"
+  "date": "2027-01-01",
+  "hash": "1c2be1f13b7941d17ae5a45a31e107dd1a9213dc"
  },
  "/factions/sci-fi-bundle-set-collection/": {
-  "date": "2026-12-23",
-  "hash": "2ae779b074ed18b4efc8a099a95c4f97ed20c92e"
+  "date": "2027-01-01",
+  "hash": "48dd6d2bafe1aa9bb41adfc666bb0e7d496395f5"
  },
  "/factions/scifi/": {
-  "date": "2026-12-23",
-  "hash": "0d31180f3b7a04415608e526ca8aa3677f415dfe"
+  "date": "2027-01-01",
+  "hash": "c646e069a8bb71f2491b8711447eaf25ec036ed4"
  },
  "/factions/shi-gun-tai-grimdark/": {
-  "date": "2026-12-23",
-  "hash": "eba61906ebe7de796b2dca343f404cc6e6177bdb"
+  "date": "2027-01-01",
+  "hash": "ce401b9d3187a81d6f593dffc58c98b57ee4b693"
  },
  "/factions/sikh-desert-raiders-grimdark/": {
-  "date": "2026-12-23",
-  "hash": "6cc2012603af61d4792c1ac57b216713401cc0ec"
+  "date": "2027-01-01",
+  "hash": "69ae64fed38277d0f44d5cdbd449100c98837a0f"
  },
  "/factions/sky-dwarves/": {
-  "date": "2026-12-23",
-  "hash": "947ed688babd8bca58c4c7d116c15df651f1110b"
+  "date": "2027-01-01",
+  "hash": "259b6f1220b0872365a8d83e40c5390884635da2"
  },
  "/factions/spanish-maid-at-arms/": {
-  "date": "2026-12-23",
-  "hash": "0c67276a9b2847680acd5fd5e895ee1c525f3691"
+  "date": "2027-01-01",
+  "hash": "d5a205a438f047eb2499b6437d36432c9bc9f11d"
  },
  "/factions/vampire-army-9th-age-wp/": {
-  "date": "2026-12-23",
-  "hash": "4da492de025d532578d67bb05b426abc4d8901ed"
+  "date": "2027-01-01",
+  "hash": "20080fb398e3ed46318b4677a6917ca7f7eaf7f4"
  },
  "/factions/vikings-historical/": {
-  "date": "2026-12-23",
-  "hash": "ab9aad3ae67c5ab3c7c466203b1519ec76e2ba91"
+  "date": "2027-01-01",
+  "hash": "ed81935a7c9ba18b727cb431224a61130629e73e"
  },
  "/factions/ww2-australia/": {
-  "date": "2026-12-23",
-  "hash": "51f4aae0d3356b8b768990aa7298d2f74e443af8"
+  "date": "2027-01-01",
+  "hash": "6d9c1e38820c4a0dc6c0bd3ef4b8063e89720401"
  },
  "/factions/ww2-british-commonwealth/": {
-  "date": "2026-12-23",
-  "hash": "b6e3066c4bec6bf52e9e55c20bf18dd556521201"
+  "date": "2027-01-01",
+  "hash": "1ab2d857fa592f72cef2a5cc26f19bed40f1a279"
  },
  "/factions/ww2-chinese-nra-nationalists/": {
-  "date": "2026-12-23",
-  "hash": "e138003b522d8190a2b514b84bbd058c2e0b4f0a"
+  "date": "2027-01-01",
+  "hash": "f2ea8a80407f5593b6084a0639190f4010217e67"
  },
  "/factions/ww2-finland/": {
-  "date": "2026-12-23",
-  "hash": "10287c3c6c2584cec7c921fd73b8c7a1b168965f"
+  "date": "2027-01-01",
+  "hash": "78c1b8bce652847a084f3b7e7979aff48bb156e1"
  },
  "/factions/ww2-german-army/": {
-  "date": "2026-12-23",
-  "hash": "2a32ca24dea10cb3180b432bb0f3b468ec42d78f"
+  "date": "2027-01-01",
+  "hash": "f0ef92d647698267736b66606a43ac795c212c64"
  },
  "/factions/ww2-great-britain/": {
-  "date": "2026-12-23",
-  "hash": "e8aead6b49637bea5e285886920ae88bcdf49121"
+  "date": "2027-01-01",
+  "hash": "ff596d5da673e79d4bf1ff1d8aaef510b22bc5a9"
  },
  "/factions/ww2-imperial-japan/": {
-  "date": "2026-12-23",
-  "hash": "097366daefea5a3cfcf45a2ce31464e2b010f066"
+  "date": "2027-01-01",
+  "hash": "9b16d58c6ceb27c8919acfd24b8e4cebc98aba47"
  },
  "/factions/ww2-india/": {
-  "date": "2026-12-23",
-  "hash": "b3632e55153e3c0523ecd08c63a5dbb954d878ba"
+  "date": "2027-01-01",
+  "hash": "3d3ea9a6922606fb15f88aa5d28d850546d1a1a3"
  },
  "/factions/ww2-papuan-new-guinea/": {
-  "date": "2026-12-23",
-  "hash": "473221e4589a148ab7684eff93cd01ef76ac3a58"
+  "date": "2027-01-01",
+  "hash": "845173aa157a2f29a7fd60f868b71ecba2ff1fda"
  },
  "/factions/ww2-soviet/": {
-  "date": "2026-12-23",
-  "hash": "4f4f0ac8bef07c7ddab57ff8968f58a75da8f239"
+  "date": "2027-01-01",
+  "hash": "f4501c52efed97ff05d806c7ab003aca0779ed79"
  },
  "/factions/ww2-usa/": {
-  "date": "2026-12-23",
-  "hash": "c2e15afce56f73cb5b96d4688ceffbba6ec4be07"
+  "date": "2027-01-01",
+  "hash": "2d383a1e9019df38909ff287345d801a9cf1f0cc"
  },
  "/faq/": {
-  "date": "2026-12-23",
-  "hash": "dc8b8e4ea1431fbc67cb82b4cec4550c53378ca0"
+  "date": "2027-01-01",
+  "hash": "b3ef39931095c348dcb02459126d6a9c80a3721b"
  },
  "/gallery/": {
   "date": "2026-12-24",
   "hash": "2f8dab21d5c12b5fece50bd056bcc00b26400c65"
  },
  "/join/": {
-  "date": "2026-12-23",
-  "hash": "ead3a7ae8d312ac805cc8e515fe858b5353cb07c"
+  "date": "2027-01-01",
+  "hash": "ad9deeab3a25ed9c8915fe62569adb40cd2a83dd"
  },
  "/legal-notice/": {
   "date": "2026-12-10",
   "hash": "c501ea66cfb4f2f6cb9c570a91bca6b7f1b6dc16"
  },
  "/merchants/": {
-  "date": "2026-12-24",
-  "hash": "691c3144b574292a9910f741381926602872f234"
+  "date": "2027-01-01",
+  "hash": "1261c4696ff6b692d35709375657b99ae70a9db0"
  },
  "/privacy-policy/": {
   "date": "2026-12-10",
@@ -5464,12 +5464,12 @@
   "hash": "eee67ba811114d66c73e1e7d1baf7e169901bd3a"
  },
  "/releases/": {
-  "date": "2026-12-23",
-  "hash": "c8a7f5a6e8c3b0082762fcaac0e10a0e29047216"
+  "date": "2027-01-01",
+  "hash": "c04413ba7a9ee22c5626333c42bf8f3d87ba5e14"
  },
  "/welcome/": {
-  "date": "2026-12-23",
-  "hash": "5e5f80f29765ad32f190d3d30aa50172e41c7a4e"
+  "date": "2027-01-01",
+  "hash": "8deb817a41e74d4239d87649e0ed5bd4ace0809f"
  },
  "/where-to-buy/": {
   "date": "2026-12-26",

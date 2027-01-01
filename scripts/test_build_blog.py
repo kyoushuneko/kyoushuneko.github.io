@@ -98,7 +98,7 @@ def run_tests():
         assert 'loading="lazy"' in post12
         assert "/factions/ww2-german-army/" in post12
         assert "/blog/sample-guide-11/" in post12
-        assert "https://www.myminifactory.com/tribes/kyoushuneko" in post12
+        assert "https://www.myminifactory.com/profile/kyoushuneko/tribe" in post12
 
         # Post without affiliate links must not show disclosure
         post11 = (tmp / "blog" / "sample-guide-11" / "index.html").read_text(encoding="utf-8")
