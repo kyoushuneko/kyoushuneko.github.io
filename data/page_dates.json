@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2027-01-01",
-  "hash": "fdac92f2623407725e46d59fd356dffafaa7bf82"
+  "date": "2027-01-02",
+  "hash": "b6f4b52105a0a94e3dcf95a0123a9b66259bf2b4"
  },
  "/about/": {
   "date": "2026-12-23",
@@ -184,8 +184,8 @@
   "hash": "2d383a1e9019df38909ff287345d801a9cf1f0cc"
  },
  "/faq/": {
-  "date": "2027-01-01",
-  "hash": "b3ef39931095c348dcb02459126d6a9c80a3721b"
+  "date": "2027-01-02",
+  "hash": "9fb1eb53f2cefc9d0acb3daf78d0be4550b7bbbc"
  },
  "/gallery/": {
   "date": "2026-12-24",
@@ -5468,8 +5468,8 @@
   "hash": "c04413ba7a9ee22c5626333c42bf8f3d87ba5e14"
  },
  "/welcome/": {
-  "date": "2027-01-01",
-  "hash": "8deb817a41e74d4239d87649e0ed5bd4ace0809f"
+  "date": "2027-01-02",
+  "hash": "d99c4bc567a66fad27677e7fa16a23f127b53b0f"
  },
  "/where-to-buy/": {
   "date": "2026-12-26",
